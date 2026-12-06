@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 import { BsX, BsSearch } from '../../assets/index.ts'
 
@@ -312,12 +313,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
-            htmlFor={inputId}
-            className="text-m text-foreground dark:text-foreground-dark"
-          >
+          <Label htmlFor={inputId} className="text-foreground">
             {labelText}
-          </label>
+          </Label>
         )}
         {field}
         {helpText && (

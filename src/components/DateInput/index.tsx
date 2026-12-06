@@ -7,6 +7,7 @@ import { format as formatDate, isValid, parse, startOfDay } from 'date-fns'
 import type { Matcher } from 'react-day-picker'
 
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { BsCalendar3 } from '../../assets/index.ts'
 
 import { Calendar } from '../Calendar/index.tsx'
@@ -400,12 +401,9 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
-            htmlFor={inputId}
-            className="text-m text-foreground dark:text-foreground-dark"
-          >
+          <Label htmlFor={inputId} className="text-foreground">
             {labelText}
-          </label>
+          </Label>
         )}
         {field}
         {helpText && (
