@@ -41,10 +41,10 @@ export default {
   },
   fontFamily: {
     /**
-     * We name the typeface but do not ship it: see "Loading the typeface" in
-     * the README. `'Inter Variable'` is the family `@fontsource-variable/inter`
-     * registers, the usual way to self-host it, so loading that package is
-     * enough on its own. Google Fonts and a local install register `'Inter'`.
+     * `'Inter'` is the family `src/fonts.css` registers for the bundled font,
+     * and Google Fonts and a local install use the same name. `'Inter Variable'`
+     * is the family `@fontsource-variable/inter` registers, for plugin users
+     * who self-host it. See "Loading the typeface" in the README.
      */
     sans: ["'Inter'", "'Inter Variable'", ...defaultTheme.fontFamily.sans]
   },

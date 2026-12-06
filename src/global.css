@@ -1,3 +1,4 @@
+@import './fonts.css';
 /* `source(none)` disables v4's automatic source detection, which would
    otherwise scan the whole repo and pull classes out of `stories/` and
    `__tests__/` into the published stylesheet — so editing a story or renaming a

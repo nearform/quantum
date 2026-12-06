@@ -201,27 +201,26 @@ the names from Tailwind's palette and `import { colors } from
 
 #### Loading the typeface
 
-Quantum is set in [Inter](https://rsms.me/inter/). The theme names it, but the
-package does not ship the font files and `global.css` does not request them:
-load them yourself, or every visitor who has not installed Inter gets the
-system font instead. The components use weights 400 to 700, so load all of
-them; with only 400 available the browser fakes the heavier weights.
+Quantum is set in [Inter](https://rsms.me/inter/). `global.css` ships it: the
+variable font, every weight from 100 to 900, served from the package next to the
+stylesheet, so there is nothing to install and no third-party request. Each
+script is a separate file, and browsers only download the ones a page uses (the
+Latin file is 48 kB). Your bundler resolves the font files the same way as any
+other `url()` in CSS.
 
-Self-hosting it means the page makes no third-party request for it:
+If you build your own stylesheet with the Tailwind plugin rather than importing
+`global.css`, the theme names Inter but nothing loads it. Import Quantum's
+`@font-face` rules on their own:
 
-```
-npm install @fontsource-variable/inter
-```
-
-```js
-// your entry point, once
-import '@fontsource-variable/inter'
+```css
+@import '@nearform/quantum/fonts.css';
 ```
 
-That package registers the family as `'Inter Variable'`, which the `font-sans`
-stack lists right after `'Inter'`, so nothing else is needed. Google Fonts and a
+or self-host it from `@fontsource-variable/inter`, which registers
+`'Inter Variable'`, the second name in the `font-sans` stack. Google Fonts and a
 local install register `'Inter'`, which the stack leads with. From Google Fonts,
-ask for the weight range rather than the bare family, which returns 400 only:
+ask for the weight range rather than the bare family, which returns 400 only and
+leaves the browser faking the heavier weights:
 
 ```html
 <link
