@@ -123,6 +123,7 @@ const rangeEdge = [
 function Calendar({
   className,
   classNames,
+  components,
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
@@ -171,7 +172,8 @@ function Calendar({
             default:
               return <Chevron {...props} />
           }
-        }
+        },
+        ...components
       }}
       {...props}
     />

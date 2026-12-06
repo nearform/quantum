@@ -189,3 +189,29 @@ describe('Calendar rendering', () => {
     )
   })
 })
+
+describe('Calendar components', () => {
+  it('keeps its arrow icons when the caller overrides another component', () => {
+    const DayButton = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) =>
+      React.createElement('button', { ...props, 'data-custom-day': '' })
+    const html = render({ components: { DayButton } })
+
+    expect(html).toContain('data-custom-day')
+    expect(html).not.toContain('rdp-chevron')
+    for (const label of ['Previous Month', 'Next Month']) {
+      const button = html.match(
+        new RegExp(`<button[^>]*${label}[^>]*>.*?</button>`)
+      )?.[0]
+      expect(button).toContain('h-5 w-5 fill-current stroke-current')
+    }
+  })
+
+  it('lets the caller replace the Chevron', () => {
+    const Chevron = () =>
+      React.createElement('span', { 'data-own-chevron': '' })
+    const html = render({ components: { Chevron } })
+
+    expect(html).toContain('data-own-chevron')
+    expect(html).not.toContain('h-5 w-5 fill-current stroke-current')
+  })
+})

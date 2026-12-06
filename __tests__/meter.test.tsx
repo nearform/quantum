@@ -68,6 +68,20 @@ describe('Meter', () => {
     )
   })
 
+  it('puts a custom aria-label on the img only, not the outer div', () => {
+    const el = render(
+      <Meter
+        max={100}
+        segments={[{ value: 50, label: 'used' }]}
+        aria-label="Custom label"
+      />
+    )
+    expect(el.querySelectorAll('[aria-label="Custom label"]')).toHaveLength(1)
+    expect(
+      (el.firstElementChild as HTMLElement).hasAttribute('aria-label')
+    ).toBe(false)
+  })
+
   it('renders segments with proportional widths', () => {
     const el = render(
       <Meter
