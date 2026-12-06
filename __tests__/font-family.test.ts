@@ -1,20 +1,54 @@
 import { describe, expect, it } from '@jest/globals'
+import { readFileSync } from 'node:fs'
 import theme from '../src/theme'
 
-/**
- * We name Inter but do not ship it, so the family names in the stack are what
- * decide whether a consumer's copy of the font is picked up. A self-hosted
- * `@fontsource-variable/inter` registers `'Inter Variable'`, not `'Inter'`: with
- * only `'Inter'` in the stack a consumer who loads it still gets the system font.
- */
 describe('the sans font stack', () => {
   const sans = theme.fontFamily.sans
 
-  it("leads with Inter, under both the static and the variable font's names", () => {
-    expect(sans.slice(0, 2)).toEqual(["'Inter'", "'Inter Variable'"])
+  it("prefers the consumer's Inter, then falls back to the bundled copy", () => {
+    expect(sans.slice(0, 3)).toEqual([
+      "'Inter'",
+      "'Inter Variable'",
+      "'Quantum Inter'"
+    ])
   })
 
   it('falls back to a system sans-serif', () => {
     expect(sans).toContain('sans-serif')
+  })
+})
+
+describe('the published stylesheet', () => {
+  const css = readFileSync('src/global.css', 'utf8')
+
+  it('loads the bundled Inter', () => {
+    expect(css.startsWith("@import './fonts.css';")).toBe(true)
+  })
+
+  it('makes no third-party font request', () => {
+    expect(css).not.toMatch(/@import\s+url\(/)
+    expect(css).not.toContain('fonts.googleapis.com')
+  })
+})
+
+describe('the bundled Inter', () => {
+  const fonts = readFileSync('src/fonts.css', 'utf8')
+  const fontsource = readFileSync(
+    require.resolve('@fontsource-variable/inter/wght.css'),
+    'utf8'
+  )
+
+  it("is fontsource's variable Inter under its own family name", () => {
+    expect(fonts).toBe(
+      fontsource
+        .split("'Inter Variable'")
+        .join("'Quantum Inter'")
+        .split('url(./files/')
+        .join('url(./fonts/')
+    )
+  })
+
+  it('covers every weight the components use', () => {
+    expect(fonts).toContain('font-weight: 100 900;')
   })
 })
