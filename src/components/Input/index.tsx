@@ -204,7 +204,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       labelText,
       helpText,
       clearLabel = 'Clear input',
-      clearable = true,
+      clearable = 'auto',
       onClear,
       onChange,
       'aria-describedby': ariaDescribedby,

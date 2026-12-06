@@ -152,9 +152,30 @@ describe('Input without onClear', () => {
 })
 
 describe('Input clearable', () => {
-  it('shows the clear button on an empty field by default', () => {
+  it('hides the clear button on an empty field by default', () => {
     const container = mount(
       <Input type="text" variant="primary" onClear={jest.fn()} />
+    )
+
+    expect(clearButtonOf(container)).toBeNull()
+  })
+
+  it('shows the clear button on a filled field by default', () => {
+    const container = mount(
+      <Input
+        type="text"
+        variant="primary"
+        defaultValue="x"
+        onClear={jest.fn()}
+      />
+    )
+
+    expect(clearButtonOf(container)).not.toBeNull()
+  })
+
+  it('always shows the clear button when true, even on an empty field', () => {
+    const container = mount(
+      <Input type="text" variant="primary" clearable onClear={jest.fn()} />
     )
 
     expect(clearButtonOf(container)).not.toBeNull()
