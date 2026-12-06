@@ -59,7 +59,7 @@ describe('warning Button', () => {
   })
 
   it('uses the system focus ring, which stays visible next to the yellow', () => {
-    expect(warning).toContain('focus:shadow-brandGreen')
+    expect(warning).toContain('focus-visible:shadow-brandGreen')
   })
 
   it('gives its disabled state a dark background', () => {

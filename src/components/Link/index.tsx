@@ -11,7 +11,7 @@ const linkVariants = cva('cursor-pointer outline-hidden', {
         'py-1 px-1.5',
         'rounded',
         'dark:text-white',
-        'focus:shadow-brandGreen focus-visible:underline dark:focus:shadow-brandGreen10'
+        'focus-visible:shadow-brandGreen focus-visible:underline dark:focus-visible:shadow-brandGreen10'
       ],
       inline: [
         'inline',
