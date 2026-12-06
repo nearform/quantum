@@ -90,7 +90,17 @@ interface ChipProps
 
 const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
   (
-    { variant, size, children, disabled, onClick, active, type, ...props },
+    {
+      variant,
+      size,
+      className,
+      children,
+      disabled,
+      onClick,
+      active,
+      type,
+      ...props
+    },
     ref
   ) => {
     return (
@@ -99,7 +109,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         onClick={onClick}
         data-active={active || undefined}
         aria-pressed={active === undefined ? undefined : active}
-        className={cn(chipVariants({ variant, size }))}
+        className={cn(chipVariants({ variant, size }), className)}
         disabled={disabled}
         ref={ref}
         {...props}
