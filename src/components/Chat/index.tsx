@@ -4,6 +4,8 @@ import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 import { Avatar } from '../Avatar/index.tsx'
+import { IconButton } from '../IconButton/index.tsx'
+import { Textarea } from '../Textarea/index.tsx'
 import { BsSendFill } from '../../assets/index.ts'
 
 const bubbleVariants = cva(
@@ -168,56 +170,41 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
         )}
         {...props}
       >
-        <textarea
-          value={text}
-          onChange={e => {
-            const v = e.target.value
-            if (controlled) onChange?.(v)
-            else {
-              setInternal(v)
-              onChange?.(v)
-            }
-          }}
-          onKeyDown={e => {
-            if (
-              e.key === 'Enter' &&
-              !e.shiftKey &&
-              !e.nativeEvent.isComposing
-            ) {
-              e.preventDefault()
-              handleSubmit(e)
-            }
-          }}
-          placeholder={placeholder}
-          disabled={disabled}
-          rows={1}
-          className={cn(
-            'flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm',
-            'text-foreground placeholder:text-foreground-muted',
-            'focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent',
-            'disabled:cursor-not-allowed disabled:opacity-50',
-            'dark:border-border-dark dark:bg-background-dark dark:text-foreground-dark',
-            'dark:placeholder:text-foreground-muted-dark',
-            'dark:focus:border-accent-dark dark:focus:ring-accent-dark'
-          )}
-        />
-        <button
+        <div className="min-w-0 flex-1">
+          <Textarea
+            variant={disabled ? 'disabled' : 'primary'}
+            value={text}
+            onChange={e => {
+              const v = e.target.value
+              if (controlled) onChange?.(v)
+              else {
+                setInternal(v)
+                onChange?.(v)
+              }
+            }}
+            onKeyDown={e => {
+              if (
+                e.key === 'Enter' &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
+                e.preventDefault()
+                handleSubmit(e)
+              }
+            }}
+            placeholder={placeholder}
+            disabled={disabled}
+            rows={1}
+            className="max-h-40 text-sm"
+          />
+        </div>
+        <IconButton
           type="submit"
+          size="lg"
           disabled={disabled || !text.trim()}
-          aria-label="Send message"
-          className={cn(
-            'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
-            'bg-accent text-foreground-inverse',
-            'hover:bg-accent-hover',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
-            'disabled:pointer-events-none disabled:opacity-50',
-            'dark:bg-accent-dark dark:text-foreground-inverse-dark',
-            'dark:hover:bg-accent-hover-dark',
-            'dark:focus-visible:ring-accent-dark'
-          )}
-        >
-          <BsSendFill className="h-4 w-4" />
-        </button>
+          label="Send message"
+          icon={<BsSendFill />}
+        />
       </form>
     )
   }
