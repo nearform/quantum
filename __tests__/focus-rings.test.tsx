@@ -108,15 +108,23 @@ describe('Calendar focus ring surfaces', () => {
     expect(ratioOf(halo, accent.DEFAULT)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 
-  it.each([
-    ['selected day', colors.brandGreen[100]],
-    ['range edge', colors.blue[400]],
-    ['range middle', accent.alt.DEFAULT],
-    ['calendar surface', background.alt.dark]
-  ])('keeps the dark day ring at 3:1 next to the %s fill', (_name, fill) => {
-    const gap = background.alt.dark
-    const bestNeighbour = Math.max(ratioOf(gap, fill), ratioOf(darkHalo, fill))
-    expect(bestNeighbour).toBeGreaterThanOrEqual(AA_NON_TEXT)
-    expect(ratioOf(darkHalo, gap)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+  const gap = background.alt.dark
+  const TWO_COLOUR_INDICATOR = 9
+
+  it('keeps the dark gap and halo far enough apart that one always clears 3:1', () => {
+    expect(ratioOf(darkHalo, gap)).toBeGreaterThanOrEqual(TWO_COLOUR_INDICATOR)
   })
+
+  it.each([
+    ['selected day', colors.brandGreen[100], 'gap'],
+    ['range edge', colors.blue[400], 'gap'],
+    ['range middle', accent.alt.DEFAULT, 'halo'],
+    ['calendar surface', background.alt.dark, 'halo']
+  ] as const)(
+    'gives the dark day ring a 3:1 band on the %s fill (%s)',
+    (_name, fill, band) => {
+      const colour = band === 'gap' ? gap : darkHalo
+      expect(ratioOf(colour, fill)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    }
+  )
 })
