@@ -41,12 +41,18 @@ export default {
   },
   fontFamily: {
     /**
-     * `'Inter'` is the family `src/fonts.css` registers for the bundled font,
-     * and Google Fonts and a local install use the same name. `'Inter Variable'`
-     * is the family `@fontsource-variable/inter` registers, for plugin users
-     * who self-host it. See "Loading the typeface" in the README.
+     * A consumer's own Inter comes first: Google Fonts and a local install
+     * register `'Inter'`, `@fontsource-variable/inter` registers
+     * `'Inter Variable'`. `'Quantum Inter'` is the copy bundled in
+     * `src/fonts.css`, which browsers only download when neither exists. See
+     * "Loading the typeface" in the README.
      */
-    sans: ["'Inter'", "'Inter Variable'", ...defaultTheme.fontFamily.sans]
+    sans: [
+      "'Inter'",
+      "'Inter Variable'",
+      "'Quantum Inter'",
+      ...defaultTheme.fontFamily.sans
+    ]
   },
   strokeWidth: {
     0: '0px',

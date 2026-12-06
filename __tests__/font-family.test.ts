@@ -5,8 +5,12 @@ import theme from '../src/theme'
 describe('the sans font stack', () => {
   const sans = theme.fontFamily.sans
 
-  it("leads with Inter, under both the static and the variable font's names", () => {
-    expect(sans.slice(0, 2)).toEqual(["'Inter'", "'Inter Variable'"])
+  it("prefers the consumer's Inter, then falls back to the bundled copy", () => {
+    expect(sans.slice(0, 3)).toEqual([
+      "'Inter'",
+      "'Inter Variable'",
+      "'Quantum Inter'"
+    ])
   })
 
   it('falls back to a system sans-serif', () => {
@@ -34,11 +38,11 @@ describe('the bundled Inter', () => {
     'utf8'
   )
 
-  it("is fontsource's variable Inter, registered under the stack's first name", () => {
+  it("is fontsource's variable Inter under its own family name", () => {
     expect(fonts).toBe(
       fontsource
         .split("'Inter Variable'")
-        .join("'Inter'")
+        .join("'Quantum Inter'")
         .split('url(./files/')
         .join('url(./fonts/')
     )
