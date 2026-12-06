@@ -9,7 +9,7 @@ const linkVariants = cva('cursor-pointer outline-hidden', {
       nav: [
         'flex items-center space-x-3',
         'py-1 px-1.5',
-        'rounded',
+        'rounded-sm',
         'dark:text-white',
         'focus-visible:shadow-brandGreen focus-visible:underline dark:focus-visible:shadow-brandGreen10'
       ],

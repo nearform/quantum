@@ -29,7 +29,7 @@ const tabsTriggerVariants = cva(
     'inline-flex',
     'items-center',
     'gap-2',
-    'rounded-lg',
+    'rounded-md',
     'font-semibold',
     'whitespace-nowrap',
     'transition-colors',

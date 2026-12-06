@@ -11,7 +11,7 @@ const textareaVariants = cva(
     'resize-none',
     'border',
     'border-2',
-    'rounded-lg',
+    'rounded-md',
     'field-sizing-content',
     'p-3',
     'gap-1.5',

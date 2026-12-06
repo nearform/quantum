@@ -25,7 +25,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
       <pre
         tabIndex={0}
         className={cn(
-          'overflow-auto rounded-sm p-3',
+          'overflow-auto rounded-lg p-3',
           'bg-background-subtle dark:bg-background-subtle-dark',
           'font-mono text-xs leading-normal',
           'focus-visible:outline-hidden focus-visible:shadow-brandGreen',
