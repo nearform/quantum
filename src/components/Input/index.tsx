@@ -313,7 +313,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <Label htmlFor={inputId} className="text-foreground">
+          <Label
+            htmlFor={inputId}
+            className="text-foreground dark:text-foreground-dark"
+          >
             {labelText}
           </Label>
         )}

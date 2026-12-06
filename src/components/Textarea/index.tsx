@@ -103,7 +103,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           <Label
             id={`${textareaId}-label`}
             htmlFor={textareaId}
-            className="text-foreground"
+            className="text-foreground dark:text-foreground-dark"
           >
             {labelText}
           </Label>
