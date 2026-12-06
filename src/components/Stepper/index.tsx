@@ -102,7 +102,7 @@ Stepper.displayName = 'Stepper'
 const stepperNumberVariants = cva(
   [
     'flex h-6 w-6 shrink-0 items-center justify-center rounded-sm',
-    'text-[10px] font-semibold leading-none'
+    'text-xs font-semibold leading-none'
   ],
   {
     variants: {
@@ -248,7 +248,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
             ) : null}
           </span>
           {hasDescription ? (
-            <span className="text-[10px] leading-normal text-foreground-muted dark:text-foreground-muted-dark">
+            <span className="text-xs leading-normal text-foreground-muted dark:text-foreground-muted-dark">
               {description}
             </span>
           ) : null}

@@ -68,7 +68,7 @@ const attribute = (tag: string, name: string) =>
 describe('Input accessibility', () => {
   it('gives the icon-only clear button an accessible name', () => {
     const html = renderToStaticMarkup(
-      <Input type="text" variant="primary" onClear={() => {}} />
+      <Input type="text" variant="primary" clearable onClear={() => {}} />
     )
 
     expect(attribute(openingTag(html, 'button'), 'aria-label')).toBe(
@@ -82,6 +82,7 @@ describe('Input accessibility', () => {
         type="search"
         variant="primary"
         clearLabel="Clear search"
+        clearable
         onClear={() => {}}
       />
     )

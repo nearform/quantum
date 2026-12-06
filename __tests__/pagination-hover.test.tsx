@@ -54,7 +54,7 @@ describe('Pagination hover states', () => {
 
     expect(hoverBackgrounds(current)).toEqual([
       'hover:bg-accent',
-      'dark:hover:bg-primary-30'
+      'dark:hover:bg-accent-dark'
     ])
   })
 
@@ -94,6 +94,54 @@ describe('Pagination disabled steps', () => {
       expect.arrayContaining([
         'disabled:text-foreground-subtle',
         'dark:disabled:text-foreground-subtle-dark'
+      ])
+    )
+  })
+})
+
+describe('Pagination current page', () => {
+  it('mirrors the light accent fill in dark mode', () => {
+    const current = classesOf(render(2), 'button[aria-current="page"]')
+
+    expect(current).toEqual(
+      expect.arrayContaining([
+        'bg-accent',
+        'text-primary-10',
+        'dark:bg-accent-dark',
+        'dark:text-accent',
+        'dark:hover:bg-accent-dark',
+        'dark:hover:text-accent'
+      ])
+    )
+    expect(current.filter(name => name.includes('primary-30'))).toEqual([])
+  })
+
+  it('presses an unselected page number onto the dark accent', () => {
+    const pageNumber = classesOf(render(1), 'button[aria-label="Go to page 2"]')
+
+    expect(pageNumber).toEqual(
+      expect.arrayContaining([
+        'dark:active:bg-accent-dark',
+        'dark:active:text-accent'
+      ])
+    )
+  })
+})
+
+describe('Pagination focus ring', () => {
+  it.each([
+    ['a page number', 1, 'Go to page 2'],
+    ['the current page', 2, 'Go to page 2'],
+    ['the previous step', 3, 'Go to previous page'],
+    ['the next step', 3, 'Go to next page']
+  ])('shows the library focus ring on %s', (_name, currentPage, label) => {
+    expect(
+      classesOf(render(currentPage), `button[aria-label="${label}"]`)
+    ).toEqual(
+      expect.arrayContaining([
+        'focus-visible:outline-hidden',
+        'focus-visible:shadow-brandGreen',
+        'dark:focus-visible:shadow-brandGreen10'
       ])
     )
   })
