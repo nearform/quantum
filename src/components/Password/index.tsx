@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { cva } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { BsEye, BsEyeSlash } from '../../assets/index.ts'
 
 import { formVariants } from '../Input/index.tsx'
@@ -130,12 +131,12 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
+          <Label
             htmlFor={inputId}
-            className="text-m text-foreground dark:text-foreground-dark"
+            className="text-foreground dark:text-foreground-dark"
           >
             {labelText}
-          </label>
+          </Label>
         )}
         {field}
         {helpText && (

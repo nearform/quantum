@@ -36,8 +36,11 @@ const PageNumberStyles = cva([
   'dark:hover:bg-button-tertiary-hover-dark',
   'active:bg-accent',
   'active:text-primary-10',
-  'dark:active:bg-primary-30',
-  'dark:active:text-grey-900'
+  'dark:active:bg-accent-dark',
+  'dark:active:text-accent',
+  'focus-visible:outline-hidden',
+  'focus-visible:shadow-brandGreen',
+  'dark:focus-visible:shadow-brandGreen10'
 ])
 
 const PageNumberActiveStyles = cva([
@@ -45,10 +48,10 @@ const PageNumberActiveStyles = cva([
   'text-primary-10',
   'hover:bg-accent',
   'hover:text-primary-10',
-  'dark:bg-primary-30',
-  'dark:text-grey-900',
-  'dark:hover:bg-primary-30',
-  'dark:hover:text-grey-900'
+  'dark:bg-accent-dark',
+  'dark:text-accent',
+  'dark:hover:bg-accent-dark',
+  'dark:hover:text-accent'
 ])
 
 const StepButtonStyles = cva([
@@ -60,7 +63,10 @@ const StepButtonStyles = cva([
   'enabled:hover:bg-button-tertiary-hover',
   'dark:enabled:hover:bg-button-tertiary-hover-dark',
   'disabled:text-foreground-subtle',
-  'dark:disabled:text-foreground-subtle-dark'
+  'dark:disabled:text-foreground-subtle-dark',
+  'focus-visible:outline-hidden',
+  'focus-visible:shadow-brandGreen',
+  'dark:focus-visible:shadow-brandGreen10'
 ])
 
 const noOfSiblings = 1

@@ -79,7 +79,7 @@ const badgeVariants = cva(
       // square or a circle rather than a letterbox, and longer text grows out
       // of it from there.
       size: {
-        sm: ['text-[10px]', 'h-5', 'min-w-5', 'px-1.5', 'gap-1'],
+        sm: ['text-xs', 'h-5', 'min-w-5', 'px-1.5', 'gap-1'],
         default: ['text-xs', 'h-6', 'min-w-6', 'px-2', 'gap-1.5'],
         lg: ['text-sm', 'h-7', 'min-w-7', 'px-2.5', 'gap-1.5']
       },
