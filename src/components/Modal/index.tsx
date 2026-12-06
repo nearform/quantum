@@ -116,7 +116,7 @@ const ModalClose = React.forwardRef<
   <DialogPrimitive.Close
     ref={ref}
     className={cn(
-      'rounded-xs opacity-70 ring-offset-background transition-opacity disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-foreground-muted',
+      'rounded-xs opacity-70 transition-opacity disabled:pointer-events-none',
       'hover:opacity-100 focus-visible:opacity-100',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
       className

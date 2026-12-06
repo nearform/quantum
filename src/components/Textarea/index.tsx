@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 
 const textareaVariants = cva(
@@ -99,13 +100,13 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
+          <Label
             id={`${textareaId}-label`}
             htmlFor={textareaId}
-            className="text-m text-foreground dark:text-foreground-dark"
+            className="text-foreground dark:text-foreground-dark"
           >
             {labelText}
-          </label>
+          </Label>
         )}
         <textarea
           id={textareaId}
