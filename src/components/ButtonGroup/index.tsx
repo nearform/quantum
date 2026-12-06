@@ -14,7 +14,7 @@ const buttonGroupVariants = cva(
     '[&>*]:gap-[10px]',
     '[&>*]:px-3',
     '[&>*]:outline-hidden',
-    '[&>*:focus]:shadow-brandGreen',
+    '[&>*:focus-visible]:shadow-brandGreen',
     '[&>*:focus]:z-10'
   ],
   {
@@ -44,7 +44,7 @@ const buttonGroupVariants = cva(
           'dark:[&>*]:bg-button-secondary-dark',
           'dark:[&>*]:text-foreground-dark',
           'dark:[&>*:hover]:bg-button-secondary-hover-dark',
-          'dark:[&>*:focus]:shadow-brandGreen10',
+          'dark:[&>*:focus-visible]:shadow-brandGreen10',
           'dark:[&>*:disabled]:bg-button-secondary-disabled-dark',
           'dark:[&>*:disabled]:border-button-secondary-disabled-dark',
           'dark:[&>*:disabled]:text-foreground-subtle-dark'

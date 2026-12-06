@@ -724,7 +724,7 @@ describe('IconButton accessibility', () => {
         'class'
       ) ?? ''
 
-    expect(classes).toContain('focus:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
   })
 
   /**
@@ -813,7 +813,7 @@ describe('Link accessibility', () => {
     )
 
     expect(attribute(openingTag(html, 'a'), 'class')).toContain(
-      'focus:shadow-brandGreen'
+      'focus-visible:shadow-brandGreen'
     )
   })
 })
@@ -1368,8 +1368,8 @@ describe('focus indicators', () => {
     const html = renderToStaticMarkup(<ButtonGroup>{null}</ButtonGroup>)
     const classes = attribute(openingTag(html, 'div'), 'class') ?? ''
 
-    expect(classes).toContain('[&>*:focus]:shadow-brandGreen')
-    expect(classes).not.toContain('[&>*:focus]:shadow-none')
+    expect(classes).toContain('[&>*:focus-visible]:shadow-brandGreen')
+    expect(classes).not.toContain('[&>*:focus]:shadow-brandGreen')
   })
 })
 

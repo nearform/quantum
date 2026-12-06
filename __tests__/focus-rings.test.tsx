@@ -50,7 +50,8 @@ describe.each([
   const classes = classesOf(<Button variant={variant}>Save</Button>)
 
   it('uses the library focus ring', () => {
-    expect(classes).toContain('focus:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).not.toContain('focus:shadow-brandGreen')
     expect(
       classes.filter(c => retiredShadows.some(s => c.endsWith(s)))
     ).toEqual([])
