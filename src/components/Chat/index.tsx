@@ -9,26 +9,19 @@ import { Textarea } from '../Textarea/index.tsx'
 import { BsSendFill } from '../../assets/index.ts'
 
 const bubbleVariants = cva(
-  [
-    'rounded-surface',
-    'px-4',
-    'py-2.5',
-    'text-sm',
-    'max-w-[80%]',
-    'break-words'
-  ],
+  ['rounded-lg', 'px-4', 'py-2.5', 'text-sm', 'max-w-[80%]', 'break-words'],
   {
     variants: {
       variant: {
         received: [
-          'rounded-tl-inset',
+          'rounded-tl-sm',
           'bg-background-alt',
           'text-foreground',
           'dark:bg-background-alt-dark',
           'dark:text-foreground-dark'
         ],
         sent: [
-          'rounded-tr-inset',
+          'rounded-tr-sm',
           'bg-accent',
           'text-foreground-inverse',
           'dark:bg-accent-dark',
@@ -228,7 +221,7 @@ const ChatContainer = React.forwardRef<HTMLDivElement, ChatContainerProps>(
     <div
       ref={ref}
       className={cn(
-        'flex flex-col overflow-hidden rounded-surface border border-border',
+        'flex flex-col overflow-hidden rounded-lg border border-border',
         'bg-background',
         'dark:border-border-dark dark:bg-background-dark',
         className

@@ -44,7 +44,7 @@ const contentVariants = cva([
   'z-50',
   'min-w-[8rem]',
   'bg-background-surface',
-  'rounded-surface',
+  'rounded-lg',
   'border border-[2px]',
   'border-border-subtle',
   'text-foreground',

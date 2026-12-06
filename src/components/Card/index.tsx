@@ -25,7 +25,7 @@ const checkedClasses = [
 ]
 
 const cardVariants = cva(
-  ['rounded-surface', 'border', 'text-foreground', 'dark:text-foreground-dark'],
+  ['rounded-lg', 'border', 'text-foreground', 'dark:text-foreground-dark'],
   {
     variants: {
       variant: {

@@ -29,7 +29,7 @@ const tabsTriggerVariants = cva(
     'inline-flex',
     'items-center',
     'gap-2',
-    'rounded-control',
+    'rounded-md',
     'font-semibold',
     'whitespace-nowrap',
     'transition-colors',
@@ -98,7 +98,7 @@ const tabsCountVariants = cva(
 
 const tabsContentVariants = cva([
   'flex-1',
-  'rounded-surface',
+  'rounded-lg',
   'outline-hidden',
   'focus-visible:shadow-brandGreen',
   'dark:focus-visible:shadow-brandGreen10'

@@ -39,7 +39,7 @@ const ModalContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-lg bg-background-surface dark:bg-background-surface-dark duration-200 sm:rounded-surface',
+        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-lg bg-background-surface dark:bg-background-surface-dark duration-200 sm:rounded-lg',
         className
       )}
       {...props}
@@ -116,7 +116,7 @@ const ModalClose = React.forwardRef<
   <DialogPrimitive.Close
     ref={ref}
     className={cn(
-      'rounded-inset opacity-70 transition-opacity disabled:pointer-events-none',
+      'rounded-sm opacity-70 transition-opacity disabled:pointer-events-none',
       'hover:opacity-100 focus-visible:opacity-100',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
       className

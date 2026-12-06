@@ -22,7 +22,7 @@ const calendarTriggerVariants = cva([
   'items-center',
   'justify-center',
   'self-center text-inherit',
-  'rounded-inset',
+  'rounded-sm',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',

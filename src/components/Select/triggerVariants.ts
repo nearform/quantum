@@ -14,7 +14,7 @@ export const triggerVariants = cva(
       'text-foreground',
       'items-center',
       'justify-between',
-      'rounded-control',
+      'rounded-md',
       'px-3',
       'py-2',
       'text-sm',

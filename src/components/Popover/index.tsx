@@ -11,7 +11,7 @@ import { cn } from '../../lib/utils.ts'
 const popoverVariants = cva([
   'z-50',
   'border border-2 border-border-subtle dark:border-border-dark',
-  'rounded-surface',
+  'rounded-lg',
   'bg-background-surface dark:bg-background-surface-dark',
   'text-foreground text-sm font-normal dark:text-white',
   'shadow',

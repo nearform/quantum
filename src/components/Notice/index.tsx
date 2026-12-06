@@ -30,7 +30,7 @@ const noticeVariants = cva(
     'px-10',
     'py-2.5',
     'text-sm',
-    'rounded-surface'
+    'rounded-lg'
   ],
   {
     variants: {
@@ -234,7 +234,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
               'cursor-pointer',
               'items-center',
               'justify-center',
-              'rounded-inset',
+              'rounded-sm',
               'hover:bg-foreground/10',
               'dark:hover:bg-foreground-dark/10',
               '[&>svg]:h-3.5',

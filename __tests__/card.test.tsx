@@ -127,7 +127,7 @@ describe('Card', () => {
 
       const link = container!.querySelector('a')!
       expect(link.classList).toContain('p-4')
-      expect(link.classList).toContain('rounded-surface')
+      expect(link.classList).toContain('rounded-lg')
       expect(link.classList).toContain('focus-visible:shadow-brandGreen')
       expect(link.classList).toContain('gap-2')
       expect(link.classList).toContain('flex')

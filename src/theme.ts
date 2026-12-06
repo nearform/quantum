@@ -62,11 +62,6 @@ export default {
     4: '6px'
   },
   extend: {
-    borderRadius: {
-      inset: '0.125rem',
-      control: '0.5rem',
-      surface: '0.5rem'
-    },
     keyframes: animations.keyframes,
     animation: animations.animation
   }

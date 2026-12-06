@@ -32,7 +32,7 @@ const Accordion = React.forwardRef<
   <AccordionPrimitive.Root
     className={cn(
       sizeVariants({ size }),
-      'dark:bg-grey-900 bg-white w-full rounded-surface shadow-[0_2px_10px] shadow-black/5',
+      'dark:bg-grey-900 bg-white w-full rounded-lg shadow-[0_2px_10px] shadow-black/5',
       className
     )}
     {...props}
