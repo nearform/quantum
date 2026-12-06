@@ -202,8 +202,10 @@ the names from Tailwind's palette and `import { colors } from
 #### Loading the typeface
 
 Quantum is set in [Inter](https://rsms.me/inter/). The theme names it, but the
-package does not ship the font files: load them yourself, or every visitor who
-has not installed Inter gets the system font instead.
+package does not ship the font files and `global.css` does not request them:
+load them yourself, or every visitor who has not installed Inter gets the
+system font instead. The components use weights 400 to 700, so load all of
+them; with only 400 available the browser fakes the heavier weights.
 
 Self-hosting it means the page makes no third-party request for it:
 
@@ -218,7 +220,15 @@ import '@fontsource-variable/inter'
 
 That package registers the family as `'Inter Variable'`, which the `font-sans`
 stack lists right after `'Inter'`, so nothing else is needed. Google Fonts and a
-local install register `'Inter'`, which the stack leads with.
+local install register `'Inter'`, which the stack leads with. From Google Fonts,
+ask for the weight range rather than the bare family, which returns 400 only:
+
+```html
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+  rel="stylesheet"
+/>
+```
 
 #### Opening in the right theme
 

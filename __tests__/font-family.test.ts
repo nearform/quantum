@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
+import { readFileSync } from 'node:fs'
 import theme from '../src/theme'
 
 /**
@@ -16,5 +17,13 @@ describe('the sans font stack', () => {
 
   it('falls back to a system sans-serif', () => {
     expect(sans).toContain('sans-serif')
+  })
+})
+
+describe('the published stylesheet', () => {
+  it('does not request a font itself', () => {
+    const css = readFileSync('src/global.css', 'utf8')
+    expect(css).not.toMatch(/@import\s+url\(/)
+    expect(css).not.toContain('fonts.googleapis.com')
   })
 })
