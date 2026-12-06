@@ -243,6 +243,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       clearable !== false &&
       (clearable !== 'auto' || hasValue)
 
+    const syncUncontrolledHasValue = React.useCallback(() => {
+      setUncontrolledHasValue((inputRef.current?.value ?? '') !== '')
+    }, [])
+
+    React.useEffect(() => {
+      if (!isControlled) syncUncontrolledHasValue()
+    })
+
+    React.useEffect(() => {
+      const form = inputRef.current?.form
+      if (isControlled || !form) return
+      let timeout: ReturnType<typeof setTimeout> | undefined
+      const handleReset = () => {
+        timeout = setTimeout(syncUncontrolledHasValue)
+      }
+      form.addEventListener('reset', handleReset)
+      return () => {
+        form.removeEventListener('reset', handleReset)
+        clearTimeout(timeout)
+      }
+    }, [isControlled, syncUncontrolledHasValue])
+
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       setUncontrolledHasValue(event.currentTarget.value !== '')
       onChange?.(event)
@@ -251,7 +273,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const handleClear = () => {
       onClear?.()
       if (clearable === 'auto') {
-        setUncontrolledHasValue((inputRef.current?.value ?? '') !== '')
+        syncUncontrolledHasValue()
         inputRef.current?.focus()
       }
     }

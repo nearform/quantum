@@ -286,4 +286,75 @@ describe('Input clearable', () => {
 
     expect(document.activeElement).toBe(container.querySelector('input'))
   })
+
+  it('when auto, hides the button after a form reset empties the field', () => {
+    jest.useFakeTimers()
+    const container = mount(
+      <form>
+        <Input
+          type="text"
+          variant="primary"
+          clearable="auto"
+          onClear={jest.fn()}
+        />
+      </form>
+    )
+    typeInto(container.querySelector('input')!, 'x')
+
+    act(() => {
+      container.querySelector('form')!.reset()
+      jest.runAllTimers()
+    })
+    jest.useRealTimers()
+
+    expect(clearButtonOf(container)).toBeNull()
+  })
+
+  it('when auto, shows the button after a form reset restores a defaultValue', () => {
+    jest.useFakeTimers()
+    const container = mount(
+      <form>
+        <Input
+          type="text"
+          variant="primary"
+          clearable="auto"
+          defaultValue="x"
+          onClear={jest.fn()}
+        />
+      </form>
+    )
+    typeInto(container.querySelector('input')!, '')
+
+    act(() => {
+      container.querySelector('form')!.reset()
+      jest.runAllTimers()
+    })
+    jest.useRealTimers()
+
+    expect(clearButtonOf(container)).not.toBeNull()
+  })
+
+  it('when auto, picks up a value set through the ref on the next render', () => {
+    const ref = React.createRef<HTMLInputElement>()
+    const ui = (helpText: string) => (
+      <Input
+        ref={ref}
+        type="text"
+        variant="primary"
+        clearable="auto"
+        helpText={helpText}
+        onClear={jest.fn()}
+      />
+    )
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root = createRoot(container)
+    roots.push(root)
+    act(() => root.render(ui('a')))
+
+    ref.current!.value = 'x'
+    act(() => root.render(ui('b')))
+
+    expect(clearButtonOf(container)).not.toBeNull()
+  })
 })
