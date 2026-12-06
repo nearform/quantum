@@ -101,7 +101,7 @@ const AccordionTrigger = React.forwardRef<
         >
           {children}
           <BsChevronDown
-            className="ease-[cubic-bezier(0.87,_0,_0.13,_1)] transition-transform duration-300 group-data-[state=open]:rotate-180 w-3 h-3"
+            className="ease-[cubic-bezier(0.87,_0,_0.13,_1)] transition-transform duration-300 motion-reduce:transition-none group-data-[state=open]:rotate-180 w-3 h-3"
             aria-hidden
           />
         </AccordionPrimitive.Trigger>
@@ -118,6 +118,7 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Content
     className={cn(
       'dark:text-white data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp overflow-hidden',
+      'motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
       className
     )}
     {...props}

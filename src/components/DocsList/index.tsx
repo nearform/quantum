@@ -160,7 +160,7 @@ const DocsListGroupTrigger = React.forwardRef<
       {children}
       <BsChevronUp
         className={cn(
-          'h-3 w-3 shrink-0 transition-transform duration-200',
+          'h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none',
           !open && 'rotate-180'
         )}
         aria-hidden="true"

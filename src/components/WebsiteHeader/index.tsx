@@ -155,7 +155,10 @@ const WebsiteHeaderMenuButton = React.forwardRef<
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className={cn('transition-transform', open && 'rotate-180')}
+          className={cn(
+            'transition-transform motion-reduce:transition-none',
+            open && 'rotate-180'
+          )}
         >
           <path
             d="M4 6L8 10L12 6"
