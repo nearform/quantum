@@ -534,6 +534,23 @@ describe('DateInput', () => {
     expect(textInput().getAttribute('aria-invalid')).toBeNull()
   })
 
+  it.each([false, 'false'] as const)(
+    'marks rejected text invalid on blur even when given aria-invalid=%p',
+    ariaInvalid => {
+      mount(<Controlled aria-invalid={ariaInvalid} />)
+
+      type('31/02/2024')
+      blur()
+      expect(textInput().getAttribute('aria-invalid')).toBe('true')
+    }
+  )
+
+  it('keeps a caller asserting aria-invalid while the text is valid', () => {
+    mount(<DateInput aria-invalid="grammar" value={new Date(2024, 5, 15)} />)
+
+    expect(textInput().getAttribute('aria-invalid')).toBe('grammar')
+  })
+
   it('stops a form submitting text it cannot send', () => {
     mount(<Controlled invalidMessage="Enter a real date" />)
 
@@ -834,19 +851,19 @@ describe('DateInput', () => {
       />
     )
 
-    const trigger = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Choose date"]'
-    )!
     expect(textInput().readOnly).toBe(true)
-    expect(trigger.disabled).toBe(true)
-
-    act(() => {
-      trigger.click()
-    })
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.querySelector('button')).toBeNull()
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput()!.disabled).toBe(false)
     expect(hiddenInput()!.value).toBe('2024-06-15')
+  })
+
+  it('keeps the border on a read-only field', () => {
+    mount(<DateInput value={new Date(2024, 5, 15)} readOnly />)
+
+    const field = textInput().parentElement!
+    expect(field.className).toContain('[&:has(:disabled)]:border-none')
+    expect(field.matches(':has(:disabled)')).toBe(false)
   })
 
   it('posts to the form it is pointed at', () => {

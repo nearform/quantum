@@ -123,9 +123,9 @@ not a date.
 
 Both the text and the calendar button are disabled. A disabled field posts nothing.
 
-`readOnly` also disables the calendar button, so neither route can change the
-date, but unlike `disabled` the field still posts its value, as a read-only
-`<input>` does.
+`readOnly` drops the calendar button, leaving its icon in place, so neither
+route can change the date. Unlike `disabled`, the field keeps its border and
+still posts its value, as a read-only `<input>` does.
 
 <Canvas of={DateInputStories.Disabled} />
 
