@@ -63,7 +63,7 @@ const SortAndShowControl = React.forwardRef<
           ref={ref}
           aria-labelledby={labelId}
           className={cn(
-            'inline-flex min-h-6 items-center gap-1.5 rounded px-1 -mx-1',
+            'inline-flex min-h-6 items-center gap-1.5 rounded-sm px-1 -mx-1',
             'text-foreground dark:text-foreground-dark',
             'cursor-pointer outline-hidden',
             'hover:bg-background-alt dark:hover:bg-background-alt-dark',

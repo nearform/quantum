@@ -33,6 +33,21 @@ describe('corner radius scale', () => {
     expect(oversized).toEqual([])
   })
 
+  it('uses a named size instead of bare rounded', () => {
+    const bare = sourceFiles(COMPONENTS).flatMap(file =>
+      [
+        ...fs
+          .readFileSync(file, 'utf8')
+          .matchAll(/(?<=[\s'"`:!])rounded(?:-[trblse]{1,2})?(?=[\s'"`!])/gm)
+      ]
+        .filter(
+          match => !/shape:\s*'$/.test(match.input!.slice(0, match.index))
+        )
+        .map(match => `${path.relative(COMPONENTS, file)}: ${match[0]}`)
+    )
+    expect(bare).toEqual([])
+  })
+
   it('gives controls rounded-md', () => {
     expect(classesOf(<Button>Save</Button>, 'button')).toContain('rounded-md')
     expect(

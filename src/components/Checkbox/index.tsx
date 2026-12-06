@@ -22,7 +22,7 @@ const checkboxVariants = cva(
       'shrink-0',
       'inline-flex items-center justify-center gap-0',
       'align-middle',
-      'rounded',
+      'rounded-sm',
       'border',
       'bg-background-alt',
       // The same dimming `Radio` has always had. Without it a disabled box was
