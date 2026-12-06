@@ -107,4 +107,16 @@ describe('Calendar focus ring surfaces', () => {
   it('keeps the halo at 3:1 against the light selected-day fill', () => {
     expect(ratioOf(halo, accent.DEFAULT)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
+
+  it.each([
+    ['selected day', colors.brandGreen[100]],
+    ['range edge', colors.blue[400]],
+    ['range middle', accent.alt.DEFAULT],
+    ['calendar surface', background.alt.dark]
+  ])('keeps the dark day ring at 3:1 next to the %s fill', (_name, fill) => {
+    const gap = background.alt.dark
+    const bestNeighbour = Math.max(ratioOf(gap, fill), ratioOf(darkHalo, fill))
+    expect(bestNeighbour).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    expect(ratioOf(darkHalo, gap)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+  })
 })

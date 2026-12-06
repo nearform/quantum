@@ -125,21 +125,31 @@ describe('Calendar rendering', () => {
     expect(classesOf(next)).toContain('w-7')
   })
 
-  it('rings focused day and navigation buttons with the library focus ring', () => {
+  it('rings focused navigation buttons with the library focus ring', () => {
     const html = render()
-    const buttons = [
-      openingTag(cellFor(html, '2024-06-10'), 'button'),
-      openingTag(html, 'button', 'Previous Month'),
-      openingTag(html, 'button', 'Next Month')
-    ]
 
-    for (const button of buttons) {
-      expect(classesOf(button)).toContain('focus-visible:shadow-brandGreen')
-      expect(classesOf(button)).toContain(
-        'dark:focus-visible:shadow-brandGreen10'
-      )
-      expect(classesOf(button)).not.toContain('focus-visible:shadow-blue')
+    for (const label of ['Previous Month', 'Next Month']) {
+      const classes = classesOf(openingTag(html, 'button', label))
+      expect(classes).toContain('focus-visible:shadow-brandGreen')
+      expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+      expect(classes).not.toContain('focus-visible:shadow-blue')
     }
+  })
+
+  it('separates the dark day ring from the day fill with a surface-coloured gap', () => {
+    const classes = classesOf(
+      openingTag(
+        cellFor(render({ selected: SELECTED }), '2024-06-15'),
+        'button'
+      )
+    )
+
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain(
+      'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]'
+    )
+    expect(classes).not.toContain('dark:focus-visible:shadow-brandGreen10')
+    expect(classes).not.toContain('focus-visible:shadow-blue')
   })
 
   it('puts the selected surface on the day cell', () => {
