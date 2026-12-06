@@ -29,7 +29,7 @@ const PageNumberStyles = cva([
   'h-10',
   'px-3',
   'py-2',
-  'rounded-xs',
+  'rounded-control',
   'text-foreground-muted',
   'dark:text-foreground-muted-dark',
   'hover:bg-button-tertiary-hover',
@@ -57,7 +57,7 @@ const PageNumberActiveStyles = cva([
 const StepButtonStyles = cva([
   'h-10',
   'px-4',
-  'rounded-xs',
+  'rounded-control',
   'text-foreground',
   'dark:text-foreground-dark',
   'enabled:hover:bg-button-tertiary-hover',

@@ -48,7 +48,7 @@ const iconButtonVariants = cva(['shrink-0', '[&>svg]:shrink-0'], {
     shape: {
       // `Button`'s own corner, so a square icon button beside a text one is
       // the same shape.
-      rounded: 'rounded-lg',
+      rounded: 'rounded-control',
       circle: 'rounded-full'
     }
   },

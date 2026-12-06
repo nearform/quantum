@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils.ts'
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center',
-    'rounded-lg',
+    'rounded-control',
     'transition-colors',
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',

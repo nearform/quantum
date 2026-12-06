@@ -111,6 +111,8 @@ export const themeCss = () =>
       ...declarations(namespace, theme[key] as TokenTree, '  '),
       ''
     ]),
+    ...declarations('radius', theme.extend.borderRadius as TokenTree, '  '),
+    '',
     '  /* Extends rather than replaces, so no `--animate-*: initial` above. The',
     '     `@keyframes` live in here so Tailwind emits them only when the matching',
     '     `animate-*` utility is actually used. */',

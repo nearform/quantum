@@ -73,7 +73,7 @@ describe('Table', () => {
     )
     const wrapper = el.querySelector('div')!
     expect(wrapper.className).toContain('border-border-subtle')
-    expect(wrapper.className).toContain('rounded-sm')
+    expect(wrapper.className).toContain('rounded-surface')
   })
 
   it('sets data-divided attribute when divided is set', () => {

@@ -41,7 +41,7 @@ const calendarVariants = cva([], {
         'w-7',
         'items-center',
         'justify-center',
-        'rounded-lg',
+        'rounded-control',
         'bg-transparent',
         'p-0',
         'outline-hidden',
@@ -70,12 +70,12 @@ const calendarVariants = cva([], {
           'gap-1',
           'text-sm',
           'relative',
-          'rounded-lg'
+          'rounded-control'
         ],
         ['focus-within:relative', 'focus-within:z-20']
       ],
       day_button: [
-        'rounded-lg',
+        'rounded-control',
         'px-1',
         'w-full',
         'py-2',
@@ -130,7 +130,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        'p-4 rounded-lg bg-background-alt dark:bg-background-alt-dark dark:text-foreground-inverse shadow-[0_4px_6px_0px_rgba(0,0,0,0.08)] flex w-fit',
+        'p-4 rounded-surface bg-background-alt dark:bg-background-alt-dark dark:text-foreground-inverse shadow-[0_4px_6px_0px_rgba(0,0,0,0.08)] flex w-fit',
         className
       )}
       classNames={{

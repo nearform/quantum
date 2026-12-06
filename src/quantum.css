@@ -264,6 +264,10 @@
   --stroke-width-3: 4px;
   --stroke-width-4: 6px;
 
+  --radius-inset: 0.125rem;
+  --radius-control: 0.5rem;
+  --radius-surface: 0.5rem;
+
   /* Extends rather than replaces, so no `--animate-*: initial` above. The
      `@keyframes` live in here so Tailwind emits them only when the matching
      `animate-*` utility is actually used. */

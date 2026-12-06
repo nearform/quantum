@@ -7,7 +7,7 @@ const buttonGroupVariants = cva(
     'inline-flex',
     'items-start',
     'p-0',
-    'rounded-lg',
+    'rounded-control',
     '[&>*]:flex',
     '[&>*]:items-center',
     '[&>*]:justify-center',
@@ -53,16 +53,16 @@ const buttonGroupVariants = cva(
       orientation: {
         horizontal: [
           'inline-flex',
-          '[&>*:first-child]:rounded-l-lg',
-          '[&>*:last-child]:rounded-r-lg',
+          '[&>*:first-child]:rounded-l-control',
+          '[&>*:last-child]:rounded-r-control',
           '[&>*:not(:first-child)]:rounded-l-none',
           '[&>*:not(:last-child)]:rounded-r-none'
         ],
         vertical: [
           'flex-col',
           '[&>*]:self-stretch',
-          '[&>*:first-child]:rounded-t-lg',
-          '[&>*:last-child]:rounded-b-lg',
+          '[&>*:first-child]:rounded-t-control',
+          '[&>*:last-child]:rounded-b-control',
           '[&>*:not(:first-child)]:rounded-t-none',
           '[&>*:not(:last-child)]:rounded-b-none'
         ]
