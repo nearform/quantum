@@ -69,6 +69,7 @@ const toastVariants = cva(
     'data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)',
     'data-[swipe=cancel]:translate-x-0',
     'data-[swipe=cancel]:transition-transform',
+    'motion-reduce:data-[swipe=cancel]:transition-none',
     'data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x)',
     ...focusClasses
   ],

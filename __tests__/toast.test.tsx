@@ -166,6 +166,14 @@ describe('Toast', () => {
     expect(toast()!.querySelector('[aria-hidden="true"]')).toBeNull()
   })
 
+  it('disables the swipe-cancel transition for reduced motion', () => {
+    renderToast()
+
+    expect(toast()!.classList).toContain(
+      'motion-reduce:data-[swipe=cancel]:transition-none'
+    )
+  })
+
   it('merges a custom className', () => {
     renderToast({ className: 'custom-class' })
 
