@@ -11,6 +11,11 @@ import {
 interface CheckboxGroupContextValue {
   /** The values of the boxes that are currently ticked. */
   value: string[]
+  /**
+   * Calls in the same event build on one another, so each `onValueChange`
+   * gets the whole selection so far. A controlled parent that refuses a value
+   * should drop it from what it stores, not ignore the call.
+   */
   toggle: (value: string, checked: boolean) => void
   /** Shared by every box in the group, so the set submits as one field. */
   name?: string
@@ -95,14 +100,23 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
     const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? [])
     const controlled = value !== undefined
     const selection = controlled ? value : uncontrolled
+    const pending = React.useRef<string[] | null>(null)
 
     const toggle = React.useCallback(
       (itemValue: string, checked: boolean) => {
+        const base = pending.current ?? selection
         const next = checked
-          ? selection.includes(itemValue)
-            ? selection
-            : [...selection, itemValue]
-          : selection.filter(current => current !== itemValue)
+          ? base.includes(itemValue)
+            ? base
+            : [...base, itemValue]
+          : base.filter(current => current !== itemValue)
+
+        if (pending.current === null) {
+          queueMicrotask(() => {
+            pending.current = null
+          })
+        }
+        pending.current = next
 
         if (!controlled) setUncontrolled(next)
         onValueChange?.(next)

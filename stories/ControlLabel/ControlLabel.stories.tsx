@@ -9,7 +9,7 @@ const meta = {
     layout: 'centered'
   },
   argTypes: {
-    varticalAlign: {
+    verticalAlign: {
       control: 'radio',
       options: ['top', 'middle', 'bottom']
     }
@@ -63,7 +63,7 @@ export const VerticalAlignment: Story = {
   args: {
     label: 'Label',
     hintText: 'This is a hint',
-    varticalAlign: 'middle'
+    verticalAlign: 'middle'
   },
   render: props => (
     <ControlLabel htmlFor="verticalId" {...props}>

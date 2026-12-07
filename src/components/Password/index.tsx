@@ -57,7 +57,7 @@ const passwordVariants = cva(
  */
 interface PasswordProps extends Omit<
   React.HTMLProps<HTMLInputElement>,
-  'size'
+  'size' | 'type'
 > {
   formClassName?: string
   variant?: 'primary' | 'error' | 'success'
@@ -108,11 +108,11 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       <div className={cn(formVariants({ variant, size }), formClassName)}>
         <input
           id={inputId}
-          type={isMaskOn ? 'password' : 'text'}
           className={cn(passwordVariants({ variant }), className)}
           ref={ref}
           aria-describedby={describedBy}
           {...props}
+          type={isMaskOn ? 'password' : 'text'}
         />
         {toggleMask && (
           <button
