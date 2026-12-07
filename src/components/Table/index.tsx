@@ -63,6 +63,7 @@ interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, bordered, divided, ...props }, ref) => (
     <div
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
       tabIndex={0}
       data-divided={divided ? '' : undefined}
       className={cn(

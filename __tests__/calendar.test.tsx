@@ -193,7 +193,11 @@ describe('Calendar rendering', () => {
 describe('Calendar components', () => {
   it('keeps its arrow icons when the caller overrides another component', () => {
     const DayButton = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) =>
-      React.createElement('button', { ...props, 'data-custom-day': '' })
+      React.createElement('button', {
+        type: 'button',
+        ...props,
+        'data-custom-day': ''
+      })
     const html = render({ components: { DayButton } })
 
     expect(html).toContain('data-custom-day')

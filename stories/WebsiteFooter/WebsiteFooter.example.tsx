@@ -20,23 +20,23 @@ const WebsiteFooterStandard = () => {
       </FooterStatement>
       <LinkRow>
         <LinkColumn title="Social Media">
-          <a href="#">Twitter/X</a>
-          <a href="#">Facebook</a>
-          <a href="#">Instagram</a>
+          <a href="#example">Twitter/X</a>
+          <a href="#example">Facebook</a>
+          <a href="#example">Instagram</a>
         </LinkColumn>
         <LinkColumn title="Our Website">
-          <a href="#">Homepage</a>
-          <a href="#">About us</a>
+          <a href="#example">Homepage</a>
+          <a href="#example">About us</a>
         </LinkColumn>
         <LinkColumn title="Your Account">
-          <a href="#">Manage Your Account</a>
-          <a href="#">Privacy</a>
-          <a href="#">Log Out</a>
+          <a href="#example">Manage Your Account</a>
+          <a href="#example">Privacy</a>
+          <a href="#example">Log Out</a>
         </LinkColumn>
         <LinkColumn title="About us">
-          <a href="#">About us</a>
-          <a href="#">Security</a>
-          <a href="#">Accessibility</a>
+          <a href="#example">About us</a>
+          <a href="#example">Security</a>
+          <a href="#example">Accessibility</a>
         </LinkColumn>
       </LinkRow>
       <FooterStatement size="sm">Copyright © 2023 Nearform.</FooterStatement>
@@ -53,33 +53,33 @@ const WebsiteFooterComplex = () => {
       </FooterStatement>
       <LinkRow>
         <LinkColumn size="md" title="Social Media">
-          <a href="#">Twitter/X</a>
-          <a href="#">Facebook</a>
-          <a href="#">Instagram</a>
+          <a href="#example">Twitter/X</a>
+          <a href="#example">Facebook</a>
+          <a href="#example">Instagram</a>
         </LinkColumn>
         <LinkColumn size="md" title="Our Website">
-          <a href="#">Homepage</a>
-          <a href="#">About us</a>
+          <a href="#example">Homepage</a>
+          <a href="#example">About us</a>
         </LinkColumn>
         <LinkColumn size="md" title="Your Account">
-          <a href="#">Manage Your Account</a>
-          <a href="#">Privacy</a>
-          <a href="#">Log Out</a>
+          <a href="#example">Manage Your Account</a>
+          <a href="#example">Privacy</a>
+          <a href="#example">Log Out</a>
         </LinkColumn>
         <LinkColumn size="md" title="About us">
-          <a href="#">About us</a>
-          <a href="#">Security</a>
-          <a href="#">Accessibility</a>
+          <a href="#example">About us</a>
+          <a href="#example">Security</a>
+          <a href="#example">Accessibility</a>
         </LinkColumn>
         <LinkColumn size="md" title="Link Column 1">
-          <a href="#">Link 1</a>
-          <a href="#">Link 2</a>
-          <a href="#">Link 3</a>
+          <a href="#example">Link 1</a>
+          <a href="#example">Link 2</a>
+          <a href="#example">Link 3</a>
         </LinkColumn>
         <LinkColumn size="md" title="Link Column 2">
-          <a href="#">Link 1</a>
-          <a href="#">Link 2</a>
-          <a href="#">Link 3</a>
+          <a href="#example">Link 1</a>
+          <a href="#example">Link 2</a>
+          <a href="#example">Link 3</a>
         </LinkColumn>
       </LinkRow>
       <FooterStatement size="sm">Copyright © 2023 Nearform.</FooterStatement>
@@ -95,23 +95,23 @@ const WebsiteFooterSmall = () => {
       </FooterStatement>
       <LinkRow>
         <LinkColumn size="sm" title="Social Media">
-          <a href="#">Twitter/X</a>
-          <a href="#">Facebook</a>
-          <a href="#">Instagram</a>
+          <a href="#example">Twitter/X</a>
+          <a href="#example">Facebook</a>
+          <a href="#example">Instagram</a>
         </LinkColumn>
         <LinkColumn size="sm" title="Our Website">
-          <a href="#">Homepage</a>
-          <a href="#">About us</a>
+          <a href="#example">Homepage</a>
+          <a href="#example">About us</a>
         </LinkColumn>
         <LinkColumn size="sm" title="Your Account">
-          <a href="#">Manage Your Account</a>
-          <a href="#">Privacy</a>
-          <a href="#">Log Out</a>
+          <a href="#example">Manage Your Account</a>
+          <a href="#example">Privacy</a>
+          <a href="#example">Log Out</a>
         </LinkColumn>
         <LinkColumn size="sm" title="About us">
-          <a href="#">About us</a>
-          <a href="#">Security</a>
-          <a href="#">Accessibility</a>
+          <a href="#example">About us</a>
+          <a href="#example">Security</a>
+          <a href="#example">Accessibility</a>
         </LinkColumn>
       </LinkRow>
       <FooterStatement size="sm">Copyright © 2023 Nearform.</FooterStatement>

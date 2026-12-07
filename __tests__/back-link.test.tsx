@@ -101,7 +101,7 @@ describe('BackLink', () => {
     const RouterLink = React.forwardRef<
       HTMLAnchorElement,
       React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
-    >(({ to, onClick, ...props }, ref) => (
+    >(({ to, onClick, children, ...props }, ref) => (
       <a
         ref={ref}
         href={to}
@@ -111,7 +111,9 @@ describe('BackLink', () => {
           onClick?.(e)
         }}
         {...props}
-      />
+      >
+        {children}
+      </a>
     ))
     RouterLink.displayName = 'RouterLink'
 

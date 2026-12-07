@@ -203,6 +203,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       <div className={cn(splitButtonVariants({ variant, size }), className)}>
         <button
           ref={ref}
+          // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
           type={type}
           disabled={disabled}
           className={splitButtonSegmentVariants({

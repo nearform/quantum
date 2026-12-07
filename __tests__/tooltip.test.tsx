@@ -52,7 +52,7 @@ describe('Tooltip', () => {
   it('caps the width of long content and wraps it left-aligned', () => {
     const content = openTooltip(
       <Tooltip content="A very long label that should wrap over several lines">
-        <button>Trigger</button>
+        <button type="button">Trigger</button>
       </Tooltip>
     )
     expect(content.classList).toContain('max-w-xs')
@@ -64,7 +64,7 @@ describe('Tooltip', () => {
   it('merges a className into the content, overriding the default width', () => {
     const content = openTooltip(
       <Tooltip content="Wide" className="max-w-md">
-        <button>Trigger</button>
+        <button type="button">Trigger</button>
       </Tooltip>
     )
     expect(content.classList).toContain('max-w-md')

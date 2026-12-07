@@ -98,14 +98,15 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       disabled,
       onClick,
       active,
-      type,
+      type = 'button',
       ...props
     },
     ref
   ) => {
     return (
       <button
-        type={type ?? 'button'}
+        // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
+        type={type}
         onClick={onClick}
         data-active={active || undefined}
         aria-pressed={active === undefined ? undefined : active}
