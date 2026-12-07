@@ -144,17 +144,17 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
         {...props}
       >
         {leftSideChild ? (
-          <div className={cn(sideChildClassed, 'mr-3', leftSideClassName)}>
+          <span className={cn(sideChildClassed, 'mr-3', leftSideClassName)}>
             {leftSideChild}
-          </div>
+          </span>
         ) : (
           <></>
         )}
-        <Slottable>{asChild ? slotted : <div>{children}</div>}</Slottable>
+        <Slottable>{asChild ? slotted : <span>{children}</span>}</Slottable>
         {rightSideChild ? (
-          <div className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
+          <span className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
             {rightSideChild}
-          </div>
+          </span>
         ) : (
           <></>
         )}

@@ -116,7 +116,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         {...props}
       >
         {children}
-        <div
+        <span
           aria-hidden="true"
           className="flex items-center justify-center w-6 h-6 p-2.5"
         >
@@ -126,7 +126,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
               'shrink-0'
             ])}
           />
-        </div>
+        </span>
       </button>
     )
   }
