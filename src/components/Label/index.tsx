@@ -41,13 +41,22 @@ interface LabelProps
     React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>,
     VariantProps<typeof labelVariants> {
   hintText?: string
+  /**
+   * Id of the `hintText` element, for the control's `aria-describedby`.
+   * Defaults to `${htmlFor}-hint`, or a generated id when there is no
+   * `htmlFor`. `FormGroup` wires it to its control automatically.
+   */
+  hintId?: string
   align?: 'left' | 'right'
 }
 
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   LabelProps
->(({ className, size, hintText, align, ...props }, ref) => {
+>(({ className, size, hintText, hintId, align, ...props }, ref) => {
+  const generatedId = React.useId()
+  const resolvedHintId =
+    hintId ?? (props.htmlFor ? `${props.htmlFor}-hint` : `${generatedId}-hint`)
   const label = (
     <LabelPrimitive.Root
       ref={ref}
@@ -65,6 +74,7 @@ const Label = React.forwardRef<
       <div className="flex flex-col">
         {label}
         <div
+          id={resolvedHintId}
           className={cn(
             alignVariants({ align }),
             'font-semibold	text-xs text-foreground-muted dark:text-foreground-muted-dark'

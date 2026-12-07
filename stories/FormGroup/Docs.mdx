@@ -99,6 +99,15 @@ The group does not know or care what the control is. Anything that is not a
 gets the wiring — our `Input`, our `Select`, a bare `<input type="date">`, or
 something from outside the library.
 
+A `Select` root renders no element of its own, so when it is the control the
+`id`, `aria-describedby` and `aria-invalid` go to the `SelectTrigger` among its
+direct children, and `disabled` and `required` stay on the root. A `Select`
+wrapped in a component of your own is a control like any other: the wrapper has
+to pass those props on to its trigger.
+
+A `Label` with `hintText` publishes the hint under `<id>-hint`, and the group
+adds it to the control's `aria-describedby` alongside the description or error.
+
 <Canvas of={FormGroupStories.AnyControl} />
 
 <Canvas of={FormGroupStories.WithCheckbox} />
