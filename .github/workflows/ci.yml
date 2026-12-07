@@ -22,10 +22,10 @@ jobs:
           npm run build
           npm test
       - name: Install Playwright
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
       - name: Build Storybook
         run: npm run build-storybook --quiet
-      - name: Serve Storybook and run tests
+      - name: Run Storybook tests
         run: npm run test-storybook:ci
 
   test-react-19:
@@ -52,7 +52,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build Storybook
         run: npm run build-storybook --quiet
-      - name: Serve Storybook and run tests
+      - name: Run Storybook tests
         run: npm run test-storybook:ci
 
   automerge:

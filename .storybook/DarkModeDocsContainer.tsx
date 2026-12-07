@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { DocsContainer, DocsContainerProps } from '@storybook/addon-docs/blocks'
-import { useDarkMode } from 'storybook-dark-mode'
+import { useScheme } from './colorScheme'
 import theme, { darkTheme } from './theme'
 
 export const DarkModeDocsContainer = (
   props: React.PropsWithChildren<DocsContainerProps>
 ) => {
-  const isDark = useDarkMode()
+  const isDark = useScheme() === 'dark'
 
   return (
     <DocsContainer {...props} theme={isDark ? darkTheme : theme}>

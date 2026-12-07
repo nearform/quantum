@@ -1,12 +1,26 @@
 import './global.css'
 import { Preview } from '@storybook/react-vite'
+import { checkA11yInBothModes } from './a11yModes'
 import { withColorScheme } from './colorScheme'
 import { DarkModeDocsContainer } from './DarkModeDocsContainer'
-import theme, { darkTheme } from './theme'
+import { initialScheme, SCHEME_GLOBAL } from './scheme'
 
 const preview: Preview = {
   decorators: [withColorScheme],
+  afterEach: checkA11yInBothModes,
   globalTypes: {
+    [SCHEME_GLOBAL]: {
+      description: 'Colour scheme for the manager, docs and single preview',
+      toolbar: {
+        title: 'Theme',
+        icon: 'sun',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' }
+        ],
+        dynamicTitle: true
+      }
+    },
     theme: {
       description: 'Preview colour scheme',
       toolbar: {
@@ -29,23 +43,14 @@ const preview: Preview = {
     }
   },
   initialGlobals: {
+    [SCHEME_GLOBAL]: initialScheme(),
     theme: 'side-by-side'
   },
   parameters: {
     backgrounds: { disable: true },
-    darkMode: {
-      current: 'light',
-      light: theme,
-      dark: darkTheme
-    },
     docs: {
       container: DarkModeDocsContainer,
       toc: true
-    },
-    options: {
-      storySort: {
-        order: ['Get Started']
-      }
     }
   }
 }

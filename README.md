@@ -407,16 +407,18 @@ The Jest suite uses two styles:
 New stateful behaviour, and fixes for state or interaction bugs, should come
 with an interaction test.
 
-To run Storybook tests for the project, run:
+Storybook tests run every story, its `play` function and the axe scan through
+[`@storybook/addon-vitest`](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
+in a headless Chromium. Install the browser once with
+`npx playwright install chromium`, then run:
 
 ```js
 npm run test-storybook
 ```
 
-That expects Storybook to be running on port 6006. To test a static build the
-way CI does, run `npm run build-storybook` and then
-`npm run test-storybook:ci`, which serves `storybook-static` and runs the tests
-against it.
+That watches for changes. CI runs `npm run test-storybook:ci`, which runs the
+suite once. Neither needs Storybook running. The **Run component tests** button
+in Storybook's sidebar runs the same suite.
 
 ### Dark mode in Storybook
 
@@ -427,12 +429,13 @@ descriptions stay wired to their own controls. The **Preview** menu in the
 toolbar switches to a single copy, which is better for wide components whose
 layout depends on the window width.
 
-The moon icon switches Storybook itself between light and dark. In single view
-it sets the story's mode too.
+The **Theme** menu in the toolbar switches Storybook itself between light and
+dark, and remembers the choice in the browser. It starts from the operating
+system's preference. In single view it sets the story's mode too.
 
 Popups that portal to `document.body` (Modal, Popover, Select, DateInput,
 SortAndShow, SplitButton) take the theme of the pane they were opened from.
-The test runner ignores side by side and scans a single copy of each story.
+The Storybook tests ignore side by side and scan a single copy of each story.
 
 ## Usage
 
