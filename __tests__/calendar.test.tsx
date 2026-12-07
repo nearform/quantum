@@ -206,6 +206,28 @@ describe('Calendar rendering', () => {
   })
 })
 
+describe('Calendar outside days', () => {
+  it('stamps data-selected on the same cell as the outside colour, so a selected outside day keeps the selected text colour', () => {
+    const html = render({ selected: new Date(2024, 4, 26) })
+    const cell = openingTag(cellFor(html, '2024-05-26'), 'td')
+
+    expect(cell).toMatch(/\sdata-selected="true"/)
+    expect(classesOf(cell)).toEqual(
+      expect.arrayContaining([
+        'not-data-selected:text-grey-500',
+        'dark:not-data-selected:text-grey-400',
+        'text-foreground-inverse'
+      ])
+    )
+  })
+
+  it('leaves data-selected off an unselected outside day', () => {
+    const cell = openingTag(cellFor(render(), '2024-05-26'), 'td')
+
+    expect(cell).not.toMatch(/\sdata-selected=/)
+  })
+})
+
 describe('Calendar components', () => {
   it('keeps its arrow icons when the caller overrides another component', () => {
     const DayButton = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) =>
