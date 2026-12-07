@@ -37,7 +37,6 @@ const buttonVariants = cva(
           'aria-disabled:text-foreground-subtle',
           'disabled:border-button-primary-disabled',
           'aria-disabled:border-button-primary-disabled',
-          'selected:text-foreground-selected',
           'dark:bg-button-primary-dark',
           'dark:border-button-primary-dark',
           'dark:text-foreground-inverse-dark',
