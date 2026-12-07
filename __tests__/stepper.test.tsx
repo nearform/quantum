@@ -390,10 +390,21 @@ describe('StepperNav', () => {
   )
 
   it('rounds a fractional step count down', () => {
-    const container = render(<StepperNav currentStep={0} totalSteps={2.5} />)
+    const container = render(
+      <StepperNav currentStep={0} totalSteps={2.5} onStepChange={() => {}} />
+    )
 
     expect(buttonNamed(container, 'Step 2 of 2')).toBeDefined()
     expect(container.querySelectorAll('button')).toHaveLength(4)
+  })
+
+  it('keeps the dots out of the tab order without onStepChange', () => {
+    const container = render(<StepperNav currentStep={0} totalSteps={3} />)
+
+    expect(
+      Array.from(container.querySelectorAll('button'), b => b.textContent)
+    ).toEqual(['Back', 'Next'])
+    expect(container.querySelector('.sr-only')!.textContent).toBe('Step 1 of 3')
   })
 
   it('uses the given labels', () => {

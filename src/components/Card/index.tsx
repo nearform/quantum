@@ -245,15 +245,7 @@ const SwitchCard = React.forwardRef<
   SwitchCardProps
 >(
   (
-    {
-      className,
-      label,
-      onRemove,
-      removeLabel = 'Remove',
-      id,
-      disabled,
-      ...props
-    },
+    { className, label, onRemove, removeLabel, id, disabled, ...props },
     ref
   ) => {
     const generatedId = React.useId()
@@ -283,7 +275,10 @@ const SwitchCard = React.forwardRef<
           <IconButton
             variant="tertiary"
             size="xs"
-            label={removeLabel}
+            label={
+              removeLabel ??
+              (typeof label === 'string' ? `Remove ${label}` : 'Remove')
+            }
             icon={<BsTrash />}
             disabled={disabled}
             onClick={onRemove}

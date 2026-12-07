@@ -10,8 +10,10 @@ const stepsVariant = cva([
   'content-center items-center'
 ])
 
+const stepMarkerVariant = cva('flex h-6 w-6 items-center justify-center m-0')
+
 const stepButtonVariant = cva([
-  'flex h-6 w-6 items-center justify-center m-0',
+  stepMarkerVariant(),
   'rounded-full',
   'outline-hidden',
   'focus-visible:outline-2',
@@ -50,6 +52,20 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
       .fill(null)
       .map((_, i) => {
         const selected = i === selectedIndex
+        if (!onClick) {
+          return (
+            <span
+              key={`${i}-step-${name}`}
+              aria-hidden="true"
+              className={stepMarkerVariant()}
+            >
+              <Step
+                selected={selected ? 'true' : 'false'}
+                interactive={false}
+              />
+            </span>
+          )
+        }
         return (
           <button
             key={`${i}-step-${name}`}
@@ -57,7 +73,7 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
             aria-label={stepLabel(i + 1, total)}
             aria-current={selected ? 'step' : undefined}
             className={stepButtonVariant()}
-            onClick={() => onClick?.(i)}
+            onClick={() => onClick(i)}
           >
             <Step selected={selected ? 'true' : 'false'} />
           </button>
@@ -72,6 +88,9 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
         {...props}
       >
         {Steps}
+        {!onClick && selectedIndex >= 0 && selectedIndex < total && (
+          <span className="sr-only">{stepLabel(selectedIndex + 1, total)}</span>
+        )}
       </div>
     )
   }

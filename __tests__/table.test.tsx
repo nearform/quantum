@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { afterEach, describe, expect, it } from '@jest/globals'
+import { render, screen } from '@testing-library/react'
 import * as React from 'react'
 import { createRoot, Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
@@ -10,6 +11,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableCellAvatar,
   TableHeader,
   TableHead,
   TableRow
@@ -116,5 +118,33 @@ describe('Table', () => {
     const table = el.querySelector('table')!
     expect(table.className).toContain('w-auto')
     expect(table.className).not.toContain('w-full')
+  })
+})
+
+describe('TableCellAvatar', () => {
+  it('exposes the avatar image when there is no name beside it', () => {
+    render(<TableCellAvatar src="/ada.png" alt="Ada Lovelace" />)
+
+    expect(screen.getByRole('img', { name: 'Ada Lovelace' })).toBeTruthy()
+  })
+
+  it('hides the avatar when the name is shown beside it', () => {
+    const { container } = render(
+      <TableCellAvatar src="/ada.png" name="Ada Lovelace" />
+    )
+
+    expect(screen.queryByRole('img')).toBeNull()
+    expect(
+      container.querySelector('span > span')!.getAttribute('aria-hidden')
+    ).toBe('true')
+    expect(screen.getByText('Ada Lovelace')).toBeTruthy()
+  })
+
+  it('keeps an avatar with nothing to announce hidden', () => {
+    const { container } = render(<TableCellAvatar initials="AL" />)
+
+    expect(
+      container.querySelector('span > span')!.getAttribute('aria-hidden')
+    ).toBe('true')
   })
 })

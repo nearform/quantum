@@ -33,7 +33,7 @@ describe('StepsIndicator with a bad length', () => {
     [NaN, 0],
     [0, 0]
   ])('renders %p as %p steps without throwing', (length, steps) => {
-    render(<StepsIndicator length={length} />)
+    render(<StepsIndicator length={length} onClick={() => {}} />)
 
     expect(screen.getByRole('group').querySelectorAll('button')).toHaveLength(
       steps
@@ -41,7 +41,7 @@ describe('StepsIndicator with a bad length', () => {
   })
 
   it('labels steps against the whole-number total', () => {
-    render(<StepsIndicator length={2.5} />)
+    render(<StepsIndicator length={2.5} onClick={() => {}} />)
 
     expect(screen.getByRole('button', { name: 'Step 2 of 2' })).toBeTruthy()
   })

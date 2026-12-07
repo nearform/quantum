@@ -27,6 +27,8 @@ An array of length `length` contains `<Step>` components, the colour of which is
 
 The `onClick` function has access to the index of the `<Step>` component that was just clicked and can use that to update the props passed to `<StepIndicator>`.
 
+Each step is a button only when `onClick` is set. Without it, the dots are hidden from assistive technology, kept out of the tab order, and the group announces the current step once using `stepLabel`.
+
 ## Example usage
 
 ```ts
