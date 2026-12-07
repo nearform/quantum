@@ -9,7 +9,6 @@ import { cn } from '../../lib/utils.ts'
 
 const tabsVariants = cva([
   'flex',
-  'data-[orientation=horizontal]:min-w-0',
   'gap-4',
   'data-[orientation=horizontal]:flex-col',
   'data-[orientation=vertical]:flex-row'
@@ -21,22 +20,7 @@ const tabsListVariants = cva([
   'data-[orientation=horizontal]:flex-row',
   'data-[orientation=horizontal]:items-center',
   'data-[orientation=vertical]:flex-col',
-  'data-[orientation=vertical]:items-stretch',
-  'data-[orientation=horizontal]:max-w-full',
-  'data-[orientation=horizontal]:-my-1.5',
-  'data-[orientation=horizontal]:p-1.5',
-  'data-[orientation=horizontal]:overflow-x-auto',
-  'data-[orientation=horizontal]:snap-x',
-  'data-[orientation=horizontal]:snap-proximity',
-  'data-[orientation=horizontal]:scroll-px-8',
-  '[scrollbar-width:none]',
-  '[&::-webkit-scrollbar]:hidden',
-  '[--tabs-fade-start:0px]',
-  '[--tabs-fade-end:0px]',
-  'data-overflow-start:[--tabs-fade-start:2rem]',
-  'data-overflow-end:[--tabs-fade-end:2rem]',
-  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]',
-  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]'
+  'data-[orientation=vertical]:items-stretch'
 ])
 
 const tabsTriggerVariants = cva(
@@ -52,7 +36,6 @@ const tabsTriggerVariants = cva(
     'outline-hidden',
     'cursor-pointer',
     'data-[orientation=vertical]:justify-start',
-    'snap-start',
     'text-foreground',
     'hover:bg-background-subtle',
     'focus-visible:bg-background-subtle',
@@ -113,6 +96,28 @@ const tabsCountVariants = cva(
   }
 )
 
+const tabsRootFit = 'data-[orientation=horizontal]:min-w-0'
+
+const tabsListOverflow = [
+  'data-[orientation=horizontal]:max-w-full',
+  'data-[orientation=horizontal]:-my-1.5',
+  'data-[orientation=horizontal]:p-1.5',
+  'data-[orientation=horizontal]:overflow-x-auto',
+  'data-[orientation=horizontal]:snap-x',
+  'data-[orientation=horizontal]:snap-proximity',
+  'data-[orientation=horizontal]:scroll-px-8',
+  '[scrollbar-width:none]',
+  '[&::-webkit-scrollbar]:hidden',
+  '[--tabs-fade-start:0px]',
+  '[--tabs-fade-end:0px]',
+  'data-overflow-start:[--tabs-fade-start:2rem]',
+  'data-overflow-end:[--tabs-fade-end:2rem]',
+  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]',
+  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]'
+]
+
+const tabsTriggerSnap = 'snap-start'
+
 const tabsContentVariants = cva([
   'flex-1',
   'rounded-lg',
@@ -127,7 +132,7 @@ const Tabs = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Root
     ref={ref}
-    className={cn(tabsVariants(), className)}
+    className={cn(tabsVariants(), tabsRootFit, className)}
     {...props}
   />
 ))
@@ -213,7 +218,7 @@ const TabsList = React.forwardRef<
   return (
     <TabsPrimitive.List
       ref={listRef}
-      className={cn(tabsListVariants(), className)}
+      className={cn(tabsListVariants(), tabsListOverflow, className)}
       onScroll={event => {
         updateOverflow(event.currentTarget)
         onScroll?.(event)
@@ -237,7 +242,7 @@ const TabsTrigger = React.forwardRef<
 >(({ className, size, count, children, ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}
-    className={cn(tabsTriggerVariants({ size }), className)}
+    className={cn(tabsTriggerVariants({ size }), tabsTriggerSnap, className)}
     {...props}
   >
     <Slottable>{children}</Slottable>

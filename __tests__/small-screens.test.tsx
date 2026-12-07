@@ -20,7 +20,10 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger
+  TabsTrigger,
+  tabsListVariants,
+  tabsTriggerVariants,
+  tabsVariants
 } from '../src/components/Tabs'
 
 const resizeCallbacks: (() => void)[] = []
@@ -195,6 +198,16 @@ describe('TabsList overflow', () => {
 
     expect(root.className).toContain('data-[orientation=horizontal]:min-w-0')
     expect(root.classList).not.toContain('min-w-0')
+  })
+
+  it('keeps the overflow styling out of the exported variants', () => {
+    const exported = [
+      tabsVariants(),
+      tabsListVariants(),
+      tabsTriggerVariants()
+    ].join(' ')
+
+    expect(exported).not.toMatch(/min-w-0|overflow|mask-image|snap|scroll/)
   })
 
   it('leaves a vertical list alone', async () => {
