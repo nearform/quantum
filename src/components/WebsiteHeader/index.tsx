@@ -123,55 +123,69 @@ WebsiteHeaderActions.displayName = 'WebsiteHeaderActions'
 
 interface WebsiteHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  openMenuLabel?: string
+  closeMenuLabel?: string
 }
 
 const WebsiteHeaderMenuButton = React.forwardRef<
   HTMLButtonElement,
   WebsiteHeaderMenuButtonProps
->(({ className, open = false, children, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    aria-expanded={open}
-    aria-label={open ? 'Close menu' : 'Open menu'}
-    className={cn(
-      'inline-flex sm:hidden items-center gap-1',
-      'px-3 py-1.5 text-sm font-medium',
-      'text-foreground dark:text-foreground-dark',
-      'cursor-pointer',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
-      'rounded-sm',
-      className
-    )}
-    {...props}
-  >
-    {children ?? (
-      <>
-        Menu{' '}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-          className={cn(
-            'transition-transform motion-reduce:transition-none',
-            open && 'rotate-180'
-          )}
-        >
-          <path
-            d="M4 6L8 10L12 6"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </>
-    )}
-  </button>
-))
+>(
+  (
+    {
+      className,
+      open = false,
+      openMenuLabel = 'Open menu',
+      closeMenuLabel = 'Close menu',
+      children,
+      ...props
+    },
+    ref
+  ) => (
+    <button
+      ref={ref}
+      type="button"
+      aria-expanded={open}
+      aria-label={open ? closeMenuLabel : openMenuLabel}
+      className={cn(
+        'inline-flex sm:hidden items-center gap-1',
+        'px-3 py-1.5 text-sm font-medium',
+        'text-foreground dark:text-foreground-dark',
+        'cursor-pointer',
+        'focus-visible:outline-hidden',
+        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+        'rounded-sm',
+        className
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          Menu{' '}
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className={cn(
+              'transition-transform motion-reduce:transition-none',
+              open && 'rotate-180'
+            )}
+          >
+            <path
+              d="M4 6L8 10L12 6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </>
+      )}
+    </button>
+  )
+)
 WebsiteHeaderMenuButton.displayName = 'WebsiteHeaderMenuButton'
 
 const WebsiteHeaderMobileMenu = React.forwardRef<

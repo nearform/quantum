@@ -121,56 +121,70 @@ AppHeaderActions.displayName = 'AppHeaderActions'
 
 interface AppHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  openMenuLabel?: string
+  closeMenuLabel?: string
 }
 
 const AppHeaderMenuButton = React.forwardRef<
   HTMLButtonElement,
   AppHeaderMenuButtonProps
->(({ className, open = false, children, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    aria-expanded={open}
-    aria-label={open ? 'Close menu' : 'Open menu'}
-    className={cn(
-      'inline-flex sm:hidden items-center justify-center',
-      'size-8 rounded-sm',
-      'cursor-pointer',
-      'text-foreground dark:text-foreground-dark',
-      'hover:bg-background dark:hover:bg-background-dark',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
-      className
-    )}
-    {...props}
-  >
-    {children ?? (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden="true"
-      >
-        {open ? (
-          <path
-            d="M4 4L12 12M12 4L4 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        ) : (
-          <path
-            d="M2 4H14M2 8H14M2 12H14"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        )}
-      </svg>
-    )}
-  </button>
-))
+>(
+  (
+    {
+      className,
+      open = false,
+      openMenuLabel = 'Open menu',
+      closeMenuLabel = 'Close menu',
+      children,
+      ...props
+    },
+    ref
+  ) => (
+    <button
+      ref={ref}
+      type="button"
+      aria-expanded={open}
+      aria-label={open ? closeMenuLabel : openMenuLabel}
+      className={cn(
+        'inline-flex sm:hidden items-center justify-center',
+        'size-8 rounded-sm',
+        'cursor-pointer',
+        'text-foreground dark:text-foreground-dark',
+        'hover:bg-background dark:hover:bg-background-dark',
+        'focus-visible:outline-hidden',
+        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+        className
+      )}
+      {...props}
+    >
+      {children ?? (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          {open ? (
+            <path
+              d="M4 4L12 12M12 4L4 12"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          ) : (
+            <path
+              d="M2 4H14M2 8H14M2 12H14"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          )}
+        </svg>
+      )}
+    </button>
+  )
+)
 AppHeaderMenuButton.displayName = 'AppHeaderMenuButton'
 
 const AppHeaderMobileMenu = React.forwardRef<

@@ -82,6 +82,12 @@ describe('ChatInput', () => {
     expect(sendButton().getAttribute('aria-label')).toBe('Send message')
   })
 
+  it('labels the send button with sendLabel when given', () => {
+    mount(<ChatInput sendLabel="Envoyer" />)
+
+    expect(sendButton().getAttribute('aria-label')).toBe('Envoyer')
+  })
+
   it('switches the field to the disabled Textarea variant when disabled', () => {
     mount(<ChatInput disabled />)
 

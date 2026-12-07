@@ -39,8 +39,9 @@ changes.
 
 - `ChatList` uses `role="log"` with `aria-label="Chat messages"`, which tells
   assistive technology to announce new messages as they appear.
-- `ChatInput`'s send button carries `aria-label="Send message"` and is
-  keyboard-reachable; Enter submits, Shift+Enter inserts a line break.
+- `ChatInput`'s send button carries `aria-label="Send message"` (change it
+  with `sendLabel`) and is keyboard-reachable; Enter submits, Shift+Enter
+  inserts a line break.
 - Received bubbles show an `Avatar` with the sender's `name`, providing an
   accessible label for the image fallback.
 
@@ -116,6 +117,11 @@ changes.
       <td>disabled</td>
       <td>`boolean`</td>
       <td>`false`</td>
+    </tr>
+    <tr>
+      <td>sendLabel</td>
+      <td>`string`</td>
+      <td>`"Send message"`</td>
     </tr>
   </tbody>
 </table>
