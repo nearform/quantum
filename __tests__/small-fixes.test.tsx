@@ -56,6 +56,26 @@ describe('Password', () => {
     expect(input.type).toBe('password')
   })
 
+  it('re-masks a revealed value when the field becomes disabled', () => {
+    const el = render(<Password defaultValue="secret" />)
+    const input = el.querySelector('input')!
+
+    act(() => {
+      el.querySelector('button')!.click()
+    })
+    expect(input.type).toBe('text')
+
+    act(() => {
+      root!.render(<Password disabled defaultValue="secret" />)
+    })
+    expect(input.type).toBe('password')
+
+    act(() => {
+      root!.render(<Password defaultValue="secret" />)
+    })
+    expect(input.type).toBe('password')
+  })
+
   it('keeps the toggle enabled when the field is enabled', () => {
     const el = render(<Password defaultValue="secret" />)
     const toggle = el.querySelector('button')!

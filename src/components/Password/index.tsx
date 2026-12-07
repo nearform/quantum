@@ -84,6 +84,11 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     ref
   ) => {
     const [isMaskOn, setIsMaskOn] = useState(true)
+    const [wasDisabled, setWasDisabled] = useState(props.disabled)
+    if (props.disabled !== wasDisabled) {
+      setWasDisabled(props.disabled)
+      if (props.disabled) setIsMaskOn(true)
+    }
 
     const generatedId = React.useId()
     const inputId = id ?? generatedId
