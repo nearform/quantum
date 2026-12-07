@@ -31,9 +31,39 @@ jobs:
             "npx http-server storybook-static --port 6006 --silent" \
             "npx wait-on tcp:6006 && yarn test-storybook"
 
+  test-react-19:
+    name: Test on React 19
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - name: Install dependencies with React 19
+        run: |
+          npm ci
+          npm i --no-save react@19 react-dom@19
+          node -e "
+            for (const pkg of ['react', 'react-dom']) {
+              const { version } = require(pkg + '/package.json')
+              console.log(pkg + '@' + version)
+              if (!version.startsWith('19.')) process.exit(1)
+            }
+          "
+      - run: npm test
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build Storybook
+        run: npm run build-storybook --quiet
+      - name: Serve Storybook and run tests
+        run: |
+          npx concurrently -k -s first -n "SB,TEST" -c "magenta,blue" \
+            "npx http-server storybook-static --port 6006 --silent" \
+            "npx wait-on tcp:6006 && yarn test-storybook"
+
   automerge:
     name: Merge dependabot's PRs
-    needs: test
+    needs: [test, test-react-19]
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
