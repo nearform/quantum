@@ -95,14 +95,23 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
     const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? [])
     const controlled = value !== undefined
     const selection = controlled ? value : uncontrolled
+    const pending = React.useRef<string[] | null>(null)
 
     const toggle = React.useCallback(
       (itemValue: string, checked: boolean) => {
+        const base = pending.current ?? selection
         const next = checked
-          ? selection.includes(itemValue)
-            ? selection
-            : [...selection, itemValue]
-          : selection.filter(current => current !== itemValue)
+          ? base.includes(itemValue)
+            ? base
+            : [...base, itemValue]
+          : base.filter(current => current !== itemValue)
+
+        if (pending.current === null) {
+          queueMicrotask(() => {
+            pending.current = null
+          })
+        }
+        pending.current = next
 
         if (!controlled) setUncontrolled(next)
         onValueChange?.(next)

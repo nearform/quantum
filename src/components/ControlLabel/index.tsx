@@ -7,14 +7,14 @@ import { Label, type LabelProps } from '../Label/index.tsx'
 
 const verticalAlignVariants = cva('', {
   variants: {
-    varticalAlign: {
+    verticalAlign: {
       top: 'items-start',
       middle: 'items-center',
       bottom: 'items-end'
     }
   },
   defaultVariants: {
-    varticalAlign: 'top'
+    verticalAlign: 'top'
   }
 })
 
@@ -23,12 +23,15 @@ type Props = Omit<LabelProps, 'children' | 'align'> &
   React.PropsWithChildren<{
     label: string
     position?: 'left' | 'right'
+    verticalAlign?: 'top' | 'middle' | 'bottom'
+    /** @deprecated Use `verticalAlign`. */
     varticalAlign?: 'top' | 'middle' | 'bottom'
   }>
 
 const ControlLabel: React.FC<Props> = ({
   label,
   position = 'right',
+  verticalAlign,
   varticalAlign,
   children,
   htmlFor,
@@ -55,7 +58,7 @@ const ControlLabel: React.FC<Props> = ({
     <div
       className={cn(
         verticalAlignVariants({
-          varticalAlign
+          verticalAlign: verticalAlign ?? varticalAlign
         }),
         'flex space-x-2'
       )}
