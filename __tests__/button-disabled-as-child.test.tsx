@@ -63,6 +63,63 @@ describe.each(components)('disabled asChild %s', (_name, Component) => {
     expect(onLinkClick).not.toHaveBeenCalled()
   })
 
+  it('drops the href so the link cannot be opened in a new tab', () => {
+    const link = renderDisabledLink()
+
+    expect(link.hasAttribute('href')).toBe(false)
+  })
+
+  it('blocks a middle-click', () => {
+    const link = renderDisabledLink()
+
+    const auxClick = createEvent(
+      'auxclick',
+      link,
+      { button: 1, bubbles: true, cancelable: true },
+      { EventType: 'MouseEvent' }
+    )
+    fireEvent(link, auxClick)
+
+    expect(auxClick.defaultPrevented).toBe(true)
+  })
+
+  it('keeps the href of a router link component but still blocks it', () => {
+    const RouterLink = React.forwardRef<
+      HTMLAnchorElement,
+      React.AnchorHTMLAttributes<HTMLAnchorElement>
+    >(({ children, ...props }, ref) => (
+      <a ref={ref} {...props}>
+        {children}
+      </a>
+    ))
+    RouterLink.displayName = 'RouterLink'
+    const navigate = jest.fn()
+    render(
+      <Component asChild disabled>
+        <RouterLink href="/checkout" onClick={navigate}>
+          Pay
+        </RouterLink>
+      </Component>
+    )
+    const link = screen.getByRole('link', { name: 'Pay' })
+
+    const click = createEvent.click(link)
+    fireEvent(link, click)
+    const auxClick = createEvent(
+      'auxclick',
+      link,
+      { button: 1, bubbles: true, cancelable: true },
+      { EventType: 'MouseEvent' }
+    )
+    fireEvent(link, auxClick)
+
+    expect(link.getAttribute('href')).toBe('/checkout')
+    expect(link.getAttribute('aria-disabled')).toBe('true')
+    expect(click.defaultPrevented).toBe(true)
+    expect(auxClick.defaultPrevented).toBe(true)
+    expect(navigate).not.toHaveBeenCalled()
+  })
+
   it('leaves an enabled asChild link alone', () => {
     const onClick = jest.fn()
     render(

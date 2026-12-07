@@ -3,6 +3,7 @@ import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
+import { inertChild } from '../../lib/inertChild.ts'
 
 const heroButtonVariants = cva(
   [
@@ -107,11 +108,6 @@ export interface HeroButtonProps
   onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
 }
 
-const blockClick = (event: React.MouseEvent) => {
-  event.preventDefault()
-  event.stopPropagation()
-}
-
 const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
   (
     {
@@ -136,14 +132,7 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
 
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
-    const slotted =
-      inert && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)
-        ? React.cloneElement(children, {
-            'aria-disabled': true,
-            tabIndex: -1,
-            onClick: blockClick
-          })
-        : children
+    const slotted = inert ? inertChild(children) : children
 
     return (
       <Comp
