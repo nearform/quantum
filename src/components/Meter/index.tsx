@@ -44,7 +44,8 @@ const buildAriaLabel = (
   } else if (total > max) {
     parts.push(`${formatValue(total - max)} over limit`)
   }
-  return parts.join(', ').replace(/, ([^,]*)$/, '. $1.')
+  const last = parts.pop()
+  return parts.length ? `${parts.join(', ')}. ${last}.` : `${last}.`
 }
 
 const segmentColors: Record<string, { bg: string; overflow: string }> = {
