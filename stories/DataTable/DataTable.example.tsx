@@ -236,7 +236,6 @@ export const DataTableDemo = ({
     <div className="flex w-[720px] max-w-full flex-col gap-4">
       <Input
         type="search"
-        className="[&::-webkit-search-cancel-button]:appearance-none"
         variant="primary"
         aria-label="Filter customers"
         placeholder="Filter customers..."

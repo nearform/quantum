@@ -38,6 +38,7 @@ const passwordVariants = cva(
     'items-center',
     'outline-hidden',
     'bg-transparent',
+    '[&::-ms-reveal]:hidden',
     ...fieldTextDisabled
   ],
   {

@@ -99,6 +99,7 @@ const inputVariants = cva(
     'items-center',
     'outline-hidden',
     'bg-transparent',
+    '[&::-webkit-search-cancel-button]:appearance-none',
     ...fieldTextDisabled
   ],
   {
@@ -244,7 +245,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     }
 
-    const leftSideComponent = leftSideChild ?? convertTypeToLeftComponent(type)
+    const leftSideComponent =
+      leftSideChild === undefined
+        ? convertTypeToLeftComponent(type)
+        : leftSideChild
     const rightSideComponent = rightSideChild ?? (
       <BsX strokeWidth={0.6} aria-hidden="true" />
     )
