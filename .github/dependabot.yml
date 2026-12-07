@@ -4,9 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    # @types/node tracks the CI runtime; @types/react and @types/react-dom track
-    # the support floor dist/index.d.ts is emitted from. Majors move those
-    # targets, so they need a human. Minors and patches still automerge.
+    # @types/node tracks the CI runtime pinned in .nvmrc, which Dependabot
+    # doesn't update, so a person moves both together. @types/react and
+    # @types/react-dom track the support floor dist/index.d.ts is emitted from.
+    # Majors move those targets, so they need a human. Minors and patches still
+    # automerge.
     ignore:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']

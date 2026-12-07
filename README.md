@@ -413,6 +413,11 @@ To run Storybook tests for the project, run:
 npm run test-storybook
 ```
 
+That expects Storybook to be running on port 6006. To test a static build the
+way CI does, run `npm run build-storybook` and then
+`npm run test-storybook:ci`, which serves `storybook-static` and runs the tests
+against it.
+
 ### Dark mode in Storybook
 
 Stories render twice by default, light and dark side by side. A fixed `id`
