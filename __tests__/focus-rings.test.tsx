@@ -119,7 +119,7 @@ const fields = [
 ] as const
 
 const shadowsOf = (classes: string[]) =>
-  classes.filter(c => /:shadow-[a-zA-Z0-9]+$/.test(c))
+  classes.filter(c => /(^|:)shadow-/.test(c))
 
 describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
   const classesFor = (variant: FieldState) =>
@@ -135,12 +135,12 @@ describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
   })
 
   it.each([
-    ['error', 'shadow-red'],
-    ['success', 'shadow-green']
-  ] as const)('keeps a state-coloured ring on %s', (variant, shadow) => {
-    const shadows = shadowsOf(classesFor(variant))
-    expect(shadows).toContain(`${modifier}:${shadow}`)
-    expect(shadows.filter(c => !c.endsWith(`:${shadow}`))).toEqual([])
+    ['error', 'red'],
+    ['success', 'green']
+  ] as const)('keeps a state-coloured ring on %s', (variant, hue) => {
+    expect(shadowsOf(classesFor(variant)).sort()).toEqual(
+      [`${modifier}:shadow-${hue}`, `dark:${modifier}:shadow-${hue}-400`].sort()
+    )
   })
 })
 
@@ -168,25 +168,31 @@ describe.each([
 })
 
 describe.each([
-  ['red', colors.red[500]],
-  ['green', colors.green[500]]
-] as const)('shadow-%s', (name, colour) => {
-  it('is drawn in the 500 shade', () => {
-    expect(theme.boxShadow[name]).toBe(
-      `0px 0px 0px 4px ${colour.toLowerCase()}`
-    )
+  ['red', colors.red[500], colors.red[400]],
+  ['green', colors.green[500], colors.green[400]]
+] as const)('%s state ring', (name, light, dark) => {
+  it('draws shadow-%s in the 500 shade', () => {
+    expect(theme.boxShadow[name]).toBe(`0px 0px 0px 4px ${light.toLowerCase()}`)
   })
 
-  it('clears 3:1 against the page and container surfaces in both modes', () => {
+  it('clears 3:1 against the light page and container surfaces', () => {
     for (const surface of [
       background.DEFAULT,
       background.alt.DEFAULT,
-      background.subtle.DEFAULT,
+      background.subtle.DEFAULT
+    ]) {
+      expect(ratioOf(light, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    }
+  })
+
+  it('clears 3:1 in dark mode with the 400 shade, grey-700 included', () => {
+    for (const surface of [
       background.dark,
       background.surface.dark,
-      background.subtle.dark
+      background.subtle.dark,
+      background.alt.dark
     ]) {
-      expect(ratioOf(colour, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+      expect(ratioOf(dark, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
     }
   })
 })

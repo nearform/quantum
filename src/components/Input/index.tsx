@@ -80,6 +80,7 @@ const formVariants = cva(
           'bg-red-50',
           'hover:border-red-700',
           'focus-within:shadow-red',
+          'dark:focus-within:shadow-red-400',
           'dark:border-feedback-error-dark',
           'dark:text-feedback-error-dark',
           'dark:bg-background-alt-dark'
@@ -90,6 +91,7 @@ const formVariants = cva(
           'bg-green-50',
           'hover:border-green-700',
           'focus-within:shadow-green',
+          'dark:focus-within:shadow-green-400',
           'dark:border-feedback-success-dark',
           'dark:text-feedback-success-dark',
           'dark:bg-background-alt-dark'
