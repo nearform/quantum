@@ -34,7 +34,13 @@ describe('shadow utilities in components', () => {
     expect(namedShadows).toContain('brandGreen10')
   })
 
-  it.each(namedShadows)('shadow-%s resolves to a --shadow token', name => {
-    expect(THEME).toContain(`--shadow-${name}:`)
-  })
+  it.each(namedShadows)(
+    'shadow-%s resolves to a --shadow token or a shadow colour',
+    name => {
+      const resolves =
+        THEME.includes(`--shadow-${name}:`) ||
+        THEME.includes(`--color-${name}:`)
+      expect(resolves).toBe(true)
+    }
+  )
 })

@@ -3,12 +3,17 @@ import * as React from 'react'
 
 import { Button } from '../src/components/Button'
 import { Chip } from '../src/components/Chip'
+import { Input } from '../src/components/Input'
+import { NativeSelect } from '../src/components/NativeSelect'
+import { Select, SelectTrigger, SelectValue } from '../src/components/Select'
+import { Textarea } from '../src/components/Textarea'
 import { accent } from '../src/colors/accent'
 import { background } from '../src/colors/background'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import baseStyles from '../src/tailwind-base'
-import { classesOf } from './helpers/markup'
+import theme from '../src/theme'
+import { classesOf, elementOf } from './helpers/markup'
 
 const AA_NON_TEXT = 3
 
@@ -71,6 +76,124 @@ describe.each([
     expect(ratioOf(halo, button[variant].DEFAULT)).toBeGreaterThanOrEqual(
       AA_NON_TEXT
     )
+  })
+})
+
+const allClassesOf = (element: React.ReactElement) => {
+  const root = elementOf(element)
+  return [root, ...root.querySelectorAll('*')].flatMap(node =>
+    (node.getAttribute('class') ?? '').split(' ')
+  )
+}
+
+type FieldState = 'primary' | 'error' | 'success'
+
+const fields = [
+  [
+    'Input',
+    'focus-within',
+    'primary',
+    (variant: FieldState) => (
+      <Input variant={variant} type="text" aria-label="Name" />
+    )
+  ],
+  [
+    'Textarea',
+    'focus-within',
+    'primary',
+    (variant: FieldState) => <Textarea variant={variant} aria-label="Notes" />
+  ],
+  [
+    'NativeSelect',
+    'focus-visible',
+    'default',
+    (variant: FieldState | 'default') => (
+      <NativeSelect
+        variant={variant === 'primary' ? 'default' : variant}
+        aria-label="Fruit"
+      >
+        <option>Apple</option>
+      </NativeSelect>
+    )
+  ]
+] as const
+
+const shadowsOf = (classes: string[]) =>
+  classes.filter(c => /(^|:)shadow-/.test(c))
+
+describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
+  const classesFor = (variant: FieldState) =>
+    allClassesOf((render as (v: FieldState) => React.ReactElement)(variant))
+
+  it(`uses the library focus ring on ${primary}`, () => {
+    const classes = classesFor('primary')
+    expect(classes).toContain(`${modifier}:shadow-brandGreen`)
+    expect(classes).toContain(`dark:${modifier}:shadow-brandGreen10`)
+    expect(shadowsOf(classes).filter(c => c.endsWith('shadow-blue'))).toEqual(
+      []
+    )
+  })
+
+  it.each([
+    ['error', 'red'],
+    ['success', 'green']
+  ] as const)('keeps a state-coloured ring on %s', (variant, hue) => {
+    expect(shadowsOf(classesFor(variant)).sort()).toEqual(
+      [`${modifier}:shadow-${hue}`, `dark:${modifier}:shadow-${hue}-400`].sort()
+    )
+  })
+})
+
+describe.each([
+  [
+    'NativeSelect',
+    <NativeSelect key="n" variant={null} aria-label="Fruit">
+      <option>Apple</option>
+    </NativeSelect>
+  ],
+  [
+    'SelectTrigger',
+    <Select key="s">
+      <SelectTrigger variant={null} aria-label="Fruit">
+        <SelectValue placeholder="Fruit" />
+      </SelectTrigger>
+    </Select>
+  ]
+] as const)('%s with variant={null}', (_name, element) => {
+  it('still draws the library focus ring', () => {
+    const classes = allClassesOf(element)
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+  })
+})
+
+describe.each([
+  ['red', colors.red[500], colors.red[400]],
+  ['green', colors.green[500], colors.green[400]]
+] as const)('%s state ring', (name, light, dark) => {
+  it('draws shadow-%s in the 500 shade', () => {
+    expect(theme.boxShadow[name]).toBe(`0px 0px 0px 4px ${light.toLowerCase()}`)
+  })
+
+  it('clears 3:1 against the light page and container surfaces', () => {
+    for (const surface of [
+      background.DEFAULT,
+      background.alt.DEFAULT,
+      background.subtle.DEFAULT
+    ]) {
+      expect(ratioOf(light, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    }
+  })
+
+  it('clears 3:1 in dark mode with the 400 shade, grey-700 included', () => {
+    for (const surface of [
+      background.dark,
+      background.surface.dark,
+      background.subtle.dark,
+      background.alt.dark
+    ]) {
+      expect(ratioOf(dark, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    }
   })
 })
 
