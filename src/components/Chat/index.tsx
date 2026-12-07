@@ -132,6 +132,8 @@ interface ChatInputProps extends Omit<
   onChange?: (value: string) => void
   /** Disables the input and send button. */
   disabled?: boolean
+  /** Accessible label for the send button. */
+  sendLabel?: string
 }
 
 const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
@@ -143,6 +145,7 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
       value,
       onChange,
       disabled,
+      sendLabel = 'Send message',
       ...props
     },
     ref
@@ -202,7 +205,7 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
           type="submit"
           size="lg"
           disabled={disabled || !text.trim()}
-          label="Send message"
+          label={sendLabel}
           icon={<BsSendFill />}
         />
       </form>
