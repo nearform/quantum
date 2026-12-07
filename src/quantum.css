@@ -61,6 +61,8 @@
   --color-border-focus-dark: #9CA3AF;
   --color-border-subtle: #f4f8fa;
   --color-border-subtle-dark: #374151;
+  --color-border-overlay: #E5E7EB;
+  --color-border-overlay-dark: #374151;
   --color-feedback-success: #0E9F6E;
   --color-feedback-success-dark: #84E1BC;
   --color-feedback-warning: #FACA15;
@@ -250,6 +252,8 @@
   --shadow-green: 0px 0px 0px 4px #0e9f6e;
   --shadow-brandGreen: 0px 0px 0px 4px #03e5a4, 0px 0px 0px 6px var(--quantum-focus-ring, #000e38);
   --shadow-brandGreen10: 0px 0px 0px 4px #e5fcf5;
+  --shadow-raised: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);
+  --shadow-overlay: 0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08);
   --shadow-none: 0px 0px;
 
   /* fontFamily replaces Tailwind's defaults rather than extending them. */
@@ -263,6 +267,11 @@
   --stroke-width-2: 2px;
   --stroke-width-3: 4px;
   --stroke-width-4: 6px;
+
+  /* Named stacking layers. Extends rather than replaces, so `z-10` and the
+     rest of the numeric scale stay available. */
+  --z-index-overlay: 50;
+  --z-index-toast: 100;
 
   /* Extends rather than replaces, so no `--animate-*: initial` above. The
      `@keyframes` live in here so Tailwind emits them only when the matching

@@ -37,6 +37,9 @@ export default {
     brandGreen:
       '0px 0px 0px 4px #03e5a4, 0px 0px 0px 6px var(--quantum-focus-ring, #000e38)',
     brandGreen10: '0px 0px 0px 4px #e5fcf5',
+    raised: '0px 2px 10px 0px rgba(0, 0, 0, 0.05)',
+    overlay:
+      '0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08)',
     none: '0px 0px'
   },
   fontFamily: {
@@ -62,6 +65,10 @@ export default {
     4: '6px'
   },
   extend: {
+    zIndex: {
+      overlay: '50',
+      toast: '100'
+    },
     keyframes: animations.keyframes,
     animation: animations.animation
   }

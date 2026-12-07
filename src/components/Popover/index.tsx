@@ -6,15 +6,12 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import * as SeparatorPrimitive from '@radix-ui/react-separator'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 
+import { overlay } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 
 const popoverVariants = cva([
-  'z-50',
-  'border border-2 border-border-subtle dark:border-border-dark',
-  'rounded-lg',
-  'bg-background-surface dark:bg-background-surface-dark',
-  'text-foreground text-sm font-normal dark:text-white',
-  'shadow',
+  ...overlay,
+  'text-sm font-normal',
   'outline-hidden',
   'min-w-72',
   'pl-2 pr-[20px] py-3'
@@ -97,7 +94,7 @@ const PopoverSeparator = React.forwardRef<
         decorative
         orientation={orientation}
         className={cn(
-          'shrink-0 bg-border-subtle dark:bg-border-dark',
+          'shrink-0 bg-border-overlay dark:bg-border-overlay-dark',
           orientation === 'horizontal' ? 'h-[1px] w-fill' : 'h-fill w-[1px]',
           fullLength && orientation === 'horizontal' ? '-ml-2 -mr-[20px]' : '',
           className

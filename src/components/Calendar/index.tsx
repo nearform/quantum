@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { Chevron, DayPicker } from 'react-day-picker'
+import { overlaySurface } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { BsArrowLeft, BsArrowRight } from '../../assets/index.ts'
 import { cva } from 'class-variance-authority'
@@ -84,7 +85,7 @@ const calendarVariants = cva([], {
         'items-center',
         'shrink-0',
         'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]',
+        'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-surface-dark),0_0_0_4px_var(--color-brandGreen-10)]',
         'outline-hidden',
         'disabled:cursor-not-allowed'
       ],
@@ -126,10 +127,7 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
-      className={cn(
-        'p-4 rounded-lg bg-background-alt dark:bg-background-alt-dark dark:text-foreground-inverse shadow-[0_4px_6px_0px_rgba(0,0,0,0.08)] flex w-fit',
-        className
-      )}
+      className={cn(overlaySurface, 'p-4 flex w-fit', className)}
       classNames={{
         months: calendarVariants({ component: 'months' }),
         month: calendarVariants({ component: 'month' }),

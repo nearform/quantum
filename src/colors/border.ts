@@ -31,5 +31,9 @@ export const border = {
   subtle: {
     DEFAULT: colors.brandMidnight['10'],
     dark: colors.grey['700']
+  },
+  overlay: {
+    DEFAULT: colors.grey['200'],
+    dark: colors.grey['700']
   }
 }

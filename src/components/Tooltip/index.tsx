@@ -7,7 +7,7 @@ const tooltipVariants = cva([
   [
     'fill-accent',
     'bg-accent',
-    'z-50',
+    'z-overlay',
     'overflow-hidden',
     'rounded-sm',
     'max-w-xs',

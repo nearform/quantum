@@ -111,6 +111,10 @@ export const themeCss = () =>
       ...declarations(namespace, theme[key] as TokenTree, '  '),
       ''
     ]),
+    '  /* Named stacking layers. Extends rather than replaces, so `z-10` and the',
+    '     rest of the numeric scale stay available. */',
+    ...declarations('z-index', theme.extend.zIndex as TokenTree, '  '),
+    '',
     '  /* Extends rather than replaces, so no `--animate-*: initial` above. The',
     '     `@keyframes` live in here so Tailwind emits them only when the matching',
     '     `animate-*` utility is actually used. */',

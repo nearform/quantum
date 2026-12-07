@@ -146,7 +146,7 @@ describe('Calendar rendering', () => {
 
     expect(classes).toContain('focus-visible:shadow-brandGreen')
     expect(classes).toContain(
-      'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]'
+      'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-surface-dark),0_0_0_4px_var(--color-brandGreen-10)]'
     )
     expect(classes).not.toContain('dark:focus-visible:shadow-brandGreen10')
     expect(classes).not.toContain('focus-visible:shadow-blue')

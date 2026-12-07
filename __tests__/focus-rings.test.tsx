@@ -220,10 +220,10 @@ describe('Chip focus ring', () => {
 
 describe('Calendar focus ring surfaces', () => {
   it('clears 3:1 against the calendar surface in both modes', () => {
-    expect(ratioOf(ring.light, background.alt.DEFAULT)).toBeGreaterThanOrEqual(
-      AA_NON_TEXT
-    )
-    expect(ratioOf(darkHalo, background.alt.dark)).toBeGreaterThanOrEqual(
+    expect(
+      ratioOf(ring.light, background.surface.DEFAULT)
+    ).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    expect(ratioOf(darkHalo, background.surface.dark)).toBeGreaterThanOrEqual(
       AA_NON_TEXT
     )
   })
@@ -232,7 +232,7 @@ describe('Calendar focus ring surfaces', () => {
     expect(ratioOf(halo, accent.DEFAULT)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 
-  const gap = background.alt.dark
+  const gap = background.surface.dark
   const TWO_COLOUR_INDICATOR = 9
 
   it('keeps the dark gap and halo far enough apart that one always clears 3:1', () => {
@@ -243,7 +243,7 @@ describe('Calendar focus ring surfaces', () => {
     ['selected day', colors.brandGreen[100], 'gap'],
     ['range edge', colors.blue[400], 'gap'],
     ['range middle', accent.alt.DEFAULT, 'halo'],
-    ['calendar surface', background.alt.dark, 'halo']
+    ['calendar surface', background.surface.dark, 'halo']
   ] as const)(
     'gives the dark day ring a 3:1 band on the %s fill (%s)',
     (_name, fill, band) => {
