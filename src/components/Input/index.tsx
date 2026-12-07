@@ -3,6 +3,12 @@ import { cn } from '../../lib/utils.ts'
 import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 import { BsX, BsSearch } from '../../assets/index.ts'
+import {
+  fieldTextDisabled,
+  fieldTextStates,
+  fieldWrapperDisabled,
+  fieldWrapperStates
+} from '../../lib/fieldStates.ts'
 
 /**
  * The design draws the leading icon at 16x16, so the size is set here rather
@@ -48,53 +54,30 @@ const rightSideVariants = cva([
 const formVariants = cva(
   [
     'flex',
-    'border',
-    'border-2',
     'rounded-md',
     'overflow-hidden',
     'px-3',
     'items-center',
     'gap-1.5',
-    '[&:has(:disabled)]:border-none'
+    ...fieldWrapperDisabled
   ],
   {
     variants: {
       variant: {
         primary: [
-          'border-border',
-          'dark:border-border-dark',
-          'bg-background-alt',
-          'dark:bg-background-alt-dark',
-          'hover:border-border-hover',
-          'dark:hover:border-border-hover-dark',
-          'hover:focus-within:border-border-focus',
-          'dark:hover:focus-within:border-border-focus-dark',
-          'focus-within:shadow-brandGreen',
+          ...fieldWrapperStates.primary,
           'text-foreground-muted',
-          'dark:text-foreground-muted-dark',
-          'dark:focus-within:shadow-brandGreen10'
+          'dark:text-foreground-muted-dark'
         ],
         error: [
-          'border-feedback-error',
+          ...fieldWrapperStates.error,
           'text-feedback-error',
-          'bg-red-50',
-          'hover:border-red-700',
-          'focus-within:shadow-red',
-          'dark:focus-within:shadow-red-400',
-          'dark:border-feedback-error-dark',
-          'dark:text-feedback-error-dark',
-          'dark:bg-background-alt-dark'
+          'dark:text-feedback-error-dark'
         ],
         success: [
-          'border-feedback-success',
+          ...fieldWrapperStates.success,
           'text-feedback-success',
-          'bg-green-50',
-          'hover:border-green-700',
-          'focus-within:shadow-green',
-          'dark:focus-within:shadow-green-400',
-          'dark:border-feedback-success-dark',
-          'dark:text-feedback-success-dark',
-          'dark:bg-background-alt-dark'
+          'dark:text-feedback-success-dark'
         ]
       },
       size: {
@@ -110,14 +93,17 @@ const formVariants = cva(
 )
 
 const inputVariants = cva(
-  ['flex', 'flex-grow', 'items-center', 'outline-hidden', 'bg-transparent'],
+  [
+    'flex',
+    'flex-grow',
+    'items-center',
+    'outline-hidden',
+    'bg-transparent',
+    ...fieldTextDisabled
+  ],
   {
     variants: {
-      variant: {
-        primary: ['text-foreground', 'dark:text-foreground-dark'],
-        error: ['text-feedback-error', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
-      }
+      variant: fieldTextStates
     },
     defaultVariants: {
       variant: 'primary'

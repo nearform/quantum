@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { cva } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
+import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
 import { BsEye, BsEyeSlash } from '../../assets/index.ts'
 
@@ -31,14 +32,17 @@ const toggleMaskVariants = cva([
 ])
 
 const passwordVariants = cva(
-  ['flex', 'flex-grow', 'items-center', 'outline-hidden', 'bg-transparent'],
+  [
+    'flex',
+    'flex-grow',
+    'items-center',
+    'outline-hidden',
+    'bg-transparent',
+    ...fieldTextDisabled
+  ],
   {
     variants: {
-      variant: {
-        primary: ['text-foreground', 'dark:text-foreground-dark'],
-        error: ['text-feedback-error', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
-      }
+      variant: fieldTextStates
     },
     defaultVariants: {
       variant: 'primary'

@@ -61,7 +61,7 @@ describe('ChatInput', () => {
     for (const cls of cn(textareaVariants({ variant: 'primary' })).split(' ')) {
       expect(classes).toContain(cls)
     }
-    expect(classes).toContain('focus-within:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
     expect(classes).not.toContain('focus:ring-1')
     expect(classes).not.toContain('disabled:opacity-50')
   })
