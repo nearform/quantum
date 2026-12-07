@@ -135,6 +135,16 @@ describe('Textarea variant="disabled"', () => {
   it('does not take on the primary value text', () => {
     expect(classes).not.toContain('text-foreground')
   })
+
+  it('draws no hover border, only the focus ring a focusable field needs', () => {
+    expect(classes.filter(c => c.includes('hover:'))).toEqual([])
+    expect(classes.filter(c => /(^|:)shadow-/.test(c)).sort()).toEqual(
+      [
+        'dark:focus-visible:shadow-brandGreen10',
+        'focus-visible:shadow-brandGreen'
+      ].sort()
+    )
+  })
 })
 
 describe('Textarea with no variant', () => {

@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority'
 import {
   fieldControlDisabled,
   fieldControlStates,
-  fieldDisabled,
+  fieldDisabledControl,
   fieldTextDisabled,
   fieldTextStates
 } from '../../lib/fieldStates.ts'
@@ -29,7 +29,7 @@ const textareaVariants = cva(
         primary: [...fieldControlStates.primary, ...fieldTextStates.primary],
         error: [...fieldControlStates.error, ...fieldTextStates.error],
         success: [...fieldControlStates.success, ...fieldTextStates.success],
-        disabled: [...fieldControlStates.primary, ...fieldDisabled]
+        disabled: fieldDisabledControl
       }
     },
     defaultVariants: {

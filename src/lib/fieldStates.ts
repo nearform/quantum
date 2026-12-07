@@ -96,3 +96,11 @@ export const fieldDisabled = [
   'text-foreground-muted',
   'dark:text-foreground-muted-dark'
 ]
+
+export const fieldDisabledControl = [
+  'bg-background-alt',
+  'dark:bg-background-alt-dark',
+  ...fieldDisabled,
+  'focus-visible:shadow-brandGreen',
+  'dark:focus-visible:shadow-brandGreen10'
+]
