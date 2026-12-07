@@ -90,8 +90,7 @@ export interface HeroButtonProps
   rightSideChild?: React.ReactNode
   leftSideClassName?: string
   rightSideClassName?: string
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  children: any
+  children: React.ReactNode
   asChild?: boolean
   onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
 }

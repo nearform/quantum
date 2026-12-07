@@ -61,10 +61,10 @@ const textareaVariants = cva(
           'text-foreground-muted',
           'dark:text-foreground-muted-dark'
         ]
-      },
-      defaultVariants: {
-        variant: 'primary'
       }
+    },
+    defaultVariants: {
+      variant: 'primary'
     }
   }
 )
