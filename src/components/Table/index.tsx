@@ -121,7 +121,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       ref={ref}
       aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
       className={cn(
-        'px-4 py-3 leading-[21px] font-bold',
+        'px-4 py-3 leading-[21px] font-semibold',
         alignVariants({ align }),
         hideBelow && hideBelowClasses[hideBelow],
         className
@@ -133,7 +133,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           type="button"
           onClick={onSort}
           className={cn(
-            'inline-flex min-h-6 items-center gap-2 rounded-sm font-bold',
+            'inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
             '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
             align === 'right' && 'flex-row-reverse'
@@ -296,7 +296,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      'bg-background-subtle dark:bg-background-subtle-dark font-bold',
+      'bg-background-subtle dark:bg-background-subtle-dark font-semibold',
       className
     )}
     {...props}
