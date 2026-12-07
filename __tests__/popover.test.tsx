@@ -12,6 +12,7 @@ import {
   PopoverContent,
   PopoverFooter,
   PopoverHeader,
+  PopoverSeparator,
   PopoverTrigger
 } from '../src/components/Popover'
 
@@ -144,5 +145,31 @@ describe('Popover', () => {
     expect(classes).toEqual(
       expect.arrayContaining(['w-96', 'rounded-lg', 'bg-background-surface'])
     )
+  })
+})
+
+describe('PopoverSeparator', () => {
+  it('draws a horizontal line that takes the width of its wrapper', () => {
+    const { container } = render(<PopoverSeparator />)
+    const wrapper = container.firstElementChild!
+    const line = wrapper.firstElementChild!
+
+    expect(wrapper.classList).toContain('w-full')
+    expect(line.classList).toContain('h-px')
+    expect(line.classList).not.toContain('w-fill')
+  })
+
+  it('draws a vertical line that stretches to the height of the row', () => {
+    const { container } = render(<PopoverSeparator orientation="vertical" />)
+    const wrapper = container.firstElementChild!
+    const line = wrapper.firstElementChild!
+
+    expect(wrapper.classList).toContain('self-stretch')
+    expect(wrapper.classList).toContain('flex')
+    expect(wrapper.classList).not.toContain('w-full')
+    expect([...line.classList]).toEqual(
+      expect.arrayContaining(['w-px', 'self-stretch'])
+    )
+    expect(line.getAttribute('data-orientation')).toBe('vertical')
   })
 })

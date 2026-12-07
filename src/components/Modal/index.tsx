@@ -39,7 +39,7 @@ const ModalContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-overlay bg-background-surface dark:bg-background-surface-dark duration-200 sm:rounded-lg',
+        'fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-overlay bg-background-surface dark:bg-background-surface-dark sm:rounded-lg',
         className
       )}
       {...props}
@@ -56,7 +56,6 @@ const headerVariants = cva(
     'items-center',
     'justify-between',
     'p-6',
-    'space-y-1.5',
     'text-center',
     'sm:text-left',
     'border-border-subtle',

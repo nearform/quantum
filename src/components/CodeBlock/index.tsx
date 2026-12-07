@@ -27,7 +27,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
         className={cn(
           'overflow-auto rounded-lg p-3',
           'bg-background-subtle dark:bg-background-subtle-dark',
-          'font-mono text-xs leading-normal',
+          'text-xs leading-normal',
           'focus-visible:outline-hidden focus-visible:shadow-brandGreen',
           'dark:focus-visible:shadow-brandGreen10'
         )}

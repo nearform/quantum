@@ -148,12 +148,8 @@ describe('colour classes in src/ against the generated stylesheet', () => {
    * Tailwind drops a utility whose theme variable is absent, silently and
    * without a build error, so a token deleted from `src/theme.ts` takes the
    * styling with it while the sync test above stays green.
-   *
-   * The one below already resolves to nothing and is recorded rather than
-   * fixed: `foreground-selected` is not a token. What this holds is that the
-   * set does not grow.
    */
-  it('resolves every colour class but the one already dead', () => {
-    expect(unresolved).toEqual(['selected:text-foreground-selected'])
+  it('resolves every colour class', () => {
+    expect(unresolved).toEqual([])
   })
 })

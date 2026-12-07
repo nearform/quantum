@@ -6,7 +6,8 @@ import {
   PopoverTrigger,
   PopoverFooter,
   PopoverScrollArea,
-  PopoverHeader
+  PopoverHeader,
+  PopoverSeparator
 } from '@/components/Popover'
 
 import {
@@ -78,6 +79,28 @@ export const HeaderFooterAndScrollingContent: Story = {
           </div>
         </PopoverScrollArea>
         <PopoverFooter>
+          <Link icon={BsBoxArrowLeft}>Sign out</Link>
+        </PopoverFooter>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export const WithVerticalSeparator: Story = {
+  render: props => (
+    <Popover {...props}>
+      <PopoverTrigger asChild>
+        <Button>Open Popover</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="space-y-1 pb-1">
+          {items.slice(0, 3).map(({ label }) => (
+            <Link key={label}>{label}</Link>
+          ))}
+        </div>
+        <PopoverFooter className="flex items-center gap-3">
+          <Link>Settings</Link>
+          <PopoverSeparator orientation="vertical" />
           <Link icon={BsBoxArrowLeft}>Sign out</Link>
         </PopoverFooter>
       </PopoverContent>

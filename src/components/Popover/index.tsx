@@ -88,14 +88,16 @@ const PopoverSeparator = React.forwardRef<
     { className, orientation = 'horizontal', fullLength = false, ...props },
     ref
   ) => (
-    <div className="w-full">
+    <div
+      className={orientation === 'horizontal' ? 'w-full' : 'flex self-stretch'}
+    >
       <SeparatorPrimitive.Root
         ref={ref}
         decorative
         orientation={orientation}
         className={cn(
           'shrink-0 bg-border-overlay dark:bg-border-overlay-dark',
-          orientation === 'horizontal' ? 'h-[1px] w-fill' : 'h-fill w-[1px]',
+          orientation === 'horizontal' ? 'h-px' : 'w-px self-stretch',
           fullLength && orientation === 'horizontal' ? '-ml-2 -mr-[20px]' : '',
           className
         )}
