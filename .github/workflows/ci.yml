@@ -47,7 +47,9 @@ jobs:
               if (!version.startsWith('19.')) process.exit(1)
             }
           "
-      - run: npm test
+      - run: |
+          npm run build
+          npm test
       - name: Install Playwright
         run: npx playwright install --with-deps chromium
       - name: Build Storybook

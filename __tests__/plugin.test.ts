@@ -8,6 +8,7 @@ import postcss from 'postcss'
 import { compile } from 'tailwindcss'
 import tailwindcssPostcss from '@tailwindcss/postcss'
 import qPlugin from '../src/tailwind-plugin'
+import { describeIfBuilt } from './helpers/built'
 
 const requireCjs = createRequire(__filename)
 const repoRoot = path.join(__dirname, '..')
@@ -198,13 +199,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
  * `npm run build` runs before `npm test` in CI, so this always runs there. It is
  * skipped for anyone running `npm test` against a clean tree.
  */
-const describeBuilt = fs.existsSync(distPlugin) ? describe : describe.skip
-
-if (!fs.existsSync(distPlugin)) {
-  console.warn(
-    '[plugin.test] dist/ not found — skipping published-artifact tests. Run `npm run build` first.'
-  )
-}
+const describeBuilt = describeIfBuilt(distPlugin)
 
 const pkg = JSON.parse(
   fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')
