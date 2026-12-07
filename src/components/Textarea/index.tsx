@@ -83,6 +83,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           aria-describedby={describedBy}
           {...props}
+          disabled={props.disabled ?? variant === 'disabled'}
         />
         {helpText && (
           <span

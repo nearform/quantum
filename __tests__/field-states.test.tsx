@@ -136,14 +136,25 @@ describe('Textarea variant="disabled"', () => {
     expect(classes).not.toContain('text-foreground')
   })
 
-  it('draws no hover border, only the focus ring a focusable field needs', () => {
+  it('draws no hover border or focus ring', () => {
     expect(classes.filter(c => c.includes('hover:'))).toEqual([])
-    expect(classes.filter(c => /(^|:)shadow-/.test(c)).sort()).toEqual(
-      [
-        'dark:focus-visible:shadow-brandGreen10',
-        'focus-visible:shadow-brandGreen'
-      ].sort()
+    expect(classes.filter(c => /(^|:)shadow-/.test(c))).toEqual([])
+  })
+
+  it('disables the textarea', () => {
+    const textarea = elementOf(
+      <Textarea variant="disabled" aria-label="Notes" />,
+      'textarea'
     )
+    expect(textarea.hasAttribute('disabled')).toBe(true)
+  })
+
+  it('leaves an explicit disabled={false} in charge', () => {
+    const textarea = elementOf(
+      <Textarea variant="disabled" disabled={false} aria-label="Notes" />,
+      'textarea'
+    )
+    expect(textarea.hasAttribute('disabled')).toBe(false)
   })
 })
 
