@@ -193,11 +193,9 @@ const renderTrail = (collapse?: boolean) =>
 describe('Breadcrumb on small screens', () => {
   it('collapses to the parent link below sm by default', () => {
     renderTrail()
-    const list = screen.getByRole('list')
 
-    expect(list.className).toContain('max-sm:[&>li]:hidden')
-    expect(list.className).toContain(
-      'max-sm:[&>li:nth-last-child(3)]:inline-flex'
+    expect(screen.getByRole('list').className).toContain(
+      'max-sm:[&:has(>li:nth-last-child(3))>li:not(:nth-last-child(3))]:hidden'
     )
   })
 
