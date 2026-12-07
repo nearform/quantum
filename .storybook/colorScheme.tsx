@@ -1,7 +1,11 @@
 import * as React from 'react'
 import type { Decorator } from '@storybook/react-vite'
 import { addons } from 'storybook/preview-api'
-import { DARK_MODE_EVENT_NAME, useDarkMode } from 'storybook-dark-mode'
+import {
+  DARK_MODE_EVENT_NAME,
+  useDarkMode
+} from '@storybook-community/storybook-dark-mode'
+import { isVitest } from './a11y'
 
 type Mode = 'light' | 'dark'
 
@@ -22,8 +26,6 @@ const setBodyOverride = (mode: Mode | null) => {
   bodyOverride = mode
   applyBodyClass()
 }
-
-const isTestRunner = () => navigator.userAgent.includes('StorybookTestRunner')
 
 let lastPane: Mode | null = null
 
@@ -250,7 +252,7 @@ export const withColorScheme: Decorator = (Story, context) => {
   const isDark = useDarkMode()
   toggleMode = isDark ? 'dark' : 'light'
 
-  const sideBySide = context.globals.theme !== 'single' && !isTestRunner()
+  const sideBySide = context.globals.theme !== 'single' && !isVitest()
 
   React.useLayoutEffect(() => {
     setBodyOverride(sideBySide ? 'light' : null)

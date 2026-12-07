@@ -413,10 +413,11 @@ To run Storybook tests for the project, run:
 npm run test-storybook
 ```
 
-That expects Storybook to be running on port 6006. To test a static build the
-way CI does, run `npm run build-storybook` and then
-`npm run test-storybook:ci`, which serves `storybook-static` and runs the tests
-against it.
+That runs every story in headless Chromium through Vitest and
+[`@storybook/addon-vitest`](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon),
+and re-runs on file changes. CI runs `npm run test-storybook:ci`, which runs
+once and exits. Neither needs Storybook to be running. On a new machine, run
+`npx playwright install chromium` first.
 
 ### Dark mode in Storybook
 

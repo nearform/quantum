@@ -1,11 +1,13 @@
 import './global.css'
 import { Preview } from '@storybook/react-vite'
+import { a11yParameters, checkDarkMode } from './a11y'
 import { withColorScheme } from './colorScheme'
-import { DarkModeDocsContainer } from './DarkModeDocsContainer'
+import { DarkModeDocsContainer } from '@storybook-community/storybook-dark-mode/docs'
 import theme, { darkTheme } from './theme'
 
 const preview: Preview = {
   decorators: [withColorScheme],
+  afterEach: checkDarkMode,
   globalTypes: {
     theme: {
       description: 'Preview colour scheme',
@@ -32,6 +34,7 @@ const preview: Preview = {
     theme: 'side-by-side'
   },
   parameters: {
+    a11y: a11yParameters,
     backgrounds: { disable: true },
     darkMode: {
       current: 'light',
@@ -41,11 +44,6 @@ const preview: Preview = {
     docs: {
       container: DarkModeDocsContainer,
       toc: true
-    },
-    options: {
-      storySort: {
-        order: ['Get Started']
-      }
     }
   }
 }

@@ -13,8 +13,10 @@ const config: StorybookConfig = {
     '@storybook/addon-links',
     '@storybook/addon-docs',
     '@storybook/addon-a11y',
-    'storybook-dark-mode'
+    '@storybook/addon-vitest',
+    '@storybook-community/storybook-dark-mode'
   ],
+  storySorts: [{ order: ['Get Started'] }],
   framework: {
     name: '@storybook/react-vite',
     options: {}
