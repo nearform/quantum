@@ -94,8 +94,10 @@ describe('Card', () => {
     const RouterLink = React.forwardRef<
       HTMLAnchorElement,
       React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
-    >(({ to, ...props }, ref) => (
-      <a ref={ref} href={to} data-router-link="" {...props} />
+    >(({ to, children, ...props }, ref) => (
+      <a ref={ref} href={to} data-router-link="" {...props}>
+        {children}
+      </a>
     ))
     RouterLink.displayName = 'RouterLink'
 

@@ -51,7 +51,7 @@ export const Default: Story = {
       <PopoverContent>
         <div className="space-y-1 pb-1">
           {items.map(({ label }) => (
-            <Link>{label}</Link>
+            <Link key={label}>{label}</Link>
           ))}
         </div>
       </PopoverContent>
@@ -73,7 +73,7 @@ export const HeaderFooterAndScrollingContent: Story = {
         <PopoverScrollArea className="h-40">
           <div className="space-y-1 pb-1">
             {items.map(({ label }) => (
-              <Link>{label}</Link>
+              <Link key={label}>{label}</Link>
             ))}
           </div>
         </PopoverScrollArea>

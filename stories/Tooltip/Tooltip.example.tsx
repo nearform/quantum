@@ -59,6 +59,7 @@ export const ToolTipLongContentDemo = ({
         className={className}
       >
         <p
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focus target so keyboard users can open the tooltip
           tabIndex={0}
           className="w-40 truncate text-sm text-foreground dark:text-foreground-dark"
         >

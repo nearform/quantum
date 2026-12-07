@@ -68,6 +68,7 @@ export const Dismissible: Story = {
         ))}
         {dismissed.length > 0 && (
           <button
+            type="button"
             className="text-sm underline"
             onClick={() => setDismissed([])}
           >

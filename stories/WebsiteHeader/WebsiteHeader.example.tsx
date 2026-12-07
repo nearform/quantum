@@ -30,20 +30,20 @@ export const WebsiteHeaderDemo = () => {
   return (
     <div className="w-full">
       <WebsiteHeader>
-        <WebsiteHeaderLogo href="#">
+        <WebsiteHeaderLogo href="#example">
           <Logo />
         </WebsiteHeaderLogo>
 
         <WebsiteHeaderNav aria-label="Main">
-          <WebsiteHeaderLink href="#" active>
+          <WebsiteHeaderLink href="#example" active>
             Docs
           </WebsiteHeaderLink>
-          <WebsiteHeaderLink href="#">Link 1</WebsiteHeaderLink>
+          <WebsiteHeaderLink href="#example">Link 1</WebsiteHeaderLink>
         </WebsiteHeaderNav>
 
         <WebsiteHeaderActions>
           <a
-            href="#"
+            href="#example"
             aria-label="GitHub"
             className="text-foreground dark:text-foreground-dark"
           >
@@ -62,13 +62,13 @@ export const WebsiteHeaderDemo = () => {
       </WebsiteHeader>
 
       <WebsiteHeaderMobileMenu open={menuOpen}>
-        <WebsiteHeaderLink href="#" active>
+        <WebsiteHeaderLink href="#example" active>
           Docs
         </WebsiteHeaderLink>
-        <WebsiteHeaderLink href="#">Link 1</WebsiteHeaderLink>
+        <WebsiteHeaderLink href="#example">Link 1</WebsiteHeaderLink>
         <div className="flex items-center gap-2 pt-2">
           <a
-            href="#"
+            href="#example"
             aria-label="GitHub"
             className="text-foreground dark:text-foreground-dark"
           >
@@ -87,7 +87,7 @@ export const WebsiteHeaderDemo = () => {
 export const WebsiteHeaderWithoutMobileMenuDemo = () => (
   <div className="w-full">
     <WebsiteHeader>
-      <WebsiteHeaderLogo href="#">
+      <WebsiteHeaderLogo href="#example">
         <Logo />
       </WebsiteHeaderLogo>
 
@@ -99,7 +99,7 @@ export const WebsiteHeaderWithoutMobileMenuDemo = () => (
           label="Change language"
         />
         <a
-          href="#"
+          href="#example"
           aria-label="GitHub"
           className="text-foreground dark:text-foreground-dark"
         >

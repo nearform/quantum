@@ -70,7 +70,7 @@ describe('control height scale', () => {
         'button'
       )
       expect(classes).toContain(height)
-      expect(classes.filter(c => /^py-/.test(c))).toEqual([])
+      expect(classes.filter(c => c.startsWith('py-'))).toEqual([])
     }
   })
 
@@ -104,7 +104,7 @@ describe('control height scale', () => {
   ] as const)('sizes the Select trigger %s at %s', (size, height) => {
     const classes = triggerVariants({ size }).split(' ')
     expect(classes).toContain(height)
-    expect(classes.filter(c => /^py-/.test(c))).toEqual([])
+    expect(classes.filter(c => c.startsWith('py-'))).toEqual([])
   })
 
   it.each([
@@ -127,7 +127,7 @@ describe('control height scale', () => {
           </SplitButton>,
           'button'
         )
-        expect(action.filter(c => /^py-/.test(c))).toEqual([])
+        expect(action.filter(c => c.startsWith('py-'))).toEqual([])
       }
     }
   )
@@ -138,7 +138,7 @@ describe('control height scale', () => {
   ] as const)('sizes Chip %s at %s', (size, height) => {
     const classes = classesOf(<Chip size={size}>Filter</Chip>, 'button')
     expect(classes).toContain(height)
-    expect(classes.filter(c => /^py-/.test(c))).toEqual([])
+    expect(classes.filter(c => c.startsWith('py-'))).toEqual([])
     expect(classes).not.toContain('border')
   })
 

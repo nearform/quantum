@@ -221,6 +221,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     return (
       <button
         ref={ref}
+        // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
         type={type}
         aria-label={name}
         className={cn(

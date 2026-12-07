@@ -227,6 +227,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         }
         return parsed ? '' : current
       })
+      // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
     }, [selectedDay, format, minTime, maxTime])
 
     React.useEffect(() => {
@@ -234,6 +235,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         report(null, formatDate(selected, format), 'range')
         setShowInvalid(true)
       }
+      // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
     }, [selectedDay, format, minTime, maxTime])
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)

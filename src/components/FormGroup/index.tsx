@@ -325,9 +325,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
         )
       ].join(' ') || undefined
 
-    let controlWired = false
-
-    const wire = (element: React.ReactElement, slot: Slot) => {
+    const wire = (element: React.ReactElement, slot: Slot, index: number) => {
       const own = element.props as Record<string, unknown> & {
         className?: string
       }
@@ -349,12 +347,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
         } as Partial<typeof own>)
       }
 
-      // Read before the flag is set, not inside `place` -- `place` runs after
-      // the assignment below, so a closure over `controlWired` would see
-      // `true` for the first control as well and never anchor it to the
-      // label's row.
-      const isFirstControl = !controlWired
-      controlWired = true
+      const isFirstControl = index === controlIndex
 
       // Every control is wrapped in horizontal mode rather than given the
       // placement classes directly: a control's `className` does not
@@ -442,7 +435,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
             const slot = slots[index]
             return slot === null
               ? child
-              : wire(child as React.ReactElement, slot)
+              : wire(child as React.ReactElement, slot, index)
           })}
         </div>
       </FormGroupContext.Provider>

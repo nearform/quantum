@@ -77,6 +77,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const inline = variant === 'inline'
 
     return (
+      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- href arrives through props
       <a
         className={cn(linkVariants({ variant, selected }), className)}
         ref={ref}
