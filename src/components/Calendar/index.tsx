@@ -121,6 +121,17 @@ const rangeEdge = [
   'dark:text-foreground-inverse-dark!'
 ]
 
+function CalendarChevron(props: React.ComponentProps<typeof Chevron>) {
+  switch (props.orientation) {
+    case 'left':
+      return <BsArrowLeft className="h-5 w-5 fill-current stroke-current" />
+    case 'right':
+      return <BsArrowRight className="h-5 w-5 fill-current stroke-current" />
+    default:
+      return <Chevron {...props} />
+  }
+}
+
 function Calendar({
   className,
   classNames,
@@ -158,20 +169,7 @@ function Calendar({
         ...classNames
       }}
       components={{
-        Chevron: props => {
-          switch (props.orientation) {
-            case 'left':
-              return (
-                <BsArrowLeft className="h-5 w-5 fill-current stroke-current" />
-              )
-            case 'right':
-              return (
-                <BsArrowRight className="h-5 w-5 fill-current stroke-current" />
-              )
-            default:
-              return <Chevron {...props} />
-          }
-        },
+        Chevron: CalendarChevron,
         ...components
       }}
       {...props}

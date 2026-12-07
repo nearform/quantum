@@ -90,10 +90,20 @@ interface ThemeToggleProps extends Omit<
   'icon' | 'label' | 'onClick' | 'aria-label' | 'children'
 > {
   onThemeChange?: (theme: Theme) => void
+  lightLabel?: string
+  darkLabel?: string
 }
 
 const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
-  ({ onThemeChange, ...props }, ref) => {
+  (
+    {
+      onThemeChange,
+      lightLabel = 'Use light theme',
+      darkLabel = 'Use dark theme',
+      ...props
+    },
+    ref
+  ) => {
     const theme = React.useSyncExternalStore(
       subscribe,
       getSnapshot,
@@ -121,7 +131,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
         icon={
           dark ? <BsSun aria-hidden="true" /> : <BsMoon aria-hidden="true" />
         }
-        label={dark ? 'Use light theme' : 'Use dark theme'}
+        label={dark ? lightLabel : darkLabel}
         onClick={toggle}
         {...props}
       />

@@ -1,9 +1,9 @@
 import React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
 import { cn, toCount } from '../../lib/utils.ts'
 import { BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
 
-interface PaginationProps {
+interface PaginationOwnProps {
   currentPage: number
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
   numberOfItemsPerPage: number
@@ -111,12 +111,10 @@ const pageWindow = (currentPage: number, totalPages: number) => {
   }
 }
 
-interface PaginationProps
-  extends
-    React.ComponentPropsWithoutRef<'div'>,
-    VariantProps<typeof PaginationVariants> {}
+export type PaginationProps = PaginationOwnProps &
+  Omit<React.ComponentPropsWithoutRef<'nav'>, keyof PaginationOwnProps>
 
-export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
+export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
     {
       className,
