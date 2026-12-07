@@ -9,6 +9,7 @@ import path from 'path'
 import { themeInitScript } from '../src/theme-init'
 import * as ThemeToggleModule from '../src/components/ThemeToggle'
 import * as entryPoint from '../src/index'
+import { describeIfBuilt } from './helpers/built'
 
 const html = document.documentElement
 const repoRoot = path.join(__dirname, '..')
@@ -85,7 +86,7 @@ describe('themeInitScript', () => {
  * skipped for anyone running `npm test` against a clean tree.
  */
 const distEntry = path.join(repoRoot, 'dist/theme-init.js')
-const describeBuilt = fs.existsSync(distEntry) ? describe : describe.skip
+const describeBuilt = describeIfBuilt(distEntry)
 
 describeBuilt('the published @nearform/quantum/theme-init entry', () => {
   const pkg = JSON.parse(
