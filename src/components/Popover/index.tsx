@@ -97,7 +97,7 @@ const PopoverSeparator = React.forwardRef<
         orientation={orientation}
         className={cn(
           'shrink-0 bg-border-overlay dark:bg-border-overlay-dark',
-          orientation === 'horizontal' ? 'h-px' : 'w-px self-stretch',
+          orientation === 'horizontal' ? 'h-px' : 'w-px min-h-4 self-stretch',
           fullLength && orientation === 'horizontal' ? '-ml-2 -mr-[20px]' : '',
           className
         )}

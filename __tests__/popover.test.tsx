@@ -168,7 +168,7 @@ describe('PopoverSeparator', () => {
     expect(wrapper.classList).toContain('flex')
     expect(wrapper.classList).not.toContain('w-full')
     expect([...line.classList]).toEqual(
-      expect.arrayContaining(['w-px', 'self-stretch'])
+      expect.arrayContaining(['w-px', 'min-h-4', 'self-stretch'])
     )
     expect(line.getAttribute('data-orientation')).toBe('vertical')
   })
