@@ -121,17 +121,21 @@ AppHeaderActions.displayName = 'AppHeaderActions'
 
 interface AppHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  /** Accessible label for the closed menu state. */
+  openMenuLabel?: string
+  /** Accessible label for the open menu state. */
+  closeMenuLabel?: string
 }
 
 const AppHeaderMenuButton = React.forwardRef<
   HTMLButtonElement,
   AppHeaderMenuButtonProps
->(({ className, open = false, children, ...props }, ref) => (
+>(({ className, open = false, children, openMenuLabel = 'Open menu', closeMenuLabel = 'Close menu', ...props }, ref) => (
   <button
     ref={ref}
     type="button"
     aria-expanded={open}
-    aria-label={open ? 'Close menu' : 'Open menu'}
+    aria-label={open ? closeMenuLabel : openMenuLabel}
     className={cn(
       'inline-flex sm:hidden items-center justify-center',
       'size-8 rounded-sm',
