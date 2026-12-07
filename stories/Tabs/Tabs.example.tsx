@@ -32,7 +32,7 @@ const TabsDemo = ({
     defaultValue="account"
     orientation={orientation}
     activationMode={activationMode}
-    className="w-[640px]"
+    className="w-[640px] max-w-full"
   >
     <TabsList aria-label="Profile sections">
       {tabs.map(({ value, label, icon: Icon, count }) => (

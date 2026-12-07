@@ -12,7 +12,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
     <figure
       ref={ref}
       className={cn(
-        'flex flex-col gap-2 text-foreground dark:text-foreground-dark',
+        'flex min-w-0 max-w-full flex-col gap-2 text-foreground dark:text-foreground-dark',
         className
       )}
       {...props}
