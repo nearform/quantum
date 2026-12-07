@@ -172,12 +172,19 @@ const TabsList = React.forwardRef<
     const list = listRef.current
     if (!list) return
     let revealed = activeTab(list)
+    let width = list.clientWidth
     revealTab(list, revealed)
     updateOverflow(list)
     const resize =
       typeof ResizeObserver === 'undefined'
         ? undefined
-        : new ResizeObserver(() => updateOverflow(list))
+        : new ResizeObserver(() => {
+            if (list.clientWidth !== width) {
+              width = list.clientWidth
+              revealTab(list, activeTab(list))
+            }
+            updateOverflow(list)
+          })
     resize?.observe(list)
     const mutation = new MutationObserver(() => {
       const active = activeTab(list)

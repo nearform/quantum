@@ -23,18 +23,24 @@ import {
   TabsTrigger
 } from '../src/components/Tabs'
 
+const resizeCallbacks: (() => void)[] = []
+
 beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
+  globalThis.ResizeObserver = class {
+    constructor(callback: () => void) {
+      resizeCallbacks.push(callback)
+    }
     observe() {}
     unobserve() {}
     disconnect() {}
-  }
+  } as unknown as typeof ResizeObserver
 })
 
 const restores: (() => void)[] = []
 
 afterEach(() => {
   restores.splice(0).forEach(restore => restore())
+  resizeCallbacks.splice(0)
 })
 
 const stub = <T extends object>(
@@ -160,6 +166,16 @@ describe('TabsList overflow', () => {
     expect(list.scrollLeft).toBe(300)
   })
 
+  it('scrolls the selected tab clear of the fade when the list narrows', async () => {
+    renderTabs('horizontal', 'three')
+    const list = screen.getByRole('tablist')
+    layOut(list)
+
+    act(() => resizeCallbacks.forEach(callback => callback()))
+
+    expect(list.scrollLeft).toBe(32)
+  })
+
   it('leaves a vertical list alone', async () => {
     renderTabs('vertical')
     const list = screen.getByRole('tablist')
@@ -195,7 +211,15 @@ describe('Breadcrumb on small screens', () => {
     renderTrail()
 
     expect(screen.getByRole('list').className).toContain(
-      'max-sm:[&:has(>li:nth-last-child(3))>li:not(:nth-last-child(3))]:hidden'
+      'max-sm:[&:has(>li:nth-last-child(5))>li:not(:nth-last-child(3))]:hidden'
+    )
+  })
+
+  it('only collapses trails of three or more steps', () => {
+    renderTrail()
+
+    expect(screen.getByRole('list').className).toContain(
+      ':has(>li:nth-last-child(5))'
     )
   })
 

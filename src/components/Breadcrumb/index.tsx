@@ -29,8 +29,8 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
         'text-xs leading-normal',
         'text-foreground-muted dark:text-foreground-muted-dark',
         collapse && [
-          'max-sm:[&:has(>li:nth-last-child(3))>li:not(:nth-last-child(3))]:hidden',
-          'max-sm:[&>li:nth-last-child(3)_[data-breadcrumb-back]]:block'
+          'max-sm:[&:has(>li:nth-last-child(5))>li:not(:nth-last-child(3))]:hidden',
+          'max-sm:[&:has(>li:nth-last-child(5))>li:nth-last-child(3)_[data-breadcrumb-back]]:block'
         ],
         className
       )}
