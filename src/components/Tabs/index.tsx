@@ -96,6 +96,28 @@ const tabsCountVariants = cva(
   }
 )
 
+const tabsRootFit = 'data-[orientation=horizontal]:min-w-0'
+
+const tabsListOverflow = [
+  'data-[orientation=horizontal]:max-w-full',
+  'data-[orientation=horizontal]:-my-1.5',
+  'data-[orientation=horizontal]:p-1.5',
+  'data-[orientation=horizontal]:overflow-x-auto',
+  'data-[orientation=horizontal]:snap-x',
+  'data-[orientation=horizontal]:snap-proximity',
+  'data-[orientation=horizontal]:scroll-px-8',
+  '[scrollbar-width:none]',
+  '[&::-webkit-scrollbar]:hidden',
+  '[--tabs-fade-start:0px]',
+  '[--tabs-fade-end:0px]',
+  'data-overflow-start:[--tabs-fade-start:2rem]',
+  'data-overflow-end:[--tabs-fade-end:2rem]',
+  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]',
+  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]'
+]
+
+const tabsTriggerSnap = 'snap-start'
+
 const tabsContentVariants = cva([
   'flex-1',
   'rounded-lg',
@@ -110,22 +132,101 @@ const Tabs = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Root
     ref={ref}
-    className={cn(tabsVariants(), className)}
+    className={cn(tabsVariants(), tabsRootFit, className)}
     {...props}
   />
 ))
 Tabs.displayName = 'Tabs'
 
+const FADE_PX = 32
+
+function updateOverflow(list: HTMLElement) {
+  const horizontal = list.getAttribute('aria-orientation') !== 'vertical'
+  const max = list.scrollWidth - list.clientWidth
+  const offset = Math.abs(list.scrollLeft)
+  list.toggleAttribute('data-overflow-start', horizontal && offset > 1)
+  list.toggleAttribute('data-overflow-end', horizontal && offset < max - 1)
+}
+
+function activeTab(list: HTMLElement) {
+  return list.querySelector<HTMLElement>('[role="tab"][data-state="active"]')
+}
+
+function revealTab(list: HTMLElement, tab: HTMLElement | null) {
+  if (!tab) return
+  if (list.getAttribute('aria-orientation') === 'vertical') return
+  if (list.scrollWidth <= list.clientWidth) return
+  const bounds = list.getBoundingClientRect()
+  const rect = tab.getBoundingClientRect()
+  if (rect.left < bounds.left + FADE_PX) {
+    list.scrollLeft -= bounds.left + FADE_PX - rect.left
+  } else if (rect.right > bounds.right - FADE_PX) {
+    list.scrollLeft += rect.right - (bounds.right - FADE_PX)
+  }
+}
+
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(tabsListVariants(), className)}
-    {...props}
-  />
-))
+>(({ className, onScroll, ...props }, forwardedRef) => {
+  const listRef = React.useRef<HTMLDivElement>(null)
+
+  React.useImperativeHandle(forwardedRef, () => listRef.current!, [])
+
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    let revealed = activeTab(list)
+    let width = list.clientWidth
+    revealTab(list, revealed)
+    updateOverflow(list)
+    const resize =
+      typeof ResizeObserver === 'undefined'
+        ? undefined
+        : new ResizeObserver(() => {
+            if (list.clientWidth !== width) {
+              width = list.clientWidth
+              revealTab(list, activeTab(list))
+            }
+            updateOverflow(list)
+          })
+    const observeSizes = () => {
+      resize?.observe(list)
+      list.querySelectorAll('[role="tab"]').forEach(tab => resize?.observe(tab))
+    }
+    observeSizes()
+    const mutation = new MutationObserver(() => {
+      observeSizes()
+      const active = activeTab(list)
+      if (active !== revealed) {
+        revealed = active
+        revealTab(list, active)
+      }
+      updateOverflow(list)
+    })
+    mutation.observe(list, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ['data-state']
+    })
+    return () => {
+      resize?.disconnect()
+      mutation.disconnect()
+    }
+  }, [])
+
+  return (
+    <TabsPrimitive.List
+      ref={listRef}
+      className={cn(tabsListVariants(), tabsListOverflow, className)}
+      onScroll={event => {
+        updateOverflow(event.currentTarget)
+        onScroll?.(event)
+      }}
+      {...props}
+    />
+  )
+})
 TabsList.displayName = 'TabsList'
 
 interface TabsTriggerProps
@@ -141,7 +242,7 @@ const TabsTrigger = React.forwardRef<
 >(({ className, size, count, children, ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}
-    className={cn(tabsTriggerVariants({ size }), className)}
+    className={cn(tabsTriggerVariants({ size }), tabsTriggerSnap, className)}
     {...props}
   >
     <Slottable>{children}</Slottable>

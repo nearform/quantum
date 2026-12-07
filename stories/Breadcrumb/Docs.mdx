@@ -33,6 +33,15 @@ Pass children to `BreadcrumbSeparator` to replace the chevron.
 
 <Canvas of={BreadcrumbStories.CustomSeparator} />
 
+## Small screens
+
+Below the `sm` breakpoint, a trail of three or more steps shows only the parent
+page, with a back arrow in front of it. This keeps a deep trail from wrapping
+onto several lines above the page title. Shorter trails show in full. The list
+expects the usual structure: the parent link, a separator, then the current
+page. Pass `collapse={false}` to show the
+full trail at every width.
+
 ## Dark mode
 
 The breadcrumb has dark mode styles.
@@ -62,6 +71,12 @@ Each part passes other attributes and its `ref` to the element it renders.
       <td>aria-label</td>
       <td>`string`</td>
       <td>`'Breadcrumb'`</td>
+    </tr>
+    <tr>
+      <td>BreadcrumbList</td>
+      <td>collapse</td>
+      <td>`boolean`</td>
+      <td>`true`</td>
     </tr>
     <tr>
       <td>BreadcrumbLink</td>

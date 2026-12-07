@@ -1,7 +1,11 @@
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 
-import { BsChevronRight, type IconType } from '../../assets/index.ts'
+import {
+  BsArrowLeft,
+  BsChevronRight,
+  type IconType
+} from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
 
 const Breadcrumb = React.forwardRef<
@@ -12,21 +16,28 @@ const Breadcrumb = React.forwardRef<
 ))
 Breadcrumb.displayName = 'Breadcrumb'
 
-const BreadcrumbList = React.forwardRef<
-  HTMLOListElement,
-  React.OlHTMLAttributes<HTMLOListElement>
->(({ className, ...props }, ref) => (
-  <ol
-    ref={ref}
-    className={cn(
-      'flex flex-wrap items-center gap-2',
-      'text-xs leading-normal',
-      'text-foreground-muted dark:text-foreground-muted-dark',
-      className
-    )}
-    {...props}
-  />
-))
+interface BreadcrumbListProps extends React.OlHTMLAttributes<HTMLOListElement> {
+  collapse?: boolean
+}
+
+const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
+  ({ className, collapse = true, ...props }, ref) => (
+    <ol
+      ref={ref}
+      className={cn(
+        'flex flex-wrap items-center gap-2',
+        'text-xs leading-normal',
+        'text-foreground-muted dark:text-foreground-muted-dark',
+        collapse && [
+          'max-sm:[&:has(>li:nth-last-child(5))>li:not(:nth-last-child(3))]:hidden',
+          'max-sm:[&:has(>li:nth-last-child(5))>li:nth-last-child(3)_[data-breadcrumb-back]]:block'
+        ],
+        className
+      )}
+      {...props}
+    />
+  )
+)
 BreadcrumbList.displayName = 'BreadcrumbList'
 
 const BreadcrumbItem = React.forwardRef<
@@ -64,6 +75,11 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
         )}
         {...props}
       >
+        <BsArrowLeft
+          data-breadcrumb-back=""
+          className="hidden h-3 w-3 shrink-0 text-foreground dark:text-foreground-dark"
+          aria-hidden="true"
+        />
         {Icon ? (
           <Icon
             className="h-3.5 w-3.5 shrink-0 text-foreground dark:text-foreground-dark"
@@ -121,5 +137,6 @@ export {
   BreadcrumbLink,
   BreadcrumbPage,
   BreadcrumbSeparator,
-  type BreadcrumbLinkProps
+  type BreadcrumbLinkProps,
+  type BreadcrumbListProps
 }
