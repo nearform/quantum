@@ -123,7 +123,12 @@ const Slider = React.forwardRef<
 
     const generatedId = React.useId()
     const labelId = label ? `${generatedId}-label` : undefined
+    const hintId = label && hintText ? `${generatedId}-hint` : undefined
     const thumbLabelledBy = ariaLabelledBy ?? labelId
+    const isRange = values.length > 1
+    const thumbSuffix = (i: number) =>
+      isRange ? (i === 0 ? '(minimum)' : '(maximum)') : ''
+    const thumbSuffixId = (i: number) => `${generatedId}-thumb-${i}`
 
     const formatValue = (v: number, i: number) =>
       getAriaValueText?.(v, i) || String(v)
@@ -148,23 +153,36 @@ const Slider = React.forwardRef<
         <SliderPrimitive.Track className={cn(trackVariants())}>
           <SliderPrimitive.Range className={cn(rangeVariants())} />
         </SliderPrimitive.Track>
-        {values.map((v, i, arr) => {
-          const suffix =
-            arr.length > 1 ? (i === 0 ? ' (minimum)' : ' (maximum)') : ''
-          return (
-            <SliderPrimitive.Thumb
-              key={i}
-              className={cn(thumbVariants())}
-              aria-label={
-                !thumbLabelledBy ? `${ariaLabel ?? ''}${suffix}` : undefined
-              }
-              aria-labelledby={thumbLabelledBy}
-              aria-valuetext={getAriaValueText?.(v, i) || undefined}
-            />
-          )
-        })}
+        {values.map((v, i) => (
+          <SliderPrimitive.Thumb
+            key={i}
+            className={cn(thumbVariants())}
+            aria-label={
+              thumbLabelledBy
+                ? undefined
+                : [ariaLabel, thumbSuffix(i)].filter(Boolean).join(' ') ||
+                  undefined
+            }
+            aria-labelledby={
+              thumbLabelledBy && isRange
+                ? `${thumbLabelledBy} ${thumbSuffixId(i)}`
+                : thumbLabelledBy
+            }
+            aria-describedby={hintId}
+            aria-valuetext={getAriaValueText?.(v, i) || undefined}
+          />
+        ))}
       </SliderPrimitive.Root>
     )
+
+    const thumbSuffixes =
+      thumbLabelledBy && isRange
+        ? values.map((_, i) => (
+            <span key={i} id={thumbSuffixId(i)} hidden>
+              {thumbSuffix(i)}
+            </span>
+          ))
+        : null
 
     const track = hasEndLabels ? (
       endLabelPosition === 'below' ? (
@@ -192,11 +210,17 @@ const Slider = React.forwardRef<
 
     if (!label) {
       if (!valueReadout)
-        return <div className={cn('w-full', className)}>{track}</div>
+        return (
+          <div className={cn('w-full', className)}>
+            {track}
+            {thumbSuffixes}
+          </div>
+        )
       return (
         <div className={cn('flex w-full flex-col gap-2', className)}>
           <div className="flex justify-end">{valueReadout}</div>
           {track}
+          {thumbSuffixes}
         </div>
       )
     }
@@ -208,11 +232,16 @@ const Slider = React.forwardRef<
             <span id={labelId} className={cn(labelVariants())}>
               {label}
             </span>
-            {hintText && <span className={cn(hintVariants())}>{hintText}</span>}
+            {hintText && (
+              <span id={hintId} className={cn(hintVariants())}>
+                {hintText}
+              </span>
+            )}
           </div>
           {valueReadout}
         </div>
         {track}
+        {thumbSuffixes}
       </div>
     )
   }

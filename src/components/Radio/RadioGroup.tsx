@@ -61,6 +61,7 @@ const RadioGroup = React.forwardRef<
       invalid,
       labelPosition = 'right',
       orientation = 'vertical',
+      disabled,
       className,
       ...props
     },
@@ -68,8 +69,8 @@ const RadioGroup = React.forwardRef<
   ) => {
     const isInvalid = invalid ?? Boolean(error)
     const groupContext = React.useMemo(
-      () => ({ invalid: isInvalid, labelPosition, disabled: props.disabled }),
-      [isInvalid, labelPosition, props.disabled]
+      () => ({ invalid: isInvalid, labelPosition, disabled }),
+      [isInvalid, labelPosition, disabled]
     )
 
     return (
@@ -77,7 +78,7 @@ const RadioGroup = React.forwardRef<
         legend={legend}
         description={description}
         error={error}
-        disabled={props.disabled}
+        disabled={disabled}
         className={className}
       >
         <ChoiceGroupContext.Provider value={groupContext}>
