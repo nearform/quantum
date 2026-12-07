@@ -35,8 +35,8 @@ const tabsListVariants = cva([
   '[--tabs-fade-end:0px]',
   'data-overflow-start:[--tabs-fade-start:2rem]',
   'data-overflow-end:[--tabs-fade-end:2rem]',
-  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%-var(--tabs-fade-end)),transparent)]',
-  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%-var(--tabs-fade-end)),transparent)]'
+  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]',
+  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%_-_var(--tabs-fade-end)),transparent)]'
 ])
 
 const tabsTriggerVariants = cva(
