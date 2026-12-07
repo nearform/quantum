@@ -241,7 +241,7 @@ const TableCellAvatar = React.forwardRef<HTMLSpanElement, TableCellAvatarProps>(
         alt={alt}
         icon={icon}
         shape={shape}
-        aria-hidden="true"
+        {...(name && { 'aria-hidden': true })}
       />
       {name && (
         <span className="flex flex-col">

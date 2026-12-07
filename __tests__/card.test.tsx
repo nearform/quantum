@@ -395,4 +395,31 @@ describe('SwitchCard', () => {
 
     expect(onRemove).toHaveBeenCalledTimes(1)
   })
+
+  it('names each remove button after its string label by default', () => {
+    mount(
+      <>
+        <SwitchCard label="Email" onRemove={() => {}} />
+        <SwitchCard label="SMS" onRemove={() => {}} />
+        <SwitchCard label="Push" onRemove={() => {}} />
+      </>
+    )
+
+    expect(
+      Array.from(
+        container!.querySelectorAll('button:not([role="switch"])'),
+        button => button.getAttribute('aria-label')
+      )
+    ).toEqual(['Remove Email', 'Remove SMS', 'Remove Push'])
+  })
+
+  it('falls back to "Remove" when the label is not a string', () => {
+    mount(<SwitchCard label={<strong>Email</strong>} onRemove={() => {}} />)
+
+    expect(
+      container!
+        .querySelector('button:not([role="switch"])')!
+        .getAttribute('aria-label')
+    ).toBe('Remove')
+  })
 })

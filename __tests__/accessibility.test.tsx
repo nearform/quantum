@@ -875,7 +875,7 @@ describe('Pagination accessibility', () => {
 
 describe('StepsIndicator accessibility', () => {
   const html = renderToStaticMarkup(
-    <StepsIndicator length={4} selectedIndex={1} />
+    <StepsIndicator length={4} selectedIndex={1} onClick={() => {}} />
   )
 
   it('exposes the dots as one named group', () => {
@@ -910,6 +910,25 @@ describe('StepsIndicator accessibility', () => {
     expect(attribute(openingTag(html, 'button'), 'class')).toContain(
       'focus-visible:outline-2'
     )
+  })
+})
+
+describe('StepsIndicator without onClick', () => {
+  const html = renderToStaticMarkup(
+    <StepsIndicator length={4} selectedIndex={1} />
+  )
+
+  it('renders no focusable dots', () => {
+    expect(openingTags(html, 'button')).toHaveLength(0)
+  })
+
+  it('hides the dots and announces the current step once', () => {
+    expect(html.match(/<span aria-hidden="true"/g)).toHaveLength(4)
+    expect(html).toContain('<span class="sr-only">Step 2 of 4</span>')
+  })
+
+  it('drops the hover style that suggests the dots are clickable', () => {
+    expect(html).not.toContain('hover:')
   })
 })
 
