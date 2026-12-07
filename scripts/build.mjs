@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
@@ -16,3 +16,16 @@ run(tsc, ['-p', 'tsconfig.build.plugin-cjs.json'])
 run(tsc, ['-p', 'tsconfig.build.esm.json'])
 writeFileSync('dist/esm/package.json', '{ "type": "module" }\n')
 run(postcss, ['src/global.css', '-o', 'dist/global.css'])
+
+const fontFiles = require.resolve('@fontsource-variable/inter/package.json')
+mkdirSync('dist/fonts', { recursive: true })
+for (const [, file] of readFileSync('src/fonts.css', 'utf8').matchAll(
+  /url\(\.\/fonts\/([^)]+)\)/g
+)) {
+  copyFileSync(
+    join(dirname(fontFiles), 'files', file),
+    join('dist/fonts', file)
+  )
+}
+copyFileSync(join(dirname(fontFiles), 'LICENSE'), 'dist/fonts/LICENSE')
+copyFileSync('src/fonts.css', 'dist/fonts.css')

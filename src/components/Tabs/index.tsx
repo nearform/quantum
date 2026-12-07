@@ -29,7 +29,7 @@ const tabsTriggerVariants = cva(
     'inline-flex',
     'items-center',
     'gap-2',
-    'rounded-lg',
+    'rounded-md',
     'font-semibold',
     'whitespace-nowrap',
     'transition-colors',
@@ -87,7 +87,7 @@ const tabsCountVariants = cva(
     variants: {
       size: {
         md: ['min-w-5', 'h-5', 'px-1.5', 'text-xs'],
-        sm: ['min-w-4', 'h-4', 'px-1', 'text-[10px]']
+        sm: ['min-w-4', 'h-4', 'px-1', 'text-xs']
       }
     },
     defaultVariants: {

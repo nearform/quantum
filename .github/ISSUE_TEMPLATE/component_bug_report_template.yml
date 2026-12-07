@@ -76,16 +76,20 @@ body:
         - Link
         - Meter
         - Modal
+        - NativeSelect
         - Navigation
         - Notice
         - PageHeader
         - Pagination
         - Password
         - Popover
+        - ProgressBar
         - RadioGroup
         - Select
+        - Separator
         - Slider
         - SortAndShow
+        - Spinner
         - SplitButton
         - Stats
         - Stepper

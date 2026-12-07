@@ -101,13 +101,21 @@ const WebsiteHeaderLink = React.forwardRef<
 )
 WebsiteHeaderLink.displayName = 'WebsiteHeaderLink'
 
+interface WebsiteHeaderActionsProps extends React.HTMLAttributes<HTMLDivElement> {
+  collapse?: boolean
+}
+
 const WebsiteHeaderActions = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
+  WebsiteHeaderActionsProps
+>(({ className, collapse = true, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('hidden sm:flex items-center gap-2', className)}
+    className={cn(
+      collapse ? 'hidden sm:flex' : 'flex',
+      'items-center gap-2',
+      className
+    )}
     {...props}
   />
 ))
@@ -147,7 +155,10 @@ const WebsiteHeaderMenuButton = React.forwardRef<
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className={cn('transition-transform', open && 'rotate-180')}
+          className={cn(
+            'transition-transform motion-reduce:transition-none',
+            open && 'rotate-180'
+          )}
         >
           <path
             d="M4 6L8 10L12 6"
@@ -194,5 +205,6 @@ export {
   WebsiteHeaderMobileMenu,
   type WebsiteHeaderLogoProps,
   type WebsiteHeaderLinkProps,
+  type WebsiteHeaderActionsProps,
   type WebsiteHeaderMenuButtonProps
 }

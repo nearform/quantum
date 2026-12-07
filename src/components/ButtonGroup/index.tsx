@@ -7,14 +7,14 @@ const buttonGroupVariants = cva(
     'inline-flex',
     'items-start',
     'p-0',
-    'rounded-lg',
+    'rounded-md',
     '[&>*]:flex',
     '[&>*]:items-center',
     '[&>*]:justify-center',
     '[&>*]:gap-[10px]',
     '[&>*]:px-3',
     '[&>*]:outline-hidden',
-    '[&>*:focus]:shadow-brandGreen',
+    '[&>*:focus-visible]:shadow-brandGreen',
     '[&>*:focus]:z-10'
   ],
   {
@@ -44,7 +44,7 @@ const buttonGroupVariants = cva(
           'dark:[&>*]:bg-button-secondary-dark',
           'dark:[&>*]:text-foreground-dark',
           'dark:[&>*:hover]:bg-button-secondary-hover-dark',
-          'dark:[&>*:focus]:shadow-brandGreen10',
+          'dark:[&>*:focus-visible]:shadow-brandGreen10',
           'dark:[&>*:disabled]:bg-button-secondary-disabled-dark',
           'dark:[&>*:disabled]:border-button-secondary-disabled-dark',
           'dark:[&>*:disabled]:text-foreground-subtle-dark'
@@ -53,16 +53,16 @@ const buttonGroupVariants = cva(
       orientation: {
         horizontal: [
           'inline-flex',
-          '[&>*:first-child]:rounded-l-lg',
-          '[&>*:last-child]:rounded-r-lg',
+          '[&>*:first-child]:rounded-l-md',
+          '[&>*:last-child]:rounded-r-md',
           '[&>*:not(:first-child)]:rounded-l-none',
           '[&>*:not(:last-child)]:rounded-r-none'
         ],
         vertical: [
           'flex-col',
           '[&>*]:self-stretch',
-          '[&>*:first-child]:rounded-t-lg',
-          '[&>*:last-child]:rounded-b-lg',
+          '[&>*:first-child]:rounded-t-md',
+          '[&>*:last-child]:rounded-b-md',
           '[&>*:not(:first-child)]:rounded-t-none',
           '[&>*:not(:last-child)]:rounded-b-none'
         ]

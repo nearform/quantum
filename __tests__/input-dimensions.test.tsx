@@ -123,7 +123,9 @@ describe('Input dimensions', () => {
     // the difference between the target and the icon: the target grows into
     // the field's padding instead of pushing the cross away from the edge.
     expect(
-      clearButton(<Input type="text" variant="primary" onClear={() => {}} />)
+      clearButton(
+        <Input type="text" variant="primary" clearable onClear={() => {}} />
+      )
     ).toEqual(
       expect.arrayContaining([
         'h-6',

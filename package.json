@@ -1,6 +1,6 @@
 {
   "name": "@nearform/quantum",
-  "version": "1.11.1",
+  "version": "1.15.0",
   "description": "Component library based on the Quantum Design System",
   "main": "dist/index.js",
   "module": "dist/esm/index.js",
@@ -23,7 +23,18 @@
       "import": "./dist/esm/tailwind-plugin.js",
       "require": "./dist/tailwind-plugin.js"
     },
-    "./global.css": "./dist/global.css"
+    "./theme-init": {
+      "import": {
+        "types": "./dist/esm/theme-init.d.ts",
+        "default": "./dist/esm/theme-init.js"
+      },
+      "require": {
+        "types": "./dist/theme-init.d.ts",
+        "default": "./dist/theme-init.js"
+      }
+    },
+    "./global.css": "./dist/global.css",
+    "./fonts.css": "./dist/fonts.css"
   },
   "scripts": {
     "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
@@ -54,7 +65,7 @@
   "bugs": {
     "url": "https://github.com/nearform/quantum/issues"
   },
-  "homepage": "https://github.com/nearform/quantum#readme",
+  "homepage": "https://nearform.github.io/quantum/",
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
       "oxlint --fix",
@@ -68,6 +79,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
+    "@fontsource-variable/inter": "^5.3.0",
     "@jest/globals": "^30.5.2",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",

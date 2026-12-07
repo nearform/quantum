@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 import { BsX, BsSearch } from '../../assets/index.ts'
 
@@ -36,7 +37,7 @@ const rightSideVariants = cva([
   'items-center',
   'justify-center',
   'self-center text-inherit',
-  'rounded-xs',
+  'rounded-sm',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -49,7 +50,7 @@ const formVariants = cva(
     'flex',
     'border',
     'border-2',
-    'rounded-lg',
+    'rounded-md',
     'overflow-hidden',
     'px-3',
     'items-center',
@@ -203,7 +204,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       labelText,
       helpText,
       clearLabel = 'Clear input',
-      clearable = true,
+      clearable = 'auto',
       onClear,
       onChange,
       'aria-describedby': ariaDescribedby,
@@ -242,6 +243,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       clearable !== false &&
       (clearable !== 'auto' || hasValue)
 
+    const syncUncontrolledHasValue = React.useCallback(() => {
+      setUncontrolledHasValue((inputRef.current?.value ?? '') !== '')
+    }, [])
+
+    React.useEffect(() => {
+      if (!isControlled) syncUncontrolledHasValue()
+    })
+
+    React.useEffect(() => {
+      const form = inputRef.current?.form
+      if (isControlled || !form) return
+      let timeout: ReturnType<typeof setTimeout> | undefined
+      const handleReset = () => {
+        timeout = setTimeout(syncUncontrolledHasValue)
+      }
+      form.addEventListener('reset', handleReset)
+      return () => {
+        form.removeEventListener('reset', handleReset)
+        clearTimeout(timeout)
+      }
+    }, [isControlled, syncUncontrolledHasValue])
+
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       setUncontrolledHasValue(event.currentTarget.value !== '')
       onChange?.(event)
@@ -250,7 +273,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const handleClear = () => {
       onClear?.()
       if (clearable === 'auto') {
-        setUncontrolledHasValue((inputRef.current?.value ?? '') !== '')
+        syncUncontrolledHasValue()
         inputRef.current?.focus()
       }
     }
@@ -312,12 +335,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
+          <Label
             htmlFor={inputId}
-            className="text-m text-foreground dark:text-foreground-dark"
+            className="text-foreground dark:text-foreground-dark"
           >
             {labelText}
-          </label>
+          </Label>
         )}
         {field}
         {helpText && (

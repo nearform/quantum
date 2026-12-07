@@ -41,11 +41,12 @@ const calendarVariants = cva([], {
         'w-7',
         'items-center',
         'justify-center',
-        'rounded-lg',
+        'rounded-md',
         'bg-transparent',
         'p-0',
         'outline-hidden',
-        'focus-visible:shadow-blue',
+        'focus-visible:shadow-brandGreen',
+        'dark:focus-visible:shadow-brandGreen10',
         'aria-disabled:opacity-50'
       ],
       weekday: [
@@ -69,12 +70,12 @@ const calendarVariants = cva([], {
           'gap-1',
           'text-sm',
           'relative',
-          'rounded-lg'
+          'rounded-md'
         ],
         ['focus-within:relative', 'focus-within:z-20']
       ],
       day_button: [
-        'rounded-lg',
+        'rounded-md',
         'px-1',
         'w-full',
         'py-2',
@@ -86,7 +87,8 @@ const calendarVariants = cva([], {
         'font-bold',
         'items-center',
         'shrink-0',
-        'focus-visible:shadow-blue',
+        'focus-visible:shadow-brandGreen',
+        'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]',
         'outline-hidden',
         'disabled:cursor-not-allowed'
       ],
@@ -121,6 +123,7 @@ const rangeEdge = [
 function Calendar({
   className,
   classNames,
+  components,
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
@@ -169,7 +172,8 @@ function Calendar({
             default:
               return <Chevron {...props} />
           }
-        }
+        },
+        ...components
       }}
       {...props}
     />

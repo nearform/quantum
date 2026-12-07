@@ -40,7 +40,19 @@ export default {
     none: '0px 0px'
   },
   fontFamily: {
-    sans: ["'Inter'", ...defaultTheme.fontFamily.sans]
+    /**
+     * A consumer's own Inter comes first: Google Fonts and a local install
+     * register `'Inter'`, `@fontsource-variable/inter` registers
+     * `'Inter Variable'`. `'Quantum Inter'` is the copy bundled in
+     * `src/fonts.css`, which browsers only download when neither exists. See
+     * "Loading the typeface" in the README.
+     */
+    sans: [
+      "'Inter'",
+      "'Inter Variable'",
+      "'Quantum Inter'",
+      ...defaultTheme.fontFamily.sans
+    ]
   },
   strokeWidth: {
     0: '0px',

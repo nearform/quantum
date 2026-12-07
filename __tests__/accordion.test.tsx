@@ -33,6 +33,14 @@ describe('Accordion', () => {
     expect(rootClasses).not.toContain('w-[206px]')
   })
 
+  it('disables both slide animations and the chevron transition for reduced motion', () => {
+    const html = render(<AccordionTrigger>Title</AccordionTrigger>)
+
+    expect(classOf(html, 'svg')).toContain('motion-reduce:transition-none')
+    expect(html).toContain('motion-reduce:data-[state=open]:animate-none')
+    expect(html).toContain('motion-reduce:data-[state=closed]:animate-none')
+  })
+
   it('renders the trigger inside an h3 by default', () => {
     const html = render(<AccordionTrigger>Title</AccordionTrigger>)
 

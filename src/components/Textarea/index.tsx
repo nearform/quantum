@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
+import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 
 const textareaVariants = cva(
@@ -10,7 +11,7 @@ const textareaVariants = cva(
     'resize-none',
     'border',
     'border-2',
-    'rounded-lg',
+    'rounded-md',
     'field-sizing-content',
     'p-3',
     'gap-1.5',
@@ -99,13 +100,13 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex flex-col gap-3">
         {labelText && (
-          <label
+          <Label
             id={`${textareaId}-label`}
             htmlFor={textareaId}
-            className="text-m text-foreground dark:text-foreground-dark"
+            className="text-foreground dark:text-foreground-dark"
           >
             {labelText}
-          </label>
+          </Label>
         )}
         <textarea
           id={textareaId}

@@ -66,6 +66,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       segments,
       marker,
       formatValue = defaultFormatValue,
+      'aria-label': ariaLabelProp,
       ...props
     },
     ref
@@ -74,7 +75,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
     const total = segments.reduce((sum, s) => sum + Math.max(0, s.value), 0)
 
     const ariaLabel =
-      props['aria-label'] ?? buildAriaLabel(segments, safeMax, formatValue)
+      ariaLabelProp ?? buildAriaLabel(segments, safeMax, formatValue)
 
     const rendered: Array<{
       key: number

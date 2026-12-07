@@ -22,7 +22,7 @@ const checkboxVariants = cva(
       'shrink-0',
       'inline-flex items-center justify-center gap-0',
       'align-middle',
-      'rounded',
+      'rounded-sm',
       'border',
       'bg-background-alt',
       // The same dimming `Radio` has always had. Without it a disabled box was
@@ -94,14 +94,12 @@ const Checkbox = React.forwardRef<
     {...props}
   >
     <CheckboxPrimitive.Indicator
-      className={cn('flex items-center justify-center text-inherit')}
+      className={cn(
+        'group/checkbox flex items-center justify-center text-inherit'
+      )}
     >
-      {(props.checked === true || props.checked === undefined) && (
-        <BsCheck className="text-inherit stroke-current stroke-1 fill-current" />
-      )}
-      {props.checked === 'indeterminate' && (
-        <BsDash className="text-inherit stroke-current stroke-1 fill-current" />
-      )}
+      <BsCheck className="hidden group-data-[state=checked]/checkbox:block text-inherit stroke-current stroke-1 fill-current" />
+      <BsDash className="hidden group-data-[state=indeterminate]/checkbox:block text-inherit stroke-current stroke-1 fill-current" />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
 ))

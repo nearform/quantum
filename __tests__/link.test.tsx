@@ -16,6 +16,16 @@ describe('Link', () => {
     )
   })
 
+  it('shows the nav focus ring only with focus-visible', () => {
+    const classes = classesOf(renderToStaticMarkup(<Link href="/">Home</Link>))
+
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+    expect(classes).toContain('focus-visible:underline')
+    expect(classes).not.toContain('focus:shadow-brandGreen')
+    expect(classes).not.toContain('dark:focus:shadow-brandGreen10')
+  })
+
   it('renders the same classes for an explicit nav variant', () => {
     expect(
       renderToStaticMarkup(

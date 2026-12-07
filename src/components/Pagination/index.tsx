@@ -29,15 +29,18 @@ const PageNumberStyles = cva([
   'h-10',
   'px-3',
   'py-2',
-  'rounded-xs',
+  'rounded-md',
   'text-foreground-muted',
   'dark:text-foreground-muted-dark',
   'hover:bg-button-tertiary-hover',
   'dark:hover:bg-button-tertiary-hover-dark',
   'active:bg-accent',
   'active:text-primary-10',
-  'dark:active:bg-primary-30',
-  'dark:active:text-grey-900'
+  'dark:active:bg-accent-dark',
+  'dark:active:text-accent',
+  'focus-visible:outline-hidden',
+  'focus-visible:shadow-brandGreen',
+  'dark:focus-visible:shadow-brandGreen10'
 ])
 
 const PageNumberActiveStyles = cva([
@@ -45,22 +48,25 @@ const PageNumberActiveStyles = cva([
   'text-primary-10',
   'hover:bg-accent',
   'hover:text-primary-10',
-  'dark:bg-primary-30',
-  'dark:text-grey-900',
-  'dark:hover:bg-primary-30',
-  'dark:hover:text-grey-900'
+  'dark:bg-accent-dark',
+  'dark:text-accent',
+  'dark:hover:bg-accent-dark',
+  'dark:hover:text-accent'
 ])
 
 const StepButtonStyles = cva([
   'h-10',
   'px-4',
-  'rounded-xs',
+  'rounded-md',
   'text-foreground',
   'dark:text-foreground-dark',
   'enabled:hover:bg-button-tertiary-hover',
   'dark:enabled:hover:bg-button-tertiary-hover-dark',
   'disabled:text-foreground-subtle',
-  'dark:disabled:text-foreground-subtle-dark'
+  'dark:disabled:text-foreground-subtle-dark',
+  'focus-visible:outline-hidden',
+  'focus-visible:shadow-brandGreen',
+  'dark:focus-visible:shadow-brandGreen10'
 ])
 
 const noOfSiblings = 1
@@ -134,17 +140,22 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
       )
     }, [currentRowsLength, numberOfItemsPerPage])
 
+    const activePage = Math.min(
+      Math.max(currentPage, 1),
+      Math.max(totalPages, 1)
+    )
+
     const { pageNumbers, showLeftDots, showRightDots } = React.useMemo(
-      () => pageWindow(currentPage, totalPages),
-      [currentPage, totalPages]
+      () => pageWindow(activePage, totalPages),
+      [activePage, totalPages]
     )
 
     const goToNextPage = () => {
-      if (currentPage !== totalPages) setCurrentPage(currentPage + 1)
+      if (activePage < totalPages) setCurrentPage(activePage + 1)
     }
 
     const goToPrevPage = () => {
-      if (currentPage !== 1) setCurrentPage(currentPage - 1)
+      if (activePage > 1) setCurrentPage(activePage - 1)
     }
     return (
       <nav
@@ -160,7 +171,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               aria-label={previousLabel}
               className={StepButtonStyles()}
               onClick={goToPrevPage}
-              disabled={currentPage === 1 || totalPages === 0}
+              disabled={activePage <= 1}
             >
               <BsChevronLeft aria-hidden="true" className={'w-3'} />
             </button>
@@ -181,11 +192,11 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                 <button
                   type="button"
                   aria-label={pageLabel(pgNumber)}
-                  aria-current={currentPage === pgNumber ? 'page' : undefined}
+                  aria-current={activePage === pgNumber ? 'page' : undefined}
                   onClick={() => setCurrentPage(pgNumber)}
                   className={cn(
                     PageNumberStyles(),
-                    currentPage === pgNumber && PageNumberActiveStyles()
+                    activePage === pgNumber && PageNumberActiveStyles()
                   )}
                 >
                   <div className="text-sm">{pgNumber}</div>
@@ -209,7 +220,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               aria-label={nextLabel}
               className={StepButtonStyles()}
               onClick={goToNextPage}
-              disabled={currentPage === totalPages || totalPages === 0}
+              disabled={activePage >= totalPages}
             >
               <BsChevronRight aria-hidden="true" className={'w-3'} />
             </button>

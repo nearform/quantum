@@ -12,7 +12,7 @@ const splitButtonVariants = cva(
     'inline-flex',
     'items-stretch',
     'overflow-hidden',
-    'rounded-lg',
+    'rounded-md',
     'transition-shadow',
     'has-[:focus-visible]:shadow-brandGreen'
   ],
@@ -128,7 +128,7 @@ const splitButtonMenuVariants = cva([
   'z-50',
   'min-w-40',
   'p-1',
-  'rounded-lg',
+  'rounded-md',
   'border-2',
   'border-border-subtle',
   'bg-background-surface',

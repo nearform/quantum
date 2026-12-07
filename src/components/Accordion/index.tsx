@@ -32,7 +32,7 @@ const Accordion = React.forwardRef<
   <AccordionPrimitive.Root
     className={cn(
       sizeVariants({ size }),
-      'dark:bg-grey-900 bg-white w-full rounded-md shadow-[0_2px_10px] shadow-black/5',
+      'dark:bg-grey-900 bg-white w-full rounded-lg shadow-[0_2px_10px] shadow-black/5',
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ const AccordionItem = React.forwardRef<
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Item
     className={cn(
-      'first:mt-0 first:rounded-t last:rounded-b border-b border-grey-200 dark:border-grey-700 last:border-0',
+      'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-grey-200 dark:border-grey-700 last:border-0',
       className
     )}
     {...props}
@@ -101,7 +101,7 @@ const AccordionTrigger = React.forwardRef<
         >
           {children}
           <BsChevronDown
-            className="ease-[cubic-bezier(0.87,_0,_0.13,_1)] transition-transform duration-300 group-data-[state=open]:rotate-180 w-3 h-3 text-gray-800"
+            className="ease-[cubic-bezier(0.87,_0,_0.13,_1)] transition-transform duration-300 motion-reduce:transition-none group-data-[state=open]:rotate-180 w-3 h-3"
             aria-hidden
           />
         </AccordionPrimitive.Trigger>
@@ -118,6 +118,7 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Content
     className={cn(
       'dark:text-white data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp overflow-hidden',
+      'motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
       className
     )}
     {...props}

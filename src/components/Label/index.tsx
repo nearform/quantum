@@ -12,7 +12,7 @@ const labelVariants = cva(
     variants: {
       size: {
         lg: 'text-lg',
-        md: 'text-md',
+        md: 'text-base',
         sm: 'text-sm',
         xs: 'text-xs',
         xl: 'text-xl'

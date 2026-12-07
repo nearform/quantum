@@ -68,7 +68,7 @@ const attribute = (tag: string, name: string) =>
 describe('Input accessibility', () => {
   it('gives the icon-only clear button an accessible name', () => {
     const html = renderToStaticMarkup(
-      <Input type="text" variant="primary" onClear={() => {}} />
+      <Input type="text" variant="primary" clearable onClear={() => {}} />
     )
 
     expect(attribute(openingTag(html, 'button'), 'aria-label')).toBe(
@@ -82,6 +82,7 @@ describe('Input accessibility', () => {
         type="search"
         variant="primary"
         clearLabel="Clear search"
+        clearable
         onClear={() => {}}
       />
     )
@@ -723,7 +724,7 @@ describe('IconButton accessibility', () => {
         'class'
       ) ?? ''
 
-    expect(classes).toContain('focus:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
   })
 
   /**
@@ -812,7 +813,7 @@ describe('Link accessibility', () => {
     )
 
     expect(attribute(openingTag(html, 'a'), 'class')).toContain(
-      'focus:shadow-brandGreen'
+      'focus-visible:shadow-brandGreen'
     )
   })
 })
@@ -1367,8 +1368,8 @@ describe('focus indicators', () => {
     const html = renderToStaticMarkup(<ButtonGroup>{null}</ButtonGroup>)
     const classes = attribute(openingTag(html, 'div'), 'class') ?? ''
 
-    expect(classes).toContain('[&>*:focus]:shadow-brandGreen')
-    expect(classes).not.toContain('[&>*:focus]:shadow-none')
+    expect(classes).toContain('[&>*:focus-visible]:shadow-brandGreen')
+    expect(classes).not.toContain('[&>*:focus]:shadow-brandGreen')
   })
 })
 

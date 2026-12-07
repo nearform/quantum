@@ -42,15 +42,16 @@ decoration rather than a control.
 
 `clearable` decides when the button is shown:
 
-- `true` (the default) — always, including on an empty field
+- `'auto'` (the default) — only while the field has a value, as a native
+  `type="search"` field does. It works for controlled and uncontrolled fields
+  alike. Clicking the button moves focus back into the field, so it is not
+  lost along with the button
+- `true` — always, including on an empty field
 - `false` — never
-- `'auto'` — only while the field has a value, as a native `type="search"`
-  field does. It works for controlled and uncontrolled fields alike. Clicking
-  the button moves focus back into the field, so it is not lost along with the
-  button
 
 An empty field's clear button has nothing to clear but still takes a tab stop
-and announces itself, so `'auto'` suits forms with many fields.
+and announces itself, which is why it is hidden by default. Pass `clearable`
+to keep it on an empty field.
 
 <Canvas of={InputStories.ClearWhenFilled} />
 
@@ -193,7 +194,7 @@ overruling it anyway.
     <tr>
       <td>clearable</td>
       <td>`boolean | 'auto'`</td>
-      <td>`true`</td>
+      <td>`'auto'`</td>
     </tr>
     <tr>
       <td>clearLabel</td>
