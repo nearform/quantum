@@ -86,6 +86,7 @@ const RadioGroupItem = React.forwardRef<
     const generatedId = React.useId()
     const controlId = id ?? generatedId
     const descriptionId = `${controlId}-description`
+    const disabled = props.disabled ?? group?.disabled
 
     // One resolved value behind both the attribute and the border, so an
     // option cannot announce one state and render the other.
@@ -104,7 +105,7 @@ const RadioGroupItem = React.forwardRef<
         descriptionId={descriptionId}
         label={label}
         description={description}
-        disabled={props.disabled ?? group?.disabled}
+        disabled={disabled}
         labelPosition={group?.labelPosition ?? 'right'}
       >
         <RadioGroupPrimitive.Item
@@ -117,6 +118,7 @@ const RadioGroupItem = React.forwardRef<
           aria-describedby={describedBy}
           aria-invalid={ariaInvalid}
           {...props}
+          disabled={disabled}
         >
           <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
             <BsCircleFill
