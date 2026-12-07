@@ -3,12 +3,15 @@ import * as React from 'react'
 
 import { Button } from '../src/components/Button'
 import { Chip } from '../src/components/Chip'
+import { Input } from '../src/components/Input'
+import { NativeSelect } from '../src/components/NativeSelect'
+import { Textarea } from '../src/components/Textarea'
 import { accent } from '../src/colors/accent'
 import { background } from '../src/colors/background'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import baseStyles from '../src/tailwind-base'
-import { classesOf } from './helpers/markup'
+import { classesOf, elementOf } from './helpers/markup'
 
 const AA_NON_TEXT = 3
 
@@ -71,6 +74,54 @@ describe.each([
     expect(ratioOf(halo, button[variant].DEFAULT)).toBeGreaterThanOrEqual(
       AA_NON_TEXT
     )
+  })
+})
+
+const allClassesOf = (element: React.ReactElement) => {
+  const root = elementOf(element)
+  return [root, ...root.querySelectorAll('*')].flatMap(node =>
+    (node.getAttribute('class') ?? '').split(' ')
+  )
+}
+
+describe.each([
+  [
+    'Input',
+    'focus-within',
+    (variant: 'primary' | 'error' | 'success') => (
+      <Input variant={variant} type="text" aria-label="Name" />
+    ),
+    ['primary', 'error', 'success']
+  ],
+  [
+    'Textarea',
+    'focus-within',
+    (variant: 'primary' | 'error' | 'success') => (
+      <Textarea variant={variant} aria-label="Notes" />
+    ),
+    ['primary', 'error', 'success']
+  ],
+  [
+    'NativeSelect',
+    'focus-visible',
+    (variant: 'default' | 'error' | 'success') => (
+      <NativeSelect variant={variant} aria-label="Fruit">
+        <option>Apple</option>
+      </NativeSelect>
+    ),
+    ['default', 'error', 'success']
+  ]
+] as const)('%s focus ring', (_name, modifier, render, variants) => {
+  it.each(variants)('uses the library focus ring on %s', variant => {
+    const classes = allClassesOf(
+      (render as (v: string) => React.ReactElement)(variant)
+    )
+
+    expect(classes).toContain(`${modifier}:shadow-brandGreen`)
+    expect(classes).toContain(`dark:${modifier}:shadow-brandGreen10`)
+    expect(
+      classes.filter(c => retiredShadows.some(s => c.endsWith(s)))
+    ).toEqual([])
   })
 })
 
