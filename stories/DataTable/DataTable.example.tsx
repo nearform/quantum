@@ -204,7 +204,6 @@ export const DataTableDemo = ({
   })
 
   React.useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- reset to page one when the pageSize arg changes
     setPagination({ pageIndex: 0, pageSize })
   }, [pageSize])
 

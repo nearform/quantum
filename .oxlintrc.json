@@ -46,6 +46,13 @@
         "ul": ["list"],
         "ol": ["list"]
       }
+    ],
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "error",
+      {
+        "tags": ["pre"],
+        "roles": ["log"]
+      }
     ]
   },
   "overrides": [
@@ -72,6 +79,14 @@
         "prefer-const": "error",
         "prefer-rest-params": "error",
         "prefer-spread": "error"
+      }
+    },
+    {
+      "files": [".storybook/**", "stories/**", "__tests__/**"],
+      "rules": {
+        "react/rules-of-hooks": "off",
+        "react/set-state-in-effect": "off",
+        "jsx-a11y/no-noninteractive-tabindex": "off"
       }
     }
   ]

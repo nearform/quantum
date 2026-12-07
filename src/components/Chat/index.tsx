@@ -107,7 +107,6 @@ const ChatList = React.forwardRef<HTMLDivElement, ChatListProps>(
       ref={ref}
       role="log"
       aria-label="Chat messages"
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
       tabIndex={0}
       className={cn('flex flex-col gap-3 overflow-y-auto p-4', className)}
       {...props}

@@ -181,7 +181,6 @@ const SideBySide = ({
   const stacked = needed > 0 && width < needed * 2
 
   React.useLayoutEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- remeasure when the story changes
     setNeeded(0)
   }, [storyId, args])
 
@@ -248,13 +247,11 @@ const SideBySide = ({
 }
 
 export const withColorScheme: Decorator = (Story, context) => {
-  // oxlint-disable-next-line react/rules-of-hooks -- Storybook decorators may call hooks
   const isDark = useDarkMode()
   toggleMode = isDark ? 'dark' : 'light'
 
   const sideBySide = context.globals.theme !== 'single' && !isTestRunner()
 
-  // oxlint-disable-next-line react/rules-of-hooks -- Storybook decorators may call hooks
   React.useLayoutEffect(() => {
     setBodyOverride(sideBySide ? 'light' : null)
     return () => setBodyOverride(null)

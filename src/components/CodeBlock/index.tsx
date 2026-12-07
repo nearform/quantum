@@ -23,7 +23,6 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
         </figcaption>
       )}
       <pre
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
         tabIndex={0}
         className={cn(
           'overflow-auto rounded-lg p-3',
