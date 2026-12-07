@@ -93,6 +93,31 @@ describe('CheckboxGroup toggle', () => {
     expect(onValueChange).toHaveBeenLastCalledWith(['a', 'b'])
   })
 
+  it('lets a controlled parent refuse a value by filtering it out', () => {
+    const Parent = () => {
+      const [value, setValue] = React.useState<string[]>(['a'])
+      return (
+        <CheckboxGroup
+          legend="Contact"
+          value={value}
+          onValueChange={next => setValue(next.filter(v => v !== 'c'))}
+        >
+          <CheckboxGroupItem value="a" label="A" />
+          <CheckboxGroupItem value="c" label="C" />
+          <CheckboxGroupItem value="d" label="D" />
+          <SelectAll values={['c', 'd']} />
+        </CheckboxGroup>
+      )
+    }
+    const el = render(<Parent />)
+
+    act(() => {
+      el.querySelector<HTMLButtonElement>('[data-testid="select-all"]')!.click()
+    })
+
+    expect(checkedValues(el)).toEqual(['a', 'd'])
+  })
+
   it('starts a later event from the committed value', async () => {
     const onValueChange = jest.fn()
     const el = render(
