@@ -22,3 +22,6 @@ export type AriaInvalid =
  */
 export const assertsInvalid = (value: AriaInvalid) =>
   value !== undefined && value !== false && value !== 'false'
+
+export const toCount = (n: number) =>
+  Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0

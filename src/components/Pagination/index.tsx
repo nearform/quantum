@@ -1,6 +1,6 @@
 import React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '../../lib/utils.ts'
+import { cn, toCount } from '../../lib/utils.ts'
 import { BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
 
 interface PaginationProps {
@@ -132,16 +132,16 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
     },
     ref
   ) => {
-    const currentRowsLength = totalNumberOfFilteredItems ?? 0
+    const currentRowsLength = toCount(totalNumberOfFilteredItems ?? 0)
+    const perPage = toCount(numberOfItemsPerPage)
 
-    const totalPages = React.useMemo(() => {
-      return Math.ceil(
-        currentRowsLength > 0 ? currentRowsLength / numberOfItemsPerPage : 0
-      )
-    }, [currentRowsLength, numberOfItemsPerPage])
+    const totalPages = React.useMemo(
+      () => (perPage > 0 ? Math.ceil(currentRowsLength / perPage) : 0),
+      [currentRowsLength, perPage]
+    )
 
     const activePage = Math.min(
-      Math.max(currentPage, 1),
+      Math.max(toCount(currentPage), 1),
       Math.max(totalPages, 1)
     )
 
