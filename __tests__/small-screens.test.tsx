@@ -147,6 +147,19 @@ describe('TabsList overflow', () => {
     expect(list.scrollLeft).toBe(132)
   })
 
+  it('keeps a manual scroll when other content in the list changes', async () => {
+    renderTabs()
+    const list = screen.getByRole('tablist')
+    layOut(list)
+
+    list.scrollLeft = 300
+    await act(async () => {
+      screen.getByRole('tab', { name: 'two' }).append(' (3)')
+    })
+
+    expect(list.scrollLeft).toBe(300)
+  })
+
   it('leaves a vertical list alone', async () => {
     renderTabs('vertical')
     const list = screen.getByRole('tablist')

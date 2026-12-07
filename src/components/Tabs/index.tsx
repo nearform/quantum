@@ -143,19 +143,20 @@ function updateOverflow(list: HTMLElement) {
   list.toggleAttribute('data-overflow-end', horizontal && offset < max - 1)
 }
 
-function revealActiveTab(list: HTMLElement) {
+function activeTab(list: HTMLElement) {
+  return list.querySelector<HTMLElement>('[role="tab"][data-state="active"]')
+}
+
+function revealTab(list: HTMLElement, tab: HTMLElement | null) {
+  if (!tab) return
   if (list.getAttribute('aria-orientation') === 'vertical') return
   if (list.scrollWidth <= list.clientWidth) return
-  const active = list.querySelector<HTMLElement>(
-    '[role="tab"][data-state="active"]'
-  )
-  if (!active) return
   const bounds = list.getBoundingClientRect()
-  const tab = active.getBoundingClientRect()
-  if (tab.left < bounds.left + FADE_PX) {
-    list.scrollLeft -= bounds.left + FADE_PX - tab.left
-  } else if (tab.right > bounds.right - FADE_PX) {
-    list.scrollLeft += tab.right - (bounds.right - FADE_PX)
+  const rect = tab.getBoundingClientRect()
+  if (rect.left < bounds.left + FADE_PX) {
+    list.scrollLeft -= bounds.left + FADE_PX - rect.left
+  } else if (rect.right > bounds.right - FADE_PX) {
+    list.scrollLeft += rect.right - (bounds.right - FADE_PX)
   }
 }
 
@@ -170,17 +171,22 @@ const TabsList = React.forwardRef<
   React.useEffect(() => {
     const list = listRef.current
     if (!list) return
-    const sync = () => {
-      revealActiveTab(list)
-      updateOverflow(list)
-    }
-    sync()
+    let revealed = activeTab(list)
+    revealTab(list, revealed)
+    updateOverflow(list)
     const resize =
       typeof ResizeObserver === 'undefined'
         ? undefined
-        : new ResizeObserver(sync)
+        : new ResizeObserver(() => updateOverflow(list))
     resize?.observe(list)
-    const mutation = new MutationObserver(sync)
+    const mutation = new MutationObserver(() => {
+      const active = activeTab(list)
+      if (active !== revealed) {
+        revealed = active
+        revealTab(list, active)
+      }
+      updateOverflow(list)
+    })
     mutation.observe(list, {
       subtree: true,
       childList: true,
