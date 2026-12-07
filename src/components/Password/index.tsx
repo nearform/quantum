@@ -109,6 +109,7 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
           <button
             type="button"
             onClick={onToggleMask}
+            disabled={props.disabled}
             aria-label={isMaskOn ? showLabel : hideLabel}
             aria-pressed={!isMaskOn}
             aria-controls={inputId}
