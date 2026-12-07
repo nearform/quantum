@@ -20,7 +20,7 @@ updates:
       storybook:
         patterns:
           - 'storybook'
-          - 'storybook-*'
+          - '@storybook-community/*'
           - '@storybook/*'
       radix:
         patterns:
