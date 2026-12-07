@@ -149,7 +149,7 @@ export const BothIcon: Story = {
  * Nothing enforced that, and it is the kind of agreement a later edit breaks
  * silently: a variant that gains a border, or a compound that is dropped as
  * redundant, moves one button in a row by 4px and nothing fails. So this story
- * measures it in the browser the test-runner drives, and pins the numbers the
+ * measures it in the browser the Storybook tests drive, and pins the numbers the
  * docs publish along with it.
  */
 export const Sizes: Story = {

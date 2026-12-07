@@ -1,0 +1,61 @@
+import axe, { type Result, type Spec } from 'axe-core'
+import type { ReactRenderer } from '@storybook/react-vite'
+import type { AfterEach } from 'storybook/internal/types'
+import { isVitest } from './isVitest'
+
+const WCAG_22_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+
+const MODES = ['light', 'dark'] as const
+
+const describe = (violations: Result[]) =>
+  violations
+    .map(
+      ({ id, impact, help, helpUrl, nodes }) =>
+        `[${impact}] ${id}: ${help} (${helpUrl})\n` +
+        nodes
+          .map(node => `  ${node.target.join(' ')}\n    ${node.html}`)
+          .join('\n')
+    )
+    .join('\n\n')
+
+export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
+  canvasElement,
+  parameters
+}) => {
+  if (!isVitest || parameters.a11y?.disable) return
+
+  axe.reset()
+  const rules: Spec['rules'] = parameters.a11y?.config?.rules
+  if (rules) axe.configure({ rules })
+  const disabledRules = Object.fromEntries(
+    (rules ?? [])
+      .filter(rule => rule.enabled === false)
+      .map(rule => [rule.id, { enabled: false }])
+  )
+
+  const noTransitions = document.createElement('style')
+  noTransitions.textContent =
+    '*, *::before, *::after { transition: none !important; }'
+  document.head.append(noTransitions)
+
+  try {
+    for (const mode of MODES) {
+      document.body.classList.toggle('dark', mode === 'dark')
+
+      const { violations } = await axe.run(canvasElement, {
+        runOnly: { type: 'tag', values: WCAG_22_AA_TAGS },
+        rules: disabledRules,
+        resultTypes: ['violations']
+      })
+
+      if (violations.length > 0) {
+        throw new Error(
+          `Accessibility violations in ${mode} mode:\n${describe(violations)}`
+        )
+      }
+    }
+  } finally {
+    document.body.classList.remove('dark')
+    noTransitions.remove()
+  }
+}

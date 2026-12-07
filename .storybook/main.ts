@@ -13,12 +13,13 @@ const config: StorybookConfig = {
     '@storybook/addon-links',
     '@storybook/addon-docs',
     '@storybook/addon-a11y',
-    'storybook-dark-mode'
+    '@storybook/addon-vitest'
   ],
   framework: {
     name: '@storybook/react-vite',
     options: {}
   },
+  storySorts: [{ order: ['Get Started'] }],
   staticDirs: ['../public/'],
   async viteFinal(config) {
     // Vite 8 leaves `resolve` undefined here, so the alias has to be created

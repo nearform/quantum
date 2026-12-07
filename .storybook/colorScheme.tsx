@@ -1,29 +1,42 @@
 import * as React from 'react'
 import type { Decorator } from '@storybook/react-vite'
 import { addons } from 'storybook/preview-api'
-import { DARK_MODE_EVENT_NAME, useDarkMode } from 'storybook-dark-mode'
-
-type Mode = 'light' | 'dark'
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { isVitest } from './isVitest'
+import { schemeOf, type Scheme as Mode } from './scheme'
 
 let toggleMode: Mode = 'light'
 let bodyOverride: Mode | null = null
+const listeners = new Set<() => void>()
 
 const applyBodyClass = () => {
   const mode = bodyOverride ?? toggleMode
   document.body.classList.toggle('dark', mode === 'dark')
 }
 
-addons.getChannel().on(DARK_MODE_EVENT_NAME, (isDark: boolean) => {
-  toggleMode = isDark ? 'dark' : 'light'
+const onGlobals = ({ globals }: { globals?: Record<string, unknown> }) => {
+  toggleMode = schemeOf(globals)
   applyBodyClass()
-})
+  listeners.forEach(listener => listener())
+}
+
+addons.getChannel().on(SET_GLOBALS, onGlobals)
+addons.getChannel().on(GLOBALS_UPDATED, onGlobals)
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export const useScheme = () =>
+  React.useSyncExternalStore(subscribe, () => toggleMode)
 
 const setBodyOverride = (mode: Mode | null) => {
   bodyOverride = mode
   applyBodyClass()
 }
-
-const isTestRunner = () => navigator.userAgent.includes('StorybookTestRunner')
 
 let lastPane: Mode | null = null
 
@@ -247,15 +260,15 @@ const SideBySide = ({
 }
 
 export const withColorScheme: Decorator = (Story, context) => {
-  const isDark = useDarkMode()
-  toggleMode = isDark ? 'dark' : 'light'
+  const scheme = schemeOf(context.globals)
+  toggleMode = scheme
 
-  const sideBySide = context.globals.theme !== 'single' && !isTestRunner()
+  const sideBySide = context.globals.theme !== 'single' && !isVitest
 
   React.useLayoutEffect(() => {
     setBodyOverride(sideBySide ? 'light' : null)
     return () => setBodyOverride(null)
-  }, [sideBySide, isDark])
+  }, [sideBySide, scheme])
 
   if (!sideBySide) return <Story />
 
