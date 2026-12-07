@@ -199,7 +199,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                     activePage === pgNumber && PageNumberActiveStyles()
                   )}
                 >
-                  <div className="text-sm">{pgNumber}</div>
+                  <span className="block text-sm">{pgNumber}</span>
                 </button>
               </li>
 

@@ -123,12 +123,12 @@ const ModalClose = React.forwardRef<
     )}
     {...props}
   >
-    <div
+    <span
       aria-hidden="true"
-      className="text-foreground dark:text-foreground-inverse"
+      className="block text-foreground dark:text-foreground-inverse"
     >
       <BsXLg className="w-5 h-5" strokeWidth={0.833} />
-    </div>
+    </span>
     <span className="sr-only">Close</span>
   </DialogPrimitive.Close>
 ))
