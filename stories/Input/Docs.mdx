@@ -31,8 +31,10 @@ field when it is given an `onClear`. Giving it `type="search"` also puts a magni
 <Canvas of={InputStories.Search} />
 
 The magnifier can be swapped for another icon with `leftSideChild`, or removed
-with `leftSideChild={null}`. The browser's own search clear button is hidden, so
-the field's clear button is the only one and always calls `onClear`.
+with `leftSideChild={null}`. When the field has its own clear button (an
+`onClear`, and `clearable` not `false`), the browser's search clear button is
+hidden, so there is only one and it always calls `onClear`. Without one, the
+browser's button is left in place.
 
 ## Left Icon
 

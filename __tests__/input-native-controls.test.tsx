@@ -17,13 +17,21 @@ const inputClasses = (element: React.ReactElement) => {
 const svgCount = (element: React.ReactElement) =>
   renderToStaticMarkup(element).match(/<svg\b/g)?.length ?? 0
 
+const hideCancel = '[&::-webkit-search-cancel-button]:appearance-none'
+const noop = () => {}
+
 describe('Input native controls', () => {
-  it('hides the native search cancel button', () => {
+  it('hides the native search cancel button when the field has its own clear button', () => {
     expect(
       inputClasses(
-        <Input type="search" variant="primary" aria-label="Search" />
+        <Input
+          type="search"
+          variant="primary"
+          aria-label="Search"
+          onClear={noop}
+        />
       )
-    ).toContain('[&::-webkit-search-cancel-button]:appearance-none')
+    ).toContain(hideCancel)
   })
 
   it('keeps hiding the native search cancel button when className is passed', () => {
@@ -33,10 +41,33 @@ describe('Input native controls', () => {
           type="search"
           variant="primary"
           aria-label="Search"
+          onClear={noop}
           className="w-full"
         />
       )
-    ).toContain('[&::-webkit-search-cancel-button]:appearance-none')
+    ).toContain(hideCancel)
+  })
+
+  it('keeps the native search cancel button without onClear', () => {
+    expect(
+      inputClasses(
+        <Input type="search" variant="primary" aria-label="Search" />
+      )
+    ).not.toContain(hideCancel)
+  })
+
+  it('keeps the native search cancel button when clearable is false', () => {
+    expect(
+      inputClasses(
+        <Input
+          type="search"
+          variant="primary"
+          aria-label="Search"
+          onClear={noop}
+          clearable={false}
+        />
+      )
+    ).not.toContain(hideCancel)
   })
 })
 

@@ -99,12 +99,15 @@ const inputVariants = cva(
     'items-center',
     'outline-hidden',
     'bg-transparent',
-    '[&::-webkit-search-cancel-button]:appearance-none',
     ...fieldTextDisabled
   ],
   {
     variants: {
-      variant: fieldTextStates
+      variant: fieldTextStates,
+      hideNativeClear: {
+        true: ['[&::-webkit-search-cancel-button]:appearance-none'],
+        false: []
+      }
     },
     defaultVariants: {
       variant: 'primary'
@@ -263,7 +266,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           id={inputId}
           type={type}
-          className={cn(inputVariants({ variant }), className)}
+          className={cn(
+            inputVariants({
+              variant,
+              hideNativeClear: onClear !== undefined && clearable !== false
+            }),
+            className
+          )}
           ref={setRefs}
           aria-describedby={describedBy}
           onChange={handleChange}
