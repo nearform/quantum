@@ -18,7 +18,7 @@ export type CalendarProps = React.ComponentProps<typeof DayPicker>
 const calendarVariants = cva([], {
   variants: {
     component: {
-      months: ['relative', 'flex', 'flex-row', 'gap-4'],
+      months: ['relative', 'flex', 'flex-col', 'sm:flex-row', 'gap-4'],
       month: ['flex', 'w-full', 'flex-col', 'gap-2'],
       month_caption: ['flex', 'h-7', 'items-center', 'justify-center'],
       caption_label: ['text-sm', 'font-medium'],

@@ -1,0 +1,230 @@
+/**
+ * @jest-environment jsdom
+ */
+import { afterEach, beforeAll, describe, expect, it } from '@jest/globals'
+import * as React from 'react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from '../src/components/Breadcrumb'
+import { Calendar } from '../src/components/Calendar'
+import { CodeBlock } from '../src/components/CodeBlock'
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger
+} from '../src/components/Tabs'
+
+beforeAll(() => {
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+})
+
+const restores: (() => void)[] = []
+
+afterEach(() => {
+  restores.splice(0).forEach(restore => restore())
+})
+
+const stub = <T extends object>(
+  target: T,
+  key: string,
+  descriptor: PropertyDescriptor
+) => {
+  const original = Object.getOwnPropertyDescriptor(target, key)
+  Object.defineProperty(target, key, { configurable: true, ...descriptor })
+  restores.push(() => {
+    if (original) Object.defineProperty(target, key, original)
+    else delete (target as Record<string, unknown>)[key]
+  })
+}
+
+const rect = (left: number, width: number) =>
+  ({
+    left,
+    right: left + width,
+    width,
+    top: 0,
+    bottom: 40,
+    height: 40,
+    x: left,
+    y: 0,
+    toJSON: () => ({})
+  }) as DOMRect
+
+const tabValues = ['one', 'two', 'three', 'four', 'five', 'six']
+
+const layOut = (list: HTMLElement) => {
+  stub(list, 'clientWidth', { get: () => 300 })
+  stub(list, 'scrollWidth', { get: () => 600 })
+  let scrollLeft = 0
+  stub(list, 'scrollLeft', {
+    get: () => scrollLeft,
+    set: (value: number) => {
+      scrollLeft = Math.min(Math.max(value, 0), 300)
+    }
+  })
+  stub(list, 'getBoundingClientRect', { value: () => rect(0, 300) })
+  screen.getAllByRole('tab').forEach((tab, index) => {
+    stub(tab, 'getBoundingClientRect', {
+      value: () => rect(index * 100 - list.scrollLeft, 100)
+    })
+  })
+}
+
+const renderTabs = (
+  orientation: 'horizontal' | 'vertical' = 'horizontal',
+  defaultValue = 'one'
+) =>
+  render(
+    <Tabs defaultValue={defaultValue} orientation={orientation}>
+      <TabsList aria-label="Sections">
+        {tabValues.map(value => (
+          <TabsTrigger key={value} value={value}>
+            {value}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {tabValues.map(value => (
+        <TabsContent key={value} value={value}>
+          {value}
+        </TabsContent>
+      ))}
+    </Tabs>
+  )
+
+const resync = async (list: HTMLElement) => {
+  await act(async () => {
+    list.setAttribute('data-state', 'resync')
+  })
+}
+
+describe('TabsList overflow', () => {
+  it('scrolls horizontally and marks the end edge when tabs overflow', async () => {
+    renderTabs()
+    const list = screen.getByRole('tablist')
+    layOut(list)
+    await resync(list)
+
+    expect(list.className).toContain(
+      'data-[orientation=horizontal]:overflow-x-auto'
+    )
+    expect(list.hasAttribute('data-overflow-start')).toBe(false)
+    expect(list.hasAttribute('data-overflow-end')).toBe(true)
+  })
+
+  it('marks the start edge once scrolled to the end', async () => {
+    renderTabs()
+    const list = screen.getByRole('tablist')
+    layOut(list)
+
+    list.scrollLeft = 300
+    fireEvent.scroll(list)
+
+    expect(list.hasAttribute('data-overflow-start')).toBe(true)
+    expect(list.hasAttribute('data-overflow-end')).toBe(false)
+  })
+
+  it('scrolls a newly selected tab into view', async () => {
+    const user = userEvent.setup()
+    renderTabs()
+    const list = screen.getByRole('tablist')
+    layOut(list)
+
+    await user.click(screen.getByRole('tab', { name: 'four' }))
+
+    expect(list.scrollLeft).toBe(132)
+  })
+
+  it('leaves a vertical list alone', async () => {
+    renderTabs('vertical')
+    const list = screen.getByRole('tablist')
+    layOut(list)
+    await resync(list)
+
+    expect(list.hasAttribute('data-overflow-start')).toBe(false)
+    expect(list.hasAttribute('data-overflow-end')).toBe(false)
+  })
+})
+
+const renderTrail = (collapse?: boolean) =>
+  render(
+    <Breadcrumb>
+      <BreadcrumbList collapse={collapse}>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+
+describe('Breadcrumb on small screens', () => {
+  it('collapses to the parent link below sm by default', () => {
+    renderTrail()
+    const list = screen.getByRole('list')
+
+    expect(list.className).toContain('max-sm:[&>li]:hidden')
+    expect(list.className).toContain(
+      'max-sm:[&>li:nth-last-child(3)]:inline-flex'
+    )
+  })
+
+  it('keeps the full trail when collapse is false', () => {
+    renderTrail(false)
+
+    expect(screen.getByRole('list').className).not.toContain('max-sm:')
+  })
+
+  it('renders a hidden back arrow in each link', () => {
+    renderTrail()
+    const link = screen.getByRole('link', { name: 'Components' })
+    const arrow = link.querySelector('[data-breadcrumb-back]')!
+
+    expect(arrow.getAttribute('aria-hidden')).toBe('true')
+    expect(arrow.getAttribute('class')).toContain('hidden')
+    expect(link.textContent).toBe('Components')
+  })
+})
+
+describe('Calendar with two months', () => {
+  it('stacks the months below sm', () => {
+    const { container } = render(
+      <Calendar numberOfMonths={2} defaultMonth={new Date(2026, 0, 1)} />
+    )
+    const months = container
+      .querySelectorAll('table')[0]
+      .closest('.sm\\:flex-row')
+
+    expect(months?.classList).toContain('flex-col')
+    expect(months?.querySelectorAll('table')).toHaveLength(2)
+  })
+})
+
+describe('CodeBlock in a flex parent', () => {
+  it('can shrink below its longest line', () => {
+    render(<CodeBlock label="Snippet">{'x'.repeat(200)}</CodeBlock>)
+    const figure = screen.getByRole('figure')
+
+    expect(figure.classList).toContain('min-w-0')
+    expect(figure.classList).toContain('max-w-full')
+  })
+})

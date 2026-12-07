@@ -9,6 +9,7 @@ import { cn } from '../../lib/utils.ts'
 
 const tabsVariants = cva([
   'flex',
+  'min-w-0',
   'gap-4',
   'data-[orientation=horizontal]:flex-col',
   'data-[orientation=vertical]:flex-row'
@@ -20,7 +21,22 @@ const tabsListVariants = cva([
   'data-[orientation=horizontal]:flex-row',
   'data-[orientation=horizontal]:items-center',
   'data-[orientation=vertical]:flex-col',
-  'data-[orientation=vertical]:items-stretch'
+  'data-[orientation=vertical]:items-stretch',
+  'data-[orientation=horizontal]:max-w-full',
+  'data-[orientation=horizontal]:-my-1.5',
+  'data-[orientation=horizontal]:p-1.5',
+  'data-[orientation=horizontal]:overflow-x-auto',
+  'data-[orientation=horizontal]:snap-x',
+  'data-[orientation=horizontal]:snap-proximity',
+  'data-[orientation=horizontal]:scroll-px-8',
+  '[scrollbar-width:none]',
+  '[&::-webkit-scrollbar]:hidden',
+  '[--tabs-fade-start:0px]',
+  '[--tabs-fade-end:0px]',
+  'data-overflow-start:[--tabs-fade-start:2rem]',
+  'data-overflow-end:[--tabs-fade-end:2rem]',
+  'data-[orientation=horizontal]:[mask-image:linear-gradient(to_right,transparent,#000_var(--tabs-fade-start),#000_calc(100%-var(--tabs-fade-end)),transparent)]',
+  'rtl:data-[orientation=horizontal]:[mask-image:linear-gradient(to_left,transparent,#000_var(--tabs-fade-start),#000_calc(100%-var(--tabs-fade-end)),transparent)]'
 ])
 
 const tabsTriggerVariants = cva(
@@ -36,6 +52,7 @@ const tabsTriggerVariants = cva(
     'outline-hidden',
     'cursor-pointer',
     'data-[orientation=vertical]:justify-start',
+    'snap-start',
     'text-foreground',
     'hover:bg-background-subtle',
     'focus-visible:bg-background-subtle',
@@ -116,16 +133,77 @@ const Tabs = React.forwardRef<
 ))
 Tabs.displayName = 'Tabs'
 
+const FADE_PX = 32
+
+function updateOverflow(list: HTMLElement) {
+  const horizontal = list.getAttribute('aria-orientation') !== 'vertical'
+  const max = list.scrollWidth - list.clientWidth
+  const offset = Math.abs(list.scrollLeft)
+  list.toggleAttribute('data-overflow-start', horizontal && offset > 1)
+  list.toggleAttribute('data-overflow-end', horizontal && offset < max - 1)
+}
+
+function revealActiveTab(list: HTMLElement) {
+  if (list.getAttribute('aria-orientation') === 'vertical') return
+  if (list.scrollWidth <= list.clientWidth) return
+  const active = list.querySelector<HTMLElement>(
+    '[role="tab"][data-state="active"]'
+  )
+  if (!active) return
+  const bounds = list.getBoundingClientRect()
+  const tab = active.getBoundingClientRect()
+  if (tab.left < bounds.left + FADE_PX) {
+    list.scrollLeft -= bounds.left + FADE_PX - tab.left
+  } else if (tab.right > bounds.right - FADE_PX) {
+    list.scrollLeft += tab.right - (bounds.right - FADE_PX)
+  }
+}
+
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(tabsListVariants(), className)}
-    {...props}
-  />
-))
+>(({ className, onScroll, ...props }, forwardedRef) => {
+  const listRef = React.useRef<HTMLDivElement>(null)
+
+  React.useImperativeHandle(forwardedRef, () => listRef.current!, [])
+
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const sync = () => {
+      revealActiveTab(list)
+      updateOverflow(list)
+    }
+    sync()
+    const resize =
+      typeof ResizeObserver === 'undefined'
+        ? undefined
+        : new ResizeObserver(sync)
+    resize?.observe(list)
+    const mutation = new MutationObserver(sync)
+    mutation.observe(list, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ['data-state']
+    })
+    return () => {
+      resize?.disconnect()
+      mutation.disconnect()
+    }
+  }, [])
+
+  return (
+    <TabsPrimitive.List
+      ref={listRef}
+      className={cn(tabsListVariants(), className)}
+      onScroll={event => {
+        updateOverflow(event.currentTarget)
+        onScroll?.(event)
+      }}
+      {...props}
+    />
+  )
+})
 TabsList.displayName = 'TabsList'
 
 interface TabsTriggerProps
