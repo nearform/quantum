@@ -234,4 +234,22 @@ describe('Meter', () => {
     const seg = el.querySelector('[data-segment="pending"]') as HTMLElement
     expect(seg.className).toContain('bg-[repeating-linear-gradient')
   })
+
+  it('keeps the sentence break when formatted values contain commas', () => {
+    const el = render(
+      <Meter
+        max={2000}
+        segments={[{ value: 500, label: 'used' }]}
+        formatValue={v => v.toLocaleString('en-US')}
+      />
+    )
+    const label = el.querySelector('[role="img"]')!.getAttribute('aria-label')
+    expect(label).toBe('500 used, of a 2,000 limit. 1,500 left.')
+  })
+
+  it('ends with the limit as its own sentence when nothing is left', () => {
+    const el = render(<Meter max={0} segments={[]} />)
+    const label = el.querySelector('[role="img"]')!.getAttribute('aria-label')
+    expect(label).toBe('of a 0 limit.')
+  })
 })

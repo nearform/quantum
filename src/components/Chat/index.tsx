@@ -72,6 +72,7 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
             src={avatarSrc}
             size="sm"
             className="mt-auto shrink-0"
+            aria-hidden="true"
           />
         )}
         <div
