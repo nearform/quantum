@@ -178,3 +178,24 @@ export const Sizes: Story = {
     }
   }
 }
+
+export const DisabledLink: Story = {
+  render: () => (
+    <div className="flex items-start gap-2">
+      {VARIANTS.map(variant => (
+        <Button key={variant} variant={variant} asChild disabled>
+          <a href="#checkout">{variant}</a>
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const links = [...canvasElement.querySelectorAll('a')]
+
+    expect(links).toHaveLength(VARIANTS.length)
+    for (const link of links) {
+      expect(link.getAttribute('aria-disabled')).toBe('true')
+      expect(link.getAttribute('tabindex')).toBe('-1')
+    }
+  }
+}

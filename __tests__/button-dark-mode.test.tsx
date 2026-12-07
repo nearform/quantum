@@ -43,7 +43,7 @@ const tertiary = classesOf(<Button variant="tertiary">Cancel</Button>)
 describe('tertiary Button in dark mode', () => {
   it.each([
     ['hover', 'dark:hover:bg-button-tertiary-hover-dark'],
-    ['focus', 'dark:focus:bg-button-tertiary-focus-dark'],
+    ['focus', 'dark:focus-visible:bg-button-tertiary-focus-dark'],
     ['active', 'dark:active:bg-button-tertiary-hover-dark']
   ])('gives its %s state a dark background', (_state, className) => {
     expect(tertiary).toContain(className)
