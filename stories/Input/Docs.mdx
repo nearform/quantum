@@ -32,9 +32,9 @@ field when it is given an `onClear`. Giving it `type="search"` also puts a magni
 
 The magnifier can be swapped for another icon with `leftSideChild`, or removed
 with `leftSideChild={null}`. When the field has its own clear button (an
-`onClear`, and `clearable` not `false`), the browser's search clear button is
-hidden, so there is only one and it always calls `onClear`. Without one, the
-browser's button is left in place.
+`onClear`, `clearable` not `false`, and not `readOnly`), the browser's search
+clear button is hidden, so ours is the only one and it always calls `onClear`.
+Otherwise the browser's button is left to its default behaviour.
 
 ## Left Icon
 

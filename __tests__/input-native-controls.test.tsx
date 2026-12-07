@@ -69,6 +69,21 @@ describe('Input native controls', () => {
       )
     ).not.toContain(hideCancel)
   })
+
+  it('keeps the native search cancel button when the field is read-only', () => {
+    expect(
+      inputClasses(
+        <Input
+          type="search"
+          variant="primary"
+          aria-label="Search"
+          onClear={noop}
+          readOnly
+          value="acme"
+        />
+      )
+    ).not.toContain(hideCancel)
+  })
 })
 
 describe('Password native controls', () => {

@@ -269,7 +269,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             inputVariants({
               variant,
-              hideNativeClear: onClear !== undefined && clearable !== false
+              hideNativeClear:
+                onClear !== undefined && clearable !== false && !props.readOnly
             }),
             className
           )}
