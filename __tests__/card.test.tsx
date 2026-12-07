@@ -181,6 +181,22 @@ describe('Card', () => {
       expect(ref.current).toBe(first)
       expect(nodes).toEqual([second])
     })
+
+    it('keeps a ref set on the child alongside its own', () => {
+      const ref = React.createRef<HTMLAnchorElement>()
+      const childRef = React.createRef<HTMLAnchorElement>()
+      mount(
+        <Card asChild ref={ref}>
+          <RouterLink ref={childRef} to="/guides">
+            Guides
+          </RouterLink>
+        </Card>
+      )
+
+      const link = container!.querySelector('a')!
+      expect(ref.current).toBe(link)
+      expect(childRef.current).toBe(link)
+    })
   })
 })
 
@@ -208,6 +224,20 @@ describe('CardTitle', () => {
     expect(heading.id).toBe('title')
     expect(ref.current).toBe(heading)
     expect(container!.querySelector('h3')).toBeNull()
+  })
+
+  it('keeps a ref set on the child heading alongside its own', () => {
+    const ref = React.createRef<HTMLHeadingElement>()
+    const childRef = React.createRef<HTMLHeadingElement>()
+    mount(
+      <CardTitle asChild ref={ref}>
+        <h2 ref={childRef}>Heading</h2>
+      </CardTitle>
+    )
+
+    const heading = container!.querySelector('h2')!
+    expect(ref.current).toBe(heading)
+    expect(childRef.current).toBe(heading)
   })
 
   it('merges its classes with the child heading, letting the child win', () => {
