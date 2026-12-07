@@ -131,6 +131,15 @@ describe('foreground-subtle as a non-text token', () => {
   })
 })
 
+describe('Calendar outside-month days', () => {
+  it.each([
+    ['light', colors.grey['500'], background.surface.DEFAULT],
+    ['dark', colors.grey['400'], background.surface.dark]
+  ])('clear AA on the calendar surface in %s mode', (_mode, fg, surface) => {
+    expect(ratioOf(fg, surface)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})
+
 /**
  * A hue's `-600` on its own `-100` is the usual chip or badge pairing, and it
  * clears AA on most ramps but not all. The failures are recorded rather than

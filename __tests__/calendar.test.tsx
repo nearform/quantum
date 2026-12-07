@@ -113,7 +113,23 @@ describe('Calendar rendering', () => {
 
     // v9 `day` is the <td> container, `day_button` the <button> within it.
     expect(classesOf(openingTag(cell, 'td'))).toContain('w-9')
-    expect(classesOf(openingTag(cell, 'button'))).toContain('font-bold')
+    expect(classesOf(openingTag(cell, 'button'))).toContain('size-9')
+  })
+
+  it('sets days in regular weight and only today and the selected day in semibold', () => {
+    const html = render({ selected: SELECTED, today: new Date(2024, 5, 10) })
+    const tdClasses = (day: string) =>
+      classesOf(openingTag(cellFor(html, day), 'td'))
+    const buttonClasses = (day: string) =>
+      classesOf(openingTag(cellFor(html, day), 'button'))
+
+    expect(tdClasses('2024-06-11')).not.toContain('font-semibold')
+    expect(tdClasses('2024-06-10')).toContain('font-semibold')
+    expect(tdClasses('2024-06-15')).toContain('font-semibold')
+    for (const day of ['2024-06-10', '2024-06-11', '2024-06-15']) {
+      expect(buttonClasses(day)).not.toContain('font-bold')
+      expect(buttonClasses(day)).not.toContain('font-semibold')
+    }
   })
 
   it('styles the navigation buttons', () => {
@@ -181,9 +197,9 @@ describe('Calendar rendering', () => {
     const html = render({ disabled: new Date(2024, 5, 20) })
 
     // 2024-06-01 is a Saturday, so the grid opens with five outside days.
-    expect(classesOf(openingTag(cellFor(html, '2024-05-26'), 'td'))).toContain(
-      'text-foreground-muted'
-    )
+    const outside = classesOf(openingTag(cellFor(html, '2024-05-26'), 'td'))
+    expect(outside).toContain('not-data-selected:text-grey-500')
+    expect(outside).toContain('dark:not-data-selected:text-grey-400')
     expect(classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))).toContain(
       'opacity-50'
     )
