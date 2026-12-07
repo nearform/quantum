@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 
 import { BsCheck, BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
 import { StepsIndicator } from '../StepsIndicator/index.tsx'
-import { cn } from '../../lib/utils.ts'
+import { cn, toCount } from '../../lib/utils.ts'
 
 type StepStatus = 'complete' | 'current' | 'upcoming'
 
@@ -56,12 +56,7 @@ const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
     const current =
       currentStep === null
         ? -1
-        : Math.min(
-            Number.isFinite(currentStep)
-              ? Math.max(0, Math.floor(currentStep))
-              : 0,
-            Math.max(0, items.length - 1)
-          )
+        : Math.min(toCount(currentStep), Math.max(0, items.length - 1))
 
     return (
       <ol
@@ -307,10 +302,8 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
     },
     ref
   ) => {
-    const total = Number.isFinite(totalSteps)
-      ? Math.max(0, Math.floor(totalSteps))
-      : 0
-    const step = Math.min(Math.max(0, currentStep), Math.max(0, total - 1))
+    const total = toCount(totalSteps)
+    const step = Math.min(toCount(currentStep), Math.max(0, total - 1))
 
     return (
       <div

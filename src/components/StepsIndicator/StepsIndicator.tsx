@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/utils.ts'
+import { cn, toCount } from '../../lib/utils.ts'
 import { Step } from './Step.tsx'
 
 const stepsVariant = cva([
@@ -45,7 +45,8 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
     },
     ref
   ) => {
-    const Steps = Array(length)
+    const total = toCount(length)
+    const Steps = Array(total)
       .fill(null)
       .map((_, i) => {
         const selected = i === selectedIndex
@@ -53,7 +54,7 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
           <button
             key={`${i}-step-${name}`}
             type="button"
-            aria-label={stepLabel(i + 1, length)}
+            aria-label={stepLabel(i + 1, total)}
             aria-current={selected ? 'step' : undefined}
             className={stepButtonVariant()}
             onClick={() => onClick?.(i)}
