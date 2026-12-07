@@ -61,8 +61,8 @@ const SelectContent = React.forwardRef<
         <SelectPrimitive.Viewport
           asChild
           className={cn(
-            'p-1.5',
-            'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pr-4.5',
+            'p-1',
+            'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pr-4',
             position === 'popper' &&
               'max-h-[var(--radix-select-content-available-height)] w-full min-w-[var(--radix-select-trigger-width)]'
           )}
@@ -89,7 +89,10 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn('py-2 px-4 text-sm font-semibold', className)}
+    className={cn(
+      'px-4 pt-2 pb-1 text-xs font-medium text-foreground-muted dark:text-foreground-muted-dark',
+      className
+    )}
     {...props}
   />
 ))
@@ -110,12 +113,11 @@ const itemVariants = cva([
     'data-[disabled]:pointer-events-none',
     'data-[disabled]:opacity-50',
     'hover:bg-background-alt',
-    'scroll-my-1.5',
     'data-[highlighted]:bg-background-alt',
-    'data-[highlighted]:shadow-brandGreen'
+    'data-[highlighted]:inset-ring-2',
+    'data-[highlighted]:inset-ring-(--quantum-focus-ring)'
   ],
   [
-    'dark:data-[highlighted]:shadow-brandGreen10',
     'dark:hover:bg-background-alt-dark',
     'dark:data-[highlighted]:bg-background-alt-dark'
   ]
