@@ -57,11 +57,9 @@ to keep it on an empty field.
 
 ## Sizes
 
-Three heights: `sm` is 37px, `default` is 42px and `lg` is 48px.
-
-The first two come from the design file. `lg` is not in it — it is 48px
-because that is the height of a large [Button](?path=/docs/form-button--docs),
-so a large field and the button that submits it match.
+Three heights: `sm` is 36px, `default` is 40px and `lg` is 48px — `h-9`,
+`h-10` and `h-12` on Tailwind's spacing scale, the same three heights as
+[Button](?path=/docs/form-button--docs).
 
 The height is set on the field rather than added up out of padding and text, so
 it holds whatever font size the field inherits, and a disabled field — which
@@ -73,10 +71,10 @@ drops its border — is the same height as an enabled one.
 
 **The size names do not line up across components, so read the height, not the
 name.** An `Input` and a `Select` of the same height are `size="default"` and
-`size="lg"`; giving both `size="lg"` puts a 48px input beside a 42px select,
+`size="lg"`; giving both `size="lg"` puts a 48px input beside a 40px select,
 and nothing will warn you.
 
-The measured heights, in a row:
+The heights, in a row:
 
 <table>
   <tbody>
@@ -88,27 +86,15 @@ The measured heights, in a row:
     </tr>
     <tr>
       <td>36px</td>
-      <td>-</td>
-      <td>-</td>
+      <td>`sm`</td>
+      <td>`sm` (its default)</td>
       <td>`xs`, `sm`</td>
     </tr>
     <tr>
-      <td>37px</td>
-      <td>`sm`</td>
-      <td>`sm` (its default)</td>
-      <td>-</td>
-    </tr>
-    <tr>
       <td>40px</td>
-      <td>-</td>
-      <td>-</td>
-      <td>`md` (its default)</td>
-    </tr>
-    <tr>
-      <td>42px</td>
       <td>`default`</td>
       <td>`lg`</td>
-      <td>-</td>
+      <td>`md` (its default)</td>
     </tr>
     <tr>
       <td>48px</td>
@@ -122,27 +108,14 @@ The measured heights, in a row:
 The `Button` column holds for **every** button variant, not just `primary`,
 and [IconButton](?path=/docs/form-iconbutton--docs) shares it by construction:
 its box is square and the side is the `Button` height of the same name, so an
-icon button belongs in any row a button does.
-A button's height is arithmetic rather than a class — padding, line box and
-border — and `secondary` is the one variant with a border, so the compound
-variants in `Button` take its 2px back out of its padding to keep it level:
-`secondary lg` is `py-2.5` where `primary lg` is `py-3`, and `border-box`
-counts the difference. Read off the class lists that looks like a 4px
-discrepancy; measured, both are 48px. `Button`'s **Sizes** story asserts it in
-the browser on every CI run, so a variant that gains a border, or a compound
-dropped as redundant, fails rather than quietly moving one button in a row.
-
-So the pairs that line up are:
-
-- **37px** — `Input size="sm"` with `Select size="sm"`
-- **42px** — `Input size="default"` with `Select size="lg"`
-- **48px** — `Input size="lg"` with `Button size="lg"`, which is the only field
-  and button that meet exactly; a 42px field beside a 40px `Button size="md"`
-  is 2px out, and `Select` has no 48px tier
+icon button belongs in any row a button does. Every control sets its height
+with an `h-*` class and pads only horizontally, so a border — `secondary`'s, or
+a field's — is counted inside the height and cannot change it. `Button`'s
+**Sizes** story asserts that in the browser on every CI run.
 
 Two components defaulting to different ends of the same pair is the trap worth
-knowing about: an `Input` with no `size` is 42px and a `Select` with no `size`
-is 37px, so a form that leaves both alone is already misaligned. Set `size`
+knowing about: an `Input` with no `size` is 40px and a `Select` with no `size`
+is 36px, so a form that leaves both alone is already misaligned. Set `size`
 explicitly on every control in a row.
 
 ## Icons

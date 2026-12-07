@@ -15,7 +15,7 @@ const meta = {
     size: {
       options: ['sm', 'default', 'lg'],
       control: 'inline-radio',
-      description: 'The height of the field: 37px, 42px or 48px'
+      description: 'The height of the field: 36px, 40px or 48px'
     },
     disabled: {
       options: [true, false, 'indeterminate'],

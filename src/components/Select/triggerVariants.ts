@@ -16,7 +16,6 @@ export const triggerVariants = cva(
       'justify-between',
       'rounded-md',
       'px-3',
-      'py-2',
       'text-sm',
       'focus:outline-hidden',
       'focus-visible:shadow-brandGreen',
@@ -67,8 +66,8 @@ export const triggerVariants = cva(
         ]
       },
       size: {
-        sm: ['h-[37px]'],
-        lg: ['h-[42px]']
+        sm: ['h-9'],
+        lg: ['h-10']
       }
     },
     defaultVariants: {
