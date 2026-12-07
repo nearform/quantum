@@ -389,6 +389,24 @@ To run tests for the project, run:
 npm run test
 ```
 
+The Jest suite uses two styles:
+
+- **Static markup** (`__tests__/helpers/markup.ts`) renders a component to an
+  HTML string and checks its classes and ARIA attributes. Use it for class and
+  token tests, where it's fast and precise. It can't run under the `jsdom`
+  environment.
+- **Interaction tests** use [Testing Library](https://testing-library.com/)
+  (`@testing-library/react` and `@testing-library/user-event`) under
+  `@jest-environment jsdom`. Use them for anything that depends on state:
+  opening and closing, controlled and uncontrolled props, keyboard and pointer
+  input, re-rendering, and form submission. Query by role and accessible name,
+  and drive the component with `userEvent` rather than firing events by hand.
+  `__tests__/switch.test.tsx` and `__tests__/popover.test.tsx` are good
+  starting points.
+
+New stateful behaviour, and fixes for state or interaction bugs, should come
+with an interaction test.
+
 To run Storybook tests for the project, run:
 
 ```js
