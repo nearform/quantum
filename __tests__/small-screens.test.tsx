@@ -24,13 +24,16 @@ import {
 } from '../src/components/Tabs'
 
 const resizeCallbacks: (() => void)[] = []
+const resizeTargets = new Set<Element>()
 
 beforeAll(() => {
   globalThis.ResizeObserver = class {
     constructor(callback: () => void) {
       resizeCallbacks.push(callback)
     }
-    observe() {}
+    observe(target: Element) {
+      resizeTargets.add(target)
+    }
     unobserve() {}
     disconnect() {}
   } as unknown as typeof ResizeObserver
@@ -41,6 +44,7 @@ const restores: (() => void)[] = []
 afterEach(() => {
   restores.splice(0).forEach(restore => restore())
   resizeCallbacks.splice(0)
+  resizeTargets.clear()
 })
 
 const stub = <T extends object>(
@@ -174,6 +178,23 @@ describe('TabsList overflow', () => {
     act(() => resizeCallbacks.forEach(callback => callback()))
 
     expect(list.scrollLeft).toBe(32)
+  })
+
+  it('watches each tab so the fades follow content width changes', () => {
+    renderTabs()
+
+    screen
+      .getAllByRole('tab')
+      .forEach(tab => expect(resizeTargets.has(tab)).toBe(true))
+    expect(resizeTargets.has(screen.getByRole('tablist'))).toBe(true)
+  })
+
+  it('only lets a horizontal root shrink below its content', () => {
+    renderTabs('vertical')
+    const root = screen.getByRole('tablist').parentElement!
+
+    expect(root.className).toContain('data-[orientation=horizontal]:min-w-0')
+    expect(root.classList).not.toContain('min-w-0')
   })
 
   it('leaves a vertical list alone', async () => {

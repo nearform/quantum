@@ -9,7 +9,7 @@ import { cn } from '../../lib/utils.ts'
 
 const tabsVariants = cva([
   'flex',
-  'min-w-0',
+  'data-[orientation=horizontal]:min-w-0',
   'gap-4',
   'data-[orientation=horizontal]:flex-col',
   'data-[orientation=vertical]:flex-row'
@@ -185,8 +185,13 @@ const TabsList = React.forwardRef<
             }
             updateOverflow(list)
           })
-    resize?.observe(list)
+    const observeSizes = () => {
+      resize?.observe(list)
+      list.querySelectorAll('[role="tab"]').forEach(tab => resize?.observe(tab))
+    }
+    observeSizes()
     const mutation = new MutationObserver(() => {
+      observeSizes()
       const active = activeTab(list)
       if (active !== revealed) {
         revealed = active
