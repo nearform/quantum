@@ -11,8 +11,10 @@ const buttonVariants = cva(
     'transition-colors',
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
+    'aria-disabled:pointer-events-none',
     'cursor-pointer',
-    'disabled:cursor-default'
+    'disabled:cursor-default',
+    'aria-disabled:cursor-default'
   ],
   {
     variants: {
@@ -24,25 +26,31 @@ const buttonVariants = cva(
           'border-button-primary',
           'hover:bg-button-primary-hover',
           'hover:border-button-primary-hover',
-          'focus:bg-button-primary-focus',
+          'focus-visible:bg-button-primary-focus',
           'focus-visible:shadow-brandGreen',
           'active:border-transparent',
           'active:shadow-none',
           'disabled:bg-button-primary-disabled',
+          'aria-disabled:bg-button-primary-disabled',
           'disabled:text-foreground-subtle',
+          'aria-disabled:text-foreground-subtle',
           'disabled:border-button-primary-disabled',
+          'aria-disabled:border-button-primary-disabled',
           'selected:text-foreground-selected',
           'dark:bg-button-primary-dark',
           'dark:border-button-primary-dark',
           'dark:text-foreground-inverse-dark',
           'dark:hover:bg-button-primary-hover-dark',
           'dark:hover:border-button-primary-hover-dark',
-          'dark:focus:bg-button-primary-dark',
-          'dark:focus:border-brandGreen-30',
+          'dark:focus-visible:bg-button-primary-dark',
+          'dark:focus-visible:border-brandGreen-30',
           'dark:active:border-transparent',
           'dark:disabled:bg-button-primary-disabled-dark',
+          'dark:aria-disabled:bg-button-primary-disabled-dark',
           'dark:disabled:text-foreground-subtle',
-          'dark:disabled:border-button-primary-disabled-dark'
+          'dark:aria-disabled:text-foreground-subtle',
+          'dark:disabled:border-button-primary-disabled-dark',
+          'dark:aria-disabled:border-button-primary-disabled-dark'
         ],
         secondary: [
           'border-2',
@@ -55,20 +63,26 @@ const buttonVariants = cva(
           'active:border-border',
           'active:shadow-none',
           'disabled:bg-button-secondary-disabled',
+          'aria-disabled:bg-button-secondary-disabled',
           'disabled:border-button-secondary-border-disabled',
+          'aria-disabled:border-button-secondary-border-disabled',
           'disabled:text-foreground-subtle',
+          'aria-disabled:text-foreground-subtle',
           'dark:bg-button-secondary-dark',
           'dark:border-button-secondary-border-dark',
           'dark:text-white',
           'dark:hover:bg-button-secondary-hover-dark',
           'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:focus:bg-button-secondary-dark',
+          'dark:focus-visible:bg-button-secondary-dark',
           'dark:focus-visible:shadow-brandGreen10',
           'dark:active:border-button-secondary-border-dark',
           'dark:active:shadow-none',
           'dark:disabled:bg-button-secondary-disabled-dark',
+          'dark:aria-disabled:bg-button-secondary-disabled-dark',
           'dark:disabled:text-foreground-subtle-dark',
-          'dark:disabled:border-button-secondary-disabled-dark'
+          'dark:aria-disabled:text-foreground-subtle-dark',
+          'dark:disabled:border-button-secondary-disabled-dark',
+          'dark:aria-disabled:border-button-secondary-disabled-dark'
         ],
         /**
          * The dark half of this variant was a text colour standing in for the
@@ -96,46 +110,56 @@ const buttonVariants = cva(
           'dark:text-foreground-dark',
           'hover:bg-button-tertiary-hover',
           'dark:hover:bg-button-tertiary-hover-dark',
-          'focus:bg-button-tertiary-focus',
+          'focus-visible:bg-button-tertiary-focus',
           'focus-visible:shadow-brandGreen',
-          'dark:focus:bg-button-tertiary-focus-dark',
+          'dark:focus-visible:bg-button-tertiary-focus-dark',
           'active:bg-button-tertiary-hover',
           'dark:active:bg-button-tertiary-hover-dark',
           'active:shadow-none',
-          'disabled:text-foreground-subtle'
+          'disabled:text-foreground-subtle',
+          'aria-disabled:text-foreground-subtle'
         ],
         success: [
           'bg-button-success',
           'text-white',
           'hover:bg-button-success-hover',
-          'focus:bg-button-success-focus',
+          'focus-visible:bg-button-success-focus',
           'focus-visible:shadow-brandGreen',
           'active:shadow-none',
           'disabled:bg-button-success-disabled',
+          'aria-disabled:bg-button-success-disabled',
           'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-success-disabled-dark'
+          'aria-disabled:text-foreground-subtle',
+          'dark:disabled:bg-button-success-disabled-dark',
+          'dark:aria-disabled:bg-button-success-disabled-dark'
         ],
         warning: [
           'bg-button-warning',
           'text-grey-900',
           'hover:bg-button-warning-hover',
-          'focus:bg-button-warning-focus',
+          'focus-visible:bg-button-warning-focus',
           'focus-visible:shadow-brandGreen',
           'active:shadow-none',
           'disabled:bg-button-warning-disabled',
+          'aria-disabled:bg-button-warning-disabled',
           'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-warning-disabled-dark'
+          'aria-disabled:text-foreground-subtle',
+          'dark:disabled:bg-button-warning-disabled-dark',
+          'dark:aria-disabled:bg-button-warning-disabled-dark'
         ],
         danger: [
           'bg-button-danger',
           'text-white',
           'hover:bg-button-danger-hover',
-          'focus:bg-button-danger',
+          'focus-visible:bg-button-danger',
           'focus-visible:shadow-brandGreen',
           'active:shadow-none',
           'disabled:bg-button-danger-disabled',
+          'aria-disabled:bg-button-danger-disabled',
           'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-danger-disabled-dark'
+          'aria-disabled:text-foreground-subtle',
+          'dark:disabled:bg-button-danger-disabled-dark',
+          'dark:aria-disabled:bg-button-danger-disabled-dark'
         ]
       },
       size: {
@@ -165,6 +189,11 @@ export interface ButtonProps
   onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
 }
 
+const blockClick = (event: React.MouseEvent) => {
+  event.preventDefault()
+  event.stopPropagation()
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -188,16 +217,23 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center text-inherit text-justify'
 
     const Comp = asChild ? Slot : 'button'
+    const inert = asChild && disabled
+    const slotted =
+      inert && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)
+        ? React.cloneElement(children, {
+            'aria-disabled': true,
+            tabIndex: -1,
+            onClick: blockClick
+          })
+        : children
 
     return (
       <Comp
         className={cn(buttonVariants({ variant, size }), className)}
         ref={ref}
-        disabled={disabled}
+        disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
-        onClick={e => {
-          if (onClick) onClick(e)
-        }}
+        onClick={inert ? undefined : onClick}
         {...props}
       >
         {leftSideChild ? (
@@ -207,7 +243,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           <></>
         )}
-        <Slottable>{asChild ? children : <div>{children}</div>}</Slottable>
+        <Slottable>{asChild ? slotted : <div>{children}</div>}</Slottable>
         {rightSideChild ? (
           <div className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
             {rightSideChild}

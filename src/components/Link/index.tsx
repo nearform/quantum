@@ -38,7 +38,7 @@ const linkVariants = cva('cursor-pointer outline-hidden', {
       variant: 'nav',
       selected: false,
       className:
-        'hover:bg-grey-100 hover:underline dark:hover:bg-grey-700 focus:bg-grey-100 dark:focus:bg-grey-700'
+        'hover:bg-grey-100 hover:underline dark:hover:bg-grey-700 focus-visible:bg-grey-100 dark:focus-visible:bg-grey-700'
     },
     {
       variant: 'inline',
