@@ -123,17 +123,21 @@ WebsiteHeaderActions.displayName = 'WebsiteHeaderActions'
 
 interface WebsiteHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  /** Accessible label for the closed menu state. */
+  openMenuLabel?: string
+  /** Accessible label for the open menu state. */
+  closeMenuLabel?: string
 }
 
 const WebsiteHeaderMenuButton = React.forwardRef<
   HTMLButtonElement,
   WebsiteHeaderMenuButtonProps
->(({ className, open = false, children, ...props }, ref) => (
+>(({ className, open = false, children, openMenuLabel = 'Open menu', closeMenuLabel = 'Close menu', ...props }, ref) => (
   <button
     ref={ref}
     type="button"
     aria-expanded={open}
-    aria-label={open ? 'Close menu' : 'Open menu'}
+    aria-label={open ? closeMenuLabel : openMenuLabel}
     className={cn(
       'inline-flex sm:hidden items-center gap-1',
       'px-3 py-1.5 text-sm font-medium',
