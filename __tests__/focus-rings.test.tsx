@@ -99,7 +99,7 @@ const fields = [
   ],
   [
     'Textarea',
-    'focus-within',
+    'focus-visible',
     'primary',
     (variant: FieldState) => <Textarea variant={variant} aria-label="Notes" />
   ],

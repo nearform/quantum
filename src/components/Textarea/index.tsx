@@ -2,6 +2,13 @@ import React from 'react'
 import { cn } from '../../lib/utils.ts'
 import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
+import {
+  fieldControlDisabled,
+  fieldControlStates,
+  fieldDisabled,
+  fieldTextDisabled,
+  fieldTextStates
+} from '../../lib/fieldStates.ts'
 
 const textareaVariants = cva(
   [
@@ -9,60 +16,20 @@ const textareaVariants = cva(
     'flex-grow',
     'outline-hidden',
     'resize-none',
-    'border',
-    'border-2',
     'rounded-md',
     'field-sizing-content',
     'p-3',
     'gap-1.5',
-    '[&:has(:disabled)]:border-none'
+    ...fieldControlDisabled,
+    ...fieldTextDisabled
   ],
   {
     variants: {
       variant: {
-        primary: [
-          'border-border',
-          'dark:border-border-dark',
-          'bg-background-alt',
-          'dark:bg-background-alt-dark',
-          'hover:border-border-hover',
-          'dark:hover:border-border-hover-dark',
-          'hover:focus-within:shadow-brandGreen',
-          'dark:hover:focus-within:border-border-focus-dark',
-          'focus-within:shadow-brandGreen',
-          'text-foreground',
-          'dark:text-foreground-dark',
-          'dark:focus-within:shadow-brandGreen10'
-        ],
-        error: [
-          'border-feedback-error',
-          'text-feedback-error',
-          'bg-red-50',
-          'hover:border-red-700',
-          'focus-within:shadow-red',
-          'dark:focus-within:shadow-red-400',
-          'dark:border-feedback-error-dark',
-          'dark:text-feedback-error-dark',
-          'dark:bg-background-alt-dark'
-        ],
-        success: [
-          'border-feedback-success',
-          'text-green-700',
-          'bg-green-50',
-          'hover:border-green-700',
-          'focus-within:shadow-green',
-          'dark:focus-within:shadow-green-400',
-          'dark:border-feedback-success-dark',
-          'dark:text-feedback-success-dark',
-          'dark:bg-background-alt-dark'
-        ],
-        disabled: [
-          'bg-background-subtle',
-          'dark:bg-background-subtle-dark',
-          'cursor-not-allowed',
-          'text-foreground-muted',
-          'dark:text-foreground-muted-dark'
-        ]
+        primary: [...fieldControlStates.primary, ...fieldTextStates.primary],
+        error: [...fieldControlStates.error, ...fieldTextStates.error],
+        success: [...fieldControlStates.success, ...fieldTextStates.success],
+        disabled: [...fieldControlStates.primary, ...fieldDisabled]
       }
     },
     defaultVariants: {
@@ -72,7 +39,7 @@ const textareaVariants = cva(
 )
 
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  variant: 'primary' | 'error' | 'success' | 'disabled'
+  variant?: 'primary' | 'error' | 'success' | 'disabled'
   labelText?: string
   helpText?: string
   id?: string

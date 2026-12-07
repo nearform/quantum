@@ -7,6 +7,7 @@ import { format as formatDate, isValid, parse, startOfDay } from 'date-fns'
 import type { Matcher } from 'react-day-picker'
 
 import { assertsInvalid, cn } from '../../lib/utils.ts'
+import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
 import { BsCalendar3 } from '../../assets/index.ts'
 
@@ -39,15 +40,11 @@ const dateInputVariants = cva(
     'items-center',
     'outline-hidden',
     'bg-transparent',
-    'disabled:cursor-not-allowed'
+    ...fieldTextDisabled
   ],
   {
     variants: {
-      variant: {
-        primary: ['text-foreground', 'dark:text-foreground-dark'],
-        error: ['text-feedback-error', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
-      }
+      variant: fieldTextStates
     },
     defaultVariants: {
       variant: 'primary'
