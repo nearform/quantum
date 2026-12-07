@@ -103,7 +103,11 @@ const inputVariants = cva(
   ],
   {
     variants: {
-      variant: fieldTextStates
+      variant: fieldTextStates,
+      hideNativeClear: {
+        true: ['[&::-webkit-search-cancel-button]:appearance-none'],
+        false: []
+      }
     },
     defaultVariants: {
       variant: 'primary'
@@ -244,7 +248,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     }
 
-    const leftSideComponent = leftSideChild ?? convertTypeToLeftComponent(type)
+    const leftSideComponent =
+      leftSideChild === undefined
+        ? convertTypeToLeftComponent(type)
+        : leftSideChild
     const rightSideComponent = rightSideChild ?? (
       <BsX strokeWidth={0.6} aria-hidden="true" />
     )
@@ -259,7 +266,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           id={inputId}
           type={type}
-          className={cn(inputVariants({ variant }), className)}
+          className={cn(
+            inputVariants({
+              variant,
+              hideNativeClear:
+                onClear !== undefined && clearable !== false && !props.readOnly
+            }),
+            className
+          )}
           ref={setRefs}
           aria-describedby={describedBy}
           onChange={handleChange}
