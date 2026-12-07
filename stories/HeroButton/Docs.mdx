@@ -53,6 +53,10 @@ The hero button switches to dark tokens when inside a `.dark` ancestor.
 Renders a native `<button>` element. Use `asChild` to render your
 router's link component instead.
 
+`type` defaults to `"button"`, so a hero button inside a `<form>` does not
+submit it. Pass `type="submit"` to a button that should submit the form.
+`asChild` puts no `type` on the child.
+
 ## Attributes
 
 <table>
@@ -78,6 +82,11 @@ router's link component instead.
       <td>disabled</td>
       <td>`boolean`</td>
       <td>`false`</td>
+    </tr>
+    <tr>
+      <td>type</td>
+      <td>`'button' | 'submit' | 'reset'`</td>
+      <td>`'button'`</td>
     </tr>
     <tr>
       <td>asChild</td>

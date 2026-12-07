@@ -108,6 +108,7 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       rightSideClassName,
       disabled = false,
       asChild = false,
+      type,
       onClick,
       ...props
     },
@@ -123,6 +124,7 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
         className={cn(heroButtonVariants({ variant, size }), className)}
         ref={ref}
         disabled={disabled}
+        type={asChild ? type : (type ?? 'button')}
         onClick={e => {
           if (onClick) onClick(e)
         }}
