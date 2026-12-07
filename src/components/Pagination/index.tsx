@@ -140,17 +140,22 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
       )
     }, [currentRowsLength, numberOfItemsPerPage])
 
+    const activePage = Math.min(
+      Math.max(currentPage, 1),
+      Math.max(totalPages, 1)
+    )
+
     const { pageNumbers, showLeftDots, showRightDots } = React.useMemo(
-      () => pageWindow(currentPage, totalPages),
-      [currentPage, totalPages]
+      () => pageWindow(activePage, totalPages),
+      [activePage, totalPages]
     )
 
     const goToNextPage = () => {
-      if (currentPage !== totalPages) setCurrentPage(currentPage + 1)
+      if (activePage < totalPages) setCurrentPage(activePage + 1)
     }
 
     const goToPrevPage = () => {
-      if (currentPage !== 1) setCurrentPage(currentPage - 1)
+      if (activePage > 1) setCurrentPage(activePage - 1)
     }
     return (
       <nav
@@ -166,7 +171,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               aria-label={previousLabel}
               className={StepButtonStyles()}
               onClick={goToPrevPage}
-              disabled={currentPage === 1 || totalPages === 0}
+              disabled={activePage <= 1}
             >
               <BsChevronLeft aria-hidden="true" className={'w-3'} />
             </button>
@@ -187,11 +192,11 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                 <button
                   type="button"
                   aria-label={pageLabel(pgNumber)}
-                  aria-current={currentPage === pgNumber ? 'page' : undefined}
+                  aria-current={activePage === pgNumber ? 'page' : undefined}
                   onClick={() => setCurrentPage(pgNumber)}
                   className={cn(
                     PageNumberStyles(),
-                    currentPage === pgNumber && PageNumberActiveStyles()
+                    activePage === pgNumber && PageNumberActiveStyles()
                   )}
                 >
                   <div className="text-sm">{pgNumber}</div>
@@ -215,7 +220,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               aria-label={nextLabel}
               className={StepButtonStyles()}
               onClick={goToNextPage}
-              disabled={currentPage === totalPages || totalPages === 0}
+              disabled={activePage >= totalPages}
             >
               <BsChevronRight aria-hidden="true" className={'w-3'} />
             </button>
