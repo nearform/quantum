@@ -53,11 +53,9 @@ const calendarVariants = cva([], {
         'text-foreground-muted',
         'dark:text-foreground-muted-dark',
         'px-1',
-        'py-2',
-        'w-9',
+        'size-9',
         'font-semibold',
-        'text-xs',
-        'h-[34px]'
+        'text-xs'
       ],
       day: [
         [
@@ -77,9 +75,7 @@ const calendarVariants = cva([], {
       day_button: [
         'rounded-md',
         'px-1',
-        'w-full',
-        'py-2',
-        'h-[34px]',
+        'size-9',
         'flex',
         'flex-col',
         'justify-center',

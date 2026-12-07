@@ -11,7 +11,7 @@ const chipVariants = cva(
       'shrink-0',
       'items-center',
       'justify-center',
-      'border border-2',
+      'border-2',
       'font-semibold',
       'leading-normal',
       'text-foreground',
@@ -70,8 +70,8 @@ const chipVariants = cva(
         ]
       },
       size: {
-        default: ['text-xs', 'px-2.5', 'py-2 h-[26px]', 'gap-1'],
-        lg: ['text-sm', 'pl-4', 'pr-3', 'py-1.5', 'h-[33px]', 'gap-1.5']
+        default: ['h-6', 'text-xs', 'px-2.5', 'gap-1'],
+        lg: ['h-8', 'text-sm', 'pl-4', 'pr-3', 'gap-1.5']
       }
     },
     defaultVariants: {

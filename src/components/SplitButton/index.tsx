@@ -30,10 +30,15 @@ const splitButtonVariants = cva(
           'dark:has-[:focus-visible]:shadow-brandGreen10',
           'dark:has-[:disabled]:border-button-secondary-disabled-dark'
         ]
+      },
+      size: {
+        md: ['h-10'],
+        sm: ['h-9']
       }
     },
     defaultVariants: {
-      variant: 'primary'
+      variant: 'primary',
+      size: 'md'
     }
   }
 )
@@ -110,11 +115,7 @@ const splitButtonSegmentVariants = cva(
       { segment: 'action', size: 'md', class: 'px-4' },
       { segment: 'action', size: 'sm', class: 'px-3' },
       { segment: 'trigger', size: 'md', class: 'px-3' },
-      { segment: 'trigger', size: 'sm', class: 'px-2.5' },
-      { variant: 'primary', size: 'md', class: 'py-2.5' },
-      { variant: 'primary', size: 'sm', class: 'py-2' },
-      { variant: 'secondary', size: 'md', class: 'py-[9px]' },
-      { variant: 'secondary', size: 'sm', class: 'py-[7px]' }
+      { segment: 'trigger', size: 'sm', class: 'px-2.5' }
     ],
     defaultVariants: {
       variant: 'primary',
@@ -199,7 +200,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       onOpenChange={onOpenChange}
       modal={false}
     >
-      <div className={cn(splitButtonVariants({ variant }), className)}>
+      <div className={cn(splitButtonVariants({ variant, size }), className)}>
         <button
           ref={ref}
           type={type}

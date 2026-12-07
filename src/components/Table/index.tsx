@@ -120,7 +120,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       ref={ref}
       aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
       className={cn(
-        'px-4 py-5 leading-[21px] font-bold',
+        'px-4 py-3 leading-[21px] font-bold',
         alignVariants({ align }),
         hideBelow && hideBelowClasses[hideBelow],
         className
@@ -174,7 +174,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       ref={ref}
       data-state={selected ? 'selected' : undefined}
       className={cn(
-        'h-[50px] self-stretch items-center gap-2 font-normal text-left',
+        'h-12 self-stretch items-center gap-2 font-normal text-left',
         'data-[state=selected]:bg-background-alt',
         'dark:data-[state=selected]:bg-background-alt-dark',
         '[[data-divided]_tbody>&:not(:first-child)]:border-t',

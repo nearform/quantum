@@ -7,12 +7,10 @@ import { Input } from '../src/components/Input'
 import { Password } from '../src/components/Password'
 
 /**
- * The design file gives the field two heights and its icons two sizes, and
- * #264 was opened because the component had neither: one height, which came
- * out of the padding and the inherited font rather than out of the design (it
- * was 40px when the issue was filed and 52px by the time it was fixed), and
- * icons left at whatever `1em` resolved to. `lg` is a third height, added on
- * top of the two the design draws to match a large `Button`.
+ * The field has three heights on Tailwind's spacing scale, the same three as
+ * `Button`, and its icons two sizes. #264 was opened because the component had
+ * neither: one height, which came out of the padding and the inherited font,
+ * and icons left at whatever `1em` resolved to.
  *
  * Nothing here can measure a pixel — this suite has no DOM and no compiled
  * CSS, and the utility classes are the only place the numbers exist. So the
@@ -54,18 +52,18 @@ const clearButton = (element: React.ReactElement) =>
   classesOf(element, 'button', 0)
 
 describe('Input dimensions', () => {
-  it('is 42px tall by default', () => {
+  it('is 40px tall by default', () => {
     expect(
       field(<Input type="text" variant="primary" onClear={() => {}} />)
-    ).toContain('h-[42px]')
+    ).toContain('h-10')
   })
 
-  it('is 37px tall at the small size', () => {
+  it('is 36px tall at the small size', () => {
     expect(
       field(
         <Input type="text" variant="primary" size="sm" onClear={() => {}} />
       )
-    ).toContain('h-[37px]')
+    ).toContain('h-9')
   })
 
   it('is 48px tall at the large size, which is a large Button', () => {
@@ -73,7 +71,7 @@ describe('Input dimensions', () => {
       field(
         <Input type="text" variant="primary" size="lg" onClear={() => {}} />
       )
-    ).toContain('h-[48px]')
+    ).toContain('h-12')
   })
 
   it('keeps its height when the field is disabled and drops its border', () => {
@@ -81,7 +79,7 @@ describe('Input dimensions', () => {
     // used to leave a disabled field shorter than every other one.
     expect(
       field(<Input type="text" variant="primary" disabled onClear={() => {}} />)
-    ).toContain('h-[42px]')
+    ).toContain('h-10')
   })
 
   it('lets a caller replace the height rather than adding to it', () => {
@@ -95,7 +93,7 @@ describe('Input dimensions', () => {
     )
 
     expect(rendered).toContain('h-[50px]')
-    expect(rendered).not.toContain('h-[42px]')
+    expect(rendered).not.toContain('h-10')
   })
 
   it('sizes the leading icon at 16px, whoever supplied it', () => {
@@ -140,9 +138,9 @@ describe('Input dimensions', () => {
 
 describe('Password dimensions', () => {
   it('takes the same three heights as Input', () => {
-    expect(field(<Password />)).toContain('h-[42px]')
-    expect(field(<Password size="sm" />)).toContain('h-[37px]')
-    expect(field(<Password size="lg" />)).toContain('h-[48px]')
+    expect(field(<Password />)).toContain('h-10')
+    expect(field(<Password size="sm" />)).toContain('h-9')
+    expect(field(<Password size="lg" />)).toContain('h-12')
   })
 
   it('gives the mask toggle a 24px target too', () => {

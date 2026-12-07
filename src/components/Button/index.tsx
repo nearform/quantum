@@ -139,18 +139,12 @@ const buttonVariants = cva(
         ]
       },
       size: {
-        lg: ['px-4', 'py-3', 'text-base'],
-        md: ['p-2.5', 'text-sm'],
-        sm: ['px-2.5', 'py-2', 'text-sm'],
-        xs: ['px-2', 'py-2.5', 'text-xs']
+        lg: ['h-12', 'px-4', 'text-base'],
+        md: ['h-10', 'px-2.5', 'text-sm'],
+        sm: ['h-9', 'px-2.5', 'text-sm'],
+        xs: ['h-9', 'px-2', 'text-xs']
       }
     },
-    compoundVariants: [
-      { variant: 'secondary', size: 'lg', class: 'py-2.5' },
-      { variant: 'secondary', size: 'md', class: 'py-2' },
-      { variant: 'secondary', size: 'sm', class: 'py-1.5' },
-      { variant: 'secondary', size: 'xs', class: 'py-2' }
-    ],
     defaultVariants: {
       variant: 'primary',
       size: 'md'
