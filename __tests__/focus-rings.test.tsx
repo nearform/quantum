@@ -5,6 +5,7 @@ import { Button } from '../src/components/Button'
 import { Chip } from '../src/components/Chip'
 import { Input } from '../src/components/Input'
 import { NativeSelect } from '../src/components/NativeSelect'
+import { Select, SelectTrigger, SelectValue } from '../src/components/Select'
 import { Textarea } from '../src/components/Textarea'
 import { accent } from '../src/colors/accent'
 import { background } from '../src/colors/background'
@@ -137,7 +138,32 @@ describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
     ['error', 'shadow-red'],
     ['success', 'shadow-green']
   ] as const)('keeps a state-coloured ring on %s', (variant, shadow) => {
-    expect(shadowsOf(classesFor(variant))).toEqual([`${modifier}:${shadow}`])
+    const shadows = shadowsOf(classesFor(variant))
+    expect(shadows).toContain(`${modifier}:${shadow}`)
+    expect(shadows.filter(c => !c.endsWith(`:${shadow}`))).toEqual([])
+  })
+})
+
+describe.each([
+  [
+    'NativeSelect',
+    <NativeSelect key="n" variant={null} aria-label="Fruit">
+      <option>Apple</option>
+    </NativeSelect>
+  ],
+  [
+    'SelectTrigger',
+    <Select key="s">
+      <SelectTrigger variant={null} aria-label="Fruit">
+        <SelectValue placeholder="Fruit" />
+      </SelectTrigger>
+    </Select>
+  ]
+] as const)('%s with variant={null}', (_name, element) => {
+  it('still draws the library focus ring', () => {
+    const classes = allClassesOf(element)
+    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
   })
 })
 
