@@ -81,7 +81,6 @@ const calendarVariants = cva([], {
         'flex-col',
         'justify-center',
         'text-sm',
-        'font-bold',
         'items-center',
         'shrink-0',
         'focus-visible:shadow-brandGreen',
@@ -89,13 +88,18 @@ const calendarVariants = cva([], {
         'outline-hidden',
         'disabled:cursor-not-allowed'
       ],
+      today: ['font-semibold'],
       selected: [
+        'font-semibold',
         'bg-accent',
         'text-foreground-inverse',
         'dark:bg-brandGreen-100',
         'dark:text-foreground-inverse-dark'
       ],
-      outside: ['text-foreground-muted', 'dark:text-foreground-muted-dark'],
+      outside: [
+        'not-data-selected:text-grey-500',
+        'dark:not-data-selected:text-grey-400'
+      ],
       disabled: [
         'text-foreground-muted',
         'dark:text-foreground-muted-dark',
@@ -142,6 +146,7 @@ function Calendar({
         week: 'flex w-full',
         day: calendarVariants({ component: 'day' }),
         day_button: calendarVariants({ component: 'day_button' }),
+        today: calendarVariants({ component: 'today' }),
         selected: calendarVariants({ component: 'selected' }),
         range_start: cn(rangeEdge, 'rounded-l-full! rounded-r-none!'),
         range_end: cn(rangeEdge, 'rounded-r-full! rounded-l-none!'),
