@@ -3,6 +3,7 @@
 import * as React from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
 
+import { overlay } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { VariantProps, cva } from 'class-variance-authority'
 import { BsChevronDown } from '../../assets/index.ts'
@@ -41,21 +42,12 @@ SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
 
 const contentVariants = cva([
   'relative',
-  'z-50',
+  ...overlay,
   'min-w-[8rem]',
-  'bg-background-surface',
-  'rounded-lg',
-  'border border-[2px]',
-  'border-border-subtle',
-  'text-foreground',
-  'shadow',
   'data-[side=bottom]:slide-in-from-top-2',
   'data-[side=left]:slide-in-from-right-2',
   'data-[side=right]:slide-in-from-left-2',
-  'data-[side=top]:slide-in-from-bottom-2',
-  'dark:bg-background-surface-dark',
-  'dark:border-border-subtle-dark',
-  'dark:text-foreground-dark'
+  'data-[side=top]:slide-in-from-bottom-2'
 ])
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,

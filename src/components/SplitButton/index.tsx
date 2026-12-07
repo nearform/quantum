@@ -4,6 +4,7 @@ import * as React from 'react'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { overlay } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { BsChevronDown } from '../../assets/index.ts'
 
@@ -126,20 +127,11 @@ const splitButtonSegmentVariants = cva(
 )
 
 const splitButtonMenuVariants = cva([
-  'z-50',
+  ...overlay,
   'min-w-40',
   'p-1',
-  'rounded-md',
-  'border-2',
-  'border-border-subtle',
-  'bg-background-surface',
   'text-sm',
-  'text-foreground',
-  'shadow',
-  'outline-hidden',
-  'dark:border-border-dark',
-  'dark:bg-background-surface-dark',
-  'dark:text-foreground-dark'
+  'outline-hidden'
 ])
 
 const splitButtonItemVariants = cva([

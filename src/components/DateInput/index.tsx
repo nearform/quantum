@@ -373,7 +373,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
             align="start"
             sideOffset={4}
             aria-label={calendarLabel}
-            className="z-50 outline-hidden"
+            className="z-overlay rounded-lg shadow-overlay outline-hidden"
             onOpenAutoFocus={event => event.preventDefault()}
           >
             <Calendar
