@@ -11,6 +11,7 @@ import { background } from '../src/colors/background'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import baseStyles from '../src/tailwind-base'
+import theme from '../src/theme'
 import { classesOf, elementOf } from './helpers/markup'
 
 const AA_NON_TEXT = 3
@@ -84,44 +85,83 @@ const allClassesOf = (element: React.ReactElement) => {
   )
 }
 
-describe.each([
+type FieldState = 'primary' | 'error' | 'success'
+
+const fields = [
   [
     'Input',
     'focus-within',
-    (variant: 'primary' | 'error' | 'success') => (
+    'primary',
+    (variant: FieldState) => (
       <Input variant={variant} type="text" aria-label="Name" />
-    ),
-    ['primary', 'error', 'success']
+    )
   ],
   [
     'Textarea',
     'focus-within',
-    (variant: 'primary' | 'error' | 'success') => (
-      <Textarea variant={variant} aria-label="Notes" />
-    ),
-    ['primary', 'error', 'success']
+    'primary',
+    (variant: FieldState) => <Textarea variant={variant} aria-label="Notes" />
   ],
   [
     'NativeSelect',
     'focus-visible',
-    (variant: 'default' | 'error' | 'success') => (
-      <NativeSelect variant={variant} aria-label="Fruit">
+    'default',
+    (variant: FieldState | 'default') => (
+      <NativeSelect
+        variant={variant === 'primary' ? 'default' : variant}
+        aria-label="Fruit"
+      >
         <option>Apple</option>
       </NativeSelect>
-    ),
-    ['default', 'error', 'success']
-  ]
-] as const)('%s focus ring', (_name, modifier, render, variants) => {
-  it.each(variants)('uses the library focus ring on %s', variant => {
-    const classes = allClassesOf(
-      (render as (v: string) => React.ReactElement)(variant)
     )
+  ]
+] as const
 
+const shadowsOf = (classes: string[]) =>
+  classes.filter(c => /:shadow-[a-zA-Z0-9]+$/.test(c))
+
+describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
+  const classesFor = (variant: FieldState) =>
+    allClassesOf((render as (v: FieldState) => React.ReactElement)(variant))
+
+  it(`uses the library focus ring on ${primary}`, () => {
+    const classes = classesFor('primary')
     expect(classes).toContain(`${modifier}:shadow-brandGreen`)
     expect(classes).toContain(`dark:${modifier}:shadow-brandGreen10`)
-    expect(
-      classes.filter(c => retiredShadows.some(s => c.endsWith(s)))
-    ).toEqual([])
+    expect(shadowsOf(classes).filter(c => c.endsWith('shadow-blue'))).toEqual(
+      []
+    )
+  })
+
+  it.each([
+    ['error', 'shadow-red'],
+    ['success', 'shadow-green']
+  ] as const)('keeps a state-coloured ring on %s', (variant, shadow) => {
+    expect(shadowsOf(classesFor(variant))).toEqual([`${modifier}:${shadow}`])
+  })
+})
+
+describe.each([
+  ['red', colors.red[500]],
+  ['green', colors.green[500]]
+] as const)('shadow-%s', (name, colour) => {
+  it('is drawn in the 500 shade', () => {
+    expect(theme.boxShadow[name]).toBe(
+      `0px 0px 0px 4px ${colour.toLowerCase()}`
+    )
+  })
+
+  it('clears 3:1 against the page and container surfaces in both modes', () => {
+    for (const surface of [
+      background.DEFAULT,
+      background.alt.DEFAULT,
+      background.subtle.DEFAULT,
+      background.dark,
+      background.surface.dark,
+      background.subtle.dark
+    ]) {
+      expect(ratioOf(colour, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    }
   })
 })
 
