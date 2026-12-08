@@ -41,6 +41,11 @@ export const TruncateText = ({ children }: { children: React.ReactNode }) => (
   </span>
 )
 
+export const isTextOnly = (children: React.ReactNode) =>
+  React.Children.toArray(children).every(
+    child => typeof child === 'string' || typeof child === 'number'
+  )
+
 export const truncateTextChildren = (children: React.ReactNode) =>
   React.Children.map(children, child =>
     typeof child === 'string' || typeof child === 'number' ? (

@@ -257,6 +257,39 @@ describe('single-line items truncate', () => {
     expect(onPointerEnter).toHaveBeenCalledTimes(1)
   })
 
+  it('does not clip an element placed after a Button label', () => {
+    render(
+      <Button>
+        {LONG} <kbd>⌘S</kbd>
+      </Button>
+    )
+
+    const shortcut = screen.getByText('⌘S')
+
+    expect(shortcut.closest('[data-truncate]')).toBeNull()
+  })
+
+  it('does not clip an element placed inside a Chip', () => {
+    render(
+      <Chip>
+        {LONG} <kbd>3</kbd>
+      </Chip>
+    )
+
+    const count = screen.getByText('3')
+
+    expect(count.closest('[data-truncate]')).toBeNull()
+  })
+
+  it('truncates a Button label built from several strings', () => {
+    const count = 3
+    render(<Button>Delete {count} files</Button>)
+
+    const label = screen.getByRole('button').querySelector('[data-truncate]')
+
+    expect(label?.textContent).toBe('Delete 3 files')
+  })
+
   it('keeps a Tabs count outside the truncating label', () => {
     render(
       <Tabs defaultValue="a">

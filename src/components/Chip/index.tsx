@@ -1,7 +1,11 @@
 import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { TruncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 import { BsPlus } from '../../assets/index.ts'
 
 const chipVariants = cva(
@@ -119,7 +123,11 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >
-        <TruncateText>{children}</TruncateText>
+        {isTextOnly(children) ? (
+          <TruncateText>{children}</TruncateText>
+        ) : (
+          children
+        )}
         <span
           aria-hidden="true"
           className="flex shrink-0 items-center justify-center w-6 h-6 p-2.5"

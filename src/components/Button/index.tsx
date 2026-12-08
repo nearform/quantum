@@ -3,7 +3,11 @@ import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
-import { TruncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 import { inertChild } from '../../lib/inertChild.ts'
 
 const buttonVariants = cva(
@@ -236,7 +240,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           <></>
         )}
         <Slottable>
-          {asChild ? slotted : <TruncateText>{children}</TruncateText>}
+          {asChild ? (
+            slotted
+          ) : isTextOnly(children) ? (
+            <TruncateText>{children}</TruncateText>
+          ) : (
+            <span>{children}</span>
+          )}
         </Slottable>
         {rightSideChild ? (
           <span className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
