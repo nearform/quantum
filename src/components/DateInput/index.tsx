@@ -4,6 +4,8 @@ import * as React from 'react'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { cva } from 'class-variance-authority'
 import { format as formatDate, isValid, parse, startOfDay } from 'date-fns'
+import type { Locale } from 'date-fns'
+import { enGB } from 'date-fns/locale/en-GB'
 import type { Matcher } from 'react-day-picker'
 
 import { assertsInvalid, cn } from '../../lib/utils.ts'
@@ -11,7 +13,7 @@ import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
 import { BsCalendar3 } from 'react-icons/bs'
 
-import { Calendar } from '../Calendar/index.tsx'
+import { Calendar, type CalendarProps } from '../Calendar/index.tsx'
 import { formVariants } from '../Input/index.tsx'
 
 const calendarTriggerVariants = cva([
@@ -72,6 +74,7 @@ interface ReadDate {
 const readDate = (
   text: string,
   pattern: string,
+  locale: Locale,
   min?: Date,
   max?: Date
 ): ReadDate => {
@@ -79,11 +82,14 @@ const readDate = (
   if (!trimmed) {
     return { date: null, reason: null }
   }
-  const date = parse(trimmed, pattern, new Date())
+  const date = parse(trimmed, pattern, new Date(), { locale })
   if (!isValid(date)) {
     return { date: null, reason: 'format' }
   }
-  if (date.getFullYear() < 1000 && formatDate(date, pattern) !== trimmed) {
+  if (
+    date.getFullYear() < 1000 &&
+    formatDate(date, pattern, { locale }) !== trimmed
+  ) {
     return { date: null, reason: 'format' }
   }
   return withinBounds(date, min, max)
@@ -91,15 +97,21 @@ const readDate = (
     : { date: null, reason: 'range' }
 }
 
-const describeRange = (pattern: string, min?: Date, max?: Date) => {
+const describeRange = (
+  pattern: string,
+  locale: Locale,
+  min?: Date,
+  max?: Date
+) => {
+  const write = (date: Date) => formatDate(date, pattern, { locale })
   if (min && max) {
-    return `Enter a date from ${formatDate(min, pattern)} to ${formatDate(max, pattern)}`
+    return `Enter a date from ${write(min)} to ${write(max)}`
   }
   if (min) {
-    return `Enter a date on or after ${formatDate(min, pattern)}`
+    return `Enter a date on or after ${write(min)}`
   }
   if (max) {
-    return `Enter a date on or before ${formatDate(max, pattern)}`
+    return `Enter a date on or before ${write(max)}`
   }
   return ''
 }
@@ -118,6 +130,11 @@ interface DateInputValueDetails {
   reason: DateInputInvalidReason | null
 }
 
+type DateInputCalendarProps = Pick<
+  CalendarProps,
+  'weekStartsOn' | 'showWeekNumber' | 'fixedWeeks' | 'numberOfMonths'
+>
+
 interface DateInputProps extends Omit<
   React.ComponentPropsWithoutRef<'input'>,
   'size' | 'type' | 'value' | 'defaultValue' | 'min' | 'max'
@@ -127,6 +144,8 @@ interface DateInputProps extends Omit<
   onValueChange?: (date: Date | null, details: DateInputValueDetails) => void
   format?: string
   formatHint?: string
+  locale?: Locale
+  calendarProps?: DateInputCalendarProps
   min?: Date
   max?: Date
   variant?: 'primary' | 'error' | 'success'
@@ -153,6 +172,8 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       onValueChange,
       format = 'dd/MM/yyyy',
       formatHint,
+      locale = enGB,
+      calendarProps,
       min,
       max,
       labelText,
@@ -177,8 +198,10 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     const selected = validOrNull(isControlled ? value : internalValue)
     const selectedDay = dayOf(selected)
 
+    const write = (date: Date) => formatDate(date, format, { locale })
+
     const [text, setText] = React.useState(() =>
-      selected ? formatDate(selected, format) : ''
+      selected ? write(selected) : ''
     )
     const [open, setOpen] = React.useState(false)
     const [showInvalid, setShowInvalid] = React.useState(false)
@@ -188,7 +211,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     const lower = minTime === undefined ? undefined : new Date(minTime)
     const upper = maxTime === undefined ? undefined : new Date(maxTime)
 
-    const shown = readDate(text, format, lower, upper)
+    const shown = readDate(text, format, locale, lower, upper)
     const { reason } = shown
     const invalid = reason !== null
     const shownDay = dayOf(shown.date)
@@ -222,24 +245,22 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
 
     React.useEffect(() => {
       setText(current => {
-        const parsed = readDate(current, format, lower, upper).date
+        const parsed = readDate(current, format, locale, lower, upper).date
         if (selected) {
-          return sameDay(parsed, selected)
-            ? current
-            : formatDate(selected, format)
+          return sameDay(parsed, selected) ? current : write(selected)
         }
         return parsed ? '' : current
       })
       // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
-    }, [selectedDay, format, minTime, maxTime])
+    }, [selectedDay, format, locale, minTime, maxTime])
 
     React.useEffect(() => {
       if (selected && !withinBounds(selected, lower, upper)) {
-        report(null, formatDate(selected, format), 'range')
+        report(null, write(selected), 'range')
         setShowInvalid(true)
       }
       // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
-    }, [selectedDay, format, minTime, maxTime])
+    }, [selectedDay, format, locale, minTime, maxTime])
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     const setRefs = (node: HTMLInputElement | null) => {
@@ -253,7 +274,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
 
     const validityMessage =
       reason === 'range'
-        ? (rangeMessage ?? describeRange(format, lower, upper))
+        ? (rangeMessage ?? describeRange(format, locale, lower, upper))
         : reason === 'format' || declined
           ? invalidMessage
           : ''
@@ -264,7 +285,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       const nextText = event.target.value
-      const next = readDate(nextText, format, lower, upper)
+      const next = readDate(nextText, format, locale, lower, upper)
       setText(nextText)
       commit(next.date, nextText, next.reason)
       if (next.reason === null) {
@@ -275,11 +296,11 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
 
     const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
       if (declined) {
-        setText(selected ? formatDate(selected, format) : '')
+        setText(selected ? write(selected) : '')
         setShowInvalid(false)
       } else {
         if (shown.date) {
-          setText(formatDate(shown.date, format))
+          setText(write(shown.date))
         }
         setShowInvalid(invalid)
       }
@@ -287,7 +308,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     }
 
     const handleSelect = (next: Date) => {
-      const nextText = formatDate(next, format)
+      const nextText = write(next)
       setText(nextText)
       commit(next, nextText, null)
       setShowInvalid(false)
@@ -380,6 +401,8 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
             onOpenAutoFocus={event => event.preventDefault()}
           >
             <Calendar
+              {...calendarProps}
+              locale={locale}
               mode="single"
               required
               autoFocus
@@ -437,6 +460,7 @@ DateInput.displayName = 'DateInput'
 export {
   DateInput,
   DateInputProps,
+  DateInputCalendarProps,
   DateInputValueDetails,
   DateInputInvalidReason
 }

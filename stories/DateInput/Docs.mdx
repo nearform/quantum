@@ -95,6 +95,35 @@ says which one.
 
 <Canvas of={DateInputStories.CustomFormat} />
 
+## Language and week start
+
+`locale` is a [date-fns locale](https://date-fns.org/docs/I18n). It is used to
+read and write the typed text, so a `format` with month or day names such as
+`d MMMM yyyy` takes them in that language, and it is passed to the calendar,
+which takes its month and weekday names, its first day of the week and the
+`lang` of the grid from it. react-day-picker's locales, from
+`react-day-picker/locale`, are date-fns locales with the calendar's own
+labels translated too, and can be passed in the same way.
+
+The default is `enGB`, to match the `dd/MM/yyyy` default format, so the
+calendar starts its weeks on **Monday**. Pass `enUS` from `date-fns/locale`
+for the Sunday-first calendar of earlier versions.
+
+The rest of the field's text is not taken from the locale: pass
+`calendarLabel`, `invalidMessage`, `rangeMessage` and `formatHint` in the same
+language. The message for a date outside `min` and `max` writes the dates in
+`format` and `locale`, but its words are English, so pass `rangeMessage` with
+a translated sentence.
+
+<Canvas of={DateInputStories.Localised} />
+
+`calendarProps` passes a few of [Calendar](?path=/docs/components-calendar--docs)'s
+props on: `weekStartsOn` to override the locale's first day of the week,
+`showWeekNumber`, `fixedWeeks` and `numberOfMonths`. The rest of Calendar's
+props are set by the field.
+
+<Canvas of={DateInputStories.WithCalendarProps} />
+
 ## Minimum and maximum
 
 `min` and `max` are `Date`s, compared by day: a `min` of `new Date()`
@@ -188,6 +217,16 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
       <td>formatHint</td>
       <td>`string`</td>
       <td>`format`, upper-cased</td>
+    </tr>
+    <tr>
+      <td>locale</td>
+      <td>date-fns `Locale`</td>
+      <td>`enGB`</td>
+    </tr>
+    <tr>
+      <td>calendarProps</td>
+      <td>`Pick<CalendarProps, 'weekStartsOn' | 'showWeekNumber' | 'fixedWeeks' | 'numberOfMonths'>`</td>
+      <td>-</td>
     </tr>
     <tr>
       <td>min</td>
