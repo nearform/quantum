@@ -41,7 +41,11 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
           'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li]:hidden',
           'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))]:inline-flex',
           'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))_[data-breadcrumb-back]]:block',
-          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))_[data-breadcrumb-icon]]:hidden'
+          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))_[data-breadcrumb-icon]]:hidden',
+          'max-sm:[&:not(:has([aria-current=page])):has(>li:not([role=presentation])~li:not([role=presentation])~li:not([role=presentation]))>li]:hidden',
+          'max-sm:[&:not(:has([aria-current=page])):has(>li:not([role=presentation])~li:not([role=presentation])~li:not([role=presentation]))>li:not([role=presentation]):has(~li:not([role=presentation])):not(:has(~li:not([role=presentation])~li:not([role=presentation])))]:inline-flex',
+          'max-sm:[&:not(:has([aria-current=page])):has(>li:not([role=presentation])~li:not([role=presentation])~li:not([role=presentation]))>li:not([role=presentation]):has(~li:not([role=presentation])):not(:has(~li:not([role=presentation])~li:not([role=presentation])))_[data-breadcrumb-back]]:block',
+          'max-sm:[&:not(:has([aria-current=page])):has(>li:not([role=presentation])~li:not([role=presentation])~li:not([role=presentation]))>li:not([role=presentation]):has(~li:not([role=presentation])):not(:has(~li:not([role=presentation])~li:not([role=presentation])))_[data-breadcrumb-icon]]:hidden'
         ],
         className
       )}

@@ -40,8 +40,33 @@ import '@nearform/quantum/global.css'
 It styles only Quantum's components, and leaves the rest of your page alone.
 Your own headings, lists, margins and form controls keep their browser defaults
 or your styles. Each component sets its own font, box sizing and reset, so it
-looks the same whether or not your page has a CSS reset. `Link` is the one
-exception by design: it takes its font from the text around it.
+looks the same with your browser's defaults or with a reset that sits in a CSS
+layer, such as Tailwind's preflight. `Link` is the one exception by design: it
+takes its font from the text around it.
+
+### Using with an existing reset
+
+Quantum's styles sit in CSS cascade layers. Any rule outside a layer beats every
+layered rule, whatever its specificity, so an unlayered reset such as
+normalize.css can override our components. For example,
+`button, input { line-height: 1.15 }` changes the line height of `Button` and
+`Input`, and `a { color: purple }` recolours `NavigationLink`.
+
+Loading the reset earlier doesn't help: an unlayered rule wins wherever it
+appears. Put the reset in the `base` layer instead. Quantum's component styles
+sit in later layers, so they win over it:
+
+```css
+@layer base {
+  /* your reset rules */
+}
+```
+
+or, when you import it:
+
+```css
+@import 'normalize.css' layer(base);
+```
 
 If you also want Tailwind's page-wide reset (preflight), import it as well. The
 stylesheets shipped before 2.0 included it:

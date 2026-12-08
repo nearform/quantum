@@ -52,3 +52,21 @@ export const mobileMenuKeyDown =
     findMenuToggle(event.currentTarget)?.focus()
     onOpenChange(false)
   }
+
+const warnedThisPass = new Set<string>()
+
+export const warnUnlinkedMenu = (component: string, prop: 'menuId' | 'id') => {
+  if (warnedThisPass.has(component)) return
+  if (warnedThisPass.size === 0)
+    queueMicrotask(() => {
+      warnedThisPass.clear()
+    })
+  warnedThisPass.add(component)
+
+  console.error(
+    `${component}: \`onOpenChange\` was passed without \`${prop}\`. Pass the ` +
+      'same `useId()` value as `menuId` on the menu button and `id` on the ' +
+      'mobile menu. Without it the button has no `aria-controls`, and ' +
+      'Escape in the menu closes it without returning focus to the button.'
+  )
+}

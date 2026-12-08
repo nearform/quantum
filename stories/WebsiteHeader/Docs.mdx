@@ -40,6 +40,8 @@ The mobile menu is controlled: you hold the `open` state and pass it to both `We
 - clicking the button toggles the menu
 - Escape closes the menu, from the button or from inside the menu, and focus goes back to the button
 
+Always pass the shared id. Without it, the button has no `aria-controls`, so screen readers can't tell which menu it opens, and Escape closes the menu without returning focus to the button. In development, both components log an error when they get `onOpenChange` without their id.
+
 ## Attributes
 
 ### WebsiteHeader

@@ -1,7 +1,14 @@
 /**
  * @jest-environment jsdom
  */
-import { describe, expect, it, jest } from '@jest/globals'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest
+} from '@jest/globals'
 import * as React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -161,6 +168,63 @@ describe.each(headers)(
       screen.getByRole('link', { name: 'Dashboard' }).focus()
       await user.keyboard('{Escape}')
       expect(screen.getByRole('link', { name: 'Dashboard' })).toBeTruthy()
+    })
+
+    describe('unlinked menu warning', () => {
+      let error: jest.Spied<typeof console.error>
+
+      beforeEach(() => {
+        error = jest.spyOn(console, 'error').mockImplementation(() => {})
+      })
+
+      afterEach(() => {
+        error.mockRestore()
+      })
+
+      const warnings = () =>
+        error.mock.calls.filter(call =>
+          String(call[0]).includes('`onOpenChange` was passed without')
+        )
+
+      it('logs when the menu button gets onOpenChange without menuId', () => {
+        render(<MenuButton onOpenChange={() => {}} />)
+        expect(warnings()).toHaveLength(1)
+        expect(String(warnings()[0][0])).toContain('`menuId`')
+      })
+
+      it('logs when the open mobile menu gets onOpenChange without id', () => {
+        render(<MobileMenu open onOpenChange={() => {}} />)
+        expect(warnings()).toHaveLength(1)
+        expect(String(warnings()[0][0])).toContain('`id`')
+      })
+
+      it('logs once for each component when both are unlinked', () => {
+        render(
+          <React.StrictMode>
+            <MenuButton open onOpenChange={() => {}} />
+            <MobileMenu open onOpenChange={() => {}} />
+          </React.StrictMode>
+        )
+        const messages = warnings().map(call => String(call[0]))
+        expect(messages).toHaveLength(2)
+        expect(messages.some(m => m.includes('`menuId`'))).toBe(true)
+        expect(messages.some(m => m.includes('`id`.'))).toBe(true)
+      })
+
+      it('stays quiet when the ids are paired', () => {
+        render(<Demo initialOpen />)
+        expect(warnings()).toHaveLength(0)
+      })
+
+      it('stays quiet without onOpenChange', () => {
+        render(
+          <>
+            <MenuButton />
+            <MobileMenu open />
+          </>
+        )
+        expect(warnings()).toHaveLength(0)
+      })
     })
   }
 )
