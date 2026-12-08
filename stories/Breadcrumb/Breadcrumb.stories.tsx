@@ -1,5 +1,6 @@
+import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 import {
   LongContentFrame,
   overflowingElements,
@@ -55,7 +56,22 @@ export const Default: Story = {
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-  )
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const name of ['Home', 'Components', 'Navigation', 'Links']) {
+      await expect(canvas.getByRole('link', { name })).toBeVisible()
+    }
+    await expect(canvas.getByText('Breadcrumb')).toBeVisible()
+    await expect(
+      canvasElement.querySelector('[data-breadcrumb-icon]')
+    ).toBeVisible()
+    for (const arrow of canvasElement.querySelectorAll(
+      '[data-breadcrumb-back]'
+    )) {
+      await expect(arrow).not.toBeVisible()
+    }
+  }
 }
 
 export const WithoutIcon: Story = {
@@ -122,5 +138,142 @@ export const LongContent: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
+  }
+}
+
+const steps = ['Home', 'Org', 'Team', 'Project']
+
+const expectCollapsedTo = async (
+  canvasElement: HTMLElement,
+  parent: string
+) => {
+  const canvas = within(canvasElement)
+  const link = canvas.getByRole('link', { name: parent })
+  await expect(link).toBeVisible()
+  await expect(link.querySelector('[data-breadcrumb-back]')).toBeVisible()
+  for (const name of steps.filter(step => step !== parent)) {
+    await expect(
+      canvas.getByRole('link', { name, hidden: true })
+    ).not.toBeVisible()
+  }
+  await expect(canvas.getByText('Page')).not.toBeVisible()
+}
+
+export const MobileWithSeparators: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: args => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList>
+        {steps.map(step => (
+          <React.Fragment key={step}>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#">{step}</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+          </React.Fragment>
+        ))}
+        <BreadcrumbItem>
+          <BreadcrumbPage>Page</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectCollapsedTo(canvasElement, 'Project')
+  }
+}
+
+export const MobileWithoutSeparators: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: args => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList>
+        {steps.map(step => (
+          <BreadcrumbItem key={step}>
+            <BreadcrumbLink href="#">{step}</BreadcrumbLink>
+          </BreadcrumbItem>
+        ))}
+        <BreadcrumbItem>
+          <BreadcrumbPage>Page</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectCollapsedTo(canvasElement, 'Project')
+  }
+}
+
+export const MobileSeparatorsInsideItems: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: args => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList>
+        {steps.map(step => (
+          <BreadcrumbItem key={step}>
+            <BreadcrumbLink href="#">{step}</BreadcrumbLink>
+            <span aria-hidden="true">/</span>
+          </BreadcrumbItem>
+        ))}
+        <BreadcrumbItem>
+          <BreadcrumbPage>Page</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectCollapsedTo(canvasElement, 'Project')
+  }
+}
+
+export const MobileParentWithIcon: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: args => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Org</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#" icon={BsHouse}>
+            Home
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Page</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', { name: 'Home' })
+    await expect(link).toBeVisible()
+    await expect(link.querySelector('[data-breadcrumb-back]')).toBeVisible()
+    await expect(link.querySelector('[data-breadcrumb-icon]')).not.toBeVisible()
+  }
+}
+
+export const MobileShortTrail: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: args => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Page</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', { name: 'Home' })
+    await expect(link).toBeVisible()
+    await expect(link.querySelector('[data-breadcrumb-back]')).not.toBeVisible()
+    await expect(within(canvasElement).getByText('Page')).toBeVisible()
   }
 }
