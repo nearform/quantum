@@ -1,3 +1,6 @@
+const esmOnlyPackages = ['magic-string']
+const esmOnlyPattern = esmOnlyPackages.join('|')
+
 module.exports = {
   setupFiles: ['<rootDir>/jest.module-hooks.setup.js'],
   testMatch: ['<rootDir>/__tests__/**/*.test.[jt]s?(x)'],
@@ -14,6 +17,11 @@ module.exports = {
         },
         module: { type: 'commonjs' }
       }
+    ],
+    [`/node_modules/(${esmOnlyPattern})/.+\\.m?js$`]: [
+      '@swc/jest',
+      { module: { type: 'commonjs' } }
     ]
-  }
+  },
+  transformIgnorePatterns: [`/node_modules/(?!(${esmOnlyPattern})/)`]
 }
