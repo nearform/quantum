@@ -48,7 +48,7 @@ export default {
      * register `'Inter'`, `@fontsource-variable/inter` registers
      * `'Inter Variable'`. `'Quantum Inter'` is the copy bundled in
      * `src/fonts.css`, which browsers only download when neither exists. See
-     * "Loading the typeface" in the README.
+     * "Loading the typeface" in docs/theming.md.
      */
     sans: [
       "'Inter'",

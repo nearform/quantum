@@ -1,0 +1,57 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+
+import * as AccordionStories from './Accordion.stories'
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+An accordion is a stack of headings that each show or hide a section of
+content. Use it to shorten a long page of related sections, such as an FAQ or
+a group of settings, so people can scan the headings and open only what they
+need. Don't hide content that everyone has to read.
+
+Build one from `Accordion`, an `AccordionItem` for each section, and an
+`AccordionTrigger` and `AccordionContent` inside each item. Every item needs a
+unique `value`.
+
+<Canvas of={AccordionStories.Single} />
+
+## Single or multiple
+
+`type="single"` keeps one section open at a time: opening another closes the
+one before. Add `collapsible` so the open section can also be closed.
+`type="multiple"` lets any number stay open, which suits sections people
+compare.
+
+<Canvas of={AccordionStories.Multiple} />
+
+Set `defaultValue` to open sections on first render, or `value` and
+`onValueChange` to control them. For `type="multiple"` both take an array.
+
+## Size
+
+`size` sets the text size: `"sm"`, `"md"` (the default) or `"lg"`.
+
+## Width
+
+The accordion fills its container. Pass a `className` with a width, or put it
+in a narrower container, to size it, as in a sidebar.
+
+<Canvas of={AccordionStories.Sidebar} />
+
+## Heading level
+
+Each trigger sits inside a heading, so the sections show up in a screen
+reader's list of headings. It is an `h3` by default. Set `headingLevel` on
+`AccordionTrigger` to fit the page's outline, for example `2` when the
+accordion sits directly under the page's `h1`.
+
+<Canvas of={AccordionStories.HeadingLevel} />
+
+## Accessibility
+
+Each trigger is a button with `aria-expanded`, and `aria-controls` points at
+its section. Tab, the up and down arrow keys, Home and End move between the
+triggers, and Space or Enter opens and closes a section. The open and close animation is turned off for people who
+ask for reduced motion.

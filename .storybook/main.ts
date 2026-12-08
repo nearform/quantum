@@ -25,7 +25,7 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {}
   },
-  storySorts: [{ order: ['Get Started'] }],
+  storySorts: [{ order: ['Get Started', 'Guides'] }],
   staticDirs: [
     '../public/',
     { from: '../src/fonts.css', to: '/fonts.css' },
