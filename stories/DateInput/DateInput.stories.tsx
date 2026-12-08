@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { de } from 'date-fns/locale'
 
 import { DateInputDemo as DateInput } from './DateInput.example'
 
@@ -23,6 +24,8 @@ const meta = {
       description: 'A date-fns format string for the typed and shown date'
     },
     value: { control: false },
+    locale: { control: false },
+    calendarProps: { control: false },
     min: { control: false },
     max: { control: false }
   }
@@ -66,6 +69,26 @@ export const CustomFormat: Story = {
     labelText: 'Start date',
     format: 'yyyy-MM-dd',
     value: new Date(2024, 5, 15)
+  }
+}
+
+export const Localised: Story = {
+  args: {
+    labelText: 'Startdatum',
+    format: 'd. MMMM yyyy',
+    formatHint: 'Zum Beispiel 15. Juni 2024',
+    calendarLabel: 'Datum auswählen',
+    invalidMessage: 'Geben Sie ein gültiges Datum ein',
+    locale: de,
+    value: new Date(2024, 5, 15)
+  }
+}
+
+export const WithCalendarProps: Story = {
+  args: {
+    labelText: 'Start date',
+    value: new Date(2024, 5, 15),
+    calendarProps: { showWeekNumber: true, fixedWeeks: true }
   }
 }
 

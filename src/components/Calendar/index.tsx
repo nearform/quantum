@@ -61,6 +61,18 @@ const calendarVariants = cva([], {
         'font-semibold',
         'text-xs'
       ],
+      week_number: [
+        'quantum-reset',
+        'flex',
+        'size-9',
+        'shrink-0',
+        'items-center',
+        'justify-center',
+        'text-xs',
+        'font-semibold',
+        'text-foreground-muted',
+        'dark:text-foreground-muted-dark'
+      ],
       day: [
         [
           'quantum-reset',
@@ -160,6 +172,8 @@ function Calendar({
         month_grid: 'quantum-reset w-full border-collapse',
         weekdays: 'flex',
         weekday: calendarVariants({ component: 'weekday' }),
+        week_number_header: calendarVariants({ component: 'weekday' }),
+        week_number: calendarVariants({ component: 'week_number' }),
         week: 'flex w-full',
         day: calendarVariants({ component: 'day' }),
         day_button: calendarVariants({ component: 'day_button' }),

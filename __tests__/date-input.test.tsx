@@ -6,6 +6,8 @@ import * as React from 'react'
 import { createRoot, Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 
+import { enUS, fr } from 'date-fns/locale'
+
 import { DateInput, DateInputProps } from '../src/components/DateInput'
 import { DateInputDemo } from '../stories/DateInput/DateInput.example'
 
@@ -1041,6 +1043,148 @@ describe('DateInput', () => {
     expect(dayButton('2024-06-10').disabled).toBe(false)
     expect(dayButton('2024-06-20').disabled).toBe(false)
     expect(dayButton('2024-06-21').disabled).toBe(true)
+  })
+
+  describe('locale', () => {
+    const openCalendar = () => {
+      act(() => {
+        document.querySelector<HTMLButtonElement>('button[aria-label]')!.click()
+      })
+      return document.querySelector('[role="dialog"]')!
+    }
+
+    const weekdays = () =>
+      Array.from(document.querySelectorAll('[role="dialog"] thead th')).map(
+        cell => cell.textContent
+      )
+
+    const firstColumn = () =>
+      Array.from(document.querySelectorAll('[role="dialog"] tbody tr'), row =>
+        row.querySelector('[data-day]')!.getAttribute('data-day')
+      )
+
+    it('starts the week on Monday by default', () => {
+      mount(<DateInput value={new Date(2024, 5, 15)} />)
+      openCalendar()
+
+      expect(weekdays()).toEqual(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'])
+      expect(firstColumn()[1]).toBe('2024-06-03')
+    })
+
+    it('writes the calendar in the locale it is given', () => {
+      mount(<DateInput value={new Date(2024, 5, 15)} locale={fr} />)
+      const dialog = openCalendar()
+
+      expect(dialog.textContent).toContain('juin 2024')
+      expect(weekdays()).toEqual(['lu', 'ma', 'me', 'je', 've', 'sa', 'di'])
+      expect(firstColumn()[1]).toBe('2024-06-03')
+      expect(dialog.querySelector('[lang]')?.getAttribute('lang')).toBe('fr')
+    })
+
+    it('takes its week start from a locale that starts on Sunday', () => {
+      mount(<DateInput value={new Date(2024, 5, 15)} locale={enUS} />)
+      openCalendar()
+
+      expect(weekdays()[0]).toBe('Su')
+      expect(firstColumn()[1]).toBe('2024-06-02')
+    })
+
+    it('lets calendarProps override the week start', () => {
+      mount(
+        <DateInput
+          value={new Date(2024, 5, 15)}
+          locale={fr}
+          calendarProps={{ weekStartsOn: 0 }}
+        />
+      )
+      openCalendar()
+
+      expect(weekdays()[0]).toBe('di')
+      expect(firstColumn()[1]).toBe('2024-06-02')
+    })
+
+    it('passes the other calendarProps to the calendar', () => {
+      mount(
+        <DateInput
+          value={new Date(2024, 5, 15)}
+          calendarProps={{ numberOfMonths: 2, showWeekNumber: true }}
+        />
+      )
+      const dialog = openCalendar()
+
+      expect(dialog.querySelectorAll('table')).toHaveLength(2)
+      expect(
+        dialog.querySelectorAll('[role="rowheader"]').length
+      ).toBeGreaterThan(0)
+    })
+
+    it('does not report an out-of-range date again when the locale changes', () => {
+      const onValueChange = jest.fn()
+      const element = (locale: typeof fr) => (
+        <DateInput
+          value={new Date(2024, 4, 31)}
+          min={new Date(2024, 5, 1)}
+          locale={{ ...locale }}
+          onValueChange={onValueChange}
+        />
+      )
+      mount(element(fr))
+
+      rerender(element(fr))
+      rerender(element(enUS))
+
+      expect(onValueChange).toHaveBeenCalledTimes(1)
+    })
+
+    it('reads and writes month names in the locale', () => {
+      const onValueChange = jest.fn()
+      mount(
+        <Controlled
+          format="d MMMM yyyy"
+          locale={fr}
+          onValueChange={onValueChange}
+        />
+      )
+
+      type('15 June 2024')
+      expect(onValueChange).toHaveBeenLastCalledWith(null, {
+        text: '15 June 2024',
+        invalid: true,
+        reason: 'format'
+      })
+
+      type('15 juin 2024')
+      expect(onValueChange).toHaveBeenLastCalledWith(new Date(2024, 5, 15), {
+        text: '15 juin 2024',
+        invalid: false,
+        reason: null
+      })
+    })
+
+    it('writes a picked day and the range message in the locale', () => {
+      mount(
+        <Controlled
+          value={new Date(2024, 5, 15)}
+          format="d MMMM yyyy"
+          locale={fr}
+          min={new Date(2024, 5, 10)}
+        />
+      )
+      expect(textInput().value).toBe('15 juin 2024')
+
+      openCalendar()
+      act(() => {
+        document
+          .querySelector<HTMLButtonElement>('[data-day="2024-06-20"] button')!
+          .click()
+      })
+      expect(textInput().value).toBe('20 juin 2024')
+
+      type('1 juin 2024')
+      expect(textInput().validationMessage).toBe(
+        'Enter a date on or after 10 juin 2024'
+      )
+    })
   })
 
   it('disables both the text and the calendar button', () => {
