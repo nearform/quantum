@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals'
 import fs from 'fs'
 import path from 'path'
+import { cn, THEME_SHADOWS } from '../src/lib/utils'
+import theme from '../src/theme'
 
 const SRC = path.join(__dirname, '../src')
 
@@ -54,4 +56,28 @@ describe('focus rings in components', () => {
       expect(handWrittenRings(file)).toEqual([])
     }
   )
+})
+
+describe('cn() with the focus ring and named shadows', () => {
+  it('knows every shadow token in the theme', () => {
+    expect(THEME_SHADOWS).toEqual(
+      Object.keys(theme.boxShadow).map(name => (name === 'DEFAULT' ? '' : name))
+    )
+  })
+
+  it.each([
+    ['focus-visible:focus-ring', 'focus-visible:shadow-none'],
+    ['focus-visible:focus-ring', 'focus-visible:shadow-red'],
+    ['focus-visible:focus-ring', 'focus-visible:shadow-[0_0_0_2px_red]'],
+    ['shadow-raised', 'shadow-none'],
+    ['focus-within:shadow-red', 'focus-within:focus-ring']
+  ])('lets %s be replaced by a later %s', (ours, theirs) => {
+    expect(cn(ours, theirs)).toBe(theirs)
+  })
+
+  it('keeps rings under different variants', () => {
+    expect(cn('shadow-raised', 'has-[:focus-visible]:focus-ring')).toBe(
+      'shadow-raised has-[:focus-visible]:focus-ring'
+    )
+  })
 })
