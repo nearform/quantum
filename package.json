@@ -55,7 +55,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test-storybook": "vitest --project storybook",
-    "test-storybook:ci": "vitest run --project storybook"
+    "test-storybook:ci": "vitest run --project storybook",
+    "test:next-server": "node scripts/next-server-smoke.mjs"
   },
   "files": [
     "dist/",

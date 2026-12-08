@@ -57,9 +57,22 @@ jobs:
       - name: Run Storybook tests
         run: npm run test-storybook:ci
 
+  next-server-smoke:
+    name: Import from a Next.js server component
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - run: |
+          npm ci
+          npm run build
+          npm run test:next-server
+
   automerge:
     name: Merge dependabot's PRs
-    needs: [test, test-react-19]
+    needs: [test, test-react-19, next-server-smoke]
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:

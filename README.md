@@ -49,6 +49,8 @@ import { Button, ButtonGroup } from '@nearform/quantum'
 </ButtonGroup>
 ```
 
+Components that use state, context or event handlers are marked `'use client'`, so you can import and render them straight from a React Server Component (for example a Next.js App Router page) without wrapping them in a client file. Props that take functions, such as `onClick`, still need to be passed from a client component.
+
 ## Documentation
 
 - [Components](https://nearform.github.io/quantum/): every component, with live examples, in Storybook
