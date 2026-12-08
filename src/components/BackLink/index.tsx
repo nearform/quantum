@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { BsArrowLeft } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
-import { withTruncatedTitle } from '../../lib/textOverflow.tsx'
+import { TruncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
 
 const backLinkVariants = cva(
   [
@@ -56,12 +56,11 @@ const BackLink = React.forwardRef<HTMLAnchorElement, BackLinkProps>(
     const renderContent = (label: React.ReactNode) => (
       <>
         <BsArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span
-          data-truncate=""
-          className={size === 'sm' ? 'sr-only' : 'min-w-0 truncate'}
-        >
-          {label}
-        </span>
+        {size === 'sm' ? (
+          <span className="sr-only">{label}</span>
+        ) : (
+          <TruncateText>{label}</TruncateText>
+        )}
       </>
     )
     const linkProps = {

@@ -86,7 +86,7 @@ export const LongContent: Story = {
           <TabsTrigger value="long" count={12}>
             {longWord}
           </TabsTrigger>
-          <TabsTrigger value="short">Overview</TabsTrigger>
+          <TabsTrigger value="short">Inbox {5}</TabsTrigger>
         </TabsList>
         <TabsContent value="long" className="p-4 text-sm">
           The long panel.

@@ -5,6 +5,11 @@ import * as SelectPrimitive from '@radix-ui/react-select'
 
 import { BsChevronDown } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
+import {
+  TruncateText,
+  withTruncatedTitle,
+  wrapText
+} from '../../lib/textOverflow.tsx'
 
 import { SelectContent, SelectItem } from '../Select/index.tsx'
 
@@ -48,13 +53,16 @@ const SortAndShowControl = React.forwardRef<
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-2 text-xs leading-normal',
+        'inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-2 text-xs leading-normal',
         className
       )}
     >
       <span
         id={labelId}
-        className="font-semibold text-foreground dark:text-foreground-dark"
+        className={cn(
+          wrapText,
+          'max-w-full font-semibold text-foreground dark:text-foreground-dark'
+        )}
       >
         {label}
       </span>
@@ -62,8 +70,9 @@ const SortAndShowControl = React.forwardRef<
         <SelectPrimitive.Trigger
           ref={ref}
           aria-labelledby={labelId}
+          onPointerEnter={withTruncatedTitle()}
           className={cn(
-            'inline-flex min-h-6 items-center gap-1.5 rounded-sm px-1 -mx-1',
+            'inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1 -ml-1',
             'text-foreground dark:text-foreground-dark',
             'cursor-pointer outline-hidden',
             'hover:bg-background-alt dark:hover:bg-background-alt-dark',
@@ -72,7 +81,9 @@ const SortAndShowControl = React.forwardRef<
             'disabled:cursor-not-allowed disabled:opacity-50'
           )}
         >
-          <SelectPrimitive.Value />
+          <TruncateText>
+            <SelectPrimitive.Value />
+          </TruncateText>
           <SelectPrimitive.Icon asChild>
             <BsChevronDown className="h-2.5 w-2.5 shrink-0" />
           </SelectPrimitive.Icon>

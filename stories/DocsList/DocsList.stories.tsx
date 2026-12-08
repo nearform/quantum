@@ -8,6 +8,8 @@ import {
 } from '../longContent'
 import { useState } from 'react'
 
+import { BsFileEarmarkPlus } from '@/assets'
+
 import {
   DocsList,
   DocsListGroup,
@@ -147,10 +149,18 @@ export const LongContent: Story = {
             </DocsListLink>
           </DocsListItem>
           <DocsListGroup>
-            <DocsListGroupTrigger>{longWord}</DocsListGroupTrigger>
+            <DocsListGroupTrigger>
+              {longWord} ({12})
+            </DocsListGroupTrigger>
             <DocsListGroupContent>
               <DocsListItem>
-                <DocsListLink href="#">{longWord}.pdf</DocsListLink>
+                <DocsListLink href="#">
+                  <BsFileEarmarkPlus
+                    className="mr-2 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  {longWord}.pdf
+                </DocsListLink>
               </DocsListItem>
             </DocsListGroupContent>
           </DocsListGroup>

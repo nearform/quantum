@@ -13,14 +13,15 @@ breaks wherever it has to (`min-w-0` plus `overflow-wrap: break-word`). There
 is no line clamp; add one with `className` (for example `line-clamp-2`) if a
 layout needs it.
 
-| Component  | Slots                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| Card       | `CardTitle`, `CardDescription`, `SelectableCard` title and description, `SwitchCard` label |
-| Notice     | title, description and children                                                            |
-| Toast      | `ToastTitle`, `ToastDescription`                                                           |
-| PageHeader | `PageHeaderTitle`                                                                          |
-| Stats      | `Stat` label                                                                               |
-| Subnav     | `SubnavHeading`                                                                            |
+| Component   | Slots                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| Card        | `CardTitle`, `CardDescription`, `SelectableCard` title and description, `SwitchCard` label |
+| Notice      | title, description and children                                                            |
+| Toast       | `ToastTitle`, `ToastDescription`                                                           |
+| PageHeader  | `PageHeaderTitle`                                                                          |
+| Stats       | `Stat` label and value                                                                     |
+| SortAndShow | `SortAndShowControl` label                                                                 |
+| Subnav      | `SubnavHeading`                                                                            |
 
 ## Single-line items truncate
 
@@ -28,16 +29,25 @@ Navigation and controls stay on one line and end in an ellipsis when they run
 out of room. When the text is cut off, hovering shows it in full through the
 native `title` attribute. A `title` you pass yourself is left alone.
 
-| Component  | Items                                                             |
-| ---------- | ----------------------------------------------------------------- |
-| Button     | label (not with `asChild`, where you own the content)             |
-| Chip       | label                                                             |
-| BackLink   | label                                                             |
-| Breadcrumb | `BreadcrumbLink` and `BreadcrumbPage`, including the current page |
-| Navigation | `NavigationLink`                                                  |
-| Subnav     | `SubnavLink`                                                      |
-| DocsList   | `DocsListLink`, `DocsListGroupTrigger`                            |
-| Tabs       | `TabsTrigger` label (the count stays whole)                       |
+| Component   | Items                                                             |
+| ----------- | ----------------------------------------------------------------- |
+| Button      | label (not with `asChild`, where you own the content)             |
+| Chip        | label                                                             |
+| BackLink    | label                                                             |
+| Breadcrumb  | `BreadcrumbLink` and `BreadcrumbPage`, including the current page |
+| Navigation  | `NavigationLink`                                                  |
+| Subnav      | `SubnavLink`                                                      |
+| DocsList    | `DocsListLink`, `DocsListGroupTrigger`                            |
+| Tabs        | `TabsTrigger` label (the count stays whole)                       |
+| SortAndShow | `SortAndShowControl` selected value                               |
+
+Adjacent text in a label, such as `Inbox {count}`, truncates as one piece.
+Icons and other elements beside the text keep their size and stay centred;
+only the text is cut off. A small `BackLink` has no visible label, so it never
+gets a title.
+
+When a `SortAndShowControl` label and its value don't fit on one line, the
+value moves below the label.
 
 A truncated item needs a width to truncate against, so its parent must not
 grow with it. In a flex or grid parent, give the item's container `min-w-0`
