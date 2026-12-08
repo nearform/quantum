@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals'
 
 import { accent } from '../src/colors/accent'
+import palette from '../src/colors'
 import { colors } from '../src/colors/base'
 import { background } from '../src/colors/background'
 import { border } from '../src/colors/border'
@@ -398,13 +399,22 @@ describe('a surface is distinguishable from the page it sits on', () => {
 
 describe('the focus indicator', () => {
   const ring = {
-    light: baseStyles[':root']['--quantum-focus-ring'],
-    dark: baseStyles['.dark']['--quantum-focus-ring']
+    light: colors.brandMidnight[100],
+    dark: palette.white.DEFAULT
   } as const
+
+  it('draws the contrast ring from brandMidnight-100 and white', () => {
+    expect(baseStyles[':root']['--quantum-focus-ring']).toBe(
+      `var(--color-brandMidnight-100, ${ring.light})`
+    )
+    expect(baseStyles['.dark']['--quantum-focus-ring']).toBe(
+      `var(--color-white, ${ring.dark})`
+    )
+  })
 
   it('keeps the brand green halo inside the contrast ring', () => {
     expect(theme.boxShadow.brandGreen).toBe(
-      `0px 0px 0px 4px ${colors.brandGreen[100]}, 0px 0px 0px 6px var(--quantum-focus-ring, ${ring.light})`
+      `0px 0px 0px 4px var(--color-brandGreen-100, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, ${ring.light}))`
     )
   })
 

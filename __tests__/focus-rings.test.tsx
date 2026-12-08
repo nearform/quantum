@@ -10,8 +10,8 @@ import { Textarea } from '../src/components/Textarea'
 import { accent } from '../src/colors/accent'
 import { background } from '../src/colors/background'
 import { button } from '../src/colors/button'
+import palette from '../src/colors'
 import { colors } from '../src/colors/base'
-import baseStyles from '../src/tailwind-base'
 import theme from '../src/theme'
 import { classesOf, elementOf } from './helpers/markup'
 
@@ -42,8 +42,8 @@ const ratioOf = (fg: string, bg: string) => {
 const halo = colors.brandGreen[100]
 const darkHalo = colors.brandGreen[10]
 const ring = {
-  light: baseStyles[':root']['--quantum-focus-ring'],
-  dark: baseStyles['.dark']['--quantum-focus-ring']
+  light: colors.brandMidnight[100],
+  dark: palette.white.DEFAULT
 } as const
 
 const retiredShadows = ['shadow-green', 'shadow-red', 'shadow-blue']
@@ -172,7 +172,9 @@ describe.each([
   ['green', colors.green[500], colors.green[400]]
 ] as const)('%s state ring', (name, light, dark) => {
   it('draws shadow-%s in the 500 shade', () => {
-    expect(theme.boxShadow[name]).toBe(`0px 0px 0px 4px ${light.toLowerCase()}`)
+    expect(theme.boxShadow[name]).toBe(
+      `0px 0px 0px 4px var(--color-${name}-500, ${light})`
+    )
   })
 
   it('clears 3:1 against the light page and container surfaces', () => {

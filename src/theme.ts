@@ -31,12 +31,13 @@ export default {
     lg: '0px 4px 6px 0px rgba(0, 0, 0, 0.05)',
     xl: '0px 20px 25px -5px rgba(0, 0, 0, 0.05)',
     '2xl': '0px 25px 50px -12px rgba(0, 0, 0, 0.05)',
-    blue: '0px 0px 0px 4px rgb(118,169,250)',
-    red: '0px 0px 0px 4px #f05252',
-    green: '0px 0px 0px 4px #0e9f6e',
+    /** @deprecated Unused by any component. Removed in 2.0. */
+    blue: '0px 0px 0px 4px var(--color-blue-400, #76A9FA)',
+    red: '0px 0px 0px 4px var(--color-red-500, #F05252)',
+    green: '0px 0px 0px 4px var(--color-green-500, #0E9F6E)',
     brandGreen:
-      '0px 0px 0px 4px #03e5a4, 0px 0px 0px 6px var(--quantum-focus-ring, #000e38)',
-    brandGreen10: '0px 0px 0px 4px #e5fcf5',
+      '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38))',
+    brandGreen10: '0px 0px 0px 4px var(--color-brandGreen-10, #e5fcf5)',
     raised: '0px 2px 10px 0px rgba(0, 0, 0, 0.05)',
     overlay:
       '0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08)',

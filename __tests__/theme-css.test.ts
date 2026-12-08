@@ -3,6 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import { themeCss } from '../scripts/theme-css'
 import colors from '../src/colors'
+import baseStyles from '../src/tailwind-base'
+import theme from '../src/theme'
 
 const GENERATED = path.join(__dirname, '../src/quantum.css')
 const SRC = path.join(__dirname, '../src')
@@ -152,4 +154,70 @@ describe('colour classes in src/ against the generated stylesheet', () => {
   it('resolves every colour class', () => {
     expect(unresolved).toEqual([])
   })
+})
+
+describe('colours inside shadow and focus-ring values', () => {
+  const colourTokens = new Map(
+    [
+      ...fs
+        .readFileSync(GENERATED, 'utf8')
+        .matchAll(/--color-([A-Za-z0-9-]+): ([^;]+);/g)
+    ].map(match => [match[1], match[2].toLowerCase()])
+  )
+
+  const hex = (colour: string) => {
+    const rgb = /^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/i.exec(colour)
+    if (!rgb) return colour.toLowerCase()
+    return `#${rgb
+      .slice(1)
+      .map(channel => Number(channel).toString(16).padStart(2, '0'))
+      .join('')}`
+  }
+
+  const values: [string, string][] = [
+    ...Object.entries(theme.boxShadow).map(
+      ([name, value]): [string, string] => [`--shadow-${name}`, value]
+    ),
+    ...Object.entries(baseStyles)
+      .filter(([, block]) => '--quantum-focus-ring' in block)
+      .map(([selector, block]): [string, string] => [
+        `${selector} --quantum-focus-ring`,
+        (block as Record<string, string>)['--quantum-focus-ring']
+      ])
+  ]
+
+  const TOKEN_REFERENCE = /var\(--color-([A-Za-z0-9-]+),\s*([^)]+)\)/g
+  const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi
+
+  it('finds the values to check', () => {
+    expect(values.map(([name]) => name)).toEqual(
+      expect.arrayContaining([
+        '--shadow-brandGreen',
+        ':root --quantum-focus-ring',
+        '.dark --quantum-focus-ring'
+      ])
+    )
+  })
+
+  it.each(values)(
+    '%s refers to colour tokens instead of copying their value',
+    (_, value) => {
+      const bare = (value.replace(TOKEN_REFERENCE, '').match(COLOUR) ?? [])
+        .map(hex)
+        .filter(colour => [...colourTokens.values()].includes(colour))
+
+      expect(bare).toEqual([])
+    }
+  )
+
+  it.each(values)(
+    '%s falls back to the value of the token it refers to',
+    (_, value) => {
+      for (const [, token, fallback] of value.matchAll(TOKEN_REFERENCE)) {
+        expect(`${token}: ${hex(fallback.trim())}`).toBe(
+          `${token}: ${colourTokens.get(token)}`
+        )
+      }
+    }
+  )
 })
