@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { BsGithub, BsGlobe } from 'react-icons/bs'
 import {
   WebsiteHeader,
@@ -27,6 +27,7 @@ const Logo = () => (
 
 export const WebsiteHeaderDemo = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <div className="w-full">
       <WebsiteHeader>
@@ -57,11 +58,16 @@ export const WebsiteHeaderDemo = () => {
 
         <WebsiteHeaderMenuButton
           open={menuOpen}
-          onClick={() => setMenuOpen(v => !v)}
+          onOpenChange={setMenuOpen}
+          menuId={menuId}
         />
       </WebsiteHeader>
 
-      <WebsiteHeaderMobileMenu open={menuOpen}>
+      <WebsiteHeaderMobileMenu
+        id={menuId}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+      >
         <WebsiteHeaderLink href="#example" active>
           Docs
         </WebsiteHeaderLink>

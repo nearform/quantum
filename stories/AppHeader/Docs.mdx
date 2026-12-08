@@ -32,6 +32,14 @@ A header with no nav and only a few compact actions, such as a language select a
 </AppHeader>
 ```
 
+## Mobile menu
+
+The mobile menu is controlled: you hold the `open` state and pass it to both `AppHeaderMenuButton` and `AppHeaderMobileMenu`. Pass your setter as `onOpenChange` to both, and link them with a shared id from `useId()`: `menuId` on the button and `id` on the menu. The components then handle the rest:
+
+- the button gets `aria-expanded` and `aria-controls` pointing at the menu
+- clicking the button toggles the menu
+- Escape closes the menu, from the button or from inside the menu, and focus goes back to the button
+
 ## Attributes
 
 ### AppHeader
@@ -128,8 +136,20 @@ When `true`, the actions are hidden below `sm` and should be repeated in `AppHea
       <td>`string`</td>
       <td>`"Close menu"`</td>
     </tr>
+    <tr>
+      <td>onOpenChange</td>
+      <td>`(open: boolean) => void`</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>menuId</td>
+      <td>`string`</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
+
+Clicking the button calls `onOpenChange(!open)`, and Escape on the open button calls `onOpenChange(false)`. `menuId` sets `aria-controls`; pass the same value as the `id` of `AppHeaderMobileMenu`. An `onClick` that calls `event.preventDefault()` stops the toggle.
 
 ### AppHeaderMobileMenu
 
@@ -147,8 +167,20 @@ When `true`, the actions are hidden below `sm` and should be repeated in `AppHea
       <td>`boolean`</td>
       <td>`false`</td>
     </tr>
+    <tr>
+      <td>onOpenChange</td>
+      <td>`(open: boolean) => void`</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td>`string`</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
+
+Escape anywhere inside the menu calls `onOpenChange(false)` and moves focus back to the button whose `aria-controls` matches `id`.
 
 ## Structure
 
@@ -166,7 +198,7 @@ AppHeaderMobileMenu (sibling, below header)
 ## Example
 
 ```tsx
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   AppHeader,
   AppHeaderLogo,
@@ -182,6 +214,7 @@ import { BsBell, BsSearch } from 'react-icons/bs'
 
 export const MyAppHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <>
       <AppHeader>
@@ -214,11 +247,16 @@ export const MyAppHeader = () => {
 
         <AppHeaderMenuButton
           open={menuOpen}
-          onClick={() => setMenuOpen(v => !v)}
+          onOpenChange={setMenuOpen}
+          menuId={menuId}
         />
       </AppHeader>
 
-      <AppHeaderMobileMenu open={menuOpen}>
+      <AppHeaderMobileMenu
+        id={menuId}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+      >
         <AppHeaderLink href="/dashboard" active>
           Dashboard
         </AppHeaderLink>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { BsBell, BsGlobe, BsSearch } from 'react-icons/bs'
 import {
   AppHeader,
@@ -24,6 +24,7 @@ const Logo = () => (
 
 export const AppHeaderDemo = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <div className="w-full">
       <AppHeader>
@@ -57,11 +58,16 @@ export const AppHeaderDemo = () => {
 
         <AppHeaderMenuButton
           open={menuOpen}
-          onClick={() => setMenuOpen(v => !v)}
+          onOpenChange={setMenuOpen}
+          menuId={menuId}
         />
       </AppHeader>
 
-      <AppHeaderMobileMenu open={menuOpen}>
+      <AppHeaderMobileMenu
+        id={menuId}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+      >
         <AppHeaderLink href="#" active>
           Dashboard
         </AppHeaderLink>
