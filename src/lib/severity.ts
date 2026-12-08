@@ -22,7 +22,7 @@ export const severityIcons: Record<
   },
   warning: {
     icon: BsExclamationTriangleFill,
-    className: 'text-feedback-warning dark:text-feedback-warning-dark'
+    className: 'text-yellow-600 dark:text-feedback-warning-dark'
   },
   error: {
     icon: BsExclamationCircleFill,

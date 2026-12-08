@@ -8,6 +8,7 @@ import { button } from '../src/colors/button'
 import { feedback } from '../src/colors/feedback'
 import { foreground } from '../src/colors/foreground'
 import baseStyles from '../src/tailwind-base'
+import { severityIcons, type Severity } from '../src/lib/severity'
 import theme from '../src/theme'
 
 /**
@@ -422,6 +423,72 @@ describe('the focus indicator', () => {
       expect(ratioOf(colors.brandGreen[10], surface)).toBeGreaterThanOrEqual(
         AA_NON_TEXT
       )
+    }
+  )
+})
+
+describe('severity icons on the surfaces they are drawn on', () => {
+  const resolveColour = (name: string) => {
+    let node: unknown = theme.colors
+    for (const part of name.split('-')) {
+      node = (node as Record<string, unknown>)[part]
+    }
+    return typeof node === 'string'
+      ? node
+      : (node as { DEFAULT: string }).DEFAULT
+  }
+
+  const iconColour = (severity: Severity, mode: 'light' | 'dark') => {
+    const prefix = mode === 'light' ? 'text-' : 'dark:text-'
+    const cls = severityIcons[severity].className
+      .split(' ')
+      .find(c => c.startsWith(prefix))!
+    return resolveColour(cls.slice(prefix.length))
+  }
+
+  const SURFACES_BY_COMPONENT: Record<
+    'Toast' | 'Notice',
+    Record<Severity, { light: string; dark: string }>
+  > = {
+    Toast: {
+      info: { light: colors.blue['50'], dark: background.dark },
+      success: { light: colors.green['50'], dark: background.dark },
+      warning: { light: colors.yellow['50'], dark: background.dark },
+      error: { light: colors.red['50'], dark: background.dark }
+    },
+    Notice: {
+      info: { light: background.DEFAULT, dark: background.dark },
+      success: { light: background.DEFAULT, dark: background.dark },
+      warning: { light: background.DEFAULT, dark: background.dark },
+      error: { light: background.DEFAULT, dark: background.dark }
+    }
+  }
+
+  const cases = Object.entries(SURFACES_BY_COMPONENT).flatMap(
+    ([component, bySeverity]) =>
+      Object.entries(bySeverity).flatMap(([severity, surface]) =>
+        (['light', 'dark'] as const).map(
+          mode =>
+            [
+              `${component} ${severity} in ${mode} mode`,
+              iconColour(severity as Severity, mode),
+              surface[mode]
+            ] as const
+        )
+      )
+  )
+
+  it.each(cases)('clears 3:1 for %s', (_case, icon, surface) => {
+    expect(ratioOf(icon, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+  })
+
+  it.each([
+    ['light', foreground.inverse.DEFAULT, foreground.DEFAULT],
+    ['dark', foreground.inverse.dark, foreground.dark]
+  ])(
+    'clears 3:1 for filled Notice icons in %s mode',
+    (_mode, icon, surface) => {
+      expect(ratioOf(icon, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
     }
   )
 })
