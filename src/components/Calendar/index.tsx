@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { Chevron, DayPicker } from 'react-day-picker'
+import { enGB } from 'date-fns/locale/en-GB'
 import { overlaySurface } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { BsArrowLeft, BsArrowRight } from 'react-icons/bs'
@@ -155,11 +156,13 @@ function Calendar({
   classNames,
   components,
   showOutsideDays = true,
+  locale = enGB,
   ...props
 }: CalendarProps) {
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
+      locale={locale}
       className={cn(overlaySurface, 'p-4 flex w-fit', className)}
       classNames={{
         months: calendarVariants({ component: 'months' }),
