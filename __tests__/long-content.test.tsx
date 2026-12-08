@@ -248,6 +248,51 @@ describe('single-line items truncate', () => {
     expect(page.getAttribute('title')).toBe(LONG)
   })
 
+  it('leaves the Tabs count out of the title', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a" count={12}>
+            {LONG}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    )
+    const tab = screen.getByRole('tab')
+    setWidths(tab.querySelector('[data-truncate]')!, 400)
+
+    fireEvent.pointerEnter(tab)
+
+    expect(tab.getAttribute('title')).toBe(LONG)
+  })
+
+  it('leaves Button side text out of the title', () => {
+    render(<Button rightSideChild="Ctrl+S">{LONG}</Button>)
+    const button = screen.getByRole('button')
+    setWidths(button.querySelector('[data-truncate]')!, 400)
+
+    fireEvent.pointerEnter(button)
+
+    expect(button.getAttribute('title')).toBe(LONG)
+  })
+
+  it('joins a label built from several strings into one title', () => {
+    const count = 3
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a">Delete {count} files</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    )
+    const tab = screen.getByRole('tab')
+    setWidths(tab.querySelector('[data-truncate]')!, 400)
+
+    fireEvent.pointerEnter(tab)
+
+    expect(tab.getAttribute('title')).toBe('Delete 3 files')
+  })
+
   it('still calls a consumer onPointerEnter', () => {
     const onPointerEnter = jest.fn()
     render(<Button onPointerEnter={onPointerEnter}>{LONG}</Button>)

@@ -17,7 +17,10 @@ export const syncTruncatedTitle = (element: HTMLElement) => {
   const targets = element.matches(truncateSelector)
     ? [element]
     : Array.from(element.querySelectorAll(truncateSelector))
-  const text = element.textContent?.trim()
+  const text = targets
+    .map(target => target.textContent ?? '')
+    .join('')
+    .trim()
 
   if (text && targets.some(isTruncated)) {
     element.setAttribute('title', text)
