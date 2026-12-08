@@ -53,14 +53,15 @@ export const mobileMenuKeyDown =
     onOpenChange(false)
   }
 
-let warnedThisPass = false
+const warnedThisPass = new Set<string>()
 
 export const warnUnlinkedMenu = (component: string, prop: 'menuId' | 'id') => {
-  if (warnedThisPass) return
-  warnedThisPass = true
-  queueMicrotask(() => {
-    warnedThisPass = false
-  })
+  if (warnedThisPass.has(component)) return
+  if (warnedThisPass.size === 0)
+    queueMicrotask(() => {
+      warnedThisPass.clear()
+    })
+  warnedThisPass.add(component)
 
   console.error(
     `${component}: \`onOpenChange\` was passed without \`${prop}\`. Pass the ` +

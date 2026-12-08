@@ -198,6 +198,19 @@ describe.each(headers)(
         expect(String(warnings()[0][0])).toContain('`id`')
       })
 
+      it('logs once for each component when both are unlinked', () => {
+        render(
+          <React.StrictMode>
+            <MenuButton open onOpenChange={() => {}} />
+            <MobileMenu open onOpenChange={() => {}} />
+          </React.StrictMode>
+        )
+        const messages = warnings().map(call => String(call[0]))
+        expect(messages).toHaveLength(2)
+        expect(messages.some(m => m.includes('`menuId`'))).toBe(true)
+        expect(messages.some(m => m.includes('`id`.'))).toBe(true)
+      })
+
       it('stays quiet when the ids are paired', () => {
         render(<Demo initialOpen />)
         expect(warnings()).toHaveLength(0)
