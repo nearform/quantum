@@ -126,6 +126,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
 
     return (
       <IconButton
+        data-quantum=""
         ref={ref}
         variant="tertiary"
         size="sm"

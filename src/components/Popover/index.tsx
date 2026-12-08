@@ -38,6 +38,7 @@ const PopoverContent = React.forwardRef<
   ) => (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
+        data-quantum=""
         ref={ref}
         align={align}
         sideOffset={sideOffset}
@@ -60,7 +61,11 @@ const PopoverScrollArea: React.FC<PopoverScrollAreaProps> = ({
   children
 }) => {
   return (
-    <ScrollArea.Root className={cn('w-full h-full', className)} type="auto">
+    <ScrollArea.Root
+      data-quantum=""
+      className={cn('w-full h-full', className)}
+      type="auto"
+    >
       <ScrollArea.Viewport className="w-full h-full">
         {children}
       </ScrollArea.Viewport>
@@ -89,6 +94,7 @@ const PopoverSeparator = React.forwardRef<
     ref
   ) => (
     <div
+      data-quantum=""
       className={orientation === 'horizontal' ? 'w-full' : 'flex self-stretch'}
     >
       <SeparatorPrimitive.Root
@@ -118,7 +124,9 @@ const PopoverHeader: React.FC<PopoverHeaderProps> = ({
 }) => {
   return (
     <>
-      <div className={cn('w-full pb-4', className)}>{children}</div>
+      <div data-quantum="" className={cn('w-full pb-4', className)}>
+        {children}
+      </div>
       <PopoverSeparator fullLength />
     </>
   )
@@ -133,7 +141,7 @@ const PopoverFooter: React.FC<PopoverFooterProps> = ({
   children
 }) => {
   return (
-    <div className="w-full -mb-3">
+    <div data-quantum="" className="w-full -mb-3">
       <PopoverSeparator fullLength />
       <div className={cn('py-2', className)}>{children}</div>
     </div>

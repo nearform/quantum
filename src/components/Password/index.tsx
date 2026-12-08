@@ -108,7 +108,10 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     const onToggleMask = () => setIsMaskOn(isMaskOn => !isMaskOn)
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
+      <div
+        data-quantum=""
+        className={cn(formVariants({ variant, size }), formClassName)}
+      >
         <input
           id={inputId}
           className={cn(passwordVariants({ variant }), className)}
@@ -142,7 +145,7 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div data-quantum="" className="flex flex-col gap-3">
         {labelText && (
           <Label
             htmlFor={inputId}

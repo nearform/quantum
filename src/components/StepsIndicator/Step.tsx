@@ -36,6 +36,7 @@ const stepVariant = cva(
 const Step = ({ selected, interactive = true, className }: StepProps) => {
   return (
     <BsCircleFill
+      data-quantum=""
       size="8"
       aria-hidden="true"
       data-selected={selected}

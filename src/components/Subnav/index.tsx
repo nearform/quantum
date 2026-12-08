@@ -28,6 +28,7 @@ const Subnav = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
     return (
       <SubnavContext.Provider value={setHeadingId}>
         <nav
+          data-quantum=""
           ref={ref}
           aria-label={ariaLabel}
           aria-labelledby={
@@ -69,6 +70,7 @@ const SubnavHeading = React.forwardRef<HTMLHeadingElement, SubnavHeadingProps>(
     const Comp = asChild ? Slot : 'h2'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         id={headingId}
         className={cn(
@@ -90,6 +92,7 @@ const SubnavList = React.forwardRef<
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
   <ul
+    data-quantum=""
     ref={ref}
     className={cn('flex flex-col gap-2 text-xs leading-normal', className)}
     {...props}
@@ -100,7 +103,7 @@ SubnavList.displayName = 'SubnavList'
 const SubnavItem = React.forwardRef<
   HTMLLIElement,
   React.LiHTMLAttributes<HTMLLIElement>
->((props, ref) => <li ref={ref} {...props} />)
+>((props, ref) => <li data-quantum="" ref={ref} {...props} />)
 SubnavItem.displayName = 'SubnavItem'
 
 interface SubnavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -123,6 +126,7 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         data-truncate=""

@@ -105,7 +105,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(
 
     if (asChild && React.isValidElement<{ className?: string }>(children)) {
       return (
-        <Slot ref={ref} {...props}>
+        <Slot data-quantum="" ref={ref} {...props}>
           {React.cloneElement(children, {
             className: cn(classes, children.props.className)
           })}
@@ -115,6 +115,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(
 
     return (
       <div
+        data-quantum=""
         ref={ref as React.Ref<HTMLDivElement>}
         className={classes}
         {...props}
@@ -144,7 +145,7 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
       }>
 
       return (
-        <Slot ref={ref} {...props}>
+        <Slot data-quantum="" ref={ref} {...props}>
           {React.cloneElement(child, {
             className: cn(classes, child.props.className)
           })}
@@ -153,7 +154,7 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
     }
 
     return (
-      <h3 ref={ref} className={classes} {...props}>
+      <h3 data-quantum="" ref={ref} className={classes} {...props}>
         {children}
       </h3>
     )
@@ -166,6 +167,7 @@ const CardDescription = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
   <p
+    data-quantum=""
     ref={ref}
     className={cn(
       'text-xs text-foreground-muted dark:text-foreground-muted-dark',
@@ -198,6 +200,7 @@ const SelectableCard = React.forwardRef<
 
   return (
     <label
+      data-quantum=""
       htmlFor={checkboxId}
       className={cn(
         cardVariants({ interactive: !disabled }),
@@ -265,6 +268,7 @@ const SwitchCard = React.forwardRef<
 
     return (
       <div
+        data-quantum=""
         className={cn(
           cardVariants(),
           'flex items-center gap-2 px-2 py-1',

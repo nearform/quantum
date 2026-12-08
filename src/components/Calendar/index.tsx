@@ -141,6 +141,7 @@ function Calendar({
 }: CalendarProps) {
   return (
     <DayPicker
+      data-quantum=""
       showOutsideDays={showOutsideDays}
       className={cn(overlaySurface, 'p-4 flex w-fit', className)}
       classNames={{

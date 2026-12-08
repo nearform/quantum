@@ -16,7 +16,7 @@ const Breadcrumb = React.forwardRef<
   HTMLElement,
   React.HTMLAttributes<HTMLElement>
 >(({ 'aria-label': ariaLabel = 'Breadcrumb', ...props }, ref) => (
-  <nav ref={ref} aria-label={ariaLabel} {...props} />
+  <nav data-quantum="" ref={ref} aria-label={ariaLabel} {...props} />
 ))
 Breadcrumb.displayName = 'Breadcrumb'
 
@@ -27,6 +27,7 @@ interface BreadcrumbListProps extends React.OlHTMLAttributes<HTMLOListElement> {
 const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
   ({ className, collapse = true, ...props }, ref) => (
     <ol
+      data-quantum=""
       ref={ref}
       className={cn(
         'flex flex-wrap items-center gap-2',
@@ -51,6 +52,7 @@ const BreadcrumbItem = React.forwardRef<
   React.LiHTMLAttributes<HTMLLIElement>
 >(({ className, ...props }, ref) => (
   <li
+    data-quantum=""
     ref={ref}
     className={cn(
       'inline-flex min-w-0 max-w-full items-center gap-2',
@@ -81,6 +83,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
@@ -119,6 +122,7 @@ const BreadcrumbPage = React.forwardRef<
   React.HTMLAttributes<HTMLSpanElement>
 >(({ className, onPointerEnter, ...props }, ref) => (
   <span
+    data-quantum=""
     ref={ref}
     aria-current="page"
     data-truncate=""
@@ -138,6 +142,7 @@ const BreadcrumbSeparator = React.forwardRef<
   React.LiHTMLAttributes<HTMLLIElement>
 >(({ className, children, ...props }, ref) => (
   <li
+    data-quantum=""
     ref={ref}
     role="presentation"
     aria-hidden="true"

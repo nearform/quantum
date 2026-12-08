@@ -224,6 +224,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <Comp
+        data-quantum=""
         className={cn(
           buttonVariants({ variant, size }),
           inert && 'pointer-events-none cursor-default',

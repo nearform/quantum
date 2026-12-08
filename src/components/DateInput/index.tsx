@@ -320,6 +320,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
         <PopoverPrimitive.Anchor asChild>
           <div
+            data-quantum=""
             className={cn(
               formVariants({ variant: shownVariant, size }),
               formClassName
@@ -370,6 +371,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         </PopoverPrimitive.Anchor>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
+            data-quantum=""
             align="start"
             sideOffset={4}
             aria-label={calendarLabel}
@@ -406,7 +408,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div data-quantum="" className="flex flex-col gap-3">
         {labelText && (
           <Label
             htmlFor={inputId}

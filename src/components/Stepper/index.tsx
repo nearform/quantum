@@ -62,6 +62,7 @@ const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
 
     return (
       <ol
+        data-quantum=""
         ref={ref}
         role="list"
         data-orientation={orientation}
@@ -176,6 +177,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
 
       return (
         <li
+          data-quantum=""
           ref={ref}
           aria-current={status === 'current' ? 'step' : undefined}
           data-status={status}
@@ -224,6 +226,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
 
     return (
       <li
+        data-quantum=""
         ref={ref}
         aria-current={status === 'current' ? 'step' : undefined}
         data-status={status}
@@ -309,6 +312,7 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
 
     return (
       <div
+        data-quantum=""
         ref={ref}
         role="group"
         aria-label={label}

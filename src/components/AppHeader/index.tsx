@@ -8,6 +8,7 @@ const AppHeader = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <header
+    data-quantum=""
     ref={ref}
     className={cn(
       'flex items-center justify-between',
@@ -31,6 +32,7 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         className={cn(
           'inline-flex items-center shrink-0',
@@ -52,6 +54,7 @@ const AppHeaderNav = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
+    data-quantum=""
     ref={ref}
     className={cn('hidden sm:flex items-center gap-1', className)}
     {...props}
@@ -78,6 +81,7 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
@@ -108,6 +112,7 @@ const AppHeaderActions = React.forwardRef<
   AppHeaderActionsProps
 >(({ className, collapse = true, ...props }, ref) => (
   <div
+    data-quantum=""
     ref={ref}
     className={cn(
       collapse ? 'hidden sm:flex' : 'flex',
@@ -141,6 +146,7 @@ const AppHeaderMenuButton = React.forwardRef<
     ref
   ) => (
     <button
+      data-quantum=""
       ref={ref}
       type="button"
       aria-expanded={open}
@@ -194,6 +200,7 @@ const AppHeaderMobileMenu = React.forwardRef<
   if (!open) return null
   return (
     <div
+      data-quantum=""
       ref={ref}
       className={cn(
         'sm:hidden flex flex-col gap-1',

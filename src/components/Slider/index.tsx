@@ -213,13 +213,16 @@ const Slider = React.forwardRef<
     if (!label) {
       if (!valueReadout)
         return (
-          <div className={cn('w-full', className)}>
+          <div data-quantum="" className={cn('w-full', className)}>
             {track}
             {thumbSuffixes}
           </div>
         )
       return (
-        <div className={cn('flex w-full flex-col gap-2', className)}>
+        <div
+          data-quantum=""
+          className={cn('flex w-full flex-col gap-2', className)}
+        >
           <div className="flex justify-end">{valueReadout}</div>
           {track}
           {thumbSuffixes}
@@ -228,7 +231,10 @@ const Slider = React.forwardRef<
     }
 
     return (
-      <div className={cn('flex w-full flex-col gap-2', className)}>
+      <div
+        data-quantum=""
+        className={cn('flex w-full flex-col gap-2', className)}
+      >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col">
             <span id={labelId} className={cn(labelVariants())}>

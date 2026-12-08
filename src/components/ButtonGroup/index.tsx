@@ -92,6 +92,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
   ) => {
     return (
       <div
+        data-quantum=""
         role={role}
         className={cn(
           buttonGroupVariants({ orientation, variant, size }),

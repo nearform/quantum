@@ -44,6 +44,7 @@ const Tooltip = React.forwardRef<
           {children}
         </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Content
+          data-quantum=""
           side={side ?? 'top'}
           sideOffset={sideOffset ?? 4}
           className={cn(tooltipVariants(), className)}

@@ -86,6 +86,7 @@ const Checkbox = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
 >(({ className, ...props }, ref) => (
   <CheckboxPrimitive.Root
+    data-quantum=""
     ref={ref}
     className={cn(
       checkboxVariants({ invalid: assertsInvalid(props['aria-invalid']) }),

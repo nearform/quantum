@@ -128,7 +128,12 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       : undefined
 
     return (
-      <div ref={ref} className={cn('relative', className)} {...props}>
+      <div
+        data-quantum=""
+        ref={ref}
+        className={cn('relative', className)}
+        {...props}
+      >
         <div
           role="img"
           aria-label={ariaLabel}

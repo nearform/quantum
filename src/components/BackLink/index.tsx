@@ -76,7 +76,7 @@ const BackLink = React.forwardRef<HTMLAnchorElement, BackLinkProps>(
     ) {
       const label = children.props.children
       return (
-        <Slot {...linkProps}>
+        <Slot data-quantum="" {...linkProps}>
           {React.cloneElement(children, {
             children:
               typeof label === 'function'
@@ -87,7 +87,11 @@ const BackLink = React.forwardRef<HTMLAnchorElement, BackLinkProps>(
       )
     }
 
-    return <a {...linkProps}>{renderContent(children)}</a>
+    return (
+      <a data-quantum="" {...linkProps}>
+        {renderContent(children)}
+      </a>
+    )
   }
 )
 BackLink.displayName = 'BackLink'

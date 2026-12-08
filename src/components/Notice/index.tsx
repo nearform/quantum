@@ -169,6 +169,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
 
     return (
       <div
+        data-quantum=""
         ref={ref}
         role={role}
         className={cn(

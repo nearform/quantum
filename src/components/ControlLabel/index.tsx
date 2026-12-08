@@ -56,6 +56,7 @@ const ControlLabel: React.FC<Props> = ({
 
   return (
     <div
+      data-quantum=""
       className={cn(
         verticalAlignVariants({
           verticalAlign: verticalAlign ?? varticalAlign

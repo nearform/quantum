@@ -108,6 +108,7 @@ const FieldDescription = React.forwardRef<
 
   return (
     <p
+      data-quantum=""
       ref={ref}
       id={group?.descriptionId}
       className={cn(messageVariants({ tone: 'description' }), className)}
@@ -139,6 +140,7 @@ const FieldError = React.forwardRef<HTMLParagraphElement, FieldMessageProps>(
 
     return (
       <p
+        data-quantum=""
         ref={ref}
         id={group?.errorId}
         role="alert"
@@ -484,6 +486,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     return (
       <FormGroupContext.Provider value={context}>
         <div
+          data-quantum=""
           ref={ref}
           className={cn(formGroupVariants({ orientation }), className)}
           {...props}

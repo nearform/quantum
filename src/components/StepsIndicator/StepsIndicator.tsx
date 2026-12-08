@@ -83,6 +83,7 @@ const StepsIndicator = React.forwardRef<HTMLDivElement, StepsIndicatorProp>(
       })
     return (
       <div
+        data-quantum=""
         ref={ref}
         role="group"
         aria-label={label}

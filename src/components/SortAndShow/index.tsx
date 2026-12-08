@@ -18,6 +18,7 @@ const SortAndShow = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
+    data-quantum=""
     ref={ref}
     className={cn(
       'flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3',
@@ -52,6 +53,7 @@ const SortAndShowControl = React.forwardRef<
 
   return (
     <div
+      data-quantum=""
       className={cn(
         'inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-2 text-xs leading-normal',
         className

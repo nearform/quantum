@@ -13,7 +13,9 @@ const loadStylesheet = async (id: string, base: string) => {
   const file =
     id === 'tailwindcss'
       ? require.resolve('tailwindcss/index.css')
-      : path.resolve(base, id)
+      : id.startsWith('tailwindcss/')
+        ? require.resolve(id)
+        : path.resolve(base, id)
   return {
     path: file,
     base: path.dirname(file),

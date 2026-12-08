@@ -168,6 +168,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 
     return (
       <span
+        data-quantum=""
         ref={ref}
         className={cn(badgeVariants({ variant, size, shape }), className)}
         role={resolved}

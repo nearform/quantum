@@ -40,6 +40,7 @@ const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
 
     return (
       <span
+        data-quantum=""
         ref={ref}
         role={hasLabel ? 'status' : undefined}
         // `status` takes its name from the author, never from its content, so

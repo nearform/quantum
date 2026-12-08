@@ -58,6 +58,7 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
 
     return (
       <div
+        data-quantum=""
         ref={ref}
         className={cn(
           'flex gap-2',
@@ -105,6 +106,7 @@ interface ChatListProps extends React.ComponentPropsWithoutRef<'div'> {
 const ChatList = React.forwardRef<HTMLDivElement, ChatListProps>(
   ({ className, children, ...props }, ref) => (
     <div
+      data-quantum=""
       ref={ref}
       role="log"
       aria-label="Chat messages"
@@ -165,6 +167,7 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
 
     return (
       <form
+        data-quantum=""
         ref={ref}
         onSubmit={handleSubmit}
         className={cn(
@@ -223,6 +226,7 @@ interface ChatContainerProps extends React.ComponentPropsWithoutRef<'div'> {
 const ChatContainer = React.forwardRef<HTMLDivElement, ChatContainerProps>(
   ({ className, children, ...props }, ref) => (
     <div
+      data-quantum=""
       ref={ref}
       className={cn(
         'flex flex-col overflow-hidden rounded-lg border border-border',

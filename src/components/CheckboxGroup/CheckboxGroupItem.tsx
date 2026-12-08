@@ -68,6 +68,7 @@ const CheckboxGroupItem = React.forwardRef<
 
     return (
       <ChoiceItem
+        data-quantum=""
         controlId={controlId}
         descriptionId={descriptionId}
         label={label}

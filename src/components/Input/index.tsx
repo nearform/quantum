@@ -259,7 +259,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     )
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
+      <div
+        data-quantum=""
+        className={cn(formVariants({ variant, size }), formClassName)}
+      >
         {leftSideComponent && (
           <div className={cn(leftSideVariants(), leftSideClassName)}>
             {leftSideComponent}
@@ -315,7 +318,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div data-quantum="" className="flex flex-col gap-3">
         {labelText && (
           <Label
             htmlFor={inputId}

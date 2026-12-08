@@ -159,6 +159,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     }
     return (
       <nav
+        data-quantum=""
         aria-label={label}
         className={cn(PaginationVariants(), className)}
         ref={ref}

@@ -37,6 +37,19 @@ Not using Tailwind? Import the prebuilt stylesheet once, in your root component:
 import '@nearform/quantum/global.css'
 ```
 
+It styles only Quantum's components, and leaves the rest of your page alone.
+Your own headings, lists, margins and form controls keep their browser defaults
+or your styles. Every element a component renders carries a `data-quantum`
+attribute, and the stylesheet's reset applies only to those elements and their
+contents.
+
+If you also want Tailwind's page-wide reset (preflight), import it as well. The
+stylesheets shipped before 2.0 included it:
+
+```js
+import '@nearform/quantum/preflight.css'
+```
+
 ## Usage
 
 ```jsx

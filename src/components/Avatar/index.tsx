@@ -143,6 +143,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
 
     return (
       <span
+        data-quantum=""
         ref={ref}
         className={cn(avatarVariants({ size, shape }), className)}
         role={role ?? (named ? 'img' : undefined)}

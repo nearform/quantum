@@ -10,6 +10,7 @@ interface CodeBlockProps extends React.HTMLAttributes<HTMLElement> {
 const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
   ({ className, label, language, children, ...props }, ref) => (
     <figure
+      data-quantum=""
       ref={ref}
       className={cn(
         'flex min-w-0 max-w-full flex-col gap-2 text-foreground dark:text-foreground-dark',

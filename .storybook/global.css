@@ -3,7 +3,10 @@
    `__tests__/`. Storybook deliberately covers `stories/` as well as `src/`,
    which the published stylesheet does not — that difference is the point of
    listing both explicitly. */
-@import 'tailwindcss' source(none);
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) source(none);
+@import 'tailwindcss/preflight.css' layer(quantum-preflight);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 /* The same generated theme the published stylesheet compiles against, so the
    preview cannot drift from what consumers get. */
 @import '../src/quantum.css';

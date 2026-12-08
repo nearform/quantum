@@ -47,6 +47,7 @@ const Separator = React.forwardRef<
     if (!hasLabel) {
       return (
         <SeparatorPrimitive.Root
+          data-quantum=""
           ref={ref}
           decorative={decorative}
           orientation={orientation}
@@ -66,6 +67,7 @@ const Separator = React.forwardRef<
 
     return (
       <SeparatorPrimitive.Root
+        data-quantum=""
         ref={ref}
         decorative={decorative}
         orientation={orientation}

@@ -20,6 +20,7 @@ const ModalOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
+    data-quantum=""
     ref={ref}
     className={cn(
       'fixed inset-0 z-overlay bg-background/80 dark:bg-background-dark/80',
@@ -37,6 +38,7 @@ const ModalContent = React.forwardRef<
   <ModalPortal>
     <ModalOverlay />
     <DialogPrimitive.Content
+      data-quantum=""
       ref={ref}
       className={cn(
         'fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-overlay bg-background-surface dark:bg-background-surface-dark sm:rounded-lg',
@@ -80,7 +82,11 @@ const ModalHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement> &
   VariantProps<typeof headerVariants>) => (
-  <div className={cn(headerVariants({ variant, className }))} {...props} />
+  <div
+    data-quantum=""
+    className={cn(headerVariants({ variant, className }))}
+    {...props}
+  />
 )
 
 ModalHeader.displayName = 'ModalHeader'
@@ -89,7 +95,11 @@ const ModalFooter = ({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col p-6 pt-0 gap-2.5', className)} {...props} />
+  <div
+    data-quantum=""
+    className={cn('flex flex-col p-6 pt-0 gap-2.5', className)}
+    {...props}
+  />
 )
 ModalFooter.displayName = 'ModalFooter'
 
@@ -98,6 +108,7 @@ const ModalTitle = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
+    data-quantum=""
     ref={ref}
     className={cn(
       'text-lg font-semibold leading-none tracking-tight text-foreground dark:text-foreground-inverse',
@@ -119,6 +130,7 @@ const ModalClose = React.forwardRef<
   ModalCloseProps
 >(({ className, label = 'Close', ...props }, ref) => (
   <DialogPrimitive.Close
+    data-quantum=""
     ref={ref}
     className={cn(
       'rounded-sm opacity-70 transition-opacity disabled:pointer-events-none',
@@ -166,6 +178,7 @@ const ModalDescription = React.forwardRef<
     VariantProps<typeof descriptionVariants>
 >(({ className, variant, ...props }, ref) => (
   <DialogPrimitive.Description
+    data-quantum=""
     ref={ref}
     className={cn(descriptionVariants({ variant, className }))}
     {...props}

@@ -30,6 +30,7 @@ const Accordion = React.forwardRef<
   AccordionProps
 >(({ children, className, size, ...props }, ref) => (
   <AccordionPrimitive.Root
+    data-quantum=""
     className={cn(
       sizeVariants({ size }),
       'dark:bg-grey-900 bg-white w-full rounded-lg shadow-raised',
@@ -48,6 +49,7 @@ const AccordionItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Item
+    data-quantum=""
     className={cn(
       'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-grey-200 dark:border-grey-700 last:border-0',
       className
@@ -65,6 +67,7 @@ const AccordionHeader = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Header>
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Header
+    data-quantum=""
     className={cn('flex font-semibold', className)}
     {...props}
     ref={ref}
@@ -88,7 +91,7 @@ const AccordionTrigger = React.forwardRef<
 >(({ children, className, headingLevel = 3, ...props }, ref) => {
   const Heading = `h${headingLevel}` as const
   return (
-    <AccordionHeader asChild>
+    <AccordionHeader data-quantum="" asChild>
       <Heading>
         <AccordionPrimitive.Trigger
           className={cn(
@@ -116,6 +119,7 @@ const AccordionContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Content
+    data-quantum=""
     className={cn(
       'dark:text-white data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp overflow-hidden',
       'motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',

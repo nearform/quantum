@@ -21,6 +21,7 @@ const ToastViewport = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Viewport
+    data-quantum=""
     ref={ref}
     className={cn(
       'pointer-events-none',
@@ -121,6 +122,7 @@ const Toast = React.forwardRef<
 
   return (
     <ToastPrimitive.Root
+      data-quantum=""
       ref={ref}
       type={type ?? (resolved === 'error' ? 'foreground' : 'background')}
       className={cn(toastVariants({ variant: resolved }), className)}
@@ -155,6 +157,7 @@ const ToastTitle = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Title>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
+    data-quantum=""
     ref={ref}
     className={cn(
       'col-start-2',
@@ -173,6 +176,7 @@ const ToastDescription = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Description>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Description
+    data-quantum=""
     ref={ref}
     className={cn(
       'col-start-2',
@@ -192,6 +196,7 @@ const ToastAction = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Action>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Action
+    data-quantum=""
     ref={ref}
     className={cn(
       'col-start-3',
@@ -224,6 +229,7 @@ const ToastClose = React.forwardRef<
   ToastCloseProps
 >(({ className, label = 'Close', children, ...props }, ref) => (
   <ToastPrimitive.Close
+    data-quantum=""
     ref={ref}
     aria-label={label}
     className={cn(

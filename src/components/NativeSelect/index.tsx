@@ -58,7 +58,10 @@ interface NativeSelectProps
  */
 const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
   ({ variant, size, className, wrapperClassName, multiple, ...props }, ref) => (
-    <span className={cn('relative flex w-full', wrapperClassName)}>
+    <span
+      data-quantum=""
+      className={cn('relative flex w-full', wrapperClassName)}
+    >
       <select
         ref={ref}
         multiple={multiple}

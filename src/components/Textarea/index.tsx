@@ -67,7 +67,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         .join(' ') || undefined
 
     return (
-      <div className="flex flex-col gap-3">
+      <div data-quantum="" className="flex flex-col gap-3">
         {labelText && (
           <Label
             id={`${textareaId}-label`}

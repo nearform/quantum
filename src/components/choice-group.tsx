@@ -170,6 +170,7 @@ const ChoiceGroupFieldset = React.forwardRef<
 
     return (
       <fieldset
+        data-quantum=""
         ref={ref}
         // `min-inline-size: min-content` is a fieldset UA style that Tailwind's
         // preflight leaves alone, and it stops the element from shrinking
@@ -293,7 +294,7 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
   )
 
   return (
-    <div className="flex items-start gap-2">
+    <div data-quantum="" className="flex items-start gap-2">
       {labelPosition === 'left' && text}
       {children}
       {labelPosition === 'right' && text}

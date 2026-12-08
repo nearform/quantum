@@ -114,6 +114,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
   ) => {
     return (
       <button
+        data-quantum=""
         // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
         type={type}
         onClick={onClick}

@@ -25,6 +25,7 @@ const DocsList = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
+    data-quantum=""
     ref={ref}
     className={cn(
       'flex flex-col',
@@ -41,14 +42,19 @@ const DocsListItems = React.forwardRef<
   HTMLUListElement,
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
-  <ul ref={ref} className={cn('flex flex-col gap-0.5', className)} {...props} />
+  <ul
+    data-quantum=""
+    ref={ref}
+    className={cn('flex flex-col gap-0.5', className)}
+    {...props}
+  />
 ))
 DocsListItems.displayName = 'DocsListItems'
 
 const DocsListItem = React.forwardRef<
   HTMLLIElement,
   React.LiHTMLAttributes<HTMLLIElement>
->((props, ref) => <li ref={ref} {...props} />)
+>((props, ref) => <li data-quantum="" ref={ref} {...props} />)
 DocsListItem.displayName = 'DocsListItem'
 
 interface DocsListLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -72,6 +78,7 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
@@ -139,6 +146,7 @@ const DocsListGroup = React.forwardRef<HTMLLIElement, DocsListGroupProps>(
     return (
       <DocsListGroupContext.Provider value={value}>
         <li
+          data-quantum=""
           ref={ref}
           data-state={open ? 'open' : 'closed'}
           className={cn('flex flex-col gap-0.5', className)}
@@ -157,6 +165,7 @@ const DocsListGroupTrigger = React.forwardRef<
   const { open, setOpen, contentId } = useDocsListGroup('DocsListGroupTrigger')
   return (
     <button
+      data-quantum=""
       ref={ref}
       type="button"
       aria-expanded={open}
@@ -193,6 +202,7 @@ const DocsListGroupContent = React.forwardRef<
   const { open, contentId } = useDocsListGroup('DocsListGroupContent')
   return (
     <ul
+      data-quantum=""
       ref={ref}
       id={contentId}
       hidden={!open}

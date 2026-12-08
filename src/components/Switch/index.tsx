@@ -40,6 +40,7 @@ const Switch = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
+    data-quantum=""
     className={cn(switchVariants(), className)}
     {...props}
     ref={ref}

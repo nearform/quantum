@@ -9,6 +9,7 @@ const Stats = React.forwardRef<
   React.HTMLAttributes<HTMLDListElement>
 >(({ className, ...props }, ref) => (
   <dl
+    data-quantum=""
     ref={ref}
     className={cn('flex flex-wrap items-center gap-x-4', className)}
     {...props}
@@ -28,6 +29,7 @@ interface StatProps extends Omit<
 const Stat = React.forwardRef<HTMLDivElement, StatProps>(
   ({ className, label, value, icon: Icon, ...props }, ref) => (
     <div
+      data-quantum=""
       ref={ref}
       className={cn(
         'inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 py-1',

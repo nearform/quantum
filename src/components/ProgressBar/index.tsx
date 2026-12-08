@@ -35,6 +35,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
 
     return (
       <div
+        data-quantum=""
         ref={ref}
         role="progressbar"
         aria-valuemin={min}

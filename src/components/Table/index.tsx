@@ -63,6 +63,7 @@ interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, bordered, divided, ...props }, ref) => (
     <div
+      data-quantum=""
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
       tabIndex={0}
       data-divided={divided ? '' : undefined}
@@ -92,6 +93,7 @@ const TableHeader = React.forwardRef<
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
   <thead
+    data-quantum=""
     ref={ref}
     className={cn(
       'bg-background-subtle dark:bg-background-subtle-dark text-left',
@@ -118,6 +120,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     ref
   ) => (
     <th
+      data-quantum=""
       ref={ref}
       aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
       className={cn(
@@ -157,6 +160,7 @@ interface TableBodyProps
 const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(
   ({ className, variant, ...props }, ref) => (
     <tbody
+      data-quantum=""
       ref={ref}
       className={cn(tableBodyVariants({ variant }), className)}
       {...props}
@@ -172,6 +176,7 @@ interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
     <tr
+      data-quantum=""
       ref={ref}
       data-state={selected ? 'selected' : undefined}
       className={cn(
@@ -200,6 +205,7 @@ interface TableCellProps extends Omit<
 const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, align, hideBelow, ...props }, ref) => (
     <td
+      data-quantum=""
       ref={ref}
       className={cn(
         'p-4',
@@ -229,6 +235,7 @@ const TableCellAvatar = React.forwardRef<HTMLSpanElement, TableCellAvatarProps>(
     ref
   ) => (
     <span
+      data-quantum=""
       ref={ref}
       className={cn('flex items-center gap-2', className)}
       {...props}
@@ -264,7 +271,7 @@ interface TableEmptyProps extends TableCellProps {
 
 const TableEmpty = React.forwardRef<HTMLTableCellElement, TableEmptyProps>(
   ({ className, children = 'No results.', ...props }, ref) => (
-    <TableRow>
+    <TableRow data-quantum="">
       <TableCell
         ref={ref}
         align="center"
@@ -285,7 +292,12 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption ref={ref} className={cn('mt-4', className)} {...props} />
+  <caption
+    data-quantum=""
+    ref={ref}
+    className={cn('mt-4', className)}
+    {...props}
+  />
 ))
 TableCaption.displayName = 'TableCaption'
 
@@ -294,6 +306,7 @@ const TableFooter = React.forwardRef<
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
   <tfoot
+    data-quantum=""
     ref={ref}
     className={cn(
       'bg-background-subtle dark:bg-background-subtle-dark font-semibold',

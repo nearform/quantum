@@ -136,6 +136,7 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
 
     return (
       <Comp
+        data-quantum=""
         className={cn(
           heroButtonVariants({ variant, size }),
           inert && 'pointer-events-none cursor-default',

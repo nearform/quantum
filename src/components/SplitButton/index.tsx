@@ -192,7 +192,10 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       onOpenChange={onOpenChange}
       modal={false}
     >
-      <div className={cn(splitButtonVariants({ variant, size }), className)}>
+      <div
+        data-quantum=""
+        className={cn(splitButtonVariants({ variant, size }), className)}
+      >
         <button
           ref={ref}
           // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
@@ -221,6 +224,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       </div>
       <DropdownMenuPrimitive.Portal>
         <DropdownMenuPrimitive.Content
+          data-quantum=""
           align={align}
           sideOffset={4}
           className={cn(splitButtonMenuVariants(), menuClassName)}
@@ -238,6 +242,7 @@ const SplitButtonItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
+    data-quantum=""
     ref={ref}
     className={cn(splitButtonItemVariants(), className)}
     {...props}
@@ -250,6 +255,7 @@ const SplitButtonSeparator = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
+    data-quantum=""
     ref={ref}
     className={cn(
       '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-dark',

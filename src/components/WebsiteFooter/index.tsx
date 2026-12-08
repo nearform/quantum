@@ -94,6 +94,7 @@ interface WebsiteFooterProps
 const WebsiteFooter = React.forwardRef<HTMLElement, WebsiteFooterProps>(
   ({ className, size, ...props }, ref) => (
     <footer
+      data-quantum=""
       className={cn(websiteFooterVariants({ size }), className)}
       {...props}
       ref={ref}
@@ -108,7 +109,7 @@ interface FooterStatementProps
 
 const FooterStatement = React.forwardRef<HTMLDivElement, FooterStatementProps>(
   ({ className, size, ...props }, ref) => (
-    <div>
+    <div data-quantum="">
       <div
         className={cn(footerStatementVariants({ size }), className)}
         {...props}
@@ -123,6 +124,7 @@ type LinkRowProps = React.ComponentPropsWithoutRef<'div'>
 const LinkRow = React.forwardRef<HTMLDivElement, LinkRowProps>(
   ({ className, ...props }, ref) => (
     <div
+      data-quantum=""
       className={cn(linkRowVariants(), className)}
       {...props}
       ref={ref}
@@ -138,6 +140,7 @@ interface LinkColumnProps
 const LinkColumn = React.forwardRef<HTMLDivElement, LinkColumnProps>(
   ({ className, size, title, children, ...props }, ref) => (
     <div
+      data-quantum=""
       className={cn(linkColumnVariants({ size }), className)}
       {...props}
       ref={ref}

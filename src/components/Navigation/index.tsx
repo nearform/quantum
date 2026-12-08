@@ -14,6 +14,7 @@ const Navigation = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
+    data-quantum=""
     ref={ref}
     className={cn(
       'flex items-center gap-1',
@@ -47,6 +48,7 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}

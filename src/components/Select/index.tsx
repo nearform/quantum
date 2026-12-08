@@ -28,6 +28,7 @@ const SelectTrigger = React.forwardRef<
   TriggerProps
 >(({ variant, size, className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
+    data-quantum=""
     ref={ref}
     className={cn(triggerVariants({ variant, size }), className)}
     {...props}
@@ -47,6 +48,7 @@ const SelectContent = React.forwardRef<
 >(({ className, children, position = 'popper', ...props }, ref) => (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
+      data-quantum=""
       ref={ref}
       className={cn(
         contentVariants(),
@@ -88,6 +90,7 @@ const SelectLabel = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
+    data-quantum=""
     ref={ref}
     className={cn(
       'px-4 pt-2 pb-1 text-xs font-medium text-foreground-muted dark:text-foreground-muted-dark',
@@ -128,6 +131,7 @@ const SelectItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Item
+    data-quantum=""
     ref={ref}
     className={cn(itemVariants(), className)}
     {...props}
@@ -142,6 +146,7 @@ const SelectSeparator = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
+    data-quantum=""
     ref={ref}
     className={cn(
       '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-subtle-dark',

@@ -38,6 +38,7 @@ const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
   ({ className, size, ...props }, ref) => (
     <PageHeaderContext.Provider value={size ?? 'md'}>
       <div
+        data-quantum=""
         ref={ref}
         className={cn(pageHeaderVariants({ size }), className)}
         {...props}
@@ -60,7 +61,7 @@ const PageHeaderTitle = React.forwardRef<
   const Comp = asChild ? Slot : 'h1'
 
   return (
-    <div className="flex min-w-0 items-baseline gap-2">
+    <div data-quantum="" className="flex min-w-0 items-baseline gap-2">
       <Comp
         ref={ref}
         className={cn(
@@ -85,6 +86,7 @@ const PageHeaderActions = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
+    data-quantum=""
     ref={ref}
     className={cn(
       'ml-auto flex flex-wrap items-center gap-x-6 gap-y-2',

@@ -59,6 +59,7 @@ const Label = React.forwardRef<
     hintId ?? (props.htmlFor ? `${props.htmlFor}-hint` : `${generatedId}-hint`)
   const label = (
     <LabelPrimitive.Root
+      data-quantum=""
       ref={ref}
       className={cn(
         labelVariants({ size }),
@@ -71,7 +72,7 @@ const Label = React.forwardRef<
 
   if (hintText) {
     return (
-      <div className="flex flex-col">
+      <div data-quantum="" className="flex flex-col">
         {label}
         <div
           id={resolvedHintId}

@@ -8,6 +8,7 @@ const WebsiteHeader = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <header
+    data-quantum=""
     ref={ref}
     className={cn(
       'flex items-center justify-between',
@@ -32,6 +33,7 @@ const WebsiteHeaderLogo = React.forwardRef<
   const Comp = asChild ? Slot : 'a'
   return (
     <Comp
+      data-quantum=""
       ref={ref}
       className={cn(
         'inline-flex items-center shrink-0',
@@ -52,6 +54,7 @@ const WebsiteHeaderNav = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
+    data-quantum=""
     ref={ref}
     className={cn('hidden sm:flex items-center gap-1', className)}
     {...props}
@@ -81,6 +84,7 @@ const WebsiteHeaderLink = React.forwardRef<
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
+        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
@@ -110,6 +114,7 @@ const WebsiteHeaderActions = React.forwardRef<
   WebsiteHeaderActionsProps
 >(({ className, collapse = true, ...props }, ref) => (
   <div
+    data-quantum=""
     ref={ref}
     className={cn(
       collapse ? 'hidden sm:flex' : 'flex',
@@ -143,6 +148,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
     ref
   ) => (
     <button
+      data-quantum=""
       ref={ref}
       type="button"
       aria-expanded={open}
@@ -195,6 +201,7 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
   if (!open) return null
   return (
     <div
+      data-quantum=""
       ref={ref}
       className={cn(
         'sm:hidden flex flex-col gap-1',
