@@ -61,7 +61,7 @@ describe('ChatInput', () => {
     for (const cls of cn(textareaVariants({ variant: 'primary' })).split(' ')) {
       expect(classes).toContain(cls)
     }
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:focus-ring')
     expect(classes).not.toContain('focus:ring-1')
     expect(classes).not.toContain('disabled:opacity-50')
   })
@@ -75,8 +75,8 @@ describe('ChatInput', () => {
     )) {
       expect(classes).toContain(cls)
     }
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).not.toContain('focus:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:focus-ring')
+    expect(classes).not.toContain('focus:focus-ring')
     expect(classes).toContain('disabled:bg-button-primary-disabled')
     expect(classes).not.toContain('disabled:opacity-50')
     expect(sendButton().getAttribute('aria-label')).toBe('Send message')

@@ -42,15 +42,13 @@ const thumbVariants = cva([
     'border-white',
     'shadow-sm',
     'transition-colors',
-    'focus-visible:outline-hidden',
-    'focus-visible:shadow-brandGreen',
+    'focus-visible:focus-ring',
     'data-[disabled]:pointer-events-none',
     'data-[disabled]:bg-grey-700'
   ],
   [
     'dark:bg-accent-dark',
     'dark:border-grey-900',
-    'dark:focus-visible:shadow-brandGreen10',
     'dark:data-[disabled]:bg-grey-300'
   ]
 ])

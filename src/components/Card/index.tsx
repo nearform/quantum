@@ -56,9 +56,7 @@ const cardVariants = cva(
           'transition-colors',
           'hover:border-border-hover',
           'dark:hover:border-grey-400',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen',
-          'dark:focus-visible:shadow-brandGreen10'
+          'focus-visible:focus-ring'
         ],
         false: ''
       },
@@ -211,8 +209,7 @@ const SelectableCard = React.forwardRef<
         cardVariants({ interactive: !disabled }),
         'flex items-start gap-2 px-4 py-3',
         checkedClasses,
-        'has-[:focus-visible]:shadow-brandGreen',
-        'dark:has-[:focus-visible]:shadow-brandGreen10',
+        'has-[:focus-visible]:focus-ring',
         disabled && 'cursor-not-allowed opacity-50',
         className
       )}

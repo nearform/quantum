@@ -43,8 +43,7 @@ const WebsiteHeaderLogo = React.forwardRef<
       className={cn(
         'quantum-reset inline-flex items-center shrink-0',
         'text-foreground dark:text-foreground-dark',
-        'focus-visible:outline-hidden',
-        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+        'focus-visible:focus-ring',
         'rounded-sm',
         className
       )}
@@ -97,8 +96,7 @@ const WebsiteHeaderLink = React.forwardRef<
           'text-foreground-subtle dark:text-foreground-muted-dark',
           'hover:text-foreground dark:hover:text-foreground-dark',
           'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}
@@ -169,8 +167,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
           'px-3 py-1.5 text-sm font-medium',
           'text-foreground dark:text-foreground-dark',
           'cursor-pointer',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           'rounded-sm',
           className
         )}

@@ -145,7 +145,7 @@ describe('Switch', () => {
     render(<Switch aria-label="Notifications" className="mt-4" />)
     const classes = screen.getByRole('switch').className.split(' ')
     expect(classes).toEqual(
-      expect.arrayContaining(['mt-4', 'focus-visible:shadow-brandGreen'])
+      expect.arrayContaining(['mt-4', 'focus-visible:focus-ring'])
     )
   })
 })

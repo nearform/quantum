@@ -98,8 +98,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
           'underline underline-offset-2',
           'cursor-pointer',
           'hover:text-foreground dark:hover:text-foreground-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}

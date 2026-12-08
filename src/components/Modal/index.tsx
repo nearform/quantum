@@ -123,7 +123,7 @@ const ModalClose = React.forwardRef<
     className={cn(
       'quantum-reset rounded-sm opacity-70 transition-opacity enabled:cursor-pointer disabled:pointer-events-none',
       'hover:opacity-100 focus-visible:opacity-100',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+      'focus-visible:focus-ring',
       className
     )}
     {...props}

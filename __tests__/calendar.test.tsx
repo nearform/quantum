@@ -147,13 +147,12 @@ describe('Calendar rendering', () => {
 
     for (const label of ['Previous Month', 'Next Month']) {
       const classes = classesOf(openingTag(html, 'button', label))
-      expect(classes).toContain('focus-visible:shadow-brandGreen')
-      expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+      expect(classes).toContain('focus-visible:focus-ring')
       expect(classes).not.toContain('focus-visible:shadow-blue')
     }
   })
 
-  it('separates the dark day ring from the day fill with a surface-coloured gap', () => {
+  it('rings a focused day with the library focus ring in both modes', () => {
     const classes = classesOf(
       openingTag(
         cellFor(render({ selected: SELECTED }), '2024-06-15'),
@@ -161,11 +160,10 @@ describe('Calendar rendering', () => {
       )
     )
 
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).toContain(
-      'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-surface-dark),0_0_0_4px_var(--color-brandGreen-10)]'
-    )
-    expect(classes).not.toContain('dark:focus-visible:shadow-brandGreen10')
+    expect(classes).toContain('focus-visible:focus-ring')
+    expect(
+      classes.filter(c => c.startsWith('dark:') && c.includes('shadow'))
+    ).toEqual([])
     expect(classes).not.toContain('focus-visible:shadow-blue')
   })
 

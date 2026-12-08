@@ -27,9 +27,7 @@ const chipVariants = cva(
       'enabled:cursor-pointer',
       'text-foreground',
       'dark:text-foreground-dark',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen',
-      'dark:focus-visible:shadow-brandGreen10'
+      'focus-visible:focus-ring'
     ],
     [
       'disabled:border-none',

@@ -123,7 +123,7 @@ describe('HeroButton', () => {
   it('has the brand focus ring', () => {
     render(<HeroButton>Go</HeroButton>)
     expect(screen.getByRole('button').className.split(' ')).toContain(
-      'focus-visible:shadow-brandGreen'
+      'focus-visible:focus-ring'
     )
   })
 })

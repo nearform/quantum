@@ -1,4 +1,5 @@
 import baseStyles from '../src/tailwind-base'
+import utilities from '../src/tailwind-utilities'
 import theme from '../src/theme'
 
 /**
@@ -87,8 +88,9 @@ const NAMESPACES = [
   ['stroke-width', 'strokeWidth']
 ] as const
 
-const HEADER = `/* Generated from src/theme.ts and src/tailwind-base.ts — do not edit by hand.
-   Run \`npm run build:theme\` after changing either, or \`npm test\` will fail.
+const HEADER = `/* Generated from src/theme.ts, src/tailwind-base.ts and src/tailwind-utilities.ts
+   — do not edit by hand.
+   Run \`npm run build:theme\` after changing any of them, or \`npm test\` will fail.
 
    This is the whole of Quantum's Tailwind configuration. There is no JS config
    and no \`@config\` directive: v4 loads a JS config only through that explicitly
@@ -134,6 +136,14 @@ export const themeCss = () =>
     '@layer base {',
     ...rules(baseStyles, '  '),
     '}',
+    '',
+    `/* Quantum's own utilities, from src/tailwind-utilities.ts. \`src/tailwind-plugin.ts\`
+   registers the same ones through \`addUtilities\`. */`,
+    ...Object.entries(utilities).flatMap(([selector, block]) => [
+      `@utility ${selector.replace(/^\./, '')} {`,
+      ...Object.keys(block).map(directive => `  ${directive};`),
+      '}'
+    ]),
     ''
   ]
     .join('\n')

@@ -137,12 +137,6 @@ describe('Pagination focus ring', () => {
   ])('shows the library focus ring on %s', (_name, currentPage, label) => {
     expect(
       classesOf(render(currentPage), `button[aria-label="${label}"]`)
-    ).toEqual(
-      expect.arrayContaining([
-        'focus-visible:outline-hidden',
-        'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-brandGreen10'
-      ])
-    )
+    ).toEqual(expect.arrayContaining(['focus-visible:focus-ring']))
   })
 })

@@ -21,10 +21,7 @@ const stepButtonVariant = cva([
   stepMarkerVariant(),
   'enabled:cursor-pointer',
   'rounded-full',
-  'outline-hidden',
-  'focus-visible:outline-2',
-  'focus-visible:outline-offset-1',
-  'focus-visible:outline-current'
+  'focus-visible:focus-ring'
 ])
 
 interface StepsIndicatorProp {

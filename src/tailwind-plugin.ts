@@ -1,5 +1,6 @@
 import plugin from 'tailwindcss/plugin'
 import baseStyles from './tailwind-base.ts'
+import utilities from './tailwind-utilities.ts'
 import quantumTheme from './theme.ts'
 
 /**
@@ -23,8 +24,9 @@ import quantumTheme from './theme.ts'
  * is what puts them in the `base` layer, below `utilities`.
  */
 const quantumPlugin: ReturnType<typeof plugin> = plugin(
-  ({ addBase }) => {
+  ({ addBase, addUtilities }) => {
     addBase(baseStyles)
+    addUtilities(utilities)
   },
   {
     theme: {

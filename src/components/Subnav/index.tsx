@@ -137,8 +137,7 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
           'cursor-pointer',
           'underline-offset-2 hover:underline',
           'aria-[current=page]:font-semibold',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}

@@ -49,8 +49,7 @@ const calendarVariants = cva([], {
         'p-0',
         'outline-hidden',
         'enabled:cursor-pointer',
-        'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-brandGreen10',
+        'focus-visible:focus-ring',
         'aria-disabled:opacity-50'
       ],
       weekday: [
@@ -102,8 +101,7 @@ const calendarVariants = cva([], {
         'text-sm',
         'items-center',
         'shrink-0',
-        'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-surface-dark),0_0_0_4px_var(--color-brandGreen-10)]',
+        'focus-visible:focus-ring',
         'outline-hidden',
         'disabled:cursor-not-allowed'
       ],

@@ -77,7 +77,7 @@ const SortAndShowControl = React.forwardRef<
             'cursor-pointer outline-hidden',
             'hover:bg-background-alt dark:hover:bg-background-alt-dark',
             'data-[state=open]:bg-background-alt dark:data-[state=open]:bg-background-alt-dark',
-            'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+            'focus-visible:focus-ring',
             'disabled:cursor-not-allowed disabled:opacity-50'
           )}
         >

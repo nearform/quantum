@@ -19,15 +19,13 @@ const switchVariants = cva([
     'rounded-full',
     'border-none',
     'transition-colors ',
-    'focus-visible:outline-hidden',
-    'focus-visible:shadow-brandGreen',
+    'focus-visible:focus-ring',
     'disabled:cursor-not-allowed'
   ],
   [
     'dark:enabled:data-[state=checked]:bg-accent-dark',
     'dark:enabled:bg-foreground-subtle-dark',
-    'dark:disabled:bg-grey-200',
-    'dark:focus-visible:shadow-brandGreen10'
+    'dark:disabled:bg-grey-200'
   ],
   [
     'enabled:data-[state=checked]:bg-accent',

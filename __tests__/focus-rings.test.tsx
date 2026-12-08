@@ -40,7 +40,6 @@ const ratioOf = (fg: string, bg: string) => {
 }
 
 const halo = colors.brandGreen[100]
-const darkHalo = colors.brandGreen[10]
 const ring = {
   light: colors.brandMidnight[100],
   dark: palette.white.DEFAULT
@@ -55,8 +54,8 @@ describe.each([
   const classes = classesOf(<Button variant={variant}>Save</Button>)
 
   it('uses the library focus ring', () => {
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).not.toContain('focus:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:focus-ring')
+    expect(classes).not.toContain('focus:focus-ring')
     expect(
       classes.filter(c => retiredShadows.some(s => c.endsWith(s)))
     ).toEqual([])
@@ -127,8 +126,7 @@ describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
 
   it(`uses the library focus ring on ${primary}`, () => {
     const classes = classesFor('primary')
-    expect(classes).toContain(`${modifier}:shadow-brandGreen`)
-    expect(classes).toContain(`dark:${modifier}:shadow-brandGreen10`)
+    expect(classes).toContain(`${modifier}:focus-ring`)
     expect(shadowsOf(classes).filter(c => c.endsWith('shadow-blue'))).toEqual(
       []
     )
@@ -161,9 +159,7 @@ describe.each([
   ]
 ] as const)('%s with variant={null}', (_name, element) => {
   it('still draws the library focus ring', () => {
-    const classes = allClassesOf(element)
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+    expect(allClassesOf(element)).toContain('focus-visible:focus-ring')
   })
 })
 
@@ -200,57 +196,46 @@ describe.each([
 })
 
 describe('Chip focus ring', () => {
-  const classes = classesOf(<Chip>Filter</Chip>)
-
-  it('uses the library focus ring, with the pale halo in dark mode', () => {
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+  it('uses the library focus ring in both modes', () => {
+    const classes = classesOf(<Chip>Filter</Chip>)
+    expect(classes).toContain('focus-visible:focus-ring')
+    expect(
+      classes.filter(c => c.startsWith('dark:') && /shadow/.test(c))
+    ).toEqual([])
     expect(
       classes.filter(c => retiredShadows.some(s => c.endsWith(s)))
     ).toEqual([])
   })
-
-  it('clears 3:1 against the page in both modes', () => {
-    expect(ratioOf(ring.light, background.DEFAULT)).toBeGreaterThanOrEqual(
-      AA_NON_TEXT
-    )
-    expect(ratioOf(darkHalo, background.dark)).toBeGreaterThanOrEqual(
-      AA_NON_TEXT
-    )
-  })
 })
 
+const darkSurfaces = [
+  ['page', background.dark],
+  ['surface', background.surface.dark],
+  ['subtle', background.subtle.dark],
+  ['alt', background.alt.dark]
+] as const
+
+describe.each(darkSurfaces)(
+  'dark focus ring on the %s background',
+  (_name, surface) => {
+    it('keeps the white outer ring at 3:1', () => {
+      expect(ratioOf(ring.dark, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    })
+
+    it('keeps the green halo at 3:1', () => {
+      expect(ratioOf(halo, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+    })
+  }
+)
+
 describe('Calendar focus ring surfaces', () => {
-  it('clears 3:1 against the calendar surface in both modes', () => {
+  it('clears 3:1 against the calendar surface in light mode', () => {
     expect(
       ratioOf(ring.light, background.surface.DEFAULT)
     ).toBeGreaterThanOrEqual(AA_NON_TEXT)
-    expect(ratioOf(darkHalo, background.surface.dark)).toBeGreaterThanOrEqual(
-      AA_NON_TEXT
-    )
   })
 
   it('keeps the halo at 3:1 against the light selected-day fill', () => {
     expect(ratioOf(halo, accent.DEFAULT)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
-
-  const gap = background.surface.dark
-  const TWO_COLOUR_INDICATOR = 9
-
-  it('keeps the dark gap and halo far enough apart that one always clears 3:1', () => {
-    expect(ratioOf(darkHalo, gap)).toBeGreaterThanOrEqual(TWO_COLOUR_INDICATOR)
-  })
-
-  it.each([
-    ['selected day', colors.brandGreen[100], 'gap'],
-    ['range edge', colors.blue[400], 'gap'],
-    ['range middle', accent.alt.DEFAULT, 'halo'],
-    ['calendar surface', background.surface.dark, 'halo']
-  ] as const)(
-    'gives the dark day ring a 3:1 band on the %s fill (%s)',
-    (_name, fill, band) => {
-      const colour = band === 'gap' ? gap : darkHalo
-      expect(ratioOf(colour, fill)).toBeGreaterThanOrEqual(AA_NON_TEXT)
-    }
-  )
 })

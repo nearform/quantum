@@ -130,9 +130,7 @@ describe('Tailwind classes in src/components', () => {
 
   it('finds the component sources', () => {
     expect(componentFiles.length).toBeGreaterThan(50)
-    expect(tokensIn('Button/index.tsx')).toContain(
-      'focus-visible:shadow-brandGreen'
-    )
+    expect(tokensIn('Button/index.tsx')).toContain('focus-visible:focus-ring')
   })
 
   it.each(componentFiles)('%s uses only classes that generate CSS', file => {

@@ -22,6 +22,12 @@ field-state rings read the colour tokens too, so redeclaring
 `--quantum-focus-ring`, is resolved on `:root`, so override
 `--color-brandMidnight-100` there rather than on a nested element.
 
+The ring itself is the `focus-ring` utility: a 4px `brandGreen-100` halo with a
+2px outer edge that is navy in light mode and white under `.dark`. Apply it
+with the state you want, such as `focus-visible:focus-ring` on a control or
+`focus-within:focus-ring` on a wrapper, to match our components in your own.
+`shadow-brandGreen10` is deprecated and goes in 2.0.
+
 The variable name is the token name with its namespace in front:
 `--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-brandGreen`,
 `--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are

@@ -1,0 +1,57 @@
+import { describe, expect, it } from '@jest/globals'
+import fs from 'fs'
+import path from 'path'
+
+const SRC = path.join(__dirname, '../src')
+
+const sourceFiles = (dir: string): string[] =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) return sourceFiles(full)
+    return /\.tsx?$/.test(entry.name) ? [full] : []
+  })
+
+const files = [
+  ...sourceFiles(path.join(SRC, 'components')),
+  ...sourceFiles(path.join(SRC, 'lib'))
+]
+
+const HAND_WRITTEN_RING =
+  /(?<=^|[\s'"`:])shadow-(?:brandGreen\w*|\[[^\]\s]*brandGreen[^\]\s]*\])(?=[\s'"`]|$)/gm
+
+const handWrittenRings = (file: string) =>
+  [...fs.readFileSync(file, 'utf8').matchAll(HAND_WRITTEN_RING)].map(
+    match => match[0]
+  )
+
+describe('focus rings in components', () => {
+  it('finds the sources to check', () => {
+    expect(files.length).toBeGreaterThan(50)
+    expect(
+      fs.readFileSync(path.join(SRC, 'lib/fieldStates.ts'), 'utf8')
+    ).toContain('focus-within:focus-ring')
+  })
+
+  it('recognises a hand-written ring', () => {
+    const tokens = [
+      "'focus-visible:shadow-brandGreen'",
+      "'dark:focus-visible:shadow-brandGreen10'",
+      "'dark:focus-visible:shadow-[0_0_0_4px_var(--color-brandGreen-10)]'",
+      "'focus-visible:focus-ring'",
+      "'focus-visible:shadow-red'"
+    ].join('\n')
+
+    expect([...tokens.matchAll(HAND_WRITTEN_RING)].map(m => m[0])).toEqual([
+      'shadow-brandGreen',
+      'shadow-brandGreen10',
+      'shadow-[0_0_0_4px_var(--color-brandGreen-10)]'
+    ])
+  })
+
+  it.each(files.map(file => [path.relative(SRC, file), file]))(
+    '%s uses the focus-ring utility instead of spelling the ring out',
+    (_name, file) => {
+      expect(handWrittenRings(file)).toEqual([])
+    }
+  )
+})
