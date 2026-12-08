@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
-import { LongContentFrame, overflowingElements, longWord } from '../longContent'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longWord
+} from '../longContent'
 
 import { BsPeople } from '@/assets'
 import { Navigation, NavigationLink } from '@/index'
@@ -54,9 +59,20 @@ export const LongContent: Story = {
           Members
         </NavigationLink>
       </Navigation>
+      <Navigation>
+        <NavigationLink href="#">
+          <span>{longTitle}</span>
+        </NavigationLink>
+      </Navigation>
     </LongContentFrame>
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
+    const links = Array.from(canvasElement.querySelectorAll('a'))
+    const heights = links.map(link => link.getBoundingClientRect().height)
+    for (const link of links) {
+      await expect(link.querySelector('[data-truncate]')).not.toBeNull()
+    }
+    await expect(new Set(heights).size).toBe(1)
   }
 }
