@@ -12,20 +12,22 @@ Selects are elements that allow users to interact with and provide data to a sys
 
 <Canvas of={SelectStories.Default} />
 
-## Large
+## Sizes
 
-The trigger has two heights: `sm` is 36px and `lg` is 40px, and `sm` is the
-default.
+The trigger has three heights: `sm` is 36px, `default` is 40px and `lg` is
+48px, and `default` is the default.
 
-They are the same two heights as [Input](?path=/docs/form-input--docs)'s `sm`
-and `default`, so a select and an input sit in a row without either of them
-having to be nudged — but not under the same names, and the two components
-default to opposite ends of the pair. A select of the same height as an
-`Input size="default"` is `size="lg"`; giving both `size="lg"` puts a 40px
-select beside a 48px input. There is a table of every form control's height in
-[Input's docs](?path=/docs/form-input--docs#matching-the-other-form-controls)
-— read the height rather than the name, and set `size` explicitly on every
-control in a row.
+They are [Input](?path=/docs/form-input--docs)'s heights under the same names,
+so a select and an input given the same `size`, or none, sit in a row at the
+same height. There is a table of every form control's height in
+[Input's docs](?path=/docs/form-input--docs#matching-the-other-form-controls).
+
+Before 2.0 the trigger had only `sm` (36px, the default) and `lg` (40px). A
+select that set `size="lg"` to match a default `Input` should now drop `size`
+or set `size="default"`; one with no `size` grows from 36px to 40px, so set
+`size="sm"` to keep it at 36px.
+
+<Canvas of={SelectStories.Small} />
 
 <Canvas of={SelectStories.Large} />
 

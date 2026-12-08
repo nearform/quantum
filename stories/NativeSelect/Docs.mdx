@@ -19,6 +19,10 @@ dark scheme, through `color-scheme`.
 
 <Canvas of={NativeSelectStories.Default} />
 
+## Small
+
+<Canvas of={NativeSelectStories.Small} />
+
 ## Large
 
 <Canvas of={NativeSelectStories.Large} />
@@ -47,8 +51,9 @@ has no chevron.
 This component accepts all native HTML `<select>` attributes, plus:
 
 - `variant`: 'default' | 'error' | 'success'
-- `size`: 'sm' | 'lg' -- the field's height, as on `SelectTrigger`, not the
-  HTML attribute of that name
+- `size`: 'sm' | 'default' | 'lg' -- the field's height (36, 40 or 48px, as
+  on `SelectTrigger` and `Input`), not the HTML attribute of that name.
+  `default` is the default
 - `wrapperClassName`: classes for the wrapper that positions the chevron, such
   as a width; `className` goes on the `<select>`
 

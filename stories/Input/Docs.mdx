@@ -75,10 +75,10 @@ drops its border — is the same height as an enabled one.
 
 ### Matching the other form controls
 
-**The size names do not line up across components, so read the height, not the
-name.** An `Input` and a `Select` of the same height are `size="default"` and
-`size="lg"`; giving both `size="lg"` puts a 48px input beside a 40px select,
-and nothing will warn you.
+`Input`, `Password`, `DateInput`, `Select` and `NativeSelect` share one
+scale: the same `size`, or none, is the same height. Buttons name their sizes
+differently, so read the height rather than the name when a button joins the
+row.
 
 The heights, in a row:
 
@@ -86,26 +86,26 @@ The heights, in a row:
   <tbody>
     <tr>
       <td>Height</td>
-      <td>Input, Password</td>
-      <td>Select</td>
+      <td>Input, Password, DateInput</td>
+      <td>Select, NativeSelect</td>
       <td>Button, IconButton</td>
     </tr>
     <tr>
       <td>36px</td>
       <td>`sm`</td>
-      <td>`sm` (its default)</td>
+      <td>`sm`</td>
       <td>`xs`, `sm`</td>
     </tr>
     <tr>
       <td>40px</td>
-      <td>`default`</td>
-      <td>`lg`</td>
+      <td>`default` (its default)</td>
+      <td>`default` (its default)</td>
       <td>`md` (its default)</td>
     </tr>
     <tr>
       <td>48px</td>
       <td>`lg`</td>
-      <td>-</td>
+      <td>`lg`</td>
       <td>`lg`</td>
     </tr>
   </tbody>
@@ -119,10 +119,8 @@ with an `h-*` class and pads only horizontally, so a border — `secondary`'s, o
 a field's — is counted inside the height and cannot change it. `Button`'s
 **Sizes** story asserts that in the browser on every CI run.
 
-Two components defaulting to different ends of the same pair is the trap worth
-knowing about: an `Input` with no `size` is 40px and a `Select` with no `size`
-is 36px, so a form that leaves both alone is already misaligned. Set `size`
-explicitly on every control in a row.
+A form that leaves `size` off every control is aligned: fields default to
+40px and buttons to `md`, which is also 40px.
 
 ## Icons
 

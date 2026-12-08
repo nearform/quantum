@@ -39,12 +39,13 @@ const variants = cva(
       },
       size: {
         sm: ['h-9'],
-        lg: ['h-10']
+        default: ['h-10'],
+        lg: ['h-12']
       }
     },
     defaultVariants: {
       variant: 'default',
-      size: 'sm'
+      size: 'default'
     }
   }
 )
