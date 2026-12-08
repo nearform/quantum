@@ -56,12 +56,7 @@ describe('field labels', () => {
     expect(label?.textContent).toBe('Name')
     expect(classesOf(label)).toEqual(expect.arrayContaining(labelClasses))
     expect(classesOf(label)).toEqual(
-      expect.arrayContaining([
-        'text-sm',
-        'font-medium',
-        'text-foreground',
-        'dark:text-foreground-dark'
-      ])
+      expect.arrayContaining(['text-sm', 'font-medium', 'text-foreground'])
     )
     expect(classesOf(label)).not.toContain('dark:text-foreground-inverse')
     const control = document.getElementById(label!.htmlFor)

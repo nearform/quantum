@@ -9,17 +9,13 @@ import {
   TableHeader,
   TableRow
 } from '../src/components/Table'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 const colourClasses = (classNames: string[], utility: 'bg' | 'text') =>
   classNames.filter(name =>
     new RegExp(`(^|:)${utility}-(background|foreground)`).test(name)
   )
-
-const darkCounterpartOf = (name: string) => {
-  const at = name.lastIndexOf(':') + 1
-  return `dark:${name.slice(0, at)}${name.slice(at)}-dark`
-}
 
 const inTable = (section: React.ReactElement) => <Table>{section}</Table>
 
@@ -57,8 +53,8 @@ describe('Table in dark mode', () => {
       ...colourClasses(classNames, 'text')
     ].filter(name => !name.startsWith('dark:'))
 
-    it.each(light)('pairs %s with its dark token', name => {
-      expect(classNames).toContain(darkCounterpartOf(name))
+    it.each(light)('paints %s from a token that switches under .dark', name => {
+      expect(switchesInDark(name)).toBe(true)
     })
   })
 
@@ -80,9 +76,9 @@ describe('Table in dark mode', () => {
     // has 1.10:1). `surface` restores the step without taking the header's:
     // the header is still one `subtle` step above the body, now 1.21:1 rather
     // than 1.44:1 - and light mode's equivalent step is 1.05:1.
-    expect(body).toContain('dark:bg-background-surface-dark')
-    expect(body).not.toContain('dark:bg-background-dark')
-    expect(header).toContain('dark:bg-background-subtle-dark')
+    expect(body).toContain('bg-background-surface')
+    expect(body.filter(name => name.startsWith('dark:'))).toEqual([])
+    expect(header).toContain('bg-background-subtle')
   })
 
   it('keeps the selected row clear of the zebra stripes', () => {
@@ -99,20 +95,13 @@ describe('Table in dark mode', () => {
     // The reason the header step was not widened instead: `alt` is what a
     // selected row takes, so moving the stripes up to it would make a
     // selected row and an even row the same colour.
-    expect(stripes.join(' ')).toContain('background-subtle-dark')
-    expect(selected).toContain(
-      'dark:data-[state=selected]:bg-background-alt-dark'
-    )
+    expect(stripes.join(' ')).toContain('bg-background-subtle')
+    expect(selected).toContain('data-[state=selected]:bg-background-alt')
   })
 
   it('gives the footer the same surface as the header', () => {
     const footer = classesOf(inTable(<TableFooter />), 'tfoot')
 
-    expect(footer).toEqual(
-      expect.arrayContaining([
-        'bg-background-subtle',
-        'dark:bg-background-subtle-dark'
-      ])
-    )
+    expect(footer).toContain('bg-background-subtle')
   })
 })

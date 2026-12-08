@@ -175,7 +175,7 @@ describe('ProgressBar colours', () => {
         'dark:bg-grey-500',
         'dark:ring-grey-400'
       ]),
-      expect.arrayContaining(['bg-accent', 'dark:bg-accent-dark'])
+      expect.arrayContaining(['bg-accent'])
     ])
   })
 })

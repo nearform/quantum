@@ -13,19 +13,14 @@ const stepVariant = cva(
     'text-inherit',
     'fill-current',
     'text-accent-alt',
-    'dark:text-accent-alt-dark',
+    'dark:text-accent-alt',
     'data-[selected=true]:text-secondary-100',
-    'dark:data-[selected=true]:text-accent-dark'
+    'dark:data-[selected=true]:text-accent'
   ],
   {
     variants: {
       interactive: {
-        true: [
-          'hover:text-foreground-subtle',
-          'dark:hover:text-foreground-subtle-dark',
-          'active:text-foreground-muted',
-          'dark:active:text-foreground-muted-dark'
-        ],
+        true: ['hover:text-foreground-subtle', 'active:text-foreground-muted'],
         false: []
       }
     },

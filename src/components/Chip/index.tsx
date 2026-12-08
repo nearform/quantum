@@ -26,55 +26,40 @@ const chipVariants = cva(
       'leading-normal',
       'enabled:cursor-pointer',
       'text-foreground',
-      'dark:text-foreground-dark',
       'focus-visible:focus-ring'
     ],
     [
       'disabled:border-none',
       'disabled:text-foreground-subtle',
       'disabled:bg-background-subtle',
-      'dark:disabled:bg-background-subtle-dark',
-      'dark:disabled:text-foreground-subtle-dark'
+      'dark:disabled:bg-background-subtle'
     ],
     [
       'data-[active]:bg-foreground',
       'data-[active]:border-none',
       'data-[active]:text-foreground-inverse',
-      'dark:data-[active]:bg-foreground-dark',
-      'dark:data-[active]:text-foreground-inverse-dark'
+      'dark:data-[active]:bg-foreground'
     ]
   ],
   {
     variants: {
       variant: {
-        default: [
-          'bg-background',
-          'border-border-subtle',
-          'dark:bg-background-dark',
-          'dark:border-border-subtle-dark'
-        ],
+        default: ['bg-background', 'border-border-subtle'],
         warning: [
           'bg-yellow-50',
           'border-feedback-warning',
-          'dark:bg-background-dark',
-          'dark:border-feedback-warning-dark'
+          'dark:bg-background'
         ],
         success: [
           'bg-green-50',
           'border-feedback-success',
-          'dark:bg-background-dark',
-          'dark:border-feedback-success-dark'
+          'dark:bg-background'
         ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:bg-background-dark',
-          'dark:border-feedback-error-dark'
-        ],
+        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
         info: [
           'bg-blue-50',
           'border-primary-30',
-          'dark:bg-background-dark',
+          'dark:bg-background',
           'dark:border-primary-30'
         ]
       },

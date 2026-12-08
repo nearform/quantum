@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: args => (
-    <div className="max-w-md font-sans text-sm text-foreground dark:text-foreground-dark">
+    <div className="max-w-md font-sans text-sm text-foreground">
       <p className="m-0">Account details</p>
       <Separator {...args} className="my-4" />
       <p className="m-0">Notification preferences</p>
@@ -39,7 +39,7 @@ export const Default: Story = {
 export const Vertical: Story = {
   args: { orientation: 'vertical' },
   render: args => (
-    <div className="flex h-6 items-center gap-4 font-sans text-sm text-foreground dark:text-foreground-dark">
+    <div className="flex h-6 items-center gap-4 font-sans text-sm text-foreground">
       <span>Docs</span>
       <Separator {...args} />
       <span>Changelog</span>
@@ -84,7 +84,7 @@ export const VerticalWithLabel: Story = {
 export const Semantic: Story = {
   args: { decorative: false, label: 'Older messages' },
   render: args => (
-    <div className="flex max-w-md flex-col gap-4 font-sans text-sm text-foreground dark:text-foreground-dark">
+    <div className="flex max-w-md flex-col gap-4 font-sans text-sm text-foreground">
       <p className="m-0">Thanks, that fixed it.</p>
       <Separator {...args} />
       <p className="m-0">Is the build still failing on main?</p>
@@ -100,11 +100,9 @@ export const Semantic: Story = {
 
 export const InACard: Story = {
   render: args => (
-    <div className="box-border max-w-sm rounded-lg border border-border-subtle bg-background-surface p-6 font-sans text-sm text-foreground dark:border-border-subtle-dark dark:bg-background-surface-dark dark:text-foreground-dark">
+    <div className="box-border max-w-sm rounded-lg border border-border-subtle bg-background-surface p-6 font-sans text-sm text-foreground">
       <p className="m-0 font-semibold">Pro plan</p>
-      <p className="m-0 text-foreground-muted dark:text-foreground-muted-dark">
-        £12 per seat, billed monthly
-      </p>
+      <p className="m-0 text-foreground-muted">£12 per seat, billed monthly</p>
       <Separator {...args} className="my-4" />
       <div className="flex items-center gap-3">
         <Button variant="secondary">Cancel</Button>

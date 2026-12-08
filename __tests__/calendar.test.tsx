@@ -187,7 +187,7 @@ describe('Calendar rendering', () => {
 
     expect(classesForDay('2024-06-10')).toContain('rounded-l-full!')
     expect(classesForDay('2024-06-11')).toContain('bg-grey-400!')
-    expect(classesForDay('2024-06-11')).toContain('dark:bg-accent-alt!')
+    expect(classesForDay('2024-06-11')).toContain('dark:bg-primary-80!')
     expect(classesForDay('2024-06-10')).toContain('dark:bg-blue-400!')
     expect(classesForDay('2024-06-12')).toContain('rounded-r-full!')
   })

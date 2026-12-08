@@ -5,6 +5,7 @@ import { Button } from '../src/components/Button'
 import { IconButton } from '../src/components/IconButton'
 import { button } from '../src/colors/button'
 import { foreground } from '../src/colors/foreground'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 /**
@@ -42,15 +43,17 @@ const tertiary = classesOf(<Button variant="tertiary">Cancel</Button>)
 
 describe('tertiary Button in dark mode', () => {
   it.each([
-    ['hover', 'dark:hover:bg-button-tertiary-hover-dark'],
-    ['focus', 'dark:focus-visible:bg-button-tertiary-focus-dark'],
-    ['active', 'dark:active:bg-button-tertiary-hover-dark']
+    ['hover', 'hover:bg-button-tertiary-hover'],
+    ['focus', 'focus-visible:bg-button-tertiary-focus'],
+    ['active', 'active:bg-button-tertiary-hover']
   ])('gives its %s state a dark background', (_state, className) => {
     expect(tertiary).toContain(className)
+    expect(switchesInDark(className)).toBe(true)
   })
 
   it('takes its text from the foreground token rather than a bare white', () => {
-    expect(tertiary).toContain('dark:text-foreground-dark')
+    expect(tertiary).toContain('text-foreground')
+    expect(tertiary.filter(name => name.startsWith('dark:text-'))).toEqual([])
   })
 
   // The regression itself: a background token read as a text colour, to hold
@@ -61,7 +64,13 @@ describe('tertiary Button in dark mode', () => {
 
   it('pairs every background it sets with a dark counterpart', () => {
     const unpaired = lightBackgroundStates(tertiary).filter(
-      state => !tertiary.some(name => name.startsWith(`dark:${state}bg-`))
+      state =>
+        !tertiary.some(
+          name =>
+            name.startsWith(`${state}bg-`) &&
+            !name.startsWith('dark:') &&
+            switchesInDark(name)
+        ) && !tertiary.some(name => name.startsWith(`dark:${state}bg-`))
     )
 
     expect(unpaired).toEqual([])
@@ -73,7 +82,7 @@ describe('tertiary Button in dark mode', () => {
   it('reaches IconButton, which borrows the same variant', () => {
     expect(
       classesOf(<IconButton variant="tertiary" icon={<svg />} label="Close" />)
-    ).toContain('dark:hover:bg-button-tertiary-hover-dark')
+    ).toContain('hover:bg-button-tertiary-hover')
   })
 })
 

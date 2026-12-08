@@ -428,7 +428,7 @@ describe('Badge accessibility', () => {
         ) ?? ''
 
       expect(classes).toContain('text-foreground')
-      expect(classes).toContain('dark:text-foreground-dark')
+      expect(classes).not.toMatch(/dark:text-/)
       expect(classes).toMatch(/(?:^| )bg-[a-z]+-50(?: |$)/)
       expect(classes).toMatch(/(?:^| )border-[a-z][a-z0-9-]*(?: |$)/)
     }
@@ -453,7 +453,7 @@ describe('Badge accessibility', () => {
           'class'
         ) ?? ''
 
-      expect(classes).toContain('dark:bg-background-dark')
+      expect(classes).toContain('dark:bg-background')
       expect(classes).not.toMatch(/dark:bg-[a-z]+-900/)
     }
   })
@@ -486,8 +486,8 @@ describe('Badge accessibility', () => {
 
     expect(classes).toContain('bg-background')
     expect(classes).toContain('border-border-subtle')
-    expect(classes).toContain('dark:bg-background-dark')
-    expect(classes).toContain('dark:text-foreground-dark')
+    expect(classes).toContain('text-foreground')
+    expect(classes).not.toMatch(/dark:/)
   })
 })
 
@@ -965,7 +965,7 @@ describe('WebsiteFooter accessibility', () => {
     const classes = attribute(openingTag(html, 'div', 'text-'), 'class') ?? ''
 
     expect(classes).toContain('text-foreground-muted')
-    expect(classes).toContain('dark:text-foreground-muted-dark')
+    expect(classes).not.toMatch(/dark:text-/)
     expect(classes).not.toContain('text-foreground-subtle')
   })
 })

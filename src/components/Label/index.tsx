@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 
 const labelVariants = cva(
-  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground-inverse',
+  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground',
   {
     variants: {
       size: {
@@ -77,7 +77,7 @@ const Label = React.forwardRef<
           id={resolvedHintId}
           className={cn(
             alignVariants({ align }),
-            'font-semibold	text-xs text-foreground-muted dark:text-foreground-muted-dark'
+            'font-semibold	text-xs text-foreground-muted'
           )}
         >
           {hintText}

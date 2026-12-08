@@ -34,22 +34,17 @@ const radioVariant = cva(
       'cursor-pointer',
       'disabled:opacity-50',
       'disabled:cursor-not-allowed',
-      'text-foreground-inverse',
+      'text-white',
       'focus-visible:focus-ring'
     ],
-    ['data-[state=checked]:bg-border'],
-    ['dark:bg-background-alt-dark', 'dark:data-[state=checked]:bg-border-dark']
+    ['data-[state=checked]:bg-border']
   ],
   {
     variants: {
       /** Driven by the radio's own `aria-invalid`. See `Checkbox`. */
       invalid: {
         true: ['border-feedback-error', 'dark:border-red-400'],
-        false: [
-          'border-border',
-          'data-[state=checked]:border-border',
-          'dark:border-border-dark'
-        ]
+        false: ['border-border', 'data-[state=checked]:border-border']
       }
     },
     defaultVariants: {

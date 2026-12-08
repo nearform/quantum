@@ -34,7 +34,7 @@ const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
       variant: 'nav',
       selected: true,
       className:
-        'cursor-default text-white dark:text-foreground-inverse-dark bg-background-inverse dark:bg-background-inverse-dark'
+        'cursor-default text-white dark:text-foreground-inverse bg-background-inverse'
     },
     {
       variant: 'nav',

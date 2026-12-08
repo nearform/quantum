@@ -104,18 +104,12 @@ const stepperNumberVariants = cva(
   {
     variants: {
       status: {
-        complete: [
-          'bg-background-subtle text-foreground',
-          'dark:bg-background-subtle-dark dark:text-foreground-dark'
-        ],
+        complete: ['bg-background-subtle text-foreground'],
         current: [
           'bg-background-inverse text-foreground-inverse',
-          'dark:bg-background-dark dark:text-foreground-dark'
+          'dark:bg-background dark:text-foreground'
         ],
-        upcoming: [
-          'bg-background-subtle text-foreground-muted',
-          'dark:bg-background-subtle-dark dark:text-foreground-muted-dark'
-        ]
+        upcoming: ['bg-background-subtle text-foreground-muted']
       }
     }
   }
@@ -128,9 +122,9 @@ const stepperTitleVariants = cva('', {
       vertical: 'text-sm leading-6'
     },
     status: {
-      complete: 'text-foreground dark:text-foreground-dark',
-      current: 'font-semibold text-foreground dark:text-foreground-dark',
-      upcoming: 'text-foreground-muted dark:text-foreground-muted-dark'
+      complete: 'text-foreground',
+      current: 'font-semibold text-foreground',
+      upcoming: 'text-foreground-muted'
     }
   }
 })
@@ -196,7 +190,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
             {last ? null : (
               <span
                 aria-hidden="true"
-                className="my-1 min-h-4 w-px flex-1 bg-border dark:bg-border-dark"
+                className="my-1 min-h-4 w-px flex-1 bg-border"
               />
             )}
           </span>
@@ -213,7 +207,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
               ) : null}
             </span>
             {hasDescription ? (
-              <span className="text-xs leading-normal text-foreground-muted dark:text-foreground-muted-dark">
+              <span className="text-xs leading-normal text-foreground-muted">
                 {description}
               </span>
             ) : null}
@@ -245,16 +239,13 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
             ) : null}
           </span>
           {hasDescription ? (
-            <span className="text-xs leading-normal text-foreground-muted dark:text-foreground-muted-dark">
+            <span className="text-xs leading-normal text-foreground-muted">
               {description}
             </span>
           ) : null}
         </span>
         {last ? null : (
-          <span
-            aria-hidden="true"
-            className="h-px min-w-4 flex-1 bg-border dark:bg-border-dark"
-          />
+          <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-border" />
         )}
       </li>
     )
@@ -265,13 +256,13 @@ StepperItem.displayName = 'StepperItem'
 const stepperNavButtonVariants = cva([
   'quantum-reset inline-flex min-h-6 items-center gap-1.5 rounded-sm px-2 py-1',
   'text-xs leading-normal',
-  'text-foreground dark:text-foreground-dark',
+  'text-foreground',
   'cursor-pointer',
   'hover:underline',
   'focus-visible:underline',
   'focus-visible:focus-ring',
   'disabled:cursor-not-allowed disabled:no-underline',
-  'disabled:text-foreground-subtle dark:disabled:text-foreground-subtle-dark'
+  'disabled:text-foreground-subtle'
 ])
 
 interface StepperNavProps extends Omit<
@@ -337,7 +328,7 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
         ) : (
           <span
             aria-live="polite"
-            className="text-xs leading-normal text-foreground dark:text-foreground-dark"
+            className="text-xs leading-normal text-foreground"
           >
             <span aria-hidden="true">
               {step + 1}/{total}

@@ -32,8 +32,7 @@ const cardVariants = cva(
     'border',
     'font-sans',
     'leading-normal',
-    'text-foreground',
-    'dark:text-foreground-dark'
+    'text-foreground'
   ],
   {
     variants: {
@@ -41,7 +40,6 @@ const cardVariants = cva(
         outline: [
           'bg-background-surface',
           'border-border',
-          'dark:bg-background-surface-dark',
           'dark:border-grey-700'
         ],
         filled: [
@@ -174,7 +172,7 @@ const CardDescription = React.forwardRef<
   <p
     ref={ref}
     className={cn(
-      'quantum-reset text-xs text-foreground-muted dark:text-foreground-muted-dark',
+      'quantum-reset text-xs text-foreground-muted',
       wrapText,
       className
     )}
@@ -232,10 +230,7 @@ const SelectableCard = React.forwardRef<
         {description && (
           <span
             id={descriptionId}
-            className={cn(
-              'text-xs text-foreground-muted dark:text-foreground-muted-dark',
-              wrapText
-            )}
+            className={cn('text-xs text-foreground-muted', wrapText)}
           >
             {description}
           </span>

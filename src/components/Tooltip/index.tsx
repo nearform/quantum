@@ -19,11 +19,6 @@ const tooltipVariants = cva([
     'break-words',
     'text-foreground-inverse',
     'font-semibold'
-  ],
-  [
-    'dark:text-foreground-inverse-dark',
-    'dark:bg-accent-dark',
-    'dark:fill-accent-dark'
   ]
 ])
 

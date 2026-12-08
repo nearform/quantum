@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals'
 import * as React from 'react'
 
 import { Pagination } from '../src/components/Pagination'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 const render = (currentPage: number) => (
@@ -13,7 +14,7 @@ const render = (currentPage: number) => (
   />
 )
 
-const PAGE_FLOOR = ['bg-background', 'bg-background-dark']
+const PAGE_FLOOR = ['bg-background']
 
 const hoverBackgrounds = (classNames: string[]) =>
   classNames.filter(name => /(^|:)hover:bg-/.test(name))
@@ -41,33 +42,21 @@ describe('Pagination hover states', () => {
   })
 
   it('gives an unselected page number a hover in both themes', () => {
-    expect(pageNumber).toEqual(
-      expect.arrayContaining([
-        'hover:bg-button-tertiary-hover',
-        'dark:hover:bg-button-tertiary-hover-dark'
-      ])
-    )
+    expect(pageNumber).toContain('hover:bg-button-tertiary-hover')
+    expect(switchesInDark('hover:bg-button-tertiary-hover')).toBe(true)
   })
 
   it('keeps the accent on the current page when it is hovered', () => {
     const current = classesOf(render(2), 'button[aria-current="page"]')
 
-    expect(hoverBackgrounds(current)).toEqual([
-      'hover:bg-accent',
-      'dark:hover:bg-accent-dark'
-    ])
+    expect(hoverBackgrounds(current)).toEqual(['hover:bg-accent'])
   })
 
   it.each([
     ['previous', previous],
     ['next', next]
   ])('hovers the %s step only while it is enabled', (_name, classNames) => {
-    expect(classNames).toEqual(
-      expect.arrayContaining([
-        'enabled:hover:bg-button-tertiary-hover',
-        'dark:enabled:hover:bg-button-tertiary-hover-dark'
-      ])
-    )
+    expect(classNames).toContain('enabled:hover:bg-button-tertiary-hover')
     expect(
       hoverBackgrounds(classNames).filter(name => !name.includes('enabled:'))
     ).toEqual([])
@@ -90,12 +79,7 @@ describe('Pagination disabled steps', () => {
       `button[aria-label="${label}"][disabled]`
     )
 
-    expect(classNames).toEqual(
-      expect.arrayContaining([
-        'disabled:text-foreground-subtle',
-        'dark:disabled:text-foreground-subtle-dark'
-      ])
-    )
+    expect(classNames).toContain('disabled:text-foreground-subtle')
   })
 })
 
@@ -107,10 +91,8 @@ describe('Pagination current page', () => {
       expect.arrayContaining([
         'bg-accent',
         'text-primary-10',
-        'dark:bg-accent-dark',
-        'dark:text-accent',
-        'dark:hover:bg-accent-dark',
-        'dark:hover:text-accent'
+        'dark:text-primary-100',
+        'dark:hover:text-primary-100'
       ])
     )
     expect(current.filter(name => name.includes('primary-30'))).toEqual([])
@@ -121,8 +103,8 @@ describe('Pagination current page', () => {
 
     expect(pageNumber).toEqual(
       expect.arrayContaining([
-        'dark:active:bg-accent-dark',
-        'dark:active:text-accent'
+        'active:bg-accent',
+        'dark:active:text-primary-100'
       ])
     )
   })

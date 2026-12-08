@@ -442,19 +442,13 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     return (
       <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
-          <Label
-            htmlFor={inputId}
-            className="text-foreground dark:text-foreground-dark"
-          >
+          <Label htmlFor={inputId} className="text-foreground">
             {labelText}
           </Label>
         )}
         {field}
         {helpText && (
-          <span
-            id={helpTextId}
-            className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
-          >
+          <span id={helpTextId} className="text-sm text-foreground-muted">
             {helpText}
           </span>
         )}

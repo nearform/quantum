@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: args => (
-    <div className="flex text-foreground dark:text-foreground-dark">
+    <div className="flex text-foreground">
       <Spinner {...args} />
     </div>
   ),
@@ -41,7 +41,7 @@ export const Default: Story = {
 
 export const Sizes: Story = {
   render: args => (
-    <div className="flex items-center gap-6 text-foreground dark:text-foreground-dark">
+    <div className="flex items-center gap-6 text-foreground">
       <Spinner {...args} size="sm" />
       <Spinner {...args} size="default" />
       <Spinner {...args} size="lg" />
@@ -54,7 +54,7 @@ export const WithVisibleText: Story = {
   render: args => (
     <div
       role="status"
-      className="flex items-center gap-3 font-sans text-sm text-foreground dark:text-foreground-dark"
+      className="flex items-center gap-3 font-sans text-sm text-foreground"
     >
       <Spinner {...args} />
       Loading results…
@@ -72,11 +72,11 @@ export const ColourContexts: Story = {
           Saving…
         </span>
       </Button>
-      <div className="flex items-center gap-3 rounded-lg bg-background-surface p-4 font-sans text-sm text-foreground dark:bg-background-surface-dark dark:text-foreground-dark">
+      <div className="flex items-center gap-3 rounded-lg bg-background-surface p-4 font-sans text-sm text-foreground">
         <Spinner {...args} />
         Loading panel…
       </div>
-      <div className="flex items-center gap-3 font-sans text-sm text-feedback-error dark:text-feedback-error-dark">
+      <div className="flex items-center gap-3 font-sans text-sm text-feedback-error">
         <Spinner {...args} />
         Inherits the error colour
       </div>
@@ -87,7 +87,7 @@ export const ColourContexts: Story = {
 export const ReducedMotion: Story = {
   args: { label: undefined },
   render: () => (
-    <div className="flex items-center gap-6 text-foreground dark:text-foreground-dark">
+    <div className="flex items-center gap-6 text-foreground">
       {(['sm', 'default', 'lg'] as const).map(size => (
         <span
           key={size}

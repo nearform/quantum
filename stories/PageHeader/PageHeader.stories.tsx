@@ -73,7 +73,7 @@ const meta = {
   },
   decorators: [
     Story => (
-      <div className="rounded-lg bg-background-alt p-6 dark:bg-background-alt-dark">
+      <div className="rounded-lg bg-background-alt p-6">
         <Story />
       </div>
     )

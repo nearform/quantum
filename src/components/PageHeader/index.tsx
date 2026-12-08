@@ -14,8 +14,8 @@ const pageHeaderVariants = cva(
   [
     'box-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
     'font-sans leading-normal',
-    'rounded-lg bg-background-surface dark:bg-background-surface-dark',
-    'text-foreground dark:text-foreground-dark'
+    'rounded-lg bg-background-surface',
+    'text-foreground'
   ],
   {
     variants: {
@@ -72,9 +72,7 @@ const PageHeaderTitle = React.forwardRef<
         {...props}
       />
       {count !== undefined && count !== null && count !== false && (
-        <span className="shrink-0 text-xs text-foreground-muted dark:text-foreground-muted-dark">
-          {count}
-        </span>
+        <span className="shrink-0 text-xs text-foreground-muted">{count}</span>
       )}
     </div>
   )

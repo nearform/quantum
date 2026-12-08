@@ -19,8 +19,8 @@ const WebsiteHeader = React.forwardRef<
     className={cn(
       'box-border flex items-center justify-between',
       'w-full px-6 py-3 font-sans leading-normal',
-      'bg-background dark:bg-background-dark',
-      'border-b border-border-subtle dark:border-border-subtle-dark',
+      'bg-background',
+      'border-b border-border-subtle',
       className
     )}
     {...props}
@@ -42,7 +42,7 @@ const WebsiteHeaderLogo = React.forwardRef<
       ref={ref}
       className={cn(
         'quantum-reset inline-flex items-center shrink-0',
-        'text-foreground dark:text-foreground-dark',
+        'text-foreground',
         'focus-visible:focus-ring',
         'rounded-sm',
         className
@@ -93,9 +93,9 @@ const WebsiteHeaderLink = React.forwardRef<
           'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
-          'text-foreground-subtle dark:text-foreground-muted-dark',
-          'hover:text-foreground dark:hover:text-foreground-dark',
-          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground-dark',
+          'text-foreground-subtle dark:text-foreground-muted',
+          'hover:text-foreground dark:hover:text-foreground',
+          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground',
           'focus-visible:focus-ring',
           className
         )}
@@ -165,7 +165,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
         className={cn(
           'quantum-reset inline-flex sm:hidden items-center gap-1',
           'px-3 py-1.5 text-sm font-medium',
-          'text-foreground dark:text-foreground-dark',
+          'text-foreground',
           'cursor-pointer',
           'focus-visible:focus-ring',
           'rounded-sm',
@@ -223,8 +223,8 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
       className={cn(
         'box-border sm:hidden flex flex-col gap-1',
         'w-full px-6 py-3 font-sans leading-normal',
-        'bg-background dark:bg-background-dark',
-        'border-b border-border-subtle dark:border-border-subtle-dark',
+        'bg-background',
+        'border-b border-border-subtle',
         className
       )}
       {...props}

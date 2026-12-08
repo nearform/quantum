@@ -21,10 +21,7 @@ const ModalOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn(
-      'fixed inset-0 z-overlay bg-background/80 dark:bg-background-dark/80',
-      className
-    )}
+    className={cn('fixed inset-0 z-overlay bg-background/80', className)}
     {...props}
   />
 ))
@@ -39,7 +36,7 @@ const ModalContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'box-border fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 font-sans leading-normal shadow-overlay bg-background-surface dark:bg-background-surface-dark sm:rounded-lg',
+        'box-border fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 font-sans leading-normal shadow-overlay bg-background-surface sm:rounded-lg',
         className
       )}
       {...props}
@@ -58,8 +55,7 @@ const headerVariants = cva(
     'p-6',
     'text-center',
     'sm:text-left',
-    'border-border-subtle',
-    'dark:border-border-subtle-dark'
+    'border-border-subtle'
   ],
   {
     variants: {
@@ -100,7 +96,7 @@ const ModalTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      'quantum-reset text-lg font-semibold leading-none tracking-tight text-foreground dark:text-foreground-inverse',
+      'quantum-reset text-lg font-semibold leading-none tracking-tight text-foreground',
       className
     )}
     {...props}
@@ -128,10 +124,7 @@ const ModalClose = React.forwardRef<
     )}
     {...props}
   >
-    <span
-      aria-hidden="true"
-      className="block text-foreground dark:text-foreground-inverse"
-    >
+    <span aria-hidden="true" className="block text-foreground">
       <BsXLg className="block h-5 w-5" strokeWidth={0.833} />
     </span>
     <span className="sr-only">{label}</span>
@@ -140,14 +133,7 @@ const ModalClose = React.forwardRef<
 ModalClose.displayName = 'ModalClose'
 
 const descriptionVariants = cva(
-  [
-    'quantum-reset',
-    'text-sm',
-    'text-foreground-muted',
-    'dark:text-foreground-muted-dark',
-    'border-border-subtle',
-    'dark:border-border-subtle-dark'
-  ],
+  ['quantum-reset', 'text-sm', 'text-foreground-muted', 'border-border-subtle'],
   {
     variants: {
       variant: {

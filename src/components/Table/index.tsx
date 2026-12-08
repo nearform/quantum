@@ -6,19 +6,13 @@ import { cn } from '../../lib/utils.ts'
 import { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
-const tableBodyVariants = cva(
-  'bg-background-surface dark:bg-background-surface-dark',
-  {
-    variants: {
-      variant: {
-        zebra: [
-          '[:where(&>*:nth-child(even))]:bg-background-subtle',
-          'dark:[:where(&>*:nth-child(even))]:bg-background-subtle-dark'
-        ]
-      }
+const tableBodyVariants = cva('bg-background-surface', {
+  variants: {
+    variant: {
+      zebra: ['[:where(&>*:nth-child(even))]:bg-background-subtle']
     }
   }
-)
+})
 
 const alignVariants = cva('', {
   variants: {
@@ -69,15 +63,14 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
       className={cn(
         'relative box-border w-full overflow-auto rounded-lg font-sans',
         'focus-visible:focus-ring',
-        bordered &&
-          'border border-border-subtle dark:border-border-subtle-dark',
+        bordered && 'border border-border-subtle',
         containerClassName
       )}
     >
       <table
         ref={ref}
         className={cn(
-          'quantum-reset w-full caption-bottom text-sm text-foreground dark:text-foreground-dark',
+          'quantum-reset w-full caption-bottom text-sm text-foreground',
           className
         )}
         {...props}
@@ -93,10 +86,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn(
-      'bg-background-subtle dark:bg-background-subtle-dark text-left',
-      className
-    )}
+    className={cn('bg-background-subtle text-left', className)}
     {...props}
   />
 ))
@@ -177,10 +167,8 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       className={cn(
         'h-12 self-stretch items-center gap-2 font-normal text-left',
         'data-[state=selected]:bg-background-alt',
-        'dark:data-[state=selected]:bg-background-alt-dark',
         '[[data-divided]_tbody>&:not(:first-child)]:border-t',
         '[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle',
-        'dark:[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle-dark',
         className
       )}
       {...props}
@@ -247,9 +235,7 @@ const TableCellAvatar = React.forwardRef<HTMLSpanElement, TableCellAvatarProps>(
         <span className="flex flex-col">
           <span className="font-semibold">{name}</span>
           {subtext && (
-            <span className="text-xs text-foreground-muted dark:text-foreground-muted-dark">
-              {subtext}
-            </span>
+            <span className="text-xs text-foreground-muted">{subtext}</span>
           )}
         </span>
       )}
@@ -268,10 +254,7 @@ const TableEmpty = React.forwardRef<HTMLTableCellElement, TableEmptyProps>(
       <TableCell
         ref={ref}
         align="center"
-        className={cn(
-          'h-24 text-foreground-muted dark:text-foreground-muted-dark',
-          className
-        )}
+        className={cn('h-24 text-foreground-muted', className)}
         {...props}
       >
         {children}
@@ -295,10 +278,7 @@ const TableFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tfoot
     ref={ref}
-    className={cn(
-      'bg-background-subtle dark:bg-background-subtle-dark font-semibold',
-      className
-    )}
+    className={cn('bg-background-subtle font-semibold', className)}
     {...props}
   />
 ))

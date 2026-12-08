@@ -35,7 +35,7 @@ const calendarVariants = cva([], {
         'items-center',
         'justify-between',
         'bg-transparent',
-        'dark:text-foreground-muted-dark'
+        'dark:text-foreground-muted'
       ],
       nav_button: [
         'quantum-reset',
@@ -55,7 +55,6 @@ const calendarVariants = cva([], {
       weekday: [
         'quantum-reset',
         'text-foreground-muted',
-        'dark:text-foreground-muted-dark',
         'px-1',
         'size-9',
         'font-semibold',
@@ -70,8 +69,7 @@ const calendarVariants = cva([], {
         'justify-center',
         'text-xs',
         'font-semibold',
-        'text-foreground-muted',
-        'dark:text-foreground-muted-dark'
+        'text-foreground-muted'
       ],
       day: [
         [
@@ -110,18 +108,13 @@ const calendarVariants = cva([], {
         'font-semibold',
         'bg-accent',
         'text-foreground-inverse',
-        'dark:bg-brandGreen-100',
-        'dark:text-foreground-inverse-dark'
+        'dark:bg-brandGreen-100'
       ],
       outside: [
         'not-data-selected:text-grey-500',
         'dark:not-data-selected:text-grey-400'
       ],
-      disabled: [
-        'text-foreground-muted',
-        'dark:text-foreground-muted-dark',
-        'opacity-50'
-      ]
+      disabled: ['text-foreground-muted', 'opacity-50']
     }
   }
 })
@@ -134,8 +127,7 @@ const calendarVariants = cva([], {
 const rangeEdge = [
   'bg-accent!',
   'text-foreground-inverse!',
-  'dark:bg-blue-400!',
-  'dark:text-foreground-inverse-dark!'
+  'dark:bg-blue-400!'
 ]
 
 function CalendarChevron(props: React.ComponentProps<typeof Chevron>) {
@@ -183,7 +175,7 @@ function Calendar({
         range_start: cn(rangeEdge, 'rounded-l-full! rounded-r-none!'),
         range_end: cn(rangeEdge, 'rounded-r-full! rounded-l-none!'),
         range_middle:
-          'rounded-none! bg-grey-400! text-grey-900! dark:bg-accent-alt! dark:text-foreground-inverse!',
+          'rounded-none! bg-grey-400! text-grey-900! dark:bg-primary-80! dark:text-white!',
         outside: calendarVariants({ component: 'outside' }),
         disabled: calendarVariants({ component: 'disabled' }),
         hidden: 'invisible',

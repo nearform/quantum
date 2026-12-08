@@ -29,11 +29,11 @@ const buttonGroupVariants = cva(
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
           '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-primary-dark',
-          'dark:[&>*]:text-foreground-inverse-dark',
-          'dark:[&>*:hover]:bg-button-primary-hover-dark',
-          'dark:[&>*:focus]:bg-button-primary-dark',
-          'dark:[&>*:disabled]:bg-button-primary-disabled-dark',
+          'dark:[&>*]:bg-button-primary',
+          'dark:[&>*]:text-foreground-inverse',
+          'dark:[&>*:hover]:bg-button-primary-hover',
+          'dark:[&>*:focus]:bg-button-primary',
+          'dark:[&>*:disabled]:bg-button-primary-disabled',
           'dark:[&>*:disabled]:text-foreground-subtle'
         ],
         secondary: [
@@ -43,12 +43,12 @@ const buttonGroupVariants = cva(
           '[&>*:disabled]:bg-button-secondary-disabled',
           '[&>*:disabled]:border-button-secondary-border-disabled',
           '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-secondary-dark',
-          'dark:[&>*]:text-foreground-dark',
-          'dark:[&>*:hover]:bg-button-secondary-hover-dark',
-          'dark:[&>*:disabled]:bg-button-secondary-disabled-dark',
-          'dark:[&>*:disabled]:border-button-secondary-disabled-dark',
-          'dark:[&>*:disabled]:text-foreground-subtle-dark'
+          'dark:[&>*]:bg-button-secondary',
+          'dark:[&>*]:text-foreground',
+          'dark:[&>*:hover]:bg-button-secondary-hover',
+          'dark:[&>*:disabled]:bg-button-secondary-disabled',
+          'dark:[&>*:disabled]:border-button-secondary-disabled',
+          'dark:[&>*:disabled]:text-foreground-subtle'
         ]
       },
       orientation: {

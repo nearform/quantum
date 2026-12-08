@@ -36,7 +36,7 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
       className={cn(
         'quantum-reset flex flex-wrap items-center gap-2',
         'text-xs leading-normal',
-        'text-foreground-muted dark:text-foreground-muted-dark',
+        'text-foreground-muted',
         collapse && [
           'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li]:hidden',
           'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))]:inline-flex',
@@ -97,7 +97,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
           'rounded-sm',
           'underline underline-offset-2',
           'cursor-pointer',
-          'hover:text-foreground dark:hover:text-foreground-dark',
+          'hover:text-foreground',
           'focus-visible:focus-ring',
           className
         )}
@@ -105,13 +105,13 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
       >
         <BsArrowLeft
           data-breadcrumb-back=""
-          className="hidden h-3 w-3 shrink-0 text-foreground dark:text-foreground-dark"
+          className="hidden h-3 w-3 shrink-0 text-foreground"
           aria-hidden="true"
         />
         {Icon ? (
           <Icon
             data-breadcrumb-icon=""
-            className="h-3.5 w-3.5 shrink-0 text-foreground dark:text-foreground-dark"
+            className="h-3.5 w-3.5 shrink-0 text-foreground"
             aria-hidden="true"
           />
         ) : null}
@@ -131,11 +131,7 @@ const BreadcrumbPage = React.forwardRef<
     aria-current="page"
     data-truncate=""
     onPointerEnter={withTruncatedTitle(onPointerEnter)}
-    className={cn(
-      truncateText,
-      'font-semibold text-foreground dark:text-foreground-dark',
-      className
-    )}
+    className={cn(truncateText, 'font-semibold text-foreground', className)}
     {...props}
   />
 ))
@@ -151,7 +147,7 @@ const BreadcrumbSeparator = React.forwardRef<
     aria-hidden="true"
     className={cn(
       'inline-flex items-center',
-      'text-foreground dark:text-foreground-dark',
+      'text-foreground',
       '[&>svg]:h-3 [&>svg]:w-3',
       className
     )}

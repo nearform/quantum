@@ -21,7 +21,7 @@ export const ToolTipDemo = ({
         sideOffset={sideOffset}
         className={className}
       >
-        <Button className="dark:hover:bg-white dark:hover:text-foreground-inverse-dark">
+        <Button className="dark:hover:bg-white dark:hover:text-foreground-inverse">
           Hover over me
         </Button>
       </Tooltip>
@@ -60,7 +60,7 @@ export const ToolTipLongContentDemo = ({
       >
         <p
           tabIndex={0}
-          className="m-0 w-40 truncate font-sans text-sm text-foreground dark:text-foreground-dark"
+          className="m-0 w-40 truncate font-sans text-sm text-foreground"
         >
           {longLabel}
         </p>

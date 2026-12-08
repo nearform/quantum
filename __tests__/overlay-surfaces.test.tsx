@@ -45,7 +45,6 @@ describe('overlay recipe', () => {
   it('edges the surface with the overlay border token at 1px', () => {
     expect(overlaySurface).toContain('border')
     expect(overlaySurface).toContain('border-border-overlay')
-    expect(overlaySurface).toContain('dark:border-border-overlay-dark')
     expect(overlaySurface).not.toContain('border-2')
   })
 

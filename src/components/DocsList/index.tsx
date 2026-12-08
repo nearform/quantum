@@ -15,7 +15,7 @@ const linkClasses = [
   'quantum-reset w-full rounded-sm px-3 py-1.5',
   'text-sm leading-normal text-left',
   'cursor-pointer',
-  'hover:bg-background-alt dark:hover:bg-background-alt-dark',
+  'hover:bg-background-alt',
   'focus-visible:focus-ring'
 ]
 
@@ -27,8 +27,8 @@ const DocsList = React.forwardRef<
     ref={ref}
     className={cn(
       'box-border flex flex-col font-sans',
-      'bg-background-surface dark:bg-background-surface-dark',
-      'text-foreground dark:text-foreground-dark',
+      'bg-background-surface',
+      'text-foreground',
       className
     )}
     {...props}
@@ -82,7 +82,6 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
           'flex min-w-0 items-center',
           linkClasses,
           'aria-[current=page]:bg-background-alt',
-          'dark:aria-[current=page]:bg-background-alt-dark',
           className
         )}
         {...props}
@@ -201,7 +200,7 @@ const DocsListGroupContent = React.forwardRef<
       hidden={!open}
       className={cn(
         'quantum-reset ml-3 flex flex-col gap-0.5 border-l pl-2',
-        'border-border-subtle dark:border-border-subtle-dark',
+        'border-border-subtle',
         className
       )}
       {...props}

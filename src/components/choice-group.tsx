@@ -31,8 +31,7 @@ import { Label } from './Label/index.tsx'
 const choiceHintVariants = cva([
   'quantum-reset',
   'text-xs',
-  'text-foreground-muted',
-  'dark:text-foreground-muted-dark'
+  'text-foreground-muted'
 ])
 
 /**

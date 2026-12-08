@@ -6,12 +6,7 @@ import { cn } from '../../lib/utils.ts'
 type SeparatorOrientation = 'horizontal' | 'vertical'
 
 const separatorLineVariants = cva(
-  [
-    'box-border',
-    'shrink-0',
-    'border-grey-300',
-    'dark:border-border-subtle-dark'
-  ],
+  ['box-border', 'shrink-0', 'border-grey-300', 'dark:border-border-subtle'],
   {
     variants: {
       orientation: {
@@ -88,7 +83,7 @@ const Separator = React.forwardRef<
         <span
           id={labelId}
           data-separator-label=""
-          className="shrink-0 text-sm text-foreground-muted dark:text-foreground-muted-dark"
+          className="shrink-0 text-sm text-foreground-muted"
         >
           {label}
         </span>

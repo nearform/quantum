@@ -56,7 +56,7 @@ export const WithVisibleLabel: Story = {
   },
   render: args => (
     <div className="flex flex-col gap-2">
-      <div className="flex justify-between font-sans text-sm text-foreground dark:text-foreground-dark">
+      <div className="flex justify-between font-sans text-sm text-foreground">
         <span id="upload-label">Uploading files</span>
         <span aria-hidden="true">3 of 10</span>
       </div>

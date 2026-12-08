@@ -112,13 +112,13 @@ const Pane = ({
     aria-label={`${mode === 'dark' ? 'Dark' : 'Light'} mode`}
     className={`relative box-border min-w-0 overflow-x-auto ${paneLayout[layout]} ${
       mode === 'dark'
-        ? 'dark bg-background-dark text-foreground-dark'
-        : 'bg-background text-foreground'
+        ? 'dark bg-background text-foreground'
+        : 'light bg-background text-foreground'
     }`}
   >
     <p
       aria-hidden
-      className={`absolute m-0 ${labelPosition[layout]} font-sans text-xs text-foreground-muted dark:text-foreground-muted-dark`}
+      className={`absolute m-0 ${labelPosition[layout]} font-sans text-xs text-foreground-muted`}
     >
       {mode === 'dark' ? 'Dark' : 'Light'}
     </p>

@@ -438,22 +438,22 @@ describe('the focus indicator', () => {
 })
 
 describe('severity icons on the surfaces they are drawn on', () => {
-  const resolveColour = (name: string) => {
+  const resolveColour = (name: string, mode: 'light' | 'dark') => {
     let node: unknown = theme.colors
     for (const part of name.split('-')) {
       node = (node as Record<string, unknown>)[part]
     }
-    return typeof node === 'string'
-      ? node
-      : (node as { DEFAULT: string }).DEFAULT
+    if (typeof node === 'string') return node
+    const pair = node as { DEFAULT: string; dark?: string }
+    return mode === 'dark' && pair.dark ? pair.dark : pair.DEFAULT
   }
 
   const iconColour = (severity: Severity, mode: 'light' | 'dark') => {
-    const prefix = mode === 'light' ? 'text-' : 'dark:text-'
-    const cls = severityIcons[severity].className
-      .split(' ')
-      .find(c => c.startsWith(prefix))!
-    return resolveColour(cls.slice(prefix.length))
+    const classes = severityIcons[severity].className.split(' ')
+    const light = classes.find(c => c.startsWith('text-'))!
+    const dark = classes.find(c => c.startsWith('dark:text-'))
+    const cls = mode === 'dark' && dark ? dark.slice('dark:'.length) : light
+    return resolveColour(cls.slice('text-'.length), mode)
   }
 
   const SURFACES_BY_COMPONENT: Record<

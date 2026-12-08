@@ -12,7 +12,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
     <figure
       ref={ref}
       className={cn(
-        'quantum-reset flex min-w-0 max-w-full flex-col gap-2 font-sans text-foreground dark:text-foreground-dark',
+        'quantum-reset flex min-w-0 max-w-full flex-col gap-2 font-sans text-foreground',
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
         tabIndex={0}
         className={cn(
           'quantum-reset overflow-auto rounded-lg p-3 font-mono [tab-size:4]',
-          'bg-background-subtle dark:bg-background-subtle-dark',
+          'bg-background-subtle',
           'text-xs leading-normal',
           'focus-visible:focus-ring'
         )}

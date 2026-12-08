@@ -108,7 +108,6 @@ describe('PageHeader', () => {
 
     const classes = container.firstElementChild!.classList
     expect(classes).toContain('bg-background-surface')
-    expect(classes).toContain('dark:bg-background-surface-dark')
   })
 
   it('renders a back link and actions, passing refs and attributes', () => {

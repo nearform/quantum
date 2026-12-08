@@ -93,7 +93,7 @@ const SelectLabel = React.forwardRef<
   <SelectPrimitive.Label
     ref={ref}
     className={cn(
-      'px-4 pt-2 pb-1 text-xs font-medium text-foreground-muted dark:text-foreground-muted-dark',
+      'px-4 pt-2 pb-1 text-xs font-medium text-foreground-muted',
       className
     )}
     {...props}
@@ -120,10 +120,6 @@ const itemVariants = cva([
     'data-[highlighted]:bg-background-alt',
     'data-[highlighted]:inset-ring-2',
     'data-[highlighted]:inset-ring-(--quantum-focus-ring)'
-  ],
-  [
-    'dark:hover:bg-background-alt-dark',
-    'dark:data-[highlighted]:bg-background-alt-dark'
   ]
 ])
 
@@ -147,10 +143,7 @@ const SelectSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
     ref={ref}
-    className={cn(
-      '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-subtle-dark',
-      className
-    )}
+    className={cn('-mx-1 my-1 h-px bg-border-subtle', className)}
     {...props}
   />
 ))

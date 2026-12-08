@@ -20,8 +20,7 @@ const avatarVariants = cva(
       'font-semibold',
       'uppercase'
     ],
-    ['bg-background-alt', 'text-foreground'],
-    ['dark:bg-background-alt-dark', 'dark:text-foreground-dark']
+    ['bg-background-alt', 'text-foreground']
   ],
   {
     variants: {
