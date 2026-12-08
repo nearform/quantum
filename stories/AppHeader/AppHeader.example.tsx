@@ -118,3 +118,14 @@ export const AppHeaderWithoutMobileMenuDemo = () => (
     </AppHeader>
   </div>
 )
+
+export const AppHeaderTwoUnpairedMenusDemo = () => (
+  <>
+    <section aria-label="First">
+      <AppHeaderDemo linkMenu={false} />
+    </section>
+    <section aria-label="Second">
+      <AppHeaderDemo linkMenu={false} />
+    </section>
+  </>
+)

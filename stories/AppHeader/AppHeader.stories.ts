@@ -1,8 +1,9 @@
 import { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 
 import {
   AppHeaderDemo,
+  AppHeaderTwoUnpairedMenusDemo,
   AppHeaderWithoutMobileMenuDemo
 } from './AppHeader.example'
 
@@ -58,5 +59,26 @@ export const MobileMenuKeyboardWithoutIds: Story = {
     await userEvent.keyboard('{Escape}')
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(toggle).toHaveFocus()
+  }
+}
+
+export const TwoUnpairedMenusKeyboard: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => AppHeaderTwoUnpairedMenusDemo(),
+  play: async ({ canvas, userEvent }) => {
+    const first = within(canvas.getByRole('region', { name: 'First' }))
+    const second = within(canvas.getByRole('region', { name: 'Second' }))
+    const firstToggle = first.getByRole('button', { name: 'Open menu' })
+    const secondToggle = second.getByRole('button', { name: 'Open menu' })
+
+    await userEvent.click(firstToggle)
+    await userEvent.click(secondToggle)
+    await expect(firstToggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(secondToggle).toHaveAttribute('aria-expanded', 'true')
+
+    first.getByRole('link', { name: 'Projects' }).focus()
+    await userEvent.keyboard('{Escape}')
+    await expect(firstToggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(firstToggle).toHaveFocus()
   }
 }

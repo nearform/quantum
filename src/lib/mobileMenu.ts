@@ -4,7 +4,7 @@ import type * as React from 'react'
 
 type OnOpenChange = ((open: boolean) => void) | undefined
 
-let lastToggle: HTMLElement | null = null
+const openedToggles = new Map<HTMLElement, OnOpenChange>()
 
 const findControllingToggle = (menu: HTMLElement): HTMLElement | null => {
   if (!menu.id) return null
@@ -17,16 +17,24 @@ const findControllingToggle = (menu: HTMLElement): HTMLElement | null => {
   return null
 }
 
-const findMenuToggle = (menu: HTMLElement): HTMLElement | null => {
-  const toggle = findControllingToggle(menu)
-  if (toggle) return toggle
-  if (
-    lastToggle?.isConnected &&
-    lastToggle.getAttribute('aria-expanded') === 'true'
+const findOpenedToggle = (onOpenChange: OnOpenChange): HTMLElement | null => {
+  for (const toggle of openedToggles.keys()) {
+    if (!toggle.isConnected || toggle.getAttribute('aria-expanded') !== 'true')
+      openedToggles.delete(toggle)
+  }
+  const open = [...openedToggles.keys()]
+  const sharingHandler = open.filter(
+    toggle => openedToggles.get(toggle) === onOpenChange
   )
-    return lastToggle
-  return null
+  if (sharingHandler.length === 1) return sharingHandler[0]
+  return open.length === 1 ? open[0] : null
 }
+
+const findMenuToggle = (
+  menu: HTMLElement,
+  onOpenChange: OnOpenChange
+): HTMLElement | null =>
+  findControllingToggle(menu) ?? findOpenedToggle(onOpenChange)
 
 export const menuButtonHandlers = ({
   open,
@@ -42,7 +50,7 @@ export const menuButtonHandlers = ({
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
     if (event.defaultPrevented) return
-    if (!open) lastToggle = event.currentTarget
+    if (!open) openedToggles.set(event.currentTarget, onOpenChange)
     onOpenChange?.(!open)
   },
   onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -64,6 +72,6 @@ export const mobileMenuKeyDown =
     if (event.defaultPrevented || event.key !== 'Escape' || !onOpenChange)
       return
     event.preventDefault()
-    findMenuToggle(event.currentTarget)?.focus()
+    findMenuToggle(event.currentTarget, onOpenChange)?.focus()
     onOpenChange(false)
   }
