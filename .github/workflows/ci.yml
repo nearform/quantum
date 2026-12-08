@@ -22,7 +22,7 @@ jobs:
           npm run build
           npm test
       - name: Install Playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Build Storybook
         run: npm run build-storybook --quiet
       - name: Run Storybook tests
@@ -55,7 +55,7 @@ jobs:
       - name: Build Storybook
         run: npm run build-storybook --quiet
       - name: Run Storybook tests
-        run: npm run test-storybook:ci
+        run: npm run test-storybook:ci -- --browser chromium
 
   automerge:
     name: Merge dependabot's PRs
