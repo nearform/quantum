@@ -4,7 +4,7 @@ import React from 'react'
 import { cn } from '../../lib/utils.ts'
 import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
-import { BsX, BsSearch } from '../../assets/index.ts'
+import { BsX, BsSearch } from 'react-icons/bs'
 import {
   fieldTextDisabled,
   fieldTextStates,

@@ -16,6 +16,7 @@
     "src/index.ts",
     "src/colors/index.ts",
     "src/animations/index.ts",
-    "src/theme-init.ts"
+    "src/theme-init.ts",
+    "src/icons.ts"
   ]
 }

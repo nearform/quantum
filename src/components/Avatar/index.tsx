@@ -3,7 +3,7 @@
 import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { BsPersonFill } from '../../assets/index.ts'
+import { BsPersonFill } from 'react-icons/bs'
 
 const avatarVariants = cva(
   [

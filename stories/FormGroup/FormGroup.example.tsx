@@ -6,9 +6,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  TriggerProps,
-  BsPersonFill
+  TriggerProps
 } from '@/index'
+import { BsPersonFill } from '@/icons'
 
 /**
  * The controls the design file draws a form group around, reduced to the one

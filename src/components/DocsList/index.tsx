@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
-import { BsChevronUp } from '../../assets/index.ts'
+import { BsChevronUp } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 import {
   truncateSlotChildren,

@@ -9,7 +9,7 @@ import type { Matcher } from 'react-day-picker'
 import { assertsInvalid, cn } from '../../lib/utils.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
-import { BsCalendar3 } from '../../assets/index.ts'
+import { BsCalendar3 } from 'react-icons/bs'
 
 import { Calendar } from '../Calendar/index.tsx'
 import { formVariants } from '../Input/index.tsx'

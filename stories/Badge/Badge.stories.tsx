@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Badge, BsCheckCircleFill, BsEnvelopeFill } from '@/index'
+import { Badge } from '@/index'
+import { BsCheckCircleFill, BsEnvelopeFill } from '@/icons'
 
 const VARIANTS = [
   'default',

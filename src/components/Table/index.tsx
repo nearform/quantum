@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { BsArrowDown, BsArrowDownUp, BsArrowUp } from '../../assets/index.ts'
+import { BsArrowDown, BsArrowDownUp, BsArrowUp } from 'react-icons/bs'
 import { Avatar, type AvatarProps } from '../Avatar/index.tsx'
 import { cn } from '../../lib/utils.ts'
 import { VariantProps } from 'class-variance-authority'

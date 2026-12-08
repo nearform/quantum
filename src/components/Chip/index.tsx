@@ -8,7 +8,7 @@ import {
   TruncateText,
   withTruncatedTitle
 } from '../../lib/textOverflow.tsx'
-import { BsPlus } from '../../assets/index.ts'
+import { BsPlus } from 'react-icons/bs'
 
 const chipVariants = cva(
   [

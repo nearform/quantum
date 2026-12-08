@@ -1,4 +1,4 @@
-import { BsCircleFill } from '../../assets/index.ts'
+import { BsCircleFill } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 import { cva } from 'class-variance-authority'
 

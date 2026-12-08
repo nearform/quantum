@@ -4,7 +4,7 @@ import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { BsArrowLeft } from '../../assets/index.ts'
+import { BsArrowLeft } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 import { TruncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
 

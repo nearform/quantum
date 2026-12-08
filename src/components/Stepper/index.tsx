@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
 
-import { BsCheck, BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
+import { BsCheck, BsChevronLeft, BsChevronRight } from 'react-icons/bs'
 import { StepsIndicator } from '../StepsIndicator/index.tsx'
 import { cn, toCount } from '../../lib/utils.ts'
 

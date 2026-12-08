@@ -4,7 +4,7 @@ import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { BsXLg } from '../../assets/index.ts'
+import { BsXLg } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 
 const Modal = DialogPrimitive.Root

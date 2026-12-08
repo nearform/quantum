@@ -6,7 +6,8 @@ import * as IconsStories from './Icons.stories'
 
 # Icons
 
-Quantum ships two sets of icons, both exported from the package entry:
+Quantum ships two sets of icons, both exported from the
+`@nearform/quantum/icons` entry:
 
 - **Brand icons**: custom icons drawn for Quantum, kept in
   `src/assets/build/`.
@@ -16,8 +17,28 @@ Quantum ships two sets of icons, both exported from the package entry:
   `Bs` prefix.
 
 ```tsx
-import { OpenSourceIcon, BsSearch, type IconType } from '@nearform/quantum'
+import {
+  OpenSourceIcon,
+  BsSearch,
+  type IconType
+} from '@nearform/quantum/icons'
 ```
+
+Icons are not exported from the main `@nearform/quantum` entry. Before 2.0.0
+they were. To migrate, move icon names to an import from
+`@nearform/quantum/icons`:
+
+```tsx
+// Before
+import { Button, BsSearch } from '@nearform/quantum'
+
+// After
+import { Button } from '@nearform/quantum'
+import { BsSearch } from '@nearform/quantum/icons'
+```
+
+The Bootstrap names follow react-icons. If a react-icons major renames or
+removes a Bootstrap icon, that change reaches this entry too.
 
 ## Brand icons
 
@@ -77,13 +98,13 @@ here. Browse the
 to find one; the names it shows are the ones to import.
 
 ```tsx
-import { BsCheckCircleFill, BsSearch } from '@nearform/quantum'
+import { BsCheckCircleFill, BsSearch } from '@nearform/quantum/icons'
 ```
 
 Use `IconType` to type a prop or variable that holds any icon from either set:
 
 ```tsx
-import type { IconType } from '@nearform/quantum'
+import type { IconType } from '@nearform/quantum/icons'
 
 type NavItem = { label: string; icon: IconType }
 ```
