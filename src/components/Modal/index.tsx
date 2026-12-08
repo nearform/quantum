@@ -108,10 +108,16 @@ const ModalTitle = React.forwardRef<
 ))
 ModalTitle.displayName = DialogPrimitive.Title.displayName
 
+interface ModalCloseProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Close
+> {
+  label?: string
+}
+
 const ModalClose = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Close>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>
->(({ className, ...props }, ref) => (
+  ModalCloseProps
+>(({ className, label = 'Close', ...props }, ref) => (
   <DialogPrimitive.Close
     ref={ref}
     className={cn(
@@ -128,7 +134,7 @@ const ModalClose = React.forwardRef<
     >
       <BsXLg className="w-5 h-5" strokeWidth={0.833} />
     </span>
-    <span className="sr-only">Close</span>
+    <span className="sr-only">{label}</span>
   </DialogPrimitive.Close>
 ))
 ModalClose.displayName = 'ModalClose'
@@ -178,5 +184,6 @@ export {
   ModalHeader,
   ModalFooter,
   ModalTitle,
-  ModalDescription
+  ModalDescription,
+  type ModalCloseProps
 }
