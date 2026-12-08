@@ -14,9 +14,9 @@ import { inertChild } from '../../lib/inertChild.ts'
 
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center',
+    'quantum-reset inline-flex items-center justify-center',
     'max-w-full',
-    'rounded-md',
+    'rounded-md font-sans',
     'transition-colors',
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
@@ -224,7 +224,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <Comp
-        data-quantum=""
         className={cn(
           buttonVariants({ variant, size }),
           inert && 'pointer-events-none cursor-default',

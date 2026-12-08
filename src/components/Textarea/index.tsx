@@ -12,6 +12,7 @@ import {
 
 const textareaVariants = cva(
   [
+    'quantum-reset',
     'flex',
     'flex-grow',
     'outline-hidden',
@@ -67,7 +68,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         .join(' ') || undefined
 
     return (
-      <div data-quantum="" className="flex flex-col gap-3">
+      <div className="box-border flex flex-col gap-3 font-sans leading-normal">
         {labelText && (
           <Label
             id={`${textareaId}-label`}

@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: args => (
-    <div className="text-foreground dark:text-foreground-dark">
+    <div className="flex text-foreground dark:text-foreground-dark">
       <Spinner {...args} />
     </div>
   ),
@@ -54,7 +54,7 @@ export const WithVisibleText: Story = {
   render: args => (
     <div
       role="status"
-      className="flex items-center gap-3 text-sm text-foreground dark:text-foreground-dark"
+      className="flex items-center gap-3 font-sans text-sm text-foreground dark:text-foreground-dark"
     >
       <Spinner {...args} />
       Loading results…
@@ -72,11 +72,11 @@ export const ColourContexts: Story = {
           Saving…
         </span>
       </Button>
-      <div className="flex items-center gap-3 rounded-lg bg-background-surface p-4 text-sm text-foreground dark:bg-background-surface-dark dark:text-foreground-dark">
+      <div className="flex items-center gap-3 rounded-lg bg-background-surface p-4 font-sans text-sm text-foreground dark:bg-background-surface-dark dark:text-foreground-dark">
         <Spinner {...args} />
         Loading panel…
       </div>
-      <div className="flex items-center gap-3 text-sm text-feedback-error dark:text-feedback-error-dark">
+      <div className="flex items-center gap-3 font-sans text-sm text-feedback-error dark:text-feedback-error-dark">
         <Spinner {...args} />
         Inherits the error colour
       </div>

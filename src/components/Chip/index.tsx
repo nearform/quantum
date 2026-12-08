@@ -13,6 +13,7 @@ import { BsPlus } from 'react-icons/bs'
 const chipVariants = cva(
   [
     [
+      'quantum-reset',
       'inline-flex',
       'rounded-full',
       'shrink-0',
@@ -20,8 +21,10 @@ const chipVariants = cva(
       'items-center',
       'justify-center',
       'border-2',
+      'font-sans',
       'font-semibold',
       'leading-normal',
+      'enabled:cursor-pointer',
       'text-foreground',
       'dark:text-foreground-dark',
       'focus-visible:outline-hidden',
@@ -114,7 +117,6 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
   ) => {
     return (
       <button
-        data-quantum=""
         // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
         type={type}
         onClick={onClick}
@@ -133,7 +135,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         )}
         <span
           aria-hidden="true"
-          className="flex shrink-0 items-center justify-center w-6 h-6 p-2.5"
+          className="box-border flex shrink-0 items-center justify-center w-6 h-6 p-2.5"
         >
           <BsPlus
             className={cn(size == 'lg' ? 'h-4 w-4' : 'h-3 w-3', [

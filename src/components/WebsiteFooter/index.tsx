@@ -3,7 +3,17 @@ import { VariantProps, cva } from 'class-variance-authority'
 import React from 'react'
 
 const websiteFooterVariants = cva(
-  ['flex', 'flex-col', 'w-full', 'items-center', 'px-16', 'py-4'],
+  [
+    'box-border',
+    'flex',
+    'flex-col',
+    'w-full',
+    'items-center',
+    'px-16',
+    'py-4',
+    'font-sans',
+    'leading-normal'
+  ],
   {
     variants: {
       size: {
@@ -58,6 +68,8 @@ const linkColumnVariants = cva(
     'pb-6',
     'gap-2',
     'dark:text-white',
+    '[&>a]:text-inherit',
+    '[&>a]:no-underline',
     '[&>div]:font-semibold',
     '[&>div]:mb-2',
     '[&>div]:text-xl',
@@ -94,7 +106,6 @@ interface WebsiteFooterProps
 const WebsiteFooter = React.forwardRef<HTMLElement, WebsiteFooterProps>(
   ({ className, size, ...props }, ref) => (
     <footer
-      data-quantum=""
       className={cn(websiteFooterVariants({ size }), className)}
       {...props}
       ref={ref}
@@ -109,7 +120,7 @@ interface FooterStatementProps
 
 const FooterStatement = React.forwardRef<HTMLDivElement, FooterStatementProps>(
   ({ className, size, ...props }, ref) => (
-    <div data-quantum="">
+    <div>
       <div
         className={cn(footerStatementVariants({ size }), className)}
         {...props}
@@ -124,7 +135,6 @@ type LinkRowProps = React.ComponentPropsWithoutRef<'div'>
 const LinkRow = React.forwardRef<HTMLDivElement, LinkRowProps>(
   ({ className, ...props }, ref) => (
     <div
-      data-quantum=""
       className={cn(linkRowVariants(), className)}
       {...props}
       ref={ref}
@@ -140,7 +150,6 @@ interface LinkColumnProps
 const LinkColumn = React.forwardRef<HTMLDivElement, LinkColumnProps>(
   ({ className, size, title, children, ...props }, ref) => (
     <div
-      data-quantum=""
       className={cn(linkColumnVariants({ size }), className)}
       {...props}
       ref={ref}

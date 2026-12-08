@@ -33,9 +33,9 @@ export const TooltipContentComponent = () => {
   //Demonstrating that components can be passed in to the content of the Tooltip.
 
   return (
-    <p>
+    <p className="m-0">
       Here is a{' '}
-      <a className="underline" href={'https://www.example.com/'}>
+      <a className="text-inherit underline" href={'https://www.example.com/'}>
         link
       </a>
     </p>
@@ -60,7 +60,7 @@ export const ToolTipLongContentDemo = ({
       >
         <p
           tabIndex={0}
-          className="w-40 truncate text-sm text-foreground dark:text-foreground-dark"
+          className="m-0 w-40 truncate font-sans text-sm text-foreground dark:text-foreground-dark"
         >
           {longLabel}
         </p>

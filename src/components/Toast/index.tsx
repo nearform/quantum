@@ -21,9 +21,9 @@ const ToastViewport = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Viewport
-    data-quantum=""
     ref={ref}
     className={cn(
+      'quantum-reset',
       'pointer-events-none',
       'fixed',
       'bottom-0',
@@ -47,6 +47,7 @@ ToastViewport.displayName = ToastPrimitive.Viewport.displayName
 
 const toastVariants = cva(
   [
+    'box-border',
     'pointer-events-auto',
     'grid',
     'grid-cols-[auto_minmax(0,1fr)_auto_auto]',
@@ -57,6 +58,7 @@ const toastVariants = cva(
     'border',
     'px-2',
     'py-1.5',
+    'font-sans',
     'text-xs',
     'text-foreground',
     'dark:text-foreground-dark',
@@ -122,7 +124,6 @@ const Toast = React.forwardRef<
 
   return (
     <ToastPrimitive.Root
-      data-quantum=""
       ref={ref}
       type={type ?? (resolved === 'error' ? 'foreground' : 'background')}
       className={cn(toastVariants({ variant: resolved }), className)}
@@ -157,7 +158,6 @@ const ToastTitle = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Title>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
-    data-quantum=""
     ref={ref}
     className={cn(
       'col-start-2',
@@ -176,7 +176,6 @@ const ToastDescription = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Description>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Description
-    data-quantum=""
     ref={ref}
     className={cn(
       'col-start-2',
@@ -196,9 +195,9 @@ const ToastAction = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Action>
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Action
-    data-quantum=""
     ref={ref}
     className={cn(
+      'quantum-reset',
       'col-start-3',
       'row-start-1',
       'ml-4',
@@ -229,10 +228,10 @@ const ToastClose = React.forwardRef<
   ToastCloseProps
 >(({ className, label = 'Close', children, ...props }, ref) => (
   <ToastPrimitive.Close
-    data-quantum=""
     ref={ref}
     aria-label={label}
     className={cn(
+      'quantum-reset',
       'col-start-4',
       'row-start-1',
       'ml-1',

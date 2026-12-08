@@ -28,14 +28,13 @@ const Subnav = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
     return (
       <SubnavContext.Provider value={setHeadingId}>
         <nav
-          data-quantum=""
           ref={ref}
           aria-label={ariaLabel}
           aria-labelledby={
             ariaLabelledBy ?? (ariaLabel ? undefined : headingId)
           }
           className={cn(
-            'flex flex-col gap-4',
+            'box-border flex flex-col gap-4 font-sans leading-normal',
             'bg-background-surface dark:bg-background-surface-dark',
             'text-foreground dark:text-foreground-dark',
             className
@@ -70,11 +69,10 @@ const SubnavHeading = React.forwardRef<HTMLHeadingElement, SubnavHeadingProps>(
     const Comp = asChild ? Slot : 'h2'
     return (
       <Comp
-        data-quantum=""
         ref={ref}
         id={headingId}
         className={cn(
-          'text-sm font-semibold leading-normal',
+          'quantum-reset text-sm font-semibold leading-normal',
           wrapText,
           className
         )}
@@ -92,9 +90,11 @@ const SubnavList = React.forwardRef<
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
   <ul
-    data-quantum=""
     ref={ref}
-    className={cn('flex flex-col gap-2 text-xs leading-normal', className)}
+    className={cn(
+      'quantum-reset flex flex-col gap-2 text-xs leading-normal',
+      className
+    )}
     {...props}
   />
 ))
@@ -103,7 +103,7 @@ SubnavList.displayName = 'SubnavList'
 const SubnavItem = React.forwardRef<
   HTMLLIElement,
   React.LiHTMLAttributes<HTMLLIElement>
->((props, ref) => <li data-quantum="" ref={ref} {...props} />)
+>((props, ref) => <li ref={ref} {...props} />)
 SubnavItem.displayName = 'SubnavItem'
 
 interface SubnavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -126,13 +126,12 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
-        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         data-truncate=""
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'block w-fit max-w-full py-0.5',
+          'quantum-reset block w-fit max-w-full py-0.5',
           truncateText,
           'rounded-sm',
           'cursor-pointer',

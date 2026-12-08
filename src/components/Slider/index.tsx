@@ -32,6 +32,7 @@ const rangeVariants = cva([
 
 const thumbVariants = cva([
   [
+    'box-border',
     'block',
     'h-4',
     'w-4',
@@ -213,15 +214,17 @@ const Slider = React.forwardRef<
     if (!label) {
       if (!valueReadout)
         return (
-          <div data-quantum="" className={cn('w-full', className)}>
+          <div className={cn('box-border w-full font-sans', className)}>
             {track}
             {thumbSuffixes}
           </div>
         )
       return (
         <div
-          data-quantum=""
-          className={cn('flex w-full flex-col gap-2', className)}
+          className={cn(
+            'box-border flex w-full flex-col gap-2 font-sans',
+            className
+          )}
         >
           <div className="flex justify-end">{valueReadout}</div>
           {track}
@@ -232,8 +235,10 @@ const Slider = React.forwardRef<
 
     return (
       <div
-        data-quantum=""
-        className={cn('flex w-full flex-col gap-2', className)}
+        className={cn(
+          'box-border flex w-full flex-col gap-2 font-sans',
+          className
+        )}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col">

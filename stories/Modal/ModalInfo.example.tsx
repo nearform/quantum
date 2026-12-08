@@ -22,7 +22,7 @@ export const ModalInfoDemo = () => (
       </ModalHeader>
       <ModalDescription className="h-40 text-foreground text-base" asChild>
         <div>
-          <p className="mb-6 mx-6">Test</p>
+          <p className="mx-6 mt-0 mb-6">Test</p>
         </div>
       </ModalDescription>
       <ModalFooter>

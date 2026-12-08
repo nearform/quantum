@@ -55,7 +55,8 @@ export default {
       "'Inter Variable'",
       "'Quantum Inter'",
       ...defaultTheme.fontFamily.sans
-    ]
+    ],
+    mono: defaultTheme.fontFamily.mono
   },
   strokeWidth: {
     0: '0px',

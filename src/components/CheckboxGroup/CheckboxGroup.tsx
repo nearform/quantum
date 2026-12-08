@@ -139,7 +139,6 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
 
     return (
       <ChoiceGroupFieldset
-        data-quantum=""
         ref={ref}
         error={error}
         disabled={disabled}

@@ -11,6 +11,13 @@ const meta = {
   parameters: {
     layout: 'centered'
   },
+  decorators: [
+    Story => (
+      <div className="font-sans text-base">
+        <Story />
+      </div>
+    )
+  ],
   args: {
     children: 'Link',
     target: '_blank',
@@ -73,7 +80,7 @@ export const Inline: Story = {
     href: 'http://www.example.com/4'
   },
   render: args => (
-    <p className="max-w-sm text-sm text-foreground dark:text-foreground-dark">
+    <p className="m-0 max-w-sm text-sm text-foreground dark:text-foreground-dark">
       Runs can&apos;t start until Claude is connected. Add an API key in{' '}
       <Link {...args}>Settings</Link>, then try again.
     </p>

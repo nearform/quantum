@@ -39,9 +39,9 @@ import '@nearform/quantum/global.css'
 
 It styles only Quantum's components, and leaves the rest of your page alone.
 Your own headings, lists, margins and form controls keep their browser defaults
-or your styles. Every element a component renders carries a `data-quantum`
-attribute, and the stylesheet's reset applies only to those elements and their
-contents.
+or your styles. Each component sets its own font, box sizing and reset, so it
+looks the same whether or not your page has a CSS reset. `Link` is the one
+exception by design: it takes its font from the text around it.
 
 If you also want Tailwind's page-wide reset (preflight), import it as well. The
 stylesheets shipped before 2.0 included it:

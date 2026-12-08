@@ -23,11 +23,13 @@ import { cn } from '../../lib/utils.ts'
 const badgeVariants = cva(
   [
     [
+      'box-border',
       'inline-flex',
       'shrink-0',
       'items-center',
       'justify-center',
       'border-2',
+      'font-sans',
       'font-semibold',
       'whitespace-nowrap'
     ],
@@ -168,7 +170,6 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 
     return (
       <span
-        data-quantum=""
         ref={ref}
         className={cn(badgeVariants({ variant, size, shape }), className)}
         role={resolved}

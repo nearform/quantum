@@ -75,7 +75,6 @@ const RadioGroup = React.forwardRef<
 
     return (
       <ChoiceGroupFieldset
-        data-quantum=""
         legend={legend}
         description={description}
         error={error}

@@ -6,6 +6,7 @@ import { cva } from 'class-variance-authority'
 
 const switchVariants = cva([
   [
+    'quantum-reset',
     'peer',
     'inline-flex',
     'h-5',
@@ -40,7 +41,6 @@ const Switch = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
-    data-quantum=""
     className={cn(switchVariants(), className)}
     {...props}
     ref={ref}

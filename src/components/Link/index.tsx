@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 import type { IconType } from 'react-icons'
 
-const linkVariants = cva('cursor-pointer outline-hidden', {
+const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
   variants: {
     variant: {
       nav: [
@@ -81,7 +81,6 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
     return (
       // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- href arrives through props
       <a
-        data-quantum=""
         className={cn(linkVariants({ variant, selected }), className)}
         ref={ref}
         aria-current={ariaCurrent ?? (selected ? 'page' : undefined)}

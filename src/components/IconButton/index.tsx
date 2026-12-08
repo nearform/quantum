@@ -220,7 +220,6 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
 
     return (
       <button
-        data-quantum=""
         ref={ref}
         // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
         type={type}

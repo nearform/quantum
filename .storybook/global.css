@@ -5,7 +5,6 @@
    listing both explicitly. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme) source(none);
-@import 'tailwindcss/preflight.css' layer(quantum-preflight);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 /* The same generated theme the published stylesheet compiles against, so the
    preview cannot drift from what consumers get. */

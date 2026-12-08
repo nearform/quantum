@@ -12,7 +12,8 @@ const PageHeaderContext = React.createContext<PageHeaderSize>('md')
 
 const pageHeaderVariants = cva(
   [
-    'flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
+    'box-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
+    'font-sans leading-normal',
     'rounded-lg bg-background-surface dark:bg-background-surface-dark',
     'text-foreground dark:text-foreground-dark'
   ],
@@ -38,7 +39,6 @@ const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
   ({ className, size, ...props }, ref) => (
     <PageHeaderContext.Provider value={size ?? 'md'}>
       <div
-        data-quantum=""
         ref={ref}
         className={cn(pageHeaderVariants({ size }), className)}
         {...props}
@@ -61,11 +61,11 @@ const PageHeaderTitle = React.forwardRef<
   const Comp = asChild ? Slot : 'h1'
 
   return (
-    <div data-quantum="" className="flex min-w-0 items-baseline gap-2">
+    <div className="flex min-w-0 items-baseline gap-2">
       <Comp
         ref={ref}
         className={cn(
-          'min-w-0 font-semibold leading-tight wrap-break-word',
+          'quantum-reset min-w-0 font-semibold leading-tight wrap-break-word',
           size === 'sm' ? 'text-sm' : 'text-xl',
           className
         )}
@@ -86,7 +86,6 @@ const PageHeaderActions = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
-    data-quantum=""
     ref={ref}
     className={cn(
       'ml-auto flex flex-wrap items-center gap-x-6 gap-y-2',

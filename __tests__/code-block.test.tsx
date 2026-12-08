@@ -78,7 +78,7 @@ describe('CodeBlock', () => {
     const container = render(<CodeBlock language="json">{'{}'}</CodeBlock>)
 
     const code = container.querySelector('code')!
-    expect(code.className).toBe('language-json')
+    expect(code.classList).toContain('language-json')
     expect(code.getAttribute('data-language')).toBe('json')
   })
 
@@ -86,7 +86,9 @@ describe('CodeBlock', () => {
     const container = render(<CodeBlock>x</CodeBlock>)
 
     const code = container.querySelector('code')!
-    expect(code.hasAttribute('class')).toBe(false)
+    expect(
+      [...code.classList].filter(name => name.startsWith('language-'))
+    ).toEqual([])
     expect(code.hasAttribute('data-language')).toBe(false)
   })
 

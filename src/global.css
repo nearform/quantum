@@ -8,11 +8,10 @@
    (Careful editing this comment: a `*` followed by a `/` ends it early.) */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme) source(none);
-@import 'tailwindcss/preflight.css' layer(quantum-preflight);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 /* Quantum's theme, dark variant and base styles, as a native v4 `@theme` block
    rather than a JS config reached through `@config`. Generated from
-   src/theme.ts — see the header of src/quantum.css. Must stay after the
+   src/theme.ts — see the header of src/quantum.css. Must stay after the theme
    `@import` above, because its namespace resets undo what that line declares. */
 @import './quantum.css';
 @source '../src';

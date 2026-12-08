@@ -8,11 +8,10 @@ const AppHeader = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <header
-    data-quantum=""
     ref={ref}
     className={cn(
-      'flex items-center justify-between',
-      'w-full px-6 py-2',
+      'box-border flex items-center justify-between',
+      'w-full px-6 py-2 font-sans leading-normal',
       'bg-background-surface dark:bg-background-surface-dark',
       'border-b border-border-subtle dark:border-border-subtle-dark',
       'text-foreground dark:text-foreground-dark',
@@ -32,10 +31,9 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
-        data-quantum=""
         ref={ref}
         className={cn(
-          'inline-flex items-center shrink-0',
+          'quantum-reset inline-flex items-center shrink-0',
           'text-foreground dark:text-foreground-dark',
           'focus-visible:outline-hidden',
           'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
@@ -54,7 +52,6 @@ const AppHeaderNav = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
-    data-quantum=""
     ref={ref}
     className={cn('hidden sm:flex items-center gap-1', className)}
     {...props}
@@ -81,11 +78,10 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
-        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
-          'inline-flex items-center px-3 py-1.5',
+          'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
           'text-foreground-subtle dark:text-foreground-muted-dark',
@@ -112,7 +108,6 @@ const AppHeaderActions = React.forwardRef<
   AppHeaderActionsProps
 >(({ className, collapse = true, ...props }, ref) => (
   <div
-    data-quantum=""
     ref={ref}
     className={cn(
       collapse ? 'hidden sm:flex' : 'flex',
@@ -146,13 +141,12 @@ const AppHeaderMenuButton = React.forwardRef<
     ref
   ) => (
     <button
-      data-quantum=""
       ref={ref}
       type="button"
       aria-expanded={open}
       aria-label={open ? closeMenuLabel : openMenuLabel}
       className={cn(
-        'inline-flex sm:hidden items-center justify-center',
+        'quantum-reset inline-flex sm:hidden items-center justify-center',
         'size-8 rounded-sm',
         'cursor-pointer',
         'text-foreground dark:text-foreground-dark',
@@ -200,11 +194,10 @@ const AppHeaderMobileMenu = React.forwardRef<
   if (!open) return null
   return (
     <div
-      data-quantum=""
       ref={ref}
       className={cn(
-        'sm:hidden flex flex-col gap-1',
-        'w-full px-6 py-3',
+        'box-border sm:hidden flex flex-col gap-1',
+        'w-full px-6 py-3 font-sans leading-normal',
         'bg-background-surface dark:bg-background-surface-dark',
         'border-b border-border-subtle dark:border-border-subtle-dark',
         className

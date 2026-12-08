@@ -9,7 +9,15 @@ import { Textarea } from '../Textarea/index.tsx'
 import { BsSendFill } from 'react-icons/bs'
 
 const bubbleVariants = cva(
-  ['rounded-lg', 'px-4', 'py-2.5', 'text-sm', 'max-w-[80%]', 'break-words'],
+  [
+    'box-border',
+    'rounded-lg',
+    'px-4',
+    'py-2.5',
+    'text-sm',
+    'max-w-[80%]',
+    'break-words'
+  ],
   {
     variants: {
       variant: {
@@ -58,10 +66,9 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
 
     return (
       <div
-        data-quantum=""
         ref={ref}
         className={cn(
-          'flex gap-2',
+          'box-border flex gap-2 font-sans',
           isSent ? 'flex-row-reverse' : 'flex-row',
           className
         )}
@@ -106,12 +113,14 @@ interface ChatListProps extends React.ComponentPropsWithoutRef<'div'> {
 const ChatList = React.forwardRef<HTMLDivElement, ChatListProps>(
   ({ className, children, ...props }, ref) => (
     <div
-      data-quantum=""
       ref={ref}
       role="log"
       aria-label="Chat messages"
       tabIndex={0}
-      className={cn('flex flex-col gap-3 overflow-y-auto p-4', className)}
+      className={cn(
+        'box-border flex flex-col gap-3 overflow-y-auto p-4 font-sans',
+        className
+      )}
       {...props}
     >
       {children}
@@ -167,11 +176,10 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
 
     return (
       <form
-        data-quantum=""
         ref={ref}
         onSubmit={handleSubmit}
         className={cn(
-          'flex items-end gap-2 border-t border-border p-3',
+          'box-border flex items-end gap-2 border-t border-border p-3 font-sans',
           'dark:border-border-dark',
           className
         )}
@@ -226,10 +234,9 @@ interface ChatContainerProps extends React.ComponentPropsWithoutRef<'div'> {
 const ChatContainer = React.forwardRef<HTMLDivElement, ChatContainerProps>(
   ({ className, children, ...props }, ref) => (
     <div
-      data-quantum=""
       ref={ref}
       className={cn(
-        'flex flex-col overflow-hidden rounded-lg border border-border',
+        'box-border flex flex-col overflow-hidden rounded-lg border border-border font-sans',
         'bg-background',
         'dark:border-border-dark dark:bg-background-dark',
         className

@@ -63,12 +63,11 @@ interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, bordered, divided, ...props }, ref) => (
     <div
-      data-quantum=""
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
       tabIndex={0}
       data-divided={divided ? '' : undefined}
       className={cn(
-        'relative w-full overflow-auto rounded-lg',
+        'relative box-border w-full overflow-auto rounded-lg font-sans',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
         bordered &&
           'border border-border-subtle dark:border-border-subtle-dark',
@@ -78,7 +77,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
       <table
         ref={ref}
         className={cn(
-          'w-full caption-bottom text-sm text-foreground dark:text-foreground-dark',
+          'quantum-reset w-full caption-bottom text-sm text-foreground dark:text-foreground-dark',
           className
         )}
         {...props}
@@ -93,7 +92,6 @@ const TableHeader = React.forwardRef<
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
   <thead
-    data-quantum=""
     ref={ref}
     className={cn(
       'bg-background-subtle dark:bg-background-subtle-dark text-left',
@@ -120,11 +118,10 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     ref
   ) => (
     <th
-      data-quantum=""
       ref={ref}
       aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
       className={cn(
-        'px-4 py-3 leading-[21px] font-semibold',
+        'quantum-reset px-4 py-3 leading-[21px] font-semibold',
         alignVariants({ align }),
         hideBelow && hideBelowClasses[hideBelow],
         className
@@ -136,7 +133,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           type="button"
           onClick={onSort}
           className={cn(
-            'inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold',
+            'quantum-reset inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold enabled:cursor-pointer',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
             '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
             align === 'right' && 'flex-row-reverse'
@@ -160,7 +157,6 @@ interface TableBodyProps
 const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(
   ({ className, variant, ...props }, ref) => (
     <tbody
-      data-quantum=""
       ref={ref}
       className={cn(tableBodyVariants({ variant }), className)}
       {...props}
@@ -176,7 +172,6 @@ interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
 const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
   ({ className, selected, ...props }, ref) => (
     <tr
-      data-quantum=""
       ref={ref}
       data-state={selected ? 'selected' : undefined}
       className={cn(
@@ -205,10 +200,9 @@ interface TableCellProps extends Omit<
 const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, align, hideBelow, ...props }, ref) => (
     <td
-      data-quantum=""
       ref={ref}
       className={cn(
-        'p-4',
+        'quantum-reset p-4',
         alignVariants({ align }),
         hideBelow && hideBelowClasses[hideBelow],
         className
@@ -235,7 +229,6 @@ const TableCellAvatar = React.forwardRef<HTMLSpanElement, TableCellAvatarProps>(
     ref
   ) => (
     <span
-      data-quantum=""
       ref={ref}
       className={cn('flex items-center gap-2', className)}
       {...props}
@@ -271,7 +264,7 @@ interface TableEmptyProps extends TableCellProps {
 
 const TableEmpty = React.forwardRef<HTMLTableCellElement, TableEmptyProps>(
   ({ className, children = 'No results.', ...props }, ref) => (
-    <TableRow data-quantum="">
+    <TableRow>
       <TableCell
         ref={ref}
         align="center"
@@ -292,12 +285,7 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption
-    data-quantum=""
-    ref={ref}
-    className={cn('mt-4', className)}
-    {...props}
-  />
+  <caption ref={ref} className={cn('mt-4', className)} {...props} />
 ))
 TableCaption.displayName = 'TableCaption'
 
@@ -306,7 +294,6 @@ const TableFooter = React.forwardRef<
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
   <tfoot
-    data-quantum=""
     ref={ref}
     className={cn(
       'bg-background-subtle dark:bg-background-subtle-dark font-semibold',

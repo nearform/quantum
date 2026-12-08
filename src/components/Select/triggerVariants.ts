@@ -13,13 +13,16 @@ import {
  */
 const variants = cva(
   [
+    'quantum-reset',
     'flex',
     'w-full',
     'items-center',
     'justify-between',
     'rounded-md',
     'px-3',
+    'font-sans',
     'text-sm',
+    'enabled:cursor-pointer',
     'focus:outline-hidden',
     '[&>span]:line-clamp-1',
     ...fieldControlDisabled,

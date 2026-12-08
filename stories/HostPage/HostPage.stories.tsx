@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 
 import { Badge, Button } from '@/index'
 
 const meta = {
   title: 'Tests/Host page',
-  tags: ['!dev', '!autodocs']
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    resetIndependence: { disable: true },
+    pointerCursor: { disable: true }
+  }
 } satisfies Meta
 
 export default meta
@@ -39,9 +43,13 @@ export const KeepsBrowserDefaults: Story = {
       await expect(style(':scope > button').borderTopWidth).not.toBe('0px')
       await expect(getComputedStyle(host).boxSizing).toBe('content-box')
 
-      const quantumButton = style('[data-quantum]')
+      const quantumButton = getComputedStyle(
+        within(host as HTMLElement).getByRole('button', {
+          name: 'Quantum button'
+        })
+      )
       await expect(quantumButton.fontFamily).toMatch(/Inter/)
-      await expect(quantumButton.marginTop).toBe('0px')
+      await expect(quantumButton.cursor).toBe('pointer')
     }
   }
 }

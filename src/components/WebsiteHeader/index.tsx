@@ -8,11 +8,10 @@ const WebsiteHeader = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <header
-    data-quantum=""
     ref={ref}
     className={cn(
-      'flex items-center justify-between',
-      'w-full px-6 py-3',
+      'box-border flex items-center justify-between',
+      'w-full px-6 py-3 font-sans leading-normal',
       'bg-background dark:bg-background-dark',
       'border-b border-border-subtle dark:border-border-subtle-dark',
       className
@@ -33,10 +32,9 @@ const WebsiteHeaderLogo = React.forwardRef<
   const Comp = asChild ? Slot : 'a'
   return (
     <Comp
-      data-quantum=""
       ref={ref}
       className={cn(
-        'inline-flex items-center shrink-0',
+        'quantum-reset inline-flex items-center shrink-0',
         'text-foreground dark:text-foreground-dark',
         'focus-visible:outline-hidden',
         'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
@@ -54,7 +52,6 @@ const WebsiteHeaderNav = React.forwardRef<
   React.HTMLAttributes<HTMLElement>
 >(({ className, ...props }, ref) => (
   <nav
-    data-quantum=""
     ref={ref}
     className={cn('hidden sm:flex items-center gap-1', className)}
     {...props}
@@ -84,11 +81,10 @@ const WebsiteHeaderLink = React.forwardRef<
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
-        data-quantum=""
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
-          'inline-flex items-center px-3 py-1.5',
+          'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
           'text-foreground-subtle dark:text-foreground-muted-dark',
@@ -114,7 +110,6 @@ const WebsiteHeaderActions = React.forwardRef<
   WebsiteHeaderActionsProps
 >(({ className, collapse = true, ...props }, ref) => (
   <div
-    data-quantum=""
     ref={ref}
     className={cn(
       collapse ? 'hidden sm:flex' : 'flex',
@@ -148,13 +143,12 @@ const WebsiteHeaderMenuButton = React.forwardRef<
     ref
   ) => (
     <button
-      data-quantum=""
       ref={ref}
       type="button"
       aria-expanded={open}
       aria-label={open ? closeMenuLabel : openMenuLabel}
       className={cn(
-        'inline-flex sm:hidden items-center gap-1',
+        'quantum-reset inline-flex sm:hidden items-center gap-1',
         'px-3 py-1.5 text-sm font-medium',
         'text-foreground dark:text-foreground-dark',
         'cursor-pointer',
@@ -201,11 +195,10 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
   if (!open) return null
   return (
     <div
-      data-quantum=""
       ref={ref}
       className={cn(
-        'sm:hidden flex flex-col gap-1',
-        'w-full px-6 py-3',
+        'box-border sm:hidden flex flex-col gap-1',
+        'w-full px-6 py-3 font-sans leading-normal',
         'bg-background dark:bg-background-dark',
         'border-b border-border-subtle dark:border-border-subtle-dark',
         className

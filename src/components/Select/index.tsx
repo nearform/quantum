@@ -28,7 +28,6 @@ const SelectTrigger = React.forwardRef<
   TriggerProps
 >(({ variant, size, className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
-    data-quantum=""
     ref={ref}
     className={cn(triggerVariants({ variant, size }), className)}
     {...props}
@@ -48,7 +47,6 @@ const SelectContent = React.forwardRef<
 >(({ className, children, position = 'popper', ...props }, ref) => (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
-      data-quantum=""
       ref={ref}
       className={cn(
         contentVariants(),
@@ -63,7 +61,7 @@ const SelectContent = React.forwardRef<
         <SelectPrimitive.Viewport
           asChild
           className={cn(
-            'p-1',
+            'box-border p-1',
             'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pr-4',
             position === 'popper' &&
               'max-h-[var(--radix-select-content-available-height)] w-full min-w-[var(--radix-select-trigger-width)]'
@@ -76,7 +74,10 @@ const SelectContent = React.forwardRef<
             {children}
           </ScrollArea.Viewport>
         </SelectPrimitive.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical" className="w-3 pr-1 py-2">
+        <ScrollArea.Scrollbar
+          orientation="vertical"
+          className="box-border w-3 pr-1 py-2"
+        >
           <ScrollArea.Thumb className="bg-grey-200 w-2 rounded-lg" />
         </ScrollArea.Scrollbar>
       </ScrollArea.Root>
@@ -90,7 +91,6 @@ const SelectLabel = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
-    data-quantum=""
     ref={ref}
     className={cn(
       'px-4 pt-2 pb-1 text-xs font-medium text-foreground-muted dark:text-foreground-muted-dark',
@@ -104,6 +104,7 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName
 const itemVariants = cva([
   [
     'relative',
+    'box-border',
     'flex',
     'w-full',
     'cursor-default',
@@ -131,7 +132,6 @@ const SelectItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Item
-    data-quantum=""
     ref={ref}
     className={cn(itemVariants(), className)}
     {...props}
@@ -146,7 +146,6 @@ const SelectSeparator = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
-    data-quantum=""
     ref={ref}
     className={cn(
       '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-subtle-dark',

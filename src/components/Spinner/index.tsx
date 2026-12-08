@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils.ts'
 
 const spinnerVariants = cva(
   [
+    'box-border',
     'block',
     'shrink-0',
     'rounded-full',
@@ -40,7 +41,6 @@ const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
 
     return (
       <span
-        data-quantum=""
         ref={ref}
         role={hasLabel ? 'status' : undefined}
         // `status` takes its name from the author, never from its content, so
@@ -48,7 +48,10 @@ const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
         // accessibility tree. The text stays so the region announces it.
         aria-label={hasLabel ? label : undefined}
         aria-hidden={hasLabel ? undefined : true}
-        className={cn('inline-flex items-center justify-center', className)}
+        className={cn(
+          'box-border inline-flex items-center justify-center font-sans',
+          className
+        )}
         {...props}
       >
         <span

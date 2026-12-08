@@ -50,15 +50,16 @@ const declarations = (namespace: string, tree: TokenTree, indent: string) =>
 const kebab = (property: string) =>
   property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
 
-const rules = (
-  styles: Record<string, Record<string, string>>,
-  indent: string
-) =>
+type Block = { [key: string]: string | Block }
+
+const rules = (styles: Record<string, Block>, indent: string): string[] =>
   Object.entries(styles).map(([selector, block]) =>
     [
       `${indent}${selector} {`,
-      ...Object.entries(block).map(
-        ([property, value]) => `${indent}  ${kebab(property)}: ${value};`
+      ...Object.entries(block).map(([key, value]) =>
+        typeof value === 'string'
+          ? `${indent}  ${kebab(key)}: ${value};`
+          : rules({ [key]: value }, `${indent}  `).join('\n')
       ),
       `${indent}}`
     ].join('\n')
@@ -127,8 +128,7 @@ export const themeCss = () =>
     ]),
     '}',
     '',
-    `/* Quantum's own base styles — see src/tailwind-base.ts for why they exist and
-   why they must stay in the \`base\` cascade layer. \`src/tailwind-plugin.ts\`
+    `/* Quantum's own base styles, from src/tailwind-base.ts. \`src/tailwind-plugin.ts\`
    registers the same rules through \`addBase\` for consumers who never import
    this stylesheet. */`,
     '@layer base {',

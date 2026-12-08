@@ -10,10 +10,9 @@ interface CodeBlockProps extends React.HTMLAttributes<HTMLElement> {
 const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
   ({ className, label, language, children, ...props }, ref) => (
     <figure
-      data-quantum=""
       ref={ref}
       className={cn(
-        'flex min-w-0 max-w-full flex-col gap-2 text-foreground dark:text-foreground-dark',
+        'quantum-reset flex min-w-0 max-w-full flex-col gap-2 font-sans text-foreground dark:text-foreground-dark',
         className
       )}
       {...props}
@@ -26,7 +25,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
       <pre
         tabIndex={0}
         className={cn(
-          'overflow-auto rounded-lg p-3',
+          'quantum-reset overflow-auto rounded-lg p-3 font-mono [tab-size:4]',
           'bg-background-subtle dark:bg-background-subtle-dark',
           'text-xs leading-normal',
           'focus-visible:outline-hidden focus-visible:shadow-brandGreen',
@@ -34,7 +33,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
         )}
       >
         <code
-          className={language ? `language-${language}` : undefined}
+          className={cn('quantum-reset', language && `language-${language}`)}
           data-language={language}
         >
           {children}

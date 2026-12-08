@@ -9,12 +9,14 @@ const avatarVariants = cva(
   [
     [
       'relative',
+      'box-border',
       'inline-flex',
       'shrink-0',
       'items-center',
       'justify-center',
       'overflow-hidden',
       'select-none',
+      'font-sans',
       'font-semibold',
       'uppercase'
     ],
@@ -143,7 +145,6 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
 
     return (
       <span
-        data-quantum=""
         ref={ref}
         className={cn(avatarVariants({ size, shape }), className)}
         role={role ?? (named ? 'img' : undefined)}
@@ -167,7 +168,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             alt={label ?? ''}
             loading={loading}
             onError={() => setFailedSrc(src)}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="quantum-reset absolute inset-0 h-full w-full object-cover"
           />
         )}
       </span>

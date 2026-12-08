@@ -10,10 +10,9 @@ const ToggleList = React.forwardRef<
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
   <ul
-    data-quantum=""
     ref={ref}
     role="list"
-    className={cn('flex flex-col gap-0.5', className)}
+    className={cn('quantum-reset flex flex-col gap-0.5 font-sans', className)}
     {...props}
   />
 ))
@@ -43,9 +42,8 @@ const ToggleListItem = React.forwardRef<
 
     return (
       <li
-        data-quantum=""
         className={cn(
-          'flex min-h-9 items-center gap-2 rounded-md px-2 py-1',
+          'box-border flex min-h-9 items-center gap-2 rounded-md px-2 py-1',
           'bg-background-subtle text-foreground',
           'dark:bg-background-subtle-dark dark:text-foreground-dark',
           disabled && 'opacity-50',

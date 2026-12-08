@@ -110,7 +110,7 @@ const Pane = ({
   <section
     data-color-pane={mode}
     aria-label={`${mode === 'dark' ? 'Dark' : 'Light'} mode`}
-    className={`relative box-border min-w-0 overflow-x-auto font-sans ${paneLayout[layout]} ${
+    className={`relative box-border min-w-0 overflow-x-auto ${paneLayout[layout]} ${
       mode === 'dark'
         ? 'dark bg-background-dark text-foreground-dark'
         : 'bg-background text-foreground'

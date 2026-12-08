@@ -1,4 +1,6 @@
 export const overlaySurface = [
+  'box-border',
+  'font-sans',
   'bg-background-surface',
   'dark:bg-background-surface-dark',
   'text-foreground',

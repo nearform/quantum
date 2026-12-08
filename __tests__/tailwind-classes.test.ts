@@ -104,7 +104,7 @@ describe('Tailwind classes in src/components', () => {
       deadClasses(ds, [
         'w-fill',
         'h-fill',
-        'font-mono',
+        'font-serif',
         'selected:text-foreground-selected',
         'data-[side=bottom]:slide-in-from-top-2',
         'w-full',
@@ -122,7 +122,7 @@ describe('Tailwind classes in src/components', () => {
     ).toEqual([
       'w-fill',
       'h-fill',
-      'font-mono',
+      'font-serif',
       'selected:text-foreground-selected',
       'data-[side=bottom]:slide-in-from-top-2'
     ])

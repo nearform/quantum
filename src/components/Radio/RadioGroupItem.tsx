@@ -26,10 +26,12 @@ interface RadioGroupItemProps extends React.ComponentPropsWithoutRef<
 const radioVariant = cva(
   [
     [
+      'quantum-reset',
       'h-5 w-5',
       'rounded-full',
       'border-[0.533px]',
       'bg-background-alt',
+      'cursor-pointer',
       'disabled:opacity-50',
       'disabled:cursor-not-allowed',
       'text-foreground-inverse',
@@ -101,7 +103,6 @@ const RadioGroupItem = React.forwardRef<
 
     return (
       <ChoiceItem
-        data-quantum=""
         controlId={controlId}
         descriptionId={descriptionId}
         label={label}

@@ -24,7 +24,7 @@ import { SelectTrigger } from '../Select/index.tsx'
  * one exception: its root renders no element, so the id, description and
  * invalid state go to the `SelectTrigger` among its direct children.
  */
-const formGroupVariants = cva('grid', {
+const formGroupVariants = cva('box-border grid font-sans leading-normal', {
   variants: {
     orientation: {
       // One column, so the children simply stack in source order.
@@ -66,7 +66,7 @@ const FormGroupContext = React.createContext<FormGroupContextValue | null>(null)
  */
 const useFormGroup = () => React.useContext(FormGroupContext)
 
-const messageVariants = cva(['text-xs'], {
+const messageVariants = cva(['quantum-reset', 'font-sans', 'text-xs'], {
   variants: {
     tone: {
       description: ['text-foreground-muted', 'dark:text-foreground-muted-dark'],
@@ -108,7 +108,6 @@ const FieldDescription = React.forwardRef<
 
   return (
     <p
-      data-quantum=""
       ref={ref}
       id={group?.descriptionId}
       className={cn(messageVariants({ tone: 'description' }), className)}
@@ -140,7 +139,6 @@ const FieldError = React.forwardRef<HTMLParagraphElement, FieldMessageProps>(
 
     return (
       <p
-        data-quantum=""
         ref={ref}
         id={group?.errorId}
         role="alert"
@@ -486,7 +484,6 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     return (
       <FormGroupContext.Provider value={context}>
         <div
-          data-quantum=""
           ref={ref}
           className={cn(formGroupVariants({ orientation }), className)}
           {...props}

@@ -90,7 +90,9 @@ export const HeadingLevel: Story = {
   },
   render: props => (
     <section>
-      <h1 className="text-xl font-semibold mb-4 dark:text-white">Settings</h1>
+      <h1 className="mt-0 mb-4 font-sans text-xl font-semibold dark:text-white">
+        Settings
+      </h1>
       <Accordion {...props}>
         <AccordionItem value="notifications">
           <AccordionTrigger headingLevel={2}>Notifications</AccordionTrigger>

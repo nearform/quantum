@@ -12,13 +12,17 @@ import {
 } from '../../lib/textOverflow.tsx'
 
 const tabsVariants = cva([
+  'box-border',
   'flex',
   'gap-4',
+  'font-sans',
+  'leading-normal',
   'data-[orientation=horizontal]:flex-col',
   'data-[orientation=vertical]:flex-row'
 ])
 
 const tabsListVariants = cva([
+  'box-border',
   'inline-flex',
   'gap-1',
   'data-[orientation=horizontal]:flex-row',
@@ -29,6 +33,7 @@ const tabsListVariants = cva([
 
 const tabsTriggerVariants = cva(
   [
+    'quantum-reset',
     'group',
     'inline-flex',
     'items-center',
@@ -74,6 +79,7 @@ const tabsTriggerVariants = cva(
 
 const tabsCountVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'shrink-0',
     'items-center',
@@ -137,7 +143,6 @@ const Tabs = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Root
-    data-quantum=""
     ref={ref}
     className={cn(tabsVariants(), tabsRootFit, className)}
     {...props}
@@ -224,7 +229,6 @@ const TabsList = React.forwardRef<
 
   return (
     <TabsPrimitive.List
-      data-quantum=""
       ref={listRef}
       className={cn(tabsListVariants(), tabsListOverflow, className)}
       onScroll={event => {
@@ -249,7 +253,6 @@ const TabsTrigger = React.forwardRef<
   TabsTriggerProps
 >(({ className, size, count, children, onPointerEnter, ...props }, ref) => (
   <TabsPrimitive.Trigger
-    data-quantum=""
     ref={ref}
     className={cn(tabsTriggerVariants({ size }), tabsTriggerSnap, className)}
     onPointerEnter={withTruncatedTitle(onPointerEnter)}
@@ -270,7 +273,6 @@ const TabsContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Content
-    data-quantum=""
     ref={ref}
     className={cn(tabsContentVariants(), className)}
     {...props}

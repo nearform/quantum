@@ -56,12 +56,11 @@ const ControlLabel: React.FC<Props> = ({
 
   return (
     <div
-      data-quantum=""
       className={cn(
         verticalAlignVariants({
           verticalAlign: verticalAlign ?? varticalAlign
         }),
-        'flex space-x-2'
+        'box-border flex space-x-2 font-sans'
       )}
     >
       {position === 'left' && labelElement('right')}

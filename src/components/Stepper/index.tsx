@@ -62,12 +62,11 @@ const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
 
     return (
       <ol
-        data-quantum=""
         ref={ref}
         role="list"
         data-orientation={orientation}
         className={cn(
-          'flex min-w-0',
+          'quantum-reset flex min-w-0 font-sans',
           orientation === 'vertical' ? 'flex-col' : 'items-center gap-2',
           className
         )}
@@ -177,7 +176,6 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
 
       return (
         <li
-          data-quantum=""
           ref={ref}
           aria-current={status === 'current' ? 'step' : undefined}
           data-status={status}
@@ -226,7 +224,6 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
 
     return (
       <li
-        data-quantum=""
         ref={ref}
         aria-current={status === 'current' ? 'step' : undefined}
         data-status={status}
@@ -266,7 +263,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
 StepperItem.displayName = 'StepperItem'
 
 const stepperNavButtonVariants = cva([
-  'inline-flex min-h-6 items-center gap-1.5 rounded-sm px-2 py-1',
+  'quantum-reset inline-flex min-h-6 items-center gap-1.5 rounded-sm px-2 py-1',
   'text-xs leading-normal',
   'text-foreground dark:text-foreground-dark',
   'cursor-pointer',
@@ -312,11 +309,13 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
 
     return (
       <div
-        data-quantum=""
         ref={ref}
         role="group"
         aria-label={label}
-        className={cn('flex items-center gap-6', className)}
+        className={cn(
+          'box-border flex items-center gap-6 font-sans',
+          className
+        )}
         {...props}
       >
         <button
