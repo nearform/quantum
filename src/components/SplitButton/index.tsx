@@ -4,7 +4,7 @@ import * as React from 'react'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { overlay } from '../../lib/overlay.ts'
+import { overlay, overlayCollisionPadding } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { BsChevronDown } from 'react-icons/bs'
 
@@ -132,6 +132,8 @@ const splitButtonSegmentVariants = cva(
 const splitButtonMenuVariants = cva([
   ...overlay,
   'min-w-40',
+  'max-h-[var(--radix-dropdown-menu-content-available-height)]',
+  'overflow-y-auto',
   'p-1',
   'text-sm',
   'outline-hidden'
@@ -226,6 +228,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
         <DropdownMenuPrimitive.Content
           align={align}
           sideOffset={4}
+          collisionPadding={overlayCollisionPadding}
           className={cn(splitButtonMenuVariants(), menuClassName)}
         >
           {children}
