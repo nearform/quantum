@@ -3,7 +3,7 @@
 import React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { IconType } from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
 
 const linkVariants = cva('cursor-pointer outline-hidden', {
   variants: {

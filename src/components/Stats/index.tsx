@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { type IconType } from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
 import { cn } from '../../lib/utils.ts'
 import { wrapText } from '../../lib/textOverflow.tsx'
 

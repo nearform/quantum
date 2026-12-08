@@ -3,11 +3,8 @@
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 
-import {
-  BsArrowLeft,
-  BsChevronRight,
-  type IconType
-} from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
+import { BsArrowLeft, BsChevronRight } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 import {
   truncateSlotChildren,

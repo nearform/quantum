@@ -2,7 +2,7 @@ import * as React from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import { assertsInvalid, cn } from '../../lib/utils.ts'
 import { cva } from 'class-variance-authority'
-import { BsCircleFill } from '../../assets/index.ts'
+import { BsCircleFill } from 'react-icons/bs'
 import {
   ChoiceItem,
   resolveAriaInvalid,

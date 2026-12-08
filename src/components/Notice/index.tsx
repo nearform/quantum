@@ -3,7 +3,8 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { BsXLg, type IconType } from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
+import { BsXLg } from 'react-icons/bs'
 import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 

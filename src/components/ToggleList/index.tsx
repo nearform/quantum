@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { BsTrash } from '../../assets/index.ts'
+import { BsTrash } from 'react-icons/bs'
 import { IconButton } from '../IconButton/index.tsx'
 import { Switch } from '../Switch/index.tsx'
 import { cn } from '../../lib/utils.ts'

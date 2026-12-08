@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, within } from 'storybook/test'
 
-import * as assets from '@/assets'
+import * as assets from '@/icons'
+import { IconButton } from '@/index'
 import {
   BsCheckCircleFill,
   BsExclamationTriangleFill,
   BsSearch,
-  IconButton,
   OpenSourceIcon,
   type IconType
-} from '@/index'
+} from '@/icons'
 
 const brandIcons = Object.entries(assets).filter(
   (entry): entry is [string, IconType] =>
@@ -40,7 +40,7 @@ export const BrandIcons: Story = {
           <Icon aria-hidden className="size-10" />
           <code className="text-sm font-semibold">{name}</code>
           <code className="text-xs break-words text-foreground-muted dark:text-foreground-muted-dark">
-            {`import { ${name} } from '@nearform/quantum'`}
+            {`import { ${name} } from '@nearform/quantum/icons'`}
           </code>
         </li>
       ))}

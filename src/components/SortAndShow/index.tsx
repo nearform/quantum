@@ -3,7 +3,7 @@
 import * as React from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
 
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 import {
   TruncateText,

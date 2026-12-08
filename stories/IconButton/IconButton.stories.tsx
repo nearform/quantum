@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 
+import { Badge, Button, IconButton, Tooltip } from '@/index'
 import {
   BsArrowRight,
   BsBell,
@@ -8,12 +9,8 @@ import {
   BsPlusLg,
   BsThreeDotsVertical,
   BsTrash,
-  BsX,
-  Badge,
-  Button,
-  IconButton,
-  Tooltip
-} from '@/index'
+  BsX
+} from '@/icons'
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const
 const VARIANTS = [

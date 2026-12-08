@@ -1,10 +1,10 @@
+import type { IconType } from 'react-icons'
 import {
   BsCheckCircleFill,
   BsExclamationCircleFill,
   BsExclamationTriangleFill,
-  BsInfoCircleFill,
-  type IconType
-} from '../assets/index.ts'
+  BsInfoCircleFill
+} from 'react-icons/bs'
 
 export type Severity = 'info' | 'success' | 'warning' | 'error'
 

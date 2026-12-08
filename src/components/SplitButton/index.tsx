@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { overlay } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 
 const splitButtonVariants = cva(
   [

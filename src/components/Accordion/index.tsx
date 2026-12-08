@@ -4,7 +4,7 @@ import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 
 const sizeVariants = cva('', {

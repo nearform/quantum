@@ -6,7 +6,7 @@ import * as SelectPrimitive from '@radix-ui/react-select'
 import { overlay } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { VariantProps, cva } from 'class-variance-authority'
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 import { triggerVariants } from './triggerVariants.ts'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 

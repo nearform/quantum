@@ -39,6 +39,16 @@
         "default": "./dist/theme-init.js"
       }
     },
+    "./icons": {
+      "import": {
+        "types": "./dist/esm/icons.d.ts",
+        "default": "./dist/esm/icons.js"
+      },
+      "require": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      }
+    },
     "./global.css": "./dist/global.css",
     "./fonts.css": "./dist/fonts.css"
   },

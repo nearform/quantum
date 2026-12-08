@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
-import { BsEye, BsEyeSlash } from '../../assets/index.ts'
+import { BsEye, BsEyeSlash } from 'react-icons/bs'
 
 import { formVariants } from '../Input/index.tsx'
 

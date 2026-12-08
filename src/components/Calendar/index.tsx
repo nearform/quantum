@@ -4,7 +4,7 @@ import * as React from 'react'
 import { Chevron, DayPicker } from 'react-day-picker'
 import { overlaySurface } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
-import { BsArrowLeft, BsArrowRight } from '../../assets/index.ts'
+import { BsArrowLeft, BsArrowRight } from 'react-icons/bs'
 import { cva } from 'class-variance-authority'
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Avatar, BsBuildingsFill } from '@/index'
+import { Avatar } from '@/index'
+import { BsBuildingsFill } from '@/icons'
 
 // Served from `public/` by Storybook's `staticDirs`, so the image resolves
 // offline and the story stays deterministic in CI.

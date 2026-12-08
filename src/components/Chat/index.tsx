@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils.ts'
 import { Avatar } from '../Avatar/index.tsx'
 import { IconButton } from '../IconButton/index.tsx'
 import { Textarea } from '../Textarea/index.tsx'
-import { BsSendFill } from '../../assets/index.ts'
+import { BsSendFill } from 'react-icons/bs'
 
 const bubbleVariants = cva(
   ['rounded-lg', 'px-4', 'py-2.5', 'text-sm', 'max-w-[80%]', 'break-words'],

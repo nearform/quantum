@@ -4,7 +4,7 @@ import * as React from 'react'
 import * as ToastPrimitive from '@radix-ui/react-toast'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { BsXLg } from '../../assets/index.ts'
+import { BsXLg } from 'react-icons/bs'
 import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 

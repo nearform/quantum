@@ -3,7 +3,7 @@
 import React from 'react'
 import { cva } from 'class-variance-authority'
 import { cn, toCount } from '../../lib/utils.ts'
-import { BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
+import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
 
 interface PaginationOwnProps {
   currentPage: number
