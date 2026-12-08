@@ -1,6 +1,11 @@
 import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 import { BsPlus } from '../../assets/index.ts'
 
 const chipVariants = cva(
@@ -9,6 +14,7 @@ const chipVariants = cva(
       'inline-flex',
       'rounded-full',
       'shrink-0',
+      'max-w-full',
       'items-center',
       'justify-center',
       'border-2',
@@ -99,6 +105,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       onClick,
       active,
       type = 'button',
+      onPointerEnter,
       ...props
     },
     ref
@@ -113,12 +120,17 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         className={cn(chipVariants({ variant, size }), className)}
         disabled={disabled}
         ref={ref}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >
-        {children}
+        {isTextOnly(children) ? (
+          <TruncateText>{children}</TruncateText>
+        ) : (
+          children
+        )}
         <span
           aria-hidden="true"
-          className="flex items-center justify-center w-6 h-6 p-2.5"
+          className="flex shrink-0 items-center justify-center w-6 h-6 p-2.5"
         >
           <BsPlus
             className={cn(size == 'lg' ? 'h-4 w-4' : 'h-3 w-3', [

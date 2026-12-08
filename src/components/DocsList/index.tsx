@@ -5,9 +5,14 @@ import { Slot } from '@radix-ui/react-slot'
 
 import { BsChevronUp } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateText,
+  truncateTextChildren,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 
 const linkClasses = [
-  'flex w-full items-center rounded-sm px-3 py-1.5',
+  'w-full rounded-sm px-3 py-1.5',
   'text-sm leading-normal text-left',
   'cursor-pointer',
   'hover:bg-background-alt dark:hover:bg-background-alt-dark',
@@ -58,6 +63,7 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       asChild = false,
       active = false,
       'aria-current': ariaCurrent,
+      onPointerEnter,
       ...props
     },
     ref
@@ -67,8 +73,12 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
+        data-truncate=""
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
+          'block',
           linkClasses,
+          truncateText,
           'aria-[current=page]:bg-background-alt',
           'dark:aria-[current=page]:bg-background-alt-dark',
           className
@@ -142,7 +152,7 @@ DocsListGroup.displayName = 'DocsListGroup'
 const DocsListGroupTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ className, children, onClick, ...props }, ref) => {
+>(({ className, children, onClick, onPointerEnter, ...props }, ref) => {
   const { open, setOpen, contentId } = useDocsListGroup('DocsListGroupTrigger')
   return (
     <button
@@ -150,14 +160,19 @@ const DocsListGroupTrigger = React.forwardRef<
       type="button"
       aria-expanded={open}
       aria-controls={contentId}
-      className={cn(linkClasses, 'justify-between gap-2', className)}
+      className={cn(
+        'flex min-w-0 items-center justify-between gap-2',
+        linkClasses,
+        className
+      )}
+      onPointerEnter={withTruncatedTitle(onPointerEnter)}
       onClick={event => {
         onClick?.(event)
         if (!event.defaultPrevented) setOpen(!open)
       }}
       {...props}
     >
-      {children}
+      {truncateTextChildren(children)}
       <BsChevronUp
         className={cn(
           'h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none',

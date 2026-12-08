@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longUrl,
+  longWord
+} from '../longContent'
 
 import {
   Subnav,
@@ -76,4 +83,27 @@ export const WithoutHeading: Story = {
       </SubnavList>
     </Subnav>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <Subnav className="w-full p-4">
+        <SubnavHeading>{longWord}</SubnavHeading>
+        <SubnavList>
+          <SubnavItem>
+            <SubnavLink href="#" active>
+              {longUrl}
+            </SubnavLink>
+          </SubnavItem>
+          <SubnavItem>
+            <SubnavLink href="#">Overview</SubnavLink>
+          </SubnavItem>
+        </SubnavList>
+      </Subnav>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

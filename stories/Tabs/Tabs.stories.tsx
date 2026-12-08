@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/index'
+import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 
 import { TabsDemo, TabsStates } from './Tabs.example'
 
@@ -73,4 +76,28 @@ export const States: Story = {
       <TabsStates size="sm" />
     </div>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame className="">
+      <Tabs defaultValue="long">
+        <TabsList aria-label="Long tab labels">
+          <TabsTrigger value="long" count={12}>
+            {longWord}
+          </TabsTrigger>
+          <TabsTrigger value="short">Overview</TabsTrigger>
+        </TabsList>
+        <TabsContent value="long" className="p-4 text-sm">
+          The long panel.
+        </TabsContent>
+        <TabsContent value="short" className="p-4 text-sm">
+          The overview panel.
+        </TabsContent>
+      </Tabs>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

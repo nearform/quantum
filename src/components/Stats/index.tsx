@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import { type IconType } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
+import { wrapText } from '../../lib/textOverflow.tsx'
 
 const Stats = React.forwardRef<
   HTMLDListElement,
@@ -29,17 +30,17 @@ const Stat = React.forwardRef<HTMLDivElement, StatProps>(
     <div
       ref={ref}
       className={cn(
-        'inline-flex min-h-6 items-center gap-1.5 py-1',
+        'inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 py-1',
         'text-xs leading-normal',
         className
       )}
       {...props}
     >
-      <dt className="inline-flex items-center gap-1 text-foreground-muted dark:text-foreground-muted-dark">
+      <dt className="inline-flex min-w-0 items-center gap-1 text-foreground-muted dark:text-foreground-muted-dark">
         {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
-        {label}
+        <span className={cn(wrapText)}>{label}</span>
       </dt>
-      <dd className="font-semibold text-foreground dark:text-foreground-dark">
+      <dd className="shrink-0 font-semibold text-foreground dark:text-foreground-dark">
         {value}
       </dd>
     </div>

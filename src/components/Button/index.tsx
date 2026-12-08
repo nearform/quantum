@@ -3,11 +3,17 @@ import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 import { inertChild } from '../../lib/inertChild.ts'
 
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center',
+    'max-w-full',
     'rounded-md',
     'transition-colors',
     'focus-visible:outline-hidden',
@@ -204,12 +210,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       type,
       onClick,
+      onPointerEnter,
       ...props
     },
     ref
   ) => {
     const sideChildClassed =
-      'inline-flex items-center justify-center text-inherit text-justify'
+      'inline-flex shrink-0 items-center justify-center text-inherit text-justify'
 
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
@@ -222,6 +229,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
         onClick={inert ? undefined : onClick}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >
         {leftSideChild ? (
@@ -231,7 +239,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           <></>
         )}
-        <Slottable>{asChild ? slotted : <span>{children}</span>}</Slottable>
+        <Slottable>
+          {asChild ? (
+            slotted
+          ) : isTextOnly(children) ? (
+            <TruncateText>{children}</TruncateText>
+          ) : (
+            <span>{children}</span>
+          )}
+        </Slottable>
         {rightSideChild ? (
           <span className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
             {rightSideChild}
