@@ -87,7 +87,7 @@ export const WithLabelOnTheLeft: Story = {
  */
 export const InALineOfText: Story = {
   render: props => (
-    <p data-testid="line">
+    <p data-testid="line" className="m-0 font-sans text-base">
       Tick <Checkbox aria-label="Example checkbox" {...props} /> and nothing
       around it moves.
     </p>

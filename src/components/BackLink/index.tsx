@@ -10,9 +10,9 @@ import { TruncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
 
 const backLinkVariants = cva(
   [
-    'inline-flex max-w-full items-center gap-1.5',
+    'quantum-reset inline-flex max-w-full items-center gap-1.5',
     'rounded-sm',
-    'text-sm font-semibold leading-normal',
+    'font-sans text-sm font-semibold leading-normal',
     'text-foreground dark:text-foreground-dark',
     'cursor-pointer',
     'hover:underline',

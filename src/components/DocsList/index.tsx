@@ -12,7 +12,7 @@ import {
 } from '../../lib/textOverflow.tsx'
 
 const linkClasses = [
-  'w-full rounded-sm px-3 py-1.5',
+  'quantum-reset w-full rounded-sm px-3 py-1.5',
   'text-sm leading-normal text-left',
   'cursor-pointer',
   'hover:bg-background-alt dark:hover:bg-background-alt-dark',
@@ -27,7 +27,7 @@ const DocsList = React.forwardRef<
   <nav
     ref={ref}
     className={cn(
-      'flex flex-col',
+      'box-border flex flex-col font-sans',
       'bg-background-surface dark:bg-background-surface-dark',
       'text-foreground dark:text-foreground-dark',
       className
@@ -41,7 +41,11 @@ const DocsListItems = React.forwardRef<
   HTMLUListElement,
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
-  <ul ref={ref} className={cn('flex flex-col gap-0.5', className)} {...props} />
+  <ul
+    ref={ref}
+    className={cn('quantum-reset flex flex-col gap-0.5', className)}
+    {...props}
+  />
 ))
 DocsListItems.displayName = 'DocsListItems'
 
@@ -197,7 +201,7 @@ const DocsListGroupContent = React.forwardRef<
       id={contentId}
       hidden={!open}
       className={cn(
-        'ml-3 flex flex-col gap-0.5 border-l pl-2',
+        'quantum-reset ml-3 flex flex-col gap-0.5 border-l pl-2',
         'border-border-subtle dark:border-border-subtle-dark',
         className
       )}

@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 
 const labelVariants = cva(
-  'font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground-inverse',
+  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground-inverse',
   {
     variants: {
       size: {
@@ -71,7 +71,7 @@ const Label = React.forwardRef<
 
   if (hintText) {
     return (
-      <div className="flex flex-col">
+      <div className="box-border flex flex-col font-sans">
         {label}
         <div
           id={resolvedHintId}

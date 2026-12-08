@@ -12,13 +12,17 @@ import {
 } from '../../lib/textOverflow.tsx'
 
 const tabsVariants = cva([
+  'box-border',
   'flex',
   'gap-4',
+  'font-sans',
+  'leading-normal',
   'data-[orientation=horizontal]:flex-col',
   'data-[orientation=vertical]:flex-row'
 ])
 
 const tabsListVariants = cva([
+  'box-border',
   'inline-flex',
   'gap-1',
   'data-[orientation=horizontal]:flex-row',
@@ -29,6 +33,7 @@ const tabsListVariants = cva([
 
 const tabsTriggerVariants = cva(
   [
+    'quantum-reset',
     'group',
     'inline-flex',
     'items-center',
@@ -74,6 +79,7 @@ const tabsTriggerVariants = cva(
 
 const tabsCountVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'shrink-0',
     'items-center',

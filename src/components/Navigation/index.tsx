@@ -16,7 +16,7 @@ const Navigation = React.forwardRef<
   <nav
     ref={ref}
     className={cn(
-      'flex items-center gap-1',
+      'box-border flex items-center gap-1 font-sans',
       'border-b border-border-subtle',
       'dark:border-border-subtle-dark',
       className
@@ -51,7 +51,7 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-flex min-w-0 max-w-full items-center px-4 py-2',
+          'quantum-reset inline-flex min-w-0 max-w-full items-center px-4 py-2',
           'text-sm font-medium',
           '-mb-px border-b-2 border-transparent',
           'cursor-pointer',

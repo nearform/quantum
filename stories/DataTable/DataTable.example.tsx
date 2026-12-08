@@ -291,7 +291,7 @@ export const DataTableDemo = ({
       </Table>
       <p
         aria-live="polite"
-        className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
+        className="m-0 font-sans text-sm text-foreground-muted dark:text-foreground-muted-dark"
       >
         {table.getFilteredSelectedRowModel().rows.length} of{' '}
         {table.getFilteredRowModel().rows.length} row(s) selected.

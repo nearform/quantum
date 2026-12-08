@@ -10,8 +10,8 @@ const AppHeader = React.forwardRef<
   <header
     ref={ref}
     className={cn(
-      'flex items-center justify-between',
-      'w-full px-6 py-2',
+      'box-border flex items-center justify-between',
+      'w-full px-6 py-2 font-sans leading-normal',
       'bg-background-surface dark:bg-background-surface-dark',
       'border-b border-border-subtle dark:border-border-subtle-dark',
       'text-foreground dark:text-foreground-dark',
@@ -33,7 +33,7 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
       <Comp
         ref={ref}
         className={cn(
-          'inline-flex items-center shrink-0',
+          'quantum-reset inline-flex items-center shrink-0',
           'text-foreground dark:text-foreground-dark',
           'focus-visible:outline-hidden',
           'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
@@ -81,7 +81,7 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
-          'inline-flex items-center px-3 py-1.5',
+          'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
           'text-foreground-subtle dark:text-foreground-muted-dark',
@@ -146,7 +146,7 @@ const AppHeaderMenuButton = React.forwardRef<
       aria-expanded={open}
       aria-label={open ? closeMenuLabel : openMenuLabel}
       className={cn(
-        'inline-flex sm:hidden items-center justify-center',
+        'quantum-reset inline-flex sm:hidden items-center justify-center',
         'size-8 rounded-sm',
         'cursor-pointer',
         'text-foreground dark:text-foreground-dark',
@@ -196,8 +196,8 @@ const AppHeaderMobileMenu = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        'sm:hidden flex flex-col gap-1',
-        'w-full px-6 py-3',
+        'box-border sm:hidden flex flex-col gap-1',
+        'w-full px-6 py-3 font-sans leading-normal',
         'bg-background-surface dark:bg-background-surface-dark',
         'border-b border-border-subtle dark:border-border-subtle-dark',
         className

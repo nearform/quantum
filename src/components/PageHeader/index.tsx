@@ -12,7 +12,8 @@ const PageHeaderContext = React.createContext<PageHeaderSize>('md')
 
 const pageHeaderVariants = cva(
   [
-    'flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
+    'box-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
+    'font-sans leading-normal',
     'rounded-lg bg-background-surface dark:bg-background-surface-dark',
     'text-foreground dark:text-foreground-dark'
   ],
@@ -64,7 +65,7 @@ const PageHeaderTitle = React.forwardRef<
       <Comp
         ref={ref}
         className={cn(
-          'min-w-0 font-semibold leading-tight wrap-break-word',
+          'quantum-reset min-w-0 font-semibold leading-tight wrap-break-word',
           size === 'sm' ? 'text-sm' : 'text-xl',
           className
         )}

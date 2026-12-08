@@ -6,7 +6,9 @@ import { cn, toCount } from '../../lib/utils.ts'
 import { Step } from './Step.tsx'
 
 const stepsVariant = cva([
+  'box-border',
   'flex',
+  'font-sans',
   'text-accent-alt',
   'space-x-1 ',
   'content-center items-center'
@@ -15,7 +17,9 @@ const stepsVariant = cva([
 const stepMarkerVariant = cva('flex h-6 w-6 items-center justify-center m-0')
 
 const stepButtonVariant = cva([
+  'quantum-reset',
   stepMarkerVariant(),
+  'enabled:cursor-pointer',
   'rounded-full',
   'outline-hidden',
   'focus-visible:outline-2',

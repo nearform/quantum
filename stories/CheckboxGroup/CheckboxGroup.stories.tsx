@@ -190,7 +190,7 @@ export const Controlled: Story = {
             />
           ))}
         </CheckboxGroup>
-        <p className="text-xs text-foreground-muted dark:text-foreground-muted-dark">
+        <p className="m-0 font-sans text-xs text-foreground-muted dark:text-foreground-muted-dark">
           Selected:{' '}
           <span data-testid="selection">{value.join(', ') || 'none'}</span>
         </p>

@@ -32,7 +32,7 @@ const Accordion = React.forwardRef<
   <AccordionPrimitive.Root
     className={cn(
       sizeVariants({ size }),
-      'dark:bg-grey-900 bg-white w-full rounded-lg shadow-raised',
+      'box-border font-sans dark:bg-grey-900 bg-white w-full rounded-lg shadow-raised',
       className
     )}
     {...props}
@@ -65,7 +65,7 @@ const AccordionHeader = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Header>
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Header
-    className={cn('flex font-semibold', className)}
+    className={cn('quantum-reset flex font-semibold', className)}
     {...props}
     ref={ref}
   >
@@ -92,7 +92,7 @@ const AccordionTrigger = React.forwardRef<
       <Heading>
         <AccordionPrimitive.Trigger
           className={cn(
-            'relative px-4 py-4 dark:text-white group flex flex-1 cursor-pointer items-center justify-between leading-none',
+            'quantum-reset relative px-4 py-4 dark:text-white group flex flex-1 cursor-pointer items-center justify-between leading-none',
             'focus-visible:z-10 focus-visible:outline-hidden focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
             className
           )}

@@ -15,8 +15,13 @@ import {
 const Breadcrumb = React.forwardRef<
   HTMLElement,
   React.HTMLAttributes<HTMLElement>
->(({ 'aria-label': ariaLabel = 'Breadcrumb', ...props }, ref) => (
-  <nav ref={ref} aria-label={ariaLabel} {...props} />
+>(({ 'aria-label': ariaLabel = 'Breadcrumb', className, ...props }, ref) => (
+  <nav
+    ref={ref}
+    aria-label={ariaLabel}
+    className={cn('box-border font-sans', className)}
+    {...props}
+  />
 ))
 Breadcrumb.displayName = 'Breadcrumb'
 
@@ -29,7 +34,7 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
     <ol
       ref={ref}
       className={cn(
-        'flex flex-wrap items-center gap-2',
+        'quantum-reset flex flex-wrap items-center gap-2',
         'text-xs leading-normal',
         'text-foreground-muted dark:text-foreground-muted-dark',
         collapse && [
@@ -84,7 +89,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
         ref={ref}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-flex min-w-0 max-w-full items-center gap-2',
+          'quantum-reset inline-flex min-w-0 max-w-full items-center gap-2',
           'rounded-sm',
           'underline underline-offset-2',
           'cursor-pointer',

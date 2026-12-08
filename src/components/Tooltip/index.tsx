@@ -5,6 +5,7 @@ import { cva } from 'class-variance-authority'
 
 const tooltipVariants = cva([
   [
+    'box-border',
     'fill-accent',
     'bg-accent',
     'z-overlay',
@@ -12,6 +13,7 @@ const tooltipVariants = cva([
     'rounded-sm',
     'max-w-xs',
     'p-2',
+    'font-sans',
     'text-xs',
     'text-left',
     'break-words',
@@ -37,10 +39,16 @@ const Tooltip = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
   TooltipProps
 >(({ children, side, content, sideOffset, className }, ref) => {
+  const asChild = React.isValidElement(children)
   return (
     <TooltipPrimitive.Provider>
       <TooltipPrimitive.Root delayDuration={100}>
-        <TooltipPrimitive.Trigger asChild={React.isValidElement(children)}>
+        <TooltipPrimitive.Trigger
+          asChild={asChild}
+          className={
+            asChild ? undefined : 'quantum-reset enabled:cursor-pointer'
+          }
+        >
           {children}
         </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Content

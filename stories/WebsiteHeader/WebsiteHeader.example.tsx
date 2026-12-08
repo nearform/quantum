@@ -45,7 +45,7 @@ export const WebsiteHeaderDemo = () => {
           <a
             href="#example"
             aria-label="GitHub"
-            className="text-foreground dark:text-foreground-dark"
+            className="flex text-foreground no-underline dark:text-foreground-dark"
           >
             <BsGithub size={20} />
           </a>
@@ -70,7 +70,7 @@ export const WebsiteHeaderDemo = () => {
           <a
             href="#example"
             aria-label="GitHub"
-            className="text-foreground dark:text-foreground-dark"
+            className="flex text-foreground no-underline dark:text-foreground-dark"
           >
             <BsGithub size={20} />
           </a>
@@ -101,7 +101,7 @@ export const WebsiteHeaderWithoutMobileMenuDemo = () => (
         <a
           href="#example"
           aria-label="GitHub"
-          className="text-foreground dark:text-foreground-dark"
+          className="flex text-foreground no-underline dark:text-foreground-dark"
         >
           <BsGithub size={20} />
         </a>

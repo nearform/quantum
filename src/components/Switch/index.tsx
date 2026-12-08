@@ -6,6 +6,7 @@ import { cva } from 'class-variance-authority'
 
 const switchVariants = cva([
   [
+    'quantum-reset',
     'peer',
     'inline-flex',
     'h-5',

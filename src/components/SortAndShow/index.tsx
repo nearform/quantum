@@ -20,7 +20,7 @@ const SortAndShow = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3',
+      'box-border flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 font-sans',
       'rounded-lg bg-background-surface dark:bg-background-surface-dark',
       className
     )}
@@ -72,7 +72,7 @@ const SortAndShowControl = React.forwardRef<
           aria-labelledby={labelId}
           onPointerEnter={withTruncatedTitle()}
           className={cn(
-            'inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1 -ml-1',
+            'quantum-reset inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1 -ml-1',
             'text-foreground dark:text-foreground-dark',
             'cursor-pointer outline-hidden',
             'hover:bg-background-alt dark:hover:bg-background-alt-dark',

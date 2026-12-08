@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 import type { IconType } from 'react-icons'
 
-const linkVariants = cva('cursor-pointer outline-hidden', {
+const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
   variants: {
     variant: {
       nav: [

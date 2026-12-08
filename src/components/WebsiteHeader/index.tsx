@@ -10,8 +10,8 @@ const WebsiteHeader = React.forwardRef<
   <header
     ref={ref}
     className={cn(
-      'flex items-center justify-between',
-      'w-full px-6 py-3',
+      'box-border flex items-center justify-between',
+      'w-full px-6 py-3 font-sans leading-normal',
       'bg-background dark:bg-background-dark',
       'border-b border-border-subtle dark:border-border-subtle-dark',
       className
@@ -34,7 +34,7 @@ const WebsiteHeaderLogo = React.forwardRef<
     <Comp
       ref={ref}
       className={cn(
-        'inline-flex items-center shrink-0',
+        'quantum-reset inline-flex items-center shrink-0',
         'text-foreground dark:text-foreground-dark',
         'focus-visible:outline-hidden',
         'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
@@ -84,7 +84,7 @@ const WebsiteHeaderLink = React.forwardRef<
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
-          'inline-flex items-center px-3 py-1.5',
+          'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
           'text-foreground-subtle dark:text-foreground-muted-dark',
@@ -148,7 +148,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
       aria-expanded={open}
       aria-label={open ? closeMenuLabel : openMenuLabel}
       className={cn(
-        'inline-flex sm:hidden items-center gap-1',
+        'quantum-reset inline-flex sm:hidden items-center gap-1',
         'px-3 py-1.5 text-sm font-medium',
         'text-foreground dark:text-foreground-dark',
         'cursor-pointer',
@@ -197,8 +197,8 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        'sm:hidden flex flex-col gap-1',
-        'w-full px-6 py-3',
+        'box-border sm:hidden flex flex-col gap-1',
+        'w-full px-6 py-3 font-sans leading-normal',
         'bg-background dark:bg-background-dark',
         'border-b border-border-subtle dark:border-border-subtle-dark',
         className

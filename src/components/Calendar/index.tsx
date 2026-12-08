@@ -37,6 +37,7 @@ const calendarVariants = cva([], {
         'dark:text-foreground-muted-dark'
       ],
       nav_button: [
+        'quantum-reset',
         'flex',
         'h-7',
         'w-7',
@@ -46,11 +47,13 @@ const calendarVariants = cva([], {
         'bg-transparent',
         'p-0',
         'outline-hidden',
+        'enabled:cursor-pointer',
         'focus-visible:shadow-brandGreen',
         'dark:focus-visible:shadow-brandGreen10',
         'aria-disabled:opacity-50'
       ],
       weekday: [
+        'quantum-reset',
         'text-foreground-muted',
         'dark:text-foreground-muted-dark',
         'px-1',
@@ -60,6 +63,7 @@ const calendarVariants = cva([], {
       ],
       day: [
         [
+          'quantum-reset',
           'w-9',
           'p-0',
           'flex',
@@ -74,6 +78,8 @@ const calendarVariants = cva([], {
         ['focus-within:relative', 'focus-within:z-20']
       ],
       day_button: [
+        'quantum-reset',
+        'cursor-pointer',
         'rounded-md',
         'px-1',
         'size-9',
@@ -151,7 +157,7 @@ function Calendar({
         nav: calendarVariants({ component: 'nav' }),
         button_previous: calendarVariants({ component: 'nav_button' }),
         button_next: calendarVariants({ component: 'nav_button' }),
-        month_grid: 'w-full border-collapse',
+        month_grid: 'quantum-reset w-full border-collapse',
         weekdays: 'flex',
         weekday: calendarVariants({ component: 'weekday' }),
         week: 'flex w-full',

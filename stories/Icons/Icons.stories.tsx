@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>
 
 export const BrandIcons: Story = {
   render: () => (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">
+    <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4 p-0">
       {brandIcons.map(([name, Icon]) => (
         <li
           key={name}
@@ -38,8 +38,8 @@ export const BrandIcons: Story = {
           className="flex flex-col items-center gap-3 rounded-lg border border-border p-6 text-center dark:border-border-dark"
         >
           <Icon aria-hidden className="size-10" />
-          <code className="text-sm font-semibold">{name}</code>
-          <code className="text-xs break-words text-foreground-muted dark:text-foreground-muted-dark">
+          <code className="font-mono text-sm font-semibold">{name}</code>
+          <code className="font-mono text-xs break-words text-foreground-muted dark:text-foreground-muted-dark">
             {`import { ${name} } from '@nearform/quantum/icons'`}
           </code>
         </li>
@@ -73,13 +73,13 @@ export const Sizing: Story = {
         <div key={size} className="flex items-center gap-4">
           <OpenSourceIcon aria-hidden className={size} />
           <BsSearch aria-hidden className={size} />
-          <code className="text-sm">{size}</code>
+          <code className="font-mono text-sm">{size}</code>
         </div>
       ))}
       <div className="flex items-center gap-4">
         <OpenSourceIcon aria-hidden className="h-6 w-10" />
         <BsSearch aria-hidden className="h-6 w-10" />
-        <code className="text-sm">h-6 w-10</code>
+        <code className="font-mono text-sm">h-6 w-10</code>
       </div>
     </div>
   )
@@ -87,19 +87,19 @@ export const Sizing: Story = {
 
 export const Colour: Story = {
   render: () => (
-    <div className="flex flex-col gap-3 text-sm">
-      <p className="flex items-center gap-2">
+    <div className="flex flex-col gap-3 font-sans text-sm">
+      <p className="m-0 flex items-center gap-2">
         <BsCheckCircleFill
           aria-hidden
           className="size-4 text-feedback-success dark:text-feedback-success-dark"
         />
         Changes saved
       </p>
-      <p className="flex items-center gap-2 text-feedback-error dark:text-feedback-error-dark">
+      <p className="m-0 flex items-center gap-2 text-feedback-error dark:text-feedback-error-dark">
         <BsExclamationTriangleFill aria-hidden className="size-4" />
         Something went wrong
       </p>
-      <p className="flex items-center gap-2 text-foreground-muted dark:text-foreground-muted-dark">
+      <p className="m-0 flex items-center gap-2 text-foreground-muted dark:text-foreground-muted-dark">
         <OpenSourceIcon aria-hidden className="size-4" />
         Open source
       </p>
@@ -109,7 +109,7 @@ export const Colour: Story = {
 
 export const Accessibility: Story = {
   render: () => (
-    <div className="flex flex-col gap-4 text-sm">
+    <div className="flex flex-col gap-4 font-sans text-sm">
       <div className="flex items-center gap-2">
         <OpenSourceIcon
           role="img"
@@ -118,7 +118,7 @@ export const Accessibility: Story = {
         />
         <span>Meaningful: labelled with role and aria-label</span>
       </div>
-      <p className="flex items-center gap-2">
+      <p className="m-0 flex items-center gap-2">
         <BsCheckCircleFill aria-hidden className="size-4" />
         Decorative: hidden, the text says it all
       </p>

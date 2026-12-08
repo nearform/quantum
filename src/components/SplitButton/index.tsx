@@ -10,10 +10,12 @@ import { BsChevronDown } from 'react-icons/bs'
 
 const splitButtonVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'items-stretch',
     'overflow-hidden',
     'rounded-md',
+    'font-sans',
     'transition-shadow',
     'has-[:focus-visible]:shadow-brandGreen'
   ],
@@ -46,6 +48,7 @@ const splitButtonVariants = cva(
 
 const splitButtonSegmentVariants = cva(
   [
+    'quantum-reset',
     'relative',
     'inline-flex',
     'items-center',

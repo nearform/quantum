@@ -9,14 +9,14 @@ import { inertChild } from '../../lib/inertChild.ts'
 
 const heroButtonVariants = cva(
   [
-    'inline-flex items-center justify-center',
+    'quantum-reset inline-flex items-center justify-center',
     'rounded-full',
     'transition-colors',
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
     'cursor-pointer',
     'disabled:cursor-default',
-    'font-bold'
+    'font-sans font-bold'
   ],
   {
     variants: {

@@ -17,6 +17,7 @@ const focusClasses = [
 const noticeVariants = cva(
   [
     'relative',
+    'box-border',
     'flex',
     'w-full',
     'items-center',
@@ -24,6 +25,7 @@ const noticeVariants = cva(
     'gap-2',
     'px-10',
     'py-2.5',
+    'font-sans',
     'text-sm',
     'rounded-lg'
   ],
@@ -207,6 +209,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
             aria-label={dismissLabel}
             onClick={onDismiss}
             className={cn(
+              'quantum-reset',
               'absolute',
               'right-3',
               titled ? 'top-2' : ['top-1/2', '-translate-y-1/2'],

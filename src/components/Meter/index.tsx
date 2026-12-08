@@ -128,7 +128,11 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       : undefined
 
     return (
-      <div ref={ref} className={cn('relative', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('relative box-border', className)}
+        {...props}
+      >
         <div
           role="img"
           aria-label={ariaLabel}
@@ -168,7 +172,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
               type="button"
               aria-label={marker.label}
               className={cn(
-                'absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
+                'quantum-reset absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
                 'flex h-5 w-3 items-center justify-center',
                 'cursor-default'
               )}

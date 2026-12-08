@@ -35,12 +35,25 @@ behaviour v3 had. Our hover styling is heaviest in `Button` and `Pagination`.
 
 ## What the plugin does
 
-The plugin supplies our colour, shadow, font, stroke-width and animation tokens.
-It also restores `cursor: pointer` on enabled `button` and `[role="button"]`
-elements: v3's preflight set that and v4's does not, so without it every button
-falls back to an arrow. It is registered in the `base` layer, so any `cursor-*`
-utility you set still wins over it. Note it reaches your own buttons too, as v3's
-preflight did — though unlike v3 it leaves disabled buttons alone.
+The plugin supplies our colour, shadow, font, stroke-width and animation tokens,
+and adds the reset our components apply to their own elements, through the
+internal `quantum-reset` class, in the `base` layer. Nothing it adds reaches
+your own elements: each component sets its own reset, font and pointer cursor,
+so it looks the same with or without Tailwind's preflight.
+
+That includes the cursor. Before 2.0 the plugin set `cursor: pointer` on every
+enabled `button` and `[role="button"]` on the page, as v3's preflight did. It
+now leaves your buttons alone. To keep the pointer on them, add the rule to your
+own stylesheet:
+
+```css
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
 
 ## Scanning this package
 

@@ -4,8 +4,10 @@ import { cn } from '../../lib/utils.ts'
 
 const buttonGroupVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'items-start',
+    'font-sans',
     'p-0',
     'rounded-md',
     '[&>*]:flex',

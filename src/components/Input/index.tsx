@@ -37,6 +37,7 @@ const leftSideVariants = cva([
  * where the design puts it.
  */
 const rightSideVariants = cva([
+  'quantum-reset',
   'flex',
   'h-6',
   'w-6',
@@ -46,6 +47,7 @@ const rightSideVariants = cva([
   'justify-center',
   'self-center text-inherit',
   'rounded-sm',
+  'enabled:cursor-pointer',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -55,10 +57,13 @@ const rightSideVariants = cva([
 
 const formVariants = cva(
   [
+    'box-border',
     'flex',
     'rounded-md',
     'overflow-hidden',
     'px-3',
+    'font-sans',
+    'leading-normal',
     'items-center',
     'gap-1.5',
     ...fieldWrapperDisabled
@@ -96,6 +101,7 @@ const formVariants = cva(
 
 const inputVariants = cva(
   [
+    'quantum-reset',
     'flex',
     'flex-grow',
     'items-center',
@@ -315,7 +321,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
           <Label
             htmlFor={inputId}

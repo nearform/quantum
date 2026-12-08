@@ -17,6 +17,7 @@ import { formVariants } from '../Input/index.tsx'
  * the eye rather than pushing it in from the edge of the field.
  */
 const toggleMaskVariants = cva([
+  'quantum-reset',
   'flex',
   'h-6',
   'w-6',
@@ -26,6 +27,7 @@ const toggleMaskVariants = cva([
   'justify-center',
   'self-center text-inherit',
   'rounded-sm',
+  'enabled:cursor-pointer',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -35,6 +37,7 @@ const toggleMaskVariants = cva([
 
 const passwordVariants = cva(
   [
+    'quantum-reset',
     'flex',
     'flex-grow',
     'items-center',
@@ -142,7 +145,7 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
           <Label
             htmlFor={inputId}

@@ -6,10 +6,12 @@
    restores the v3 guarantee that `src/` is the exhaustive source list, as the
    `content` glob in the old tailwind.config.ts used to be.
    (Careful editing this comment: a `*` followed by a `/` ends it early.) */
-@import 'tailwindcss' source(none);
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) source(none);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 /* Quantum's theme, dark variant and base styles, as a native v4 `@theme` block
    rather than a JS config reached through `@config`. Generated from
-   src/theme.ts — see the header of src/quantum.css. Must stay after the
+   src/theme.ts — see the header of src/quantum.css. Must stay after the theme
    `@import` above, because its namespace resets undo what that line declares. */
 @import './quantum.css';
 @source '../src';

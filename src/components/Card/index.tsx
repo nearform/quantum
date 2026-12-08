@@ -26,7 +26,15 @@ const checkedClasses = [
 ]
 
 const cardVariants = cva(
-  ['rounded-lg', 'border', 'text-foreground', 'dark:text-foreground-dark'],
+  [
+    'quantum-reset',
+    'rounded-lg',
+    'border',
+    'font-sans',
+    'leading-normal',
+    'text-foreground',
+    'dark:text-foreground-dark'
+  ],
   {
     variants: {
       variant: {
@@ -133,7 +141,7 @@ interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
 const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, asChild = false, children, ...props }, ref) => {
     const classes = cn(
-      'text-lg font-medium leading-normal',
+      'quantum-reset text-lg font-medium leading-normal',
       wrapText,
       className
     )
@@ -168,7 +176,7 @@ const CardDescription = React.forwardRef<
   <p
     ref={ref}
     className={cn(
-      'text-xs text-foreground-muted dark:text-foreground-muted-dark',
+      'quantum-reset text-xs text-foreground-muted dark:text-foreground-muted-dark',
       wrapText,
       className
     )}

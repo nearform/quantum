@@ -20,7 +20,7 @@ and every utility that reads the token follows it — `bg-accent`,
 
 The variable name is the token name with its namespace in front:
 `--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-brandGreen`,
-`--font-sans`, `--stroke-width-2`, `--animate-slideDown`. The same names are
+`--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are
 available as JS objects — `import { colors } from '@nearform/quantum'`.
 
 Only tokens our components actually use are emitted, so redeclaring one we do
@@ -38,6 +38,9 @@ Quantum is set in [Inter](https://rsms.me/inter/). If your app already loads
 Inter, Quantum uses your copy: the `font-sans` stack starts with `'Inter'`, the
 family Google Fonts and a local install register, then `'Inter Variable'`, the
 one `@fontsource-variable/inter` registers.
+
+Code is set in your system's monospace font, the `font-mono` stack, so it needs
+nothing loaded.
 
 If neither exists, `global.css` falls back to a copy it ships as
 `'Quantum Inter'`: the variable font, every weight from 100 to 900, served from

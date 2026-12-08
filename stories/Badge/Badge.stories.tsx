@@ -126,7 +126,7 @@ export const WithIcon: Story = {
 export const Count: Story = {
   args: {},
   render: () => (
-    <span className="inline-flex items-center gap-2 text-foreground dark:text-foreground-dark">
+    <span className="inline-flex items-center gap-2 font-sans text-base text-foreground dark:text-foreground-dark">
       <BsEnvelopeFill aria-hidden="true" className="h-4 w-4" />
       Inbox
       <Badge variant="error" shape="circle" aria-label="3 unread">

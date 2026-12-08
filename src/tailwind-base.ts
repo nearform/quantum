@@ -1,36 +1,169 @@
-/**
- * Base styles Quantum adds on top of Tailwind's preflight.
- *
- * v3's preflight carried `button, [role="button"] { cursor: pointer }`. v4
- * dropped that rule — its preflight declares no `cursor` on buttons at all — so
- * buttons fall back to the UA default and every one of them becomes an arrow on
- * upgrade. Only `Button` and `Switch` set the cursor themselves (`Link` does
- * too, but on an `<a>`); the other eighteen render sites in `src/` — Chip,
- * Pagination, Password, Input, StepsIndicator, Modal, Checkbox, Radio, Select's
- * trigger, Popover, Tooltip and Calendar's day and nav buttons — do not.
- * Several have no reachable `className` hook, so this is the fix the v4 upgrade
- * guide recommends rather than a class on each one.
- *
- * It must stay in a cascade layer. `button:not(:disabled)` is specificity
- * (0,1,1) and `.cursor-default` is (0,1,0), so unlayered it would outrank the
- * utility and take the arrow away from Accordion's trigger, which sets
- * `cursor-default` deliberately. Registered through `addBase` precisely so
- * Tailwind puts it in `base`, below `utilities`.
- *
- * Kept as a plain object with no imports so both `scripts/theme-css.ts` (which
- * renders it into the `@layer base` block of `src/quantum.css`, reaching
- * `dist/global.css` and the Storybook preview) and `src/tailwind-plugin.ts`
- * (which reaches consumers' own Tailwind builds through `addBase`) can register
- * it without importing each other.
- */
+import defaultTheme from 'tailwindcss/defaultTheme'
+
+const reset = '.quantum-reset'
+
+const MONO = defaultTheme.fontFamily.mono.join(', ')
+
 export default {
-  'button:not(:disabled), [role="button"]:not(:disabled)': {
-    cursor: 'pointer'
-  },
   ':root': {
     '--quantum-focus-ring': '#000e38'
   },
   '.dark': {
     '--quantum-focus-ring': '#fff'
+  },
+  [`${reset}, ${reset}::before, ${reset}::after, ${reset}::backdrop`]: {
+    boxSizing: 'border-box',
+    margin: '0',
+    padding: '0',
+    border: '0 solid'
+  },
+  [`${reset}:where(hr)`]: {
+    height: '0',
+    color: 'inherit',
+    borderTopWidth: '1px'
+  },
+  [`${reset}:where(abbr[title])`]: {
+    textDecoration: 'underline dotted'
+  },
+  [`${reset}:where(h1, h2, h3, h4, h5, h6)`]: {
+    fontSize: 'inherit',
+    fontWeight: 'inherit'
+  },
+  [`${reset}:where(a)`]: {
+    color: 'inherit',
+    textDecoration: 'inherit'
+  },
+  [`${reset}:where(b, strong)`]: {
+    fontWeight: 'bolder'
+  },
+  [`${reset}:where(code, kbd, samp, pre)`]: {
+    fontFamily: MONO,
+    fontFeatureSettings: 'normal',
+    fontVariationSettings: 'normal',
+    fontSize: '1em'
+  },
+  [`${reset}:where(small)`]: {
+    fontSize: '80%'
+  },
+  [`${reset}:where(sub, sup)`]: {
+    fontSize: '75%',
+    lineHeight: '0',
+    position: 'relative',
+    verticalAlign: 'baseline'
+  },
+  [`${reset}:where(sub)`]: {
+    bottom: '-0.25em'
+  },
+  [`${reset}:where(sup)`]: {
+    top: '-0.5em'
+  },
+  [`${reset}:where(table)`]: {
+    textIndent: '0',
+    borderColor: 'inherit',
+    borderCollapse: 'collapse'
+  },
+  [`${reset}:where(progress)`]: {
+    verticalAlign: 'baseline'
+  },
+  [`${reset}:where(summary)`]: {
+    display: 'list-item'
+  },
+  [`${reset}:where(ol, ul, menu)`]: {
+    listStyle: 'none'
+  },
+  [`${reset}:where(img, svg, video, canvas, audio, iframe, embed, object)`]: {
+    display: 'block',
+    verticalAlign: 'middle'
+  },
+  [`${reset}:where(img, video)`]: {
+    maxWidth: '100%',
+    height: 'auto'
+  },
+  [`${reset}:where(button, input, select, optgroup, textarea)`]: {
+    font: 'inherit',
+    fontFeatureSettings: 'inherit',
+    fontVariationSettings: 'inherit',
+    letterSpacing: 'inherit',
+    color: 'inherit',
+    borderRadius: '0',
+    backgroundColor: 'transparent',
+    opacity: '1'
+  },
+  [`${reset}::file-selector-button`]: {
+    boxSizing: 'border-box',
+    margin: '0',
+    padding: '0',
+    border: '0 solid',
+    font: 'inherit',
+    fontFeatureSettings: 'inherit',
+    fontVariationSettings: 'inherit',
+    letterSpacing: 'inherit',
+    color: 'inherit',
+    borderRadius: '0',
+    backgroundColor: 'transparent',
+    opacity: '1',
+    marginInlineEnd: '4px',
+    appearance: 'button'
+  },
+  [`${reset}:where(select) :where(option, optgroup)`]: {
+    boxSizing: 'border-box',
+    margin: '0',
+    padding: '0',
+    border: '0 solid'
+  },
+  [`${reset}:where(select:is([multiple], [size])) optgroup`]: {
+    fontWeight: 'bolder'
+  },
+  [`${reset}:where(select:is([multiple], [size])) optgroup option`]: {
+    paddingInlineStart: '20px'
+  },
+  [`${reset}::placeholder`]: {
+    opacity: '1'
+  },
+  '@supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px)':
+    {
+      [`${reset}::placeholder`]: {
+        color: 'color-mix(in oklab, currentcolor 50%, transparent)'
+      }
+    },
+  [`${reset}:where(textarea)`]: {
+    resize: 'vertical'
+  },
+  [`${reset}::-webkit-search-decoration`]: {
+    WebkitAppearance: 'none'
+  },
+  [`${reset}::-webkit-date-and-time-value`]: {
+    minHeight: '1lh',
+    textAlign: 'inherit'
+  },
+  [`${reset}::-webkit-datetime-edit`]: {
+    display: 'inline-flex'
+  },
+  [`${reset}::-webkit-datetime-edit-fields-wrapper`]: {
+    padding: '0'
+  },
+  [`${reset}::-webkit-datetime-edit, ${reset}::-webkit-datetime-edit-year-field, ${reset}::-webkit-datetime-edit-month-field, ${reset}::-webkit-datetime-edit-day-field, ${reset}::-webkit-datetime-edit-hour-field, ${reset}::-webkit-datetime-edit-minute-field, ${reset}::-webkit-datetime-edit-second-field, ${reset}::-webkit-datetime-edit-millisecond-field, ${reset}::-webkit-datetime-edit-meridiem-field`]:
+    {
+      paddingBlock: '0'
+    },
+  [`${reset}::-webkit-calendar-picker-indicator`]: {
+    lineHeight: '1'
+  },
+  [`${reset}:-moz-focusring:where(:not(iframe))`]: {
+    outline: 'auto'
+  },
+  [`${reset}:-moz-ui-invalid`]: {
+    boxShadow: 'none'
+  },
+  [`${reset}:where(button, input:where([type='button'], [type='reset'], [type='submit']))`]:
+    {
+      appearance: 'button'
+    },
+  [`${reset}::-webkit-inner-spin-button, ${reset}::-webkit-outer-spin-button`]:
+    {
+      height: 'auto'
+    },
+  [`${reset}:where([hidden]:not([hidden='until-found']))`]: {
+    display: 'none !important'
   }
 }

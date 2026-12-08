@@ -16,6 +16,7 @@ import { cva } from 'class-variance-authority'
 const checkboxVariants = cva(
   [
     [
+      'quantum-reset',
       'peer',
       'h-5 w-5',
       'p-0.5',
@@ -28,6 +29,7 @@ const checkboxVariants = cva(
       // The same dimming `Radio` has always had. Without it a disabled box was
       // indistinguishable from a live one -- only its label dimmed, which
       // reads as the label being disabled rather than the control.
+      'cursor-pointer',
       'disabled:opacity-50',
       'disabled:cursor-not-allowed',
       'focus-visible:outline-hidden',

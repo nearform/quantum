@@ -20,27 +20,6 @@ const loadQuantumPlugin = async () => ({
   module: qPlugin
 })
 
-/**
- * The base rule from `src/tailwind-base.ts`, as it survives a compile.
- *
- * A pattern rather than a literal because the two callers below see it
- * differently: their attribute-selector quoting can differ, and neither
- * output's whitespace is a contract worth asserting on.
- */
-const BASE_CURSOR_RULE =
-  /button:not\(:disabled\),\s*\[role="?button"?\]:not\(:disabled\)\s*\{\s*cursor:\s*pointer;?\s*\}/
-
-/**
- * The contents of every `@layer base { … }` block in a stylesheet, joined.
- *
- * Asserting on the whole file is not enough. `button:not(:disabled)` is
- * specificity (0,1,1) and `.cursor-default` is (0,1,0), so the only reason
- * Accordion's trigger keeps its arrow is that base is an earlier cascade layer.
- * The same rule emitted unlayered — trivial to do by accident, since an
- * `@layer base` block written straight into src/global.css does exactly that —
- * outranks every layer and silently breaks it, while a whole-file match stays
- * green.
- */
 const baseLayerOf = (css: string) => {
   const marker = '@layer base'
   let out = ''
@@ -65,10 +44,7 @@ const baseLayerOf = (css: string) => {
   return out
 }
 
-// A fresh global copy each call: a shared /g regex would carry `lastIndex`
-// between `.test()` calls and start returning false on alternate invocations.
-const countRule = (css: string) =>
-  css.match(new RegExp(BASE_CURSOR_RULE.source, 'g'))?.length ?? 0
+const countReset = (css: string) => css.split('.quantum-reset').length - 1
 
 /**
  * A representative class per theme key the plugin contributes, mapped to the
@@ -95,6 +71,10 @@ const CANDIDATES = {
     declaration: '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, #03e5a4)'
   },
   'font-sans': { themeKey: 'fontFamily', declaration: "font-family: 'Inter'," },
+  'font-mono': {
+    themeKey: 'fontFamily',
+    declaration: 'font-family: ui-monospace, SFMono-Regular,'
+  },
   'stroke-1': { themeKey: 'strokeWidth', declaration: 'stroke-width: 1px' },
   'stroke-2': { themeKey: 'strokeWidth', declaration: 'stroke-width: 2px' },
   'animate-slideDown': {
@@ -122,15 +102,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
     }
   })
 
-  /**
-   * v3's preflight set `cursor: pointer` on buttons and v4's does not, so
-   * without this rule every button in the library turns into an arrow on
-   * upgrade. It has to come from the plugin: a consumer on any of the documented
-   * Tailwind routes loads `@plugin`/`plugins: [quantumPlugin]` and never
-   * imports `dist/global.css`, so a `@layer base` block in `src/global.css`
-   * would not reach them.
-   */
-  it('restores the pointer cursor v4 preflight drops', async () => {
+  it('registers the component reset in the base layer', async () => {
     const compiler = await compile('@plugin "quantum";\n@tailwind base;', {
       base: repoRoot,
       loadModule: loadQuantumPlugin
@@ -138,8 +110,8 @@ describe('tailwind plugin supplies the Quantum theme', () => {
 
     const css = compiler.build([])
 
-    expect(`base cursor rule: ${BASE_CURSOR_RULE.test(css)}`).toBe(
-      'base cursor rule: true'
+    expect(`base layer resets: ${countReset(baseLayerOf(css)) > 0}`).toBe(
+      'base layer resets: true'
     )
   })
 
@@ -250,8 +222,8 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
     // published without the `addBase` call would ship green on that alone.
     // This is the artifact a consumer's `@plugin` actually resolves.
     expect(
-      `published base cursor rule: ${BASE_CURSOR_RULE.test(result.css)}`
-    ).toBe('published base cursor rule: true')
+      `published base layer resets: ${countReset(baseLayerOf(result.css)) > 0}`
+    ).toBe('published base layer resets: true')
   })
 
   it('is importable by the native Node ESM loader', () => {
@@ -368,7 +340,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
       colors: 'color:var(--color-primary-10)',
       strokeWidth: 'stroke-width:var(--stroke-width-1)',
       animation: 'animation:var(--animate-slideDown)',
-      fontFamily: 'var(--default-font-family'
+      fontFamily: 'font-family:var(--font-sans)'
     } as const
 
     for (const [themeKey, reference] of Object.entries(REFERENCES)) {
@@ -385,8 +357,8 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * `--<namespace>-*: initial` reset before each group.
    *
    * Drop one and there is no error — the default palette simply reappears.
-   * Measured: without the resets this file grows by 322 bytes, gains
-   * `--font-mono` and `--color-gray-800`, and emits a `.text-gray-800` utility
+   * Measured: without the resets this file grew by 322 bytes, gained
+   * `--color-gray-800`, and emitted a `.text-gray-800` utility
    * for a misspelt class Accordion then had (our palette is `grey`), which
    * resolved to nothing with them; `palette-classes.test.ts` now keeps such
    * classes out of `src/`. `oklch` is the tell: every Quantum colour is a hex
@@ -399,7 +371,6 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     expect(`default colours: ${css.includes('oklch(')}`).toBe(
       'default colours: false'
     )
-    expect(css).not.toContain('--font-mono:')
     expect(css).not.toContain('.text-gray-800')
   })
 
@@ -446,34 +417,20 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * `@layer base` block of src/quantum.css here — so removing either
    * registration leaves the other test green.
    */
-  it('carries the pointer-cursor base rule for the Tailwind-free route', () => {
-    const inBaseLayer = BASE_CURSOR_RULE.test(baseLayerOf(globalCss()))
+  it('carries the component reset for the Tailwind-free route', () => {
+    const inBaseLayer = countReset(baseLayerOf(globalCss())) > 0
 
-    expect(`base cursor rule in @layer base: ${inBaseLayer}`).toBe(
-      'base cursor rule in @layer base: true'
+    expect(`resets in @layer base: ${inBaseLayer}`).toBe(
+      'resets in @layer base: true'
     )
   })
 
-  /**
-   * Accordion's trigger sets `cursor-default` on purpose and has to keep it.
-   *
-   * That works only because the rule is layered. `button:not(:disabled)` is
-   * specificity (0,1,1) against `.cursor-default`'s (0,1,0), so an unlayered
-   * copy would outrank the utility and turn the trigger into a pointer — with
-   * every other assertion in this file still green, since the rule would still
-   * be present and the layer order would still read the same.
-   *
-   * Hence counting: every occurrence in the file must be inside `@layer base`,
-   * and base must precede utilities in layer order. That order is taken from
-   * each layer's first appearance, as the cascade does, because minifying drops
-   * Tailwind's `@layer theme, base, components, utilities;` statement.
-   */
-  it('layers that rule below utilities, so cursor-default still wins', () => {
+  it('layers the reset below utilities, so component utilities still win', () => {
     const css = globalCss()
 
     expect(
-      `unlayered copies: ${countRule(css) - countRule(baseLayerOf(css))}`
-    ).toBe('unlayered copies: 0')
+      `unlayered resets: ${countReset(css) - countReset(baseLayerOf(css))}`
+    ).toBe('unlayered resets: 0')
 
     const order = [
       ...new Set(
@@ -485,7 +442,6 @@ describeBuilt('published global.css carries the Quantum theme', () => {
 
     expect(order.indexOf('base')).toBeGreaterThan(-1)
     expect(order.indexOf('base')).toBeLessThan(order.indexOf('utilities'))
-    expect(css).toMatch(/\.cursor-default\s*\{/)
   })
 
   it('is resolvable through the exports map', () => {

@@ -39,7 +39,7 @@ const ModalContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 shadow-overlay bg-background-surface dark:bg-background-surface-dark sm:rounded-lg',
+        'box-border fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 font-sans leading-normal shadow-overlay bg-background-surface dark:bg-background-surface-dark sm:rounded-lg',
         className
       )}
       {...props}
@@ -100,7 +100,7 @@ const ModalTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      'text-lg font-semibold leading-none tracking-tight text-foreground dark:text-foreground-inverse',
+      'quantum-reset text-lg font-semibold leading-none tracking-tight text-foreground dark:text-foreground-inverse',
       className
     )}
     {...props}
@@ -121,7 +121,7 @@ const ModalClose = React.forwardRef<
   <DialogPrimitive.Close
     ref={ref}
     className={cn(
-      'rounded-sm opacity-70 transition-opacity disabled:pointer-events-none',
+      'quantum-reset rounded-sm opacity-70 transition-opacity enabled:cursor-pointer disabled:pointer-events-none',
       'hover:opacity-100 focus-visible:opacity-100',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
       className
@@ -132,7 +132,7 @@ const ModalClose = React.forwardRef<
       aria-hidden="true"
       className="block text-foreground dark:text-foreground-inverse"
     >
-      <BsXLg className="w-5 h-5" strokeWidth={0.833} />
+      <BsXLg className="block h-5 w-5" strokeWidth={0.833} />
     </span>
     <span className="sr-only">{label}</span>
   </DialogPrimitive.Close>
@@ -141,6 +141,7 @@ ModalClose.displayName = 'ModalClose'
 
 const descriptionVariants = cva(
   [
+    'quantum-reset',
     'text-sm',
     'text-foreground-muted',
     'dark:text-foreground-muted-dark',

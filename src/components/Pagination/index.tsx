@@ -17,6 +17,9 @@ interface PaginationOwnProps {
 }
 
 const PaginationVariants = cva([
+  'box-border',
+  'font-sans',
+  'leading-normal',
   '[&>*]:flex',
   '[&>*]:flex-wrap',
   '[&>*]:items-center',
@@ -27,6 +30,11 @@ const PaginationVariants = cva([
 ])
 
 const PageNumberStyles = cva([
+  'quantum-reset',
+  'flex',
+  'items-center',
+  'justify-center',
+  'enabled:cursor-pointer',
   'min-w-10',
   'h-10',
   'px-3',
@@ -57,6 +65,11 @@ const PageNumberActiveStyles = cva([
 ])
 
 const StepButtonStyles = cva([
+  'quantum-reset',
+  'flex',
+  'items-center',
+  'justify-center',
+  'enabled:cursor-pointer',
   'h-10',
   'px-4',
   'rounded-md',
@@ -164,7 +177,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         ref={ref}
         {...props}
       >
-        <ul>
+        <ul className="quantum-reset">
           <li>
             <button
               type="button"
@@ -182,7 +195,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {pgNumber === totalPages && showRightDots ? (
                 <li
                   aria-hidden="true"
-                  className="flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
                 >
                   ...
                 </li>
@@ -206,7 +219,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {pgNumber === 1 && showLeftDots ? (
                 <li
                   aria-hidden="true"
-                  className="flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
                 >
                   ...
                 </li>

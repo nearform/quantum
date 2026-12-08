@@ -66,7 +66,7 @@ const PopoverScrollArea: React.FC<PopoverScrollAreaProps> = ({
       </ScrollArea.Viewport>
       <ScrollArea.Scrollbar
         orientation="vertical"
-        className="w-3 pr-1 py-2 -mr-[20px]"
+        className="box-border w-3 pr-1 py-2 -mr-[20px]"
       >
         <ScrollArea.Thumb className="bg-grey-200 w-2 rounded-lg" />
       </ScrollArea.Scrollbar>

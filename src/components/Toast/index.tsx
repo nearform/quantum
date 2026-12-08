@@ -23,6 +23,7 @@ const ToastViewport = React.forwardRef<
   <ToastPrimitive.Viewport
     ref={ref}
     className={cn(
+      'quantum-reset',
       'pointer-events-none',
       'fixed',
       'bottom-0',
@@ -46,6 +47,7 @@ ToastViewport.displayName = ToastPrimitive.Viewport.displayName
 
 const toastVariants = cva(
   [
+    'box-border',
     'pointer-events-auto',
     'grid',
     'grid-cols-[auto_minmax(0,1fr)_auto_auto]',
@@ -56,6 +58,7 @@ const toastVariants = cva(
     'border',
     'px-2',
     'py-1.5',
+    'font-sans',
     'text-xs',
     'text-foreground',
     'dark:text-foreground-dark',
@@ -194,6 +197,7 @@ const ToastAction = React.forwardRef<
   <ToastPrimitive.Action
     ref={ref}
     className={cn(
+      'quantum-reset',
       'col-start-3',
       'row-start-1',
       'ml-4',
@@ -227,6 +231,7 @@ const ToastClose = React.forwardRef<
     ref={ref}
     aria-label={label}
     className={cn(
+      'quantum-reset',
       'col-start-4',
       'row-start-1',
       'ml-1',

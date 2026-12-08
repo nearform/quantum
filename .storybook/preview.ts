@@ -1,13 +1,19 @@
 import './global.css'
 import { Preview } from '@storybook/react-vite'
 import { checkA11yInBothModes } from './a11yModes'
+import { checkPointerCursors } from './pointerCursor'
+import { checkResetIndependence } from './resetIndependence'
 import { withColorScheme } from './colorScheme'
 import { DarkModeDocsContainer } from './DarkModeDocsContainer'
 import { initialScheme, SCHEME_GLOBAL } from './scheme'
 
 const preview: Preview = {
   decorators: [withColorScheme],
-  afterEach: checkA11yInBothModes,
+  afterEach: [
+    checkA11yInBothModes,
+    checkResetIndependence,
+    checkPointerCursors
+  ],
   globalTypes: {
     [SCHEME_GLOBAL]: {
       description: 'Colour scheme for the manager, docs and single preview',

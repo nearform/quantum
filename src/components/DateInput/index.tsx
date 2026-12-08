@@ -15,6 +15,7 @@ import { Calendar } from '../Calendar/index.tsx'
 import { formVariants } from '../Input/index.tsx'
 
 const calendarTriggerVariants = cva([
+  'quantum-reset',
   'flex',
   'h-6',
   'w-6',
@@ -24,6 +25,7 @@ const calendarTriggerVariants = cva([
   'justify-center',
   'self-center text-inherit',
   'rounded-sm',
+  'enabled:cursor-pointer',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -34,6 +36,7 @@ const calendarTriggerVariants = cva([
 
 const dateInputVariants = cva(
   [
+    'quantum-reset',
     'flex',
     'flex-grow',
     'min-w-0',
@@ -406,7 +409,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     }
 
     return (
-      <div className="flex flex-col gap-3">
+      <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
           <Label
             htmlFor={inputId}

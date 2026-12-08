@@ -110,7 +110,7 @@ const Pane = ({
   <section
     data-color-pane={mode}
     aria-label={`${mode === 'dark' ? 'Dark' : 'Light'} mode`}
-    className={`relative min-w-0 overflow-x-auto ${paneLayout[layout]} ${
+    className={`relative box-border min-w-0 overflow-x-auto ${paneLayout[layout]} ${
       mode === 'dark'
         ? 'dark bg-background-dark text-foreground-dark'
         : 'bg-background text-foreground'
@@ -118,7 +118,7 @@ const Pane = ({
   >
     <p
       aria-hidden
-      className={`absolute ${labelPosition[layout]} text-xs text-foreground-muted dark:text-foreground-muted-dark`}
+      className={`absolute m-0 ${labelPosition[layout]} font-sans text-xs text-foreground-muted dark:text-foreground-muted-dark`}
     >
       {mode === 'dark' ? 'Dark' : 'Light'}
     </p>
@@ -243,7 +243,7 @@ const SideBySide = ({
     <div
       ref={grid}
       data-color-grid
-      className={`grid min-h-full w-full gap-px bg-border ${
+      className={`box-border grid min-h-full w-full gap-px bg-border ${
         stacked
           ? 'grid-cols-1'
           : 'grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]'

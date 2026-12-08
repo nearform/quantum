@@ -13,7 +13,9 @@ const loadStylesheet = async (id: string, base: string) => {
   const file =
     id === 'tailwindcss'
       ? require.resolve('tailwindcss/index.css')
-      : path.resolve(base, id)
+      : id.startsWith('tailwindcss/')
+        ? require.resolve(id)
+        : path.resolve(base, id)
   return {
     path: file,
     base: path.dirname(file),
@@ -102,7 +104,7 @@ describe('Tailwind classes in src/components', () => {
       deadClasses(ds, [
         'w-fill',
         'h-fill',
-        'font-mono',
+        'font-serif',
         'selected:text-foreground-selected',
         'data-[side=bottom]:slide-in-from-top-2',
         'w-full',
@@ -120,7 +122,7 @@ describe('Tailwind classes in src/components', () => {
     ).toEqual([
       'w-fill',
       'h-fill',
-      'font-mono',
+      'font-serif',
       'selected:text-foreground-selected',
       'data-[side=bottom]:slide-in-from-top-2'
     ])

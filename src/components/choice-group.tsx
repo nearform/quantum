@@ -29,6 +29,7 @@ import { Label } from './Label/index.tsx'
  * away.
  */
 const choiceHintVariants = cva([
+  'quantum-reset',
   'text-xs',
   'text-foreground-muted',
   'dark:text-foreground-muted-dark'
@@ -175,7 +176,10 @@ const ChoiceGroupFieldset = React.forwardRef<
         // preflight leaves alone, and it stops the element from shrinking
         // inside a flex or grid parent -- a group of long labels then pushes
         // the layout wider instead of wrapping.
-        className={cn('min-w-0 border-0 p-0', className)}
+        className={cn(
+          'quantum-reset min-w-0 border-0 p-0 font-sans leading-normal',
+          className
+        )}
         aria-describedby={describedBy}
         {...props}
       >
@@ -191,7 +195,7 @@ const ChoiceGroupFieldset = React.forwardRef<
           <Label asChild>
             <legend
               className={cn(
-                'p-0',
+                'quantum-reset p-0',
                 description ? 'mb-1' : 'mb-3',
                 disabled && 'opacity-70'
               )}

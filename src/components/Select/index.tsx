@@ -61,7 +61,7 @@ const SelectContent = React.forwardRef<
         <SelectPrimitive.Viewport
           asChild
           className={cn(
-            'p-1',
+            'box-border p-1',
             'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pr-4',
             position === 'popper' &&
               'max-h-[var(--radix-select-content-available-height)] w-full min-w-[var(--radix-select-trigger-width)]'
@@ -74,7 +74,10 @@ const SelectContent = React.forwardRef<
             {children}
           </ScrollArea.Viewport>
         </SelectPrimitive.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical" className="w-3 pr-1 py-2">
+        <ScrollArea.Scrollbar
+          orientation="vertical"
+          className="box-border w-3 pr-1 py-2"
+        >
           <ScrollArea.Thumb className="bg-grey-200 w-2 rounded-lg" />
         </ScrollArea.Scrollbar>
       </ScrollArea.Root>
@@ -101,6 +104,7 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName
 const itemVariants = cva([
   [
     'relative',
+    'box-border',
     'flex',
     'w-full',
     'cursor-default',

@@ -281,8 +281,8 @@ export const WithBadge: Story = {
  */
 export const Close: Story = {
   render: () => (
-    <div className="flex w-72 items-start justify-between gap-4 rounded-lg border border-border p-4 dark:border-border-dark">
-      <p className="text-sm text-foreground dark:text-foreground-dark">
+    <div className="box-border flex w-72 items-start justify-between gap-4 rounded-lg border border-border p-4 dark:border-border-dark">
+      <p className="m-0 font-sans text-sm text-foreground dark:text-foreground-dark">
         Your changes have been saved.
       </p>
       <IconButton
