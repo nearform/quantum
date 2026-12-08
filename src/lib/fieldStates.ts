@@ -12,14 +12,16 @@ const box: Record<FieldState, string[]> = {
     'border-feedback-error',
     'bg-red-50',
     'dark:bg-background-alt',
-    'hover:border-red-700'
+    'hover:border-red-700',
+    'dark:hover:border-feedback-error'
   ],
   success: [
     'border-2',
     'border-feedback-success',
     'bg-green-50',
     'dark:bg-background-alt',
-    'hover:border-green-700'
+    'hover:border-green-700',
+    'dark:hover:border-feedback-success'
   ]
 }
 

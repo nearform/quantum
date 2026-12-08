@@ -1,10 +1,14 @@
 import { describe, expect, it } from '@jest/globals'
 import fs from 'fs'
 import path from 'path'
+import * as React from 'react'
 import { compile } from 'tailwindcss'
 import { schemeTokens } from '../src/colorScheme'
 import colors from '../src/colors'
+import { StepsIndicator } from '../src/components/StepsIndicator'
+import { fieldControlStates } from '../src/lib/fieldStates'
 import qPlugin from '../src/tailwind-plugin'
+import { classesOf } from './helpers/markup'
 
 const repoRoot = path.join(__dirname, '..')
 const GENERATED = fs.readFileSync(
@@ -172,5 +176,38 @@ describe('components and stories', () => {
       .map(([where]) => where)
 
     expect(offenders).toEqual([])
+  })
+})
+
+describe('what dark mode painted with a light token before tokens switched', () => {
+  it('keeps the dark feedback edge on a hovered error or success field', () => {
+    expect(fieldControlStates.error).toEqual(
+      expect.arrayContaining([
+        'hover:border-red-700',
+        'dark:hover:border-feedback-error'
+      ])
+    )
+    expect(fieldControlStates.success).toEqual(
+      expect.arrayContaining([
+        'hover:border-green-700',
+        'dark:hover:border-feedback-success'
+      ])
+    )
+  })
+
+  it('keeps the StepsIndicator dots on brandMidnight-80 in dark mode', () => {
+    const steps = classesOf(
+      React.createElement(StepsIndicator, { length: 3 }),
+      '[role="group"]'
+    )
+
+    expect(steps).toEqual(
+      expect.arrayContaining(['text-accent-alt', 'dark:text-primary-80'])
+    )
+    expect(colors.primary['80']).toBe(colors.accent.alt.DEFAULT)
+  })
+
+  it('keeps navy text on the pale current page in dark mode', () => {
+    expect(colors.primary['100']).toBe(colors.accent.DEFAULT)
   })
 })

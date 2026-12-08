@@ -10,6 +10,7 @@ const stepsVariant = cva([
   'flex',
   'font-sans',
   'text-accent-alt',
+  'dark:text-primary-80',
   'space-x-1 ',
   'content-center items-center'
 ])
