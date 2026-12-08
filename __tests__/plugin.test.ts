@@ -68,7 +68,8 @@ const CANDIDATES = {
   },
   'shadow-brandGreen': {
     themeKey: 'boxShadow',
-    declaration: '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, #03e5a4)'
+    declaration:
+      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-brandGreen-100, #03e5a4))'
   },
   'font-sans': { themeKey: 'fontFamily', declaration: "font-family: 'Inter'," },
   'font-mono': {
@@ -139,7 +140,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
       const rule = css.slice(css.indexOf('.focus-visible\\:shadow-brandGreen'))
 
       expect(rule).toMatch(
-        /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, #000e38\)/
+        /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, var\(--color-brandMidnight-100, #000e38\)\)/
       )
       expect(css).not.toContain('var(--shadow-brandGreen)')
     }
@@ -296,16 +297,17 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * utilities then reference. So the same token is `color: #f4f8fa` on the
    * plugin route and `--color-primary-10:#f4f8fa` here, minified.
    *
-   * `boxShadow` is the exception that stays a literal: Tailwind has to rewrite
-   * the colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
-   * value over as a variable.
+   * `boxShadow` is the exception that is inlined: Tailwind has to rewrite the
+   * colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
+   * value over as a variable. The colour inside it still reads its token.
    *
    * Each of these is absent when the `@import './quantum.css'` is removed from
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
     colors: '--color-primary-10:#f4f8fa',
-    boxShadow: '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,#03e5a4)',
+    boxShadow:
+      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-brandGreen-100,#03e5a4))',
     fontFamily: '--font-sans:"Inter",',
     strokeWidth: '--stroke-width-1:1px',
     animation: '--animate-slideDown:slideDown .3s cubic-bezier(.87, 0, .13, 1)'

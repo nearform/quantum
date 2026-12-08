@@ -16,7 +16,11 @@ be restyled without a Tailwind build:
 
 Your declaration is unlayered and ours is in the `theme` layer, so yours wins,
 and every utility that reads the token follows it — `bg-accent`,
-`[&>*:focus]:bg-accent`, `dark:bg-accent-dark` and the rest.
+`[&>*:focus]:bg-accent`, `dark:bg-accent-dark` and the rest. The focus and
+field-state rings read the colour tokens too, so redeclaring
+`--color-brandGreen-100` also recolours the focus ring. Its outer edge,
+`--quantum-focus-ring`, is resolved on `:root`, so override
+`--color-brandMidnight-100` there rather than on a nested element.
 
 The variable name is the token name with its namespace in front:
 `--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-brandGreen`,

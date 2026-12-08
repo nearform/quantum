@@ -6,10 +6,10 @@ const MONO = defaultTheme.fontFamily.mono.join(', ')
 
 export default {
   ':root': {
-    '--quantum-focus-ring': '#000e38'
+    '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)'
   },
   '.dark': {
-    '--quantum-focus-ring': '#fff'
+    '--quantum-focus-ring': 'var(--color-white, #fff)'
   },
   [`${reset}, ${reset}::before, ${reset}::after, ${reset}::backdrop`]: {
     boxSizing: 'border-box',
