@@ -51,7 +51,7 @@ export const ToolTipLongContentDemo = ({
   className
 }: TooltipProps) => {
   return (
-    <div className="h-56 w-96 bg-transparent flex items-center justify-center">
+    <div className="h-56 w-96 max-w-full bg-transparent flex items-center justify-center">
       <Tooltip
         content={longLabel}
         side={side}

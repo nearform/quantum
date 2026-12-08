@@ -14,7 +14,7 @@ const meta: Meta<typeof ProgressBar> = {
   },
   decorators: [
     Story => (
-      <div className="w-[480px]">
+      <div className="w-[480px] max-w-full">
         <Story />
       </div>
     )

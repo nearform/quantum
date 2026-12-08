@@ -181,7 +181,7 @@ export const Sizes: Story = {
 
 export const DisabledLink: Story = {
   render: () => (
-    <div className="flex items-start gap-2">
+    <div className="flex flex-wrap items-start gap-2">
       {VARIANTS.map(variant => (
         <Button key={variant} variant={variant} asChild disabled>
           <a href="#checkout">{variant}</a>

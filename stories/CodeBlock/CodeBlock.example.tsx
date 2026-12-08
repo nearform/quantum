@@ -19,19 +19,19 @@ const settings = {
 const longLine = `const message = 'A line this long does not wrap. The code block scrolls sideways instead, so the indentation of the code stays intact.'`
 
 const CodeBlockDemo = (props: Omit<CodeBlockProps, 'children'>) => (
-  <CodeBlock className="w-[32rem]" {...props}>
+  <CodeBlock className="w-[32rem] max-w-full" {...props}>
     {sample}
   </CodeBlock>
 )
 
 const CodeBlockWithoutLabel = () => (
-  <CodeBlock className="w-[32rem]" language="ts">
+  <CodeBlock className="w-[32rem] max-w-full" language="ts">
     {sample}
   </CodeBlock>
 )
 
 const CodeBlockOverflow = () => (
-  <CodeBlock className="w-[32rem]" label="Long line" language="ts">
+  <CodeBlock className="w-[32rem] max-w-full" label="Long line" language="ts">
     {longLine}
   </CodeBlock>
 )
