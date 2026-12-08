@@ -6,7 +6,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { BsChevronUp } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
 import {
-  truncateText,
+  truncateSlotChildren,
   truncateTextChildren,
   withTruncatedTitle
 } from '../../lib/textOverflow.tsx'
@@ -64,6 +64,7 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       active = false,
       'aria-current': ariaCurrent,
       onPointerEnter,
+      children,
       ...props
     },
     ref
@@ -73,18 +74,18 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
-        data-truncate=""
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'block',
+          'flex min-w-0 items-center',
           linkClasses,
-          truncateText,
           'aria-[current=page]:bg-background-alt',
           'dark:aria-[current=page]:bg-background-alt-dark',
           className
         )}
         {...props}
-      />
+      >
+        {truncateSlotChildren(children, asChild)}
+      </Comp>
     )
   }
 )

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 
 import { SortAndShow, SortAndShowControl } from '@/index'
 
@@ -63,5 +65,30 @@ export const SortAndShowResults: Story = {
 export const Disabled: Story = {
   args: {
     disabled: true
+  }
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame className="">
+      <SortAndShow>
+        <SortAndShowControl
+          label="Sort the results of this search by"
+          options={[
+            { value: 'long', label: `Alphabetical by ${longWord}` },
+            ...sortOptions
+          ]}
+          defaultValue="long"
+        />
+        <SortAndShowControl
+          label={`Show ${longWord}`}
+          options={showOptions}
+          defaultValue="20"
+        />
+      </SortAndShow>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }

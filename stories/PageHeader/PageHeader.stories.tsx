@@ -134,6 +134,24 @@ export const LongContent: Story = {
           <MoreOptions />
         </PageHeaderActions>
       </PageHeader>
+      <PageHeader {...args} size="md">
+        <PageHeaderTitle>Results</PageHeaderTitle>
+        <PageHeaderActions>
+          <SortAndShowControl
+            label="Sort by"
+            options={sortOptions}
+            defaultValue="alphabetical"
+          />
+          <SortAndShowControl
+            label="Show results per page"
+            options={[
+              { value: 'all', label: 'Every result on a single page' },
+              ...showOptions
+            ]}
+            defaultValue="all"
+          />
+        </PageHeaderActions>
+      </PageHeader>
     </LongContentFrame>
   ),
   play: async ({ canvasElement }) => {

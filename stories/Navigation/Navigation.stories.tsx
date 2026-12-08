@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 
+import { BsPeople } from '@/assets'
 import { Navigation, NavigationLink } from '@/index'
 
 const meta = {
@@ -48,7 +49,10 @@ export const LongContent: Story = {
         <NavigationLink href="#" active>
           {longWord}
         </NavigationLink>
-        <NavigationLink href="#">Settings</NavigationLink>
+        <NavigationLink href="#">
+          <BsPeople className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
+          Members
+        </NavigationLink>
       </Navigation>
     </LongContentFrame>
   ),

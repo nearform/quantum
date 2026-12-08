@@ -62,7 +62,13 @@ export const LongContent: Story = {
     <LongContentFrame className="">
       <Stats>
         <Stat icon={BsPeople} label={longWord} value={20} />
-        <Stat icon={BsDiagram2} label={longUrl} value={3} />
+        <Stat icon={BsDiagram2} label={longUrl} value="1,234" />
+        <Stat
+          icon={BsStar}
+          label="Plan"
+          value="Unlimited seats (enterprise plan, billed annually in advance)"
+        />
+        <Stat icon={BsFileEarmarkPlus} label="Docs" value={longUrl} />
       </Stats>
     </LongContentFrame>
   ),

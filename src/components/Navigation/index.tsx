@@ -4,7 +4,10 @@ import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
 import { cn } from '../../lib/utils.ts'
-import { truncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
+import {
+  truncateSlotChildren,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 
 const Navigation = React.forwardRef<
   HTMLElement,
@@ -36,6 +39,7 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
       active = false,
       'aria-current': ariaCurrent,
       onPointerEnter,
+      children,
       ...props
     },
     ref
@@ -45,11 +49,9 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
-        data-truncate=""
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-block px-4 py-2',
-          truncateText,
+          'inline-flex min-w-0 max-w-full items-center px-4 py-2',
           'text-sm font-medium',
           '-mb-px border-b-2 border-transparent',
           'cursor-pointer',
@@ -67,7 +69,9 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
           className
         )}
         {...props}
-      />
+      >
+        {truncateSlotChildren(children, asChild)}
+      </Comp>
     )
   }
 )

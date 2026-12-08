@@ -44,19 +44,33 @@ export const TruncateText = ({ children }: { children: React.ReactNode }) => (
   </span>
 )
 
-export const isTextOnly = (children: React.ReactNode) =>
-  React.Children.toArray(children).every(
-    child => typeof child === 'string' || typeof child === 'number'
-  )
+const isText = (child: React.ReactNode): child is string | number =>
+  typeof child === 'string' || typeof child === 'number'
 
-export const truncateTextChildren = (children: React.ReactNode) =>
-  React.Children.map(children, child =>
-    typeof child === 'string' || typeof child === 'number' ? (
-      <TruncateText>{child}</TruncateText>
-    ) : (
-      child
+export const isTextOnly = (children: React.ReactNode) =>
+  React.Children.toArray(children).every(isText)
+
+export const truncateTextChildren = (children: React.ReactNode) => {
+  const result: React.ReactNode[] = []
+  let run: (string | number)[] = []
+  const flush = () => {
+    if (run.length === 0) return
+    result.push(
+      <TruncateText key={`text-${result.length}`}>{run.join('')}</TruncateText>
     )
-  )
+    run = []
+  }
+  for (const child of React.Children.toArray(children)) {
+    if (isText(child)) {
+      run.push(child)
+    } else {
+      flush()
+      result.push(child)
+    }
+  }
+  flush()
+  return result
+}
 
 export const truncateSlotChildren = (
   children: React.ReactNode,

@@ -40,7 +40,7 @@ const Stat = React.forwardRef<HTMLDivElement, StatProps>(
         {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
         <span className={cn(wrapText)}>{label}</span>
       </dt>
-      <dd className="shrink-0 font-semibold text-foreground dark:text-foreground-dark">
+      <dd className="max-w-[calc(100%-4rem)] shrink-1000 wrap-break-word font-semibold text-foreground dark:text-foreground-dark">
         {value}
       </dd>
     </div>

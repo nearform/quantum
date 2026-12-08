@@ -335,6 +335,87 @@ describe('single-line items truncate', () => {
     expect(label?.textContent).toBe('Delete 3 files')
   })
 
+  it('truncates a label mixing text and a number as one piece', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a">Inbox {5}</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    )
+
+    const labels = screen.getByRole('tab').querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual(['Inbox 5'])
+  })
+
+  it('truncates the text of a DocsList group trigger as one piece', () => {
+    const name = 'Guides'
+    render(
+      <DocsList>
+        <DocsListItems>
+          <DocsListGroup>
+            <DocsListGroupTrigger>{name} settings</DocsListGroupTrigger>
+          </DocsListGroup>
+        </DocsListItems>
+      </DocsList>
+    )
+
+    const labels = screen
+      .getByRole('button')
+      .querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual([
+      'Guides settings'
+    ])
+  })
+
+  it('sets no title on a small BackLink', () => {
+    render(
+      <BackLink href="/" size="sm">
+        {LONG}
+      </BackLink>
+    )
+    const link = screen.getByRole('link')
+    setWidths(screen.getByText(LONG), 400, 1)
+
+    fireEvent.pointerEnter(link)
+
+    expect(link.hasAttribute('title')).toBe(false)
+  })
+
+  it.each<[string, React.ReactElement]>([
+    [
+      'NavigationLink',
+      <Navigation key="n">
+        <NavigationLink href="/">
+          <svg data-testid="icon" />
+          {LONG}
+        </NavigationLink>
+      </Navigation>
+    ],
+    [
+      'DocsListLink',
+      <DocsList key="d">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink href="/">
+              <svg data-testid="icon" />
+              {LONG}
+            </DocsListLink>
+          </DocsListItem>
+        </DocsListItems>
+      </DocsList>
+    ]
+  ])('%s centres an icon and truncates only the text', (_, ui) => {
+    render(ui)
+    const link = screen.getByRole('link')
+
+    expect(link.className).toMatch(/\bitems-center\b/)
+    expect(screen.getByTestId('icon').closest('[data-truncate]')).toBeNull()
+    expect(link.querySelector('[data-truncate]')?.textContent).toBe(LONG)
+  })
+
   it('keeps a Tabs count outside the truncating label', () => {
     render(
       <Tabs defaultValue="a">
@@ -349,6 +430,23 @@ describe('single-line items truncate', () => {
     const label = screen.getByRole('tab').querySelector('[data-truncate]')
 
     expect(label?.textContent).toBe(LONG)
+  })
+})
+
+describe('Stat value', () => {
+  it('wraps a long value', () => {
+    const value = 'Unlimited (enterprise plan, billed annually)'
+    render(
+      <Stats>
+        <Stat label="Plan" value={value} />
+      </Stats>
+    )
+
+    const dd = screen.getByText(value)
+
+    expect(dd.className).toMatch(/\bwrap-break-word\b/)
+    expect(dd.className).toMatch(/\bshrink-1000\b/)
+    expect(dd.className).not.toMatch(/\bshrink-0\b/)
   })
 })
 
