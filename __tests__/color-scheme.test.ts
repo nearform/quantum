@@ -130,6 +130,25 @@ describe('the Tailwind plugin route', () => {
     )
   })
 
+  it.each([
+    ['bg-background/80', 'background', 'background-color', 80],
+    ['hover:bg-foreground/10', 'foreground', 'background-color', 10]
+  ])(
+    'keeps the opacity modifier on %s',
+    async (candidate, token, property, percent) => {
+      const css = await build([candidate])
+      const light = (
+        colors[token as 'background' | 'foreground'] as {
+          DEFAULT: string
+        }
+      ).DEFAULT
+
+      expect(css).toContain(
+        `${property}: color-mix(in oklab, var(--color-${token}, ${light}) ${percent}%, transparent)`
+      )
+    }
+  )
+
   it('adds the .dark and .light blocks to the base layer', async () => {
     const css = await build([])
 
