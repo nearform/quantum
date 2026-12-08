@@ -86,6 +86,8 @@ Read the height rather than the name when lining an icon button up against an
 
 <Canvas of={IconButtonStories.Disabled} />
 
+Use `aria-disabled="true"` instead of `disabled` when the button must stay focusable, for example so a tooltip can explain why it is unavailable. It looks the same as `disabled` and ignores clicks, Enter and Space, so `onClick` does not run.
+
 ### Naming the button
 
 The label says what the button does, not what the icon is a picture of:

@@ -5,7 +5,7 @@ import {
   longTitle,
   longWord
 } from '../longContent'
-import { expect } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
 import { Button } from '@/components/Button'
 import { BsChevronLeft, BsChevronRight } from '@/assets'
 
@@ -40,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '`type` defaults to `"button"`, so a `Button` inside a `<form>` does not submit it. Pass `type="submit"` to a button that should submit the form. `asChild` puts no `type` on the child.'
+          '`type` defaults to `"button"`, so a `Button` inside a `<form>` does not submit it. Pass `type="submit"` to a button that should submit the form. `asChild` puts no `type` on the child. Use `aria-disabled="true"` instead of `disabled` when the button must stay focusable, for example so a tooltip can explain why it is unavailable. It looks the same as `disabled` and ignores clicks, Enter and Space, so `onClick` does not run.'
       }
     },
     controls: {
@@ -203,6 +203,38 @@ export const DisabledLink: Story = {
       expect(link.getAttribute('aria-disabled')).toBe('true')
       expect(link.getAttribute('tabindex')).toBe('-1')
     }
+  }
+}
+
+export const AriaDisabled: Story = {
+  args: { onClick: fn() },
+  render: args => (
+    <div className="flex flex-wrap items-start gap-2">
+      {VARIANTS.map(variant => (
+        <Button
+          key={variant}
+          variant={variant}
+          aria-disabled="true"
+          onClick={args.onClick}
+        >
+          {variant}
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const buttons = [...canvasElement.querySelectorAll('button')]
+
+    expect(buttons).toHaveLength(VARIANTS.length)
+    for (const button of buttons) {
+      await userEvent.hover(button)
+      await userEvent.click(button)
+      expect(getComputedStyle(button).cursor).toBe('default')
+      expect(getComputedStyle(button).pointerEvents).toBe('auto')
+    }
+    const tertiary = buttons[VARIANTS.indexOf('tertiary')]
+    expect(getComputedStyle(tertiary).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    expect(args.onClick).not.toHaveBeenCalled()
   }
 }
 

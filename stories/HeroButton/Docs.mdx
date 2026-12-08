@@ -44,6 +44,8 @@ Pass `leftSideChild` or `rightSideChild` to add an icon beside the label.
 
 <Canvas of={HeroButtonStories.Disabled} />
 
+Use `aria-disabled="true"` instead of `disabled` when the button must stay focusable, for example so a tooltip can explain why it is unavailable. It looks the same as `disabled` and ignores clicks, Enter and Space, so `onClick` does not run.
+
 ## Dark mode
 
 The hero button switches to dark tokens when inside a `.dark` ancestor.

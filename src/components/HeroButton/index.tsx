@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
 import { inertChild } from '../../lib/inertChild.ts'
+import { guardAriaDisabled } from '../../lib/ariaDisabled.ts'
 
 const heroButtonVariants = cva(
   [
@@ -16,6 +17,7 @@ const heroButtonVariants = cva(
     'disabled:pointer-events-none',
     'cursor-pointer',
     'disabled:cursor-default',
+    'aria-disabled:cursor-default',
     'font-sans font-bold'
   ],
   {
@@ -123,6 +125,7 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       asChild = false,
       type,
       onClick,
+      onKeyDown,
       ...props
     },
     ref
@@ -133,6 +136,10 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
     const slotted = inert ? inertChild(children) : children
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onKeyDown
+    })
 
     return (
       <Comp
@@ -144,7 +151,8 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
         ref={ref}
         disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
-        onClick={inert ? undefined : onClick}
+        onClick={inert ? undefined : handlers.onClick}
+        onKeyDown={handlers.onKeyDown}
         {...props}
       >
         {leftSideChild ? (
