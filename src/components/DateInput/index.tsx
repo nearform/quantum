@@ -255,13 +255,19 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
     }, [selectedDay, format, locale, minTime, maxTime])
 
+    const selectedText = selected ? write(selected) : null
+
     React.useEffect(() => {
-      if (selected && !withinBounds(selected, lower, upper)) {
-        report(null, write(selected), 'range')
+      if (
+        selected &&
+        selectedText !== null &&
+        !withinBounds(selected, lower, upper)
+      ) {
+        report(null, selectedText, 'range')
         setShowInvalid(true)
       }
-      // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
-    }, [selectedDay, format, minTime, maxTime])
+      // oxlint-disable-next-line react/exhaustive-deps -- keyed on day, written text and bound timestamps, not Date or locale identity
+    }, [selectedDay, selectedText, minTime, maxTime])
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     const setRefs = (node: HTMLInputElement | null) => {

@@ -24,6 +24,18 @@ A Calendar component that can represent days, weeks and months. It can run on th
 
 <Canvas of={CalendarStories.TwoMonths} />
 
+## Language and week start
+
+`locale` is a [date-fns locale](https://date-fns.org/docs/I18n), from
+`date-fns/locale` or `react-day-picker/locale`. The calendar takes its month
+and weekday names, its first day of the week and the `lang` of the grid from
+it.
+
+The default is `enGB`, the same as [DateInput](?path=/docs/form-dateinput--docs),
+so the calendar starts its weeks on **Monday**. Pass `enUS` from
+`date-fns/locale` for the Sunday-first calendar of earlier versions, or
+`weekStartsOn` to change only the first day of the week.
+
 ## Attributes
 
 <table>
@@ -52,6 +64,16 @@ A Calendar component that can represent days, weeks and months. It can run on th
       <td>`defaultSelected`</td>
       <td>`Date | Date[] | DateRange`</td>
       <td>-</td>
+    </tr>
+    <tr>
+      <td>`locale`</td>
+      <td>`Locale`</td>
+      <td>`enGB`</td>
+    </tr>
+    <tr>
+      <td>`weekStartsOn`</td>
+      <td>`0 | 1 | 2 | 3 | 4 | 5 | 6`</td>
+      <td>from `locale`</td>
     </tr>
     <tr>
       <td>`footer`</td>

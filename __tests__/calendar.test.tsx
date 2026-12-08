@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from '@jest/globals'
 import * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DayFlag, SelectionState, UI } from 'react-day-picker'
+import { enUS } from 'date-fns/locale'
 import { Calendar, CalendarProps } from '../src/components/Calendar'
 
 /**
@@ -196,8 +197,8 @@ describe('Calendar rendering', () => {
   it('styles outside and disabled days', () => {
     const html = render({ disabled: new Date(2024, 5, 20) })
 
-    // 2024-06-01 is a Saturday, so the grid opens with five outside days.
-    const outside = classesOf(openingTag(cellFor(html, '2024-05-26'), 'td'))
+    // 2024-06-01 is a Saturday, so the Monday-first grid opens with five outside days.
+    const outside = classesOf(openingTag(cellFor(html, '2024-05-27'), 'td'))
     expect(outside).toContain('not-data-selected:text-grey-500')
     expect(outside).toContain('dark:not-data-selected:text-grey-400')
     expect(classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))).toContain(
@@ -208,8 +209,8 @@ describe('Calendar rendering', () => {
 
 describe('Calendar outside days', () => {
   it('stamps data-selected on the same cell as the outside colour, so a selected outside day keeps the selected text colour', () => {
-    const html = render({ selected: new Date(2024, 4, 26) })
-    const cell = openingTag(cellFor(html, '2024-05-26'), 'td')
+    const html = render({ selected: new Date(2024, 4, 27) })
+    const cell = openingTag(cellFor(html, '2024-05-27'), 'td')
 
     expect(cell).toMatch(/\sdata-selected="true"/)
     expect(classesOf(cell)).toEqual(
@@ -222,7 +223,7 @@ describe('Calendar outside days', () => {
   })
 
   it('leaves data-selected off an unselected outside day', () => {
-    const cell = openingTag(cellFor(render(), '2024-05-26'), 'td')
+    const cell = openingTag(cellFor(render(), '2024-05-27'), 'td')
 
     expect(cell).not.toMatch(/\sdata-selected=/)
   })
@@ -255,5 +256,31 @@ describe('Calendar components', () => {
 
     expect(html).toContain('data-own-chevron')
     expect(html).not.toContain('h-5 w-5 fill-current stroke-current')
+  })
+})
+
+describe('Calendar week start', () => {
+  const weekdays = (html: string) =>
+    [...html.matchAll(/<th[^>]*aria-label="([^"]+)"[^>]*>/g)].map(
+      match => match[1]
+    )
+  const firstDay = (html: string) => html.match(/data-day="([^"]+)"/)![1]
+
+  it('starts the week on Monday by default, like DateInput', () => {
+    const html = render()
+
+    expect(weekdays(html)[0]).toBe('Monday')
+    expect(firstDay(html)).toBe('2024-05-27')
+  })
+
+  it('takes its week start from the locale it is given', () => {
+    const html = render({ locale: enUS })
+
+    expect(weekdays(html)[0]).toBe('Sunday')
+    expect(firstDay(html)).toBe('2024-05-26')
+  })
+
+  it('lets weekStartsOn override the default locale', () => {
+    expect(weekdays(render({ weekStartsOn: 0 }))[0]).toBe('Sunday')
   })
 })
