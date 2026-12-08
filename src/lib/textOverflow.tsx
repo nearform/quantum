@@ -51,6 +51,10 @@ export const isTextOnly = (children: React.ReactNode) =>
   React.Children.toArray(children).every(isText)
 
 export const truncateTextChildren = (children: React.ReactNode) => {
+  const items = React.Children.toArray(children).filter(child => child !== '')
+  if (items.length > 0 && !items.some(isText)) {
+    return [<TruncateText key="label">{items}</TruncateText>]
+  }
   const result: React.ReactNode[] = []
   let run: (string | number)[] = []
   const flush = () => {
@@ -60,7 +64,7 @@ export const truncateTextChildren = (children: React.ReactNode) => {
     )
     run = []
   }
-  for (const child of React.Children.toArray(children)) {
+  for (const child of items) {
     if (isText(child)) {
       run.push(child)
     } else {
