@@ -14,7 +14,7 @@ in a clear and noticeable way.
 
 ### Default
 
-The default `info` variant is a bordered banner with muted icon styling,
+The default `info` variant is a bordered banner with a blue info icon,
 suited for informational messages that do not require immediate action.
 
 <Canvas of={NoticeStories.Default} />
@@ -27,9 +27,12 @@ their background, making them suitable for messages that need to stand out
 more.
 
 `success` and `error` report the outcome of something the user just did, such
-as a saved form or a failed upload. They use the same feedback colours and
-icons as the matching `Toast` variants, so a notice and a toast reporting the
-same result look alike. A notice is `role="status"` by default; an `error`
+as a saved form or a failed upload.
+
+`info`, `success`, `warning` and `error` use the same icon and icon colour as
+the matching `Toast` variants, so a notice and a toast with the same severity
+look alike. The filled variants keep the same icon in the inverse foreground
+colour. A notice is `role="status"` by default; an `error`
 that appears in response to an action can pass `role="alert"` to be announced
 straight away.
 
