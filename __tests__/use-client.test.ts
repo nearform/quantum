@@ -31,7 +31,12 @@ const clientOnlyApis = [
   'useActionState'
 ]
 
-const handlerHelpers = ['inertChild', 'withTruncatedTitle']
+const handlerHelpers = [
+  'inertChild',
+  'withTruncatedTitle',
+  'menuButtonHandlers',
+  'mobileMenuKeyDown'
+]
 
 const clientOnlyApi = new RegExp(`\\b(${clientOnlyApis.join('|')})\\b`)
 const handlerHelperCall = new RegExp(`\\b(${handlerHelpers.join('|')})\\(`)

@@ -1,6 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
+import { menuButtonHandlers, mobileMenuKeyDown } from '../../lib/mobileMenu.ts'
 import { cn } from '../../lib/utils.ts'
 
 const WebsiteHeader = React.forwardRef<
@@ -123,6 +126,8 @@ WebsiteHeaderActions.displayName = 'WebsiteHeaderActions'
 
 interface WebsiteHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  onOpenChange?: (open: boolean) => void
+  menuId?: string
   openMenuLabel?: string
   closeMenuLabel?: string
 }
@@ -135,8 +140,12 @@ const WebsiteHeaderMenuButton = React.forwardRef<
     {
       className,
       open = false,
+      onOpenChange,
+      menuId,
       openMenuLabel = 'Open menu',
       closeMenuLabel = 'Close menu',
+      onClick,
+      onKeyDown,
       children,
       ...props
     },
@@ -146,6 +155,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
       ref={ref}
       type="button"
       aria-expanded={open}
+      aria-controls={menuId}
       aria-label={open ? closeMenuLabel : openMenuLabel}
       className={cn(
         'quantum-reset inline-flex sm:hidden items-center gap-1',
@@ -158,6 +168,7 @@ const WebsiteHeaderMenuButton = React.forwardRef<
         className
       )}
       {...props}
+      {...menuButtonHandlers({ open, onOpenChange, onClick, onKeyDown })}
     >
       {children ?? (
         <>
@@ -188,12 +199,18 @@ const WebsiteHeaderMenuButton = React.forwardRef<
 )
 WebsiteHeaderMenuButton.displayName = 'WebsiteHeaderMenuButton'
 
+interface WebsiteHeaderMobileMenuProps extends React.HTMLAttributes<HTMLDivElement> {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+
 const WebsiteHeaderMobileMenu = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { open?: boolean }
->(({ className, open = false, ...props }, ref) => {
+  WebsiteHeaderMobileMenuProps
+>(({ className, open = false, onOpenChange, onKeyDown, ...props }, ref) => {
   if (!open) return null
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape bubbles up from the menu's links
     <div
       ref={ref}
       className={cn(
@@ -204,6 +221,7 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
         className
       )}
       {...props}
+      onKeyDown={mobileMenuKeyDown(onOpenChange, onKeyDown)}
     />
   )
 })
@@ -220,5 +238,6 @@ export {
   type WebsiteHeaderLogoProps,
   type WebsiteHeaderLinkProps,
   type WebsiteHeaderActionsProps,
-  type WebsiteHeaderMenuButtonProps
+  type WebsiteHeaderMenuButtonProps,
+  type WebsiteHeaderMobileMenuProps
 }
