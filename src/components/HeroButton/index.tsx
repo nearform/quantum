@@ -14,10 +14,8 @@ const heroButtonVariants = cva(
     'transition-colors',
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
-    'aria-disabled:pointer-events-none',
     'cursor-pointer',
     'disabled:cursor-default',
-    'aria-disabled:cursor-default',
     'font-bold'
   ],
   {
@@ -138,7 +136,11 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
 
     return (
       <Comp
-        className={cn(heroButtonVariants({ variant, size }), className)}
+        className={cn(
+          heroButtonVariants({ variant, size }),
+          inert && 'pointer-events-none cursor-default',
+          className
+        )}
         ref={ref}
         disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
