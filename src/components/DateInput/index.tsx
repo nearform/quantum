@@ -260,7 +260,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         setShowInvalid(true)
       }
       // oxlint-disable-next-line react/exhaustive-deps -- keyed on day and bound timestamps, not Date identity
-    }, [selectedDay, format, locale, minTime, maxTime])
+    }, [selectedDay, format, minTime, maxTime])
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     const setRefs = (node: HTMLInputElement | null) => {

@@ -1118,6 +1118,24 @@ describe('DateInput', () => {
       ).toBeGreaterThan(0)
     })
 
+    it('does not report an out-of-range date again when the locale changes', () => {
+      const onValueChange = jest.fn()
+      const element = (locale: typeof fr) => (
+        <DateInput
+          value={new Date(2024, 4, 31)}
+          min={new Date(2024, 5, 1)}
+          locale={{ ...locale }}
+          onValueChange={onValueChange}
+        />
+      )
+      mount(element(fr))
+
+      rerender(element(fr))
+      rerender(element(enUS))
+
+      expect(onValueChange).toHaveBeenCalledTimes(1)
+    })
+
     it('reads and writes month names in the locale', () => {
       const onValueChange = jest.fn()
       mount(
