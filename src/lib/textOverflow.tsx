@@ -51,7 +51,7 @@ export const isTextOnly = (children: React.ReactNode) =>
   React.Children.toArray(children).every(isText)
 
 export const truncateTextChildren = (children: React.ReactNode) => {
-  const items = React.Children.toArray(children)
+  const items = React.Children.toArray(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
     return [<TruncateText key="label">{items}</TruncateText>]
   }

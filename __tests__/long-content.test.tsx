@@ -148,6 +148,19 @@ describe('truncateSlotChildren', () => {
     )
   })
 
+  it('ignores empty strings when wrapping an element label', () => {
+    const value = ''
+    const { container } = render(
+      <p>
+        {truncateSlotChildren([value, <span key="label">Label</span>], false)}
+      </p>
+    )
+
+    expect(container.innerHTML).toBe(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span></p>'
+    )
+  })
+
   it('wraps an element label inside an asChild element', () => {
     const { container } = render(
       <>
