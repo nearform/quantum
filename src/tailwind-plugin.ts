@@ -2,6 +2,7 @@ import plugin from 'tailwindcss/plugin'
 import baseStyles from './tailwind-base.ts'
 import utilities from './tailwind-utilities.ts'
 import quantumTheme from './theme.ts'
+import { switchingColors } from './colorScheme.ts'
 
 /**
  * Supplies the Quantum design tokens (colors, shadows, fonts, stroke widths and
@@ -30,7 +31,8 @@ const quantumPlugin: ReturnType<typeof plugin> = plugin(
   },
   {
     theme: {
-      ...quantumTheme
+      ...quantumTheme,
+      colors: switchingColors
     }
   }
 )

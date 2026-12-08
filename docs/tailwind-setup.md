@@ -71,6 +71,12 @@ system. Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media
 query, so each route below pins it back to the class — `@custom-variant` in the
 CSS-first route, `darkMode: 'class'` in the JS-config ones.
 
+Our semantic colour tokens switch value under `.dark` on every route: the
+plugin registers the `.dark` block in the `base` layer and hands those tokens
+to your build as `var(--color-…)` rather than as fixed values, so
+`bg-background` is already right in both modes. See
+[Light and dark mode](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#light-and-dark-mode).
+
 ## Paths are relative to the CSS file
 
 All the examples below assume `index.css` sits one level down from your project
@@ -167,7 +173,7 @@ element quietly keeps whatever colour it inherits:
   `grey`, so `bg-gray-100` is nothing, and there is no `amber`, `slate`,
   `zinc`, `emerald`, `cyan`, `sky`, `violet`, `rose` and so on. Use our
   semantic tokens (`foreground-muted`, `background-subtle`, `border`, ...),
-  which also come with a `-dark` pair, or a hue we do have: `grey`, `blue`,
+  which switch to their dark value under `.dark`, or a hue we do have: `grey`, `blue`,
   `red`, `orange`, `yellow`, `green`, `teal`, `indigo`, `purple`, `pink`.
 - **One of our ramps without a shade.** `brandGreen`, `brandMidnight`, `grey`
   and the other hues have no default, so `bg-brandGreen` and
