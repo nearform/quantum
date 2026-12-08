@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 import {
   LongContentFrame,
   overflowingElements,
+  longTitle,
   longUrl,
   longWord
 } from '../longContent'
@@ -148,6 +149,11 @@ export const LongContent: Story = {
               {longUrl}
             </DocsListLink>
           </DocsListItem>
+          <DocsListItem>
+            <DocsListLink href="#">
+              <span>{longTitle}</span>
+            </DocsListLink>
+          </DocsListItem>
           <DocsListGroup>
             <DocsListGroupTrigger>
               {longWord} ({12})
@@ -170,5 +176,11 @@ export const LongContent: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
+    const links = Array.from(canvasElement.querySelectorAll('a'))
+    const heights = links.map(link => link.getBoundingClientRect().height)
+    for (const link of links) {
+      await expect(link.querySelector('[data-truncate]')).not.toBeNull()
+    }
+    await expect(new Set(heights).size).toBe(1)
   }
 }

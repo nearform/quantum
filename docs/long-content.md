@@ -43,7 +43,10 @@ native `title` attribute. A `title` you pass yourself is left alone.
 
 Adjacent text in a label, such as `Inbox {count}`, truncates as one piece.
 Icons and other elements beside the text keep their size and stay centred;
-only the text is cut off. A small `BackLink` has no visible label, so it never
+only the text is cut off. A label with no plain text, such as
+`<span>…</span>` or `<FormattedMessage />`, truncates as one piece instead, so
+an icon passed alongside it sits inline with the text rather than centred
+beside it. Button and Chip leave element labels whole. A small `BackLink` has no visible label, so it never
 gets a title.
 
 When a `SortAndShowControl` label and its value don't fit on one line, the

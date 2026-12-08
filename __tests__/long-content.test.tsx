@@ -138,6 +138,33 @@ describe('truncateSlotChildren', () => {
     )
   })
 
+  it('wraps a label with no text children as one piece', () => {
+    const { container } = render(
+      <p>{truncateSlotChildren(<span>Label</span>, false)}</p>
+    )
+
+    expect(container.innerHTML).toBe(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span></p>'
+    )
+  })
+
+  it('wraps an element label inside an asChild element', () => {
+    const { container } = render(
+      <>
+        {truncateSlotChildren(
+          <a href="/docs">
+            <span>Docs</span>
+          </a>,
+          true
+        )}
+      </>
+    )
+
+    expect(container.innerHTML).toBe(
+      '<a href="/docs"><span data-truncate="" class="min-w-0 truncate"><span>Docs</span></span></a>'
+    )
+  })
+
   it('leaves render-function children of an asChild element alone', () => {
     const renderLabel = () => 'Docs'
     const child = (
@@ -414,6 +441,102 @@ describe('single-line items truncate', () => {
     expect(link.className).toMatch(/\bitems-center\b/)
     expect(screen.getByTestId('icon').closest('[data-truncate]')).toBeNull()
     expect(link.querySelector('[data-truncate]')?.textContent).toBe(LONG)
+  })
+
+  it.each<[string, React.ReactElement, string]>([
+    [
+      'NavigationLink',
+      <Navigation key="n">
+        <NavigationLink href="/">
+          <span>{LONG}</span>
+        </NavigationLink>
+      </Navigation>,
+      'link'
+    ],
+    [
+      'NavigationLink with a fragment',
+      <Navigation key="n">
+        <NavigationLink href="/">
+          <>
+            <span>{LONG}</span>
+          </>
+        </NavigationLink>
+      </Navigation>,
+      'link'
+    ],
+    [
+      'NavigationLink asChild',
+      <Navigation key="n">
+        <NavigationLink asChild>
+          <a href="/">
+            <span>{LONG}</span>
+          </a>
+        </NavigationLink>
+      </Navigation>,
+      'link'
+    ],
+    [
+      'DocsListLink',
+      <DocsList key="d">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink href="/">
+              <span>{LONG}</span>
+            </DocsListLink>
+          </DocsListItem>
+        </DocsListItems>
+      </DocsList>,
+      'link'
+    ],
+    [
+      'DocsListLink asChild',
+      <DocsList key="d">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink asChild>
+              <a href="/">
+                <span>{LONG}</span>
+              </a>
+            </DocsListLink>
+          </DocsListItem>
+        </DocsListItems>
+      </DocsList>,
+      'link'
+    ],
+    [
+      'BreadcrumbLink',
+      <Breadcrumb key="b">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">
+              <span>{LONG}</span>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>,
+      'link'
+    ],
+    [
+      'TabsTrigger',
+      <Tabs key="t" defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a">
+            <span>{LONG}</span>
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+      'tab'
+    ]
+  ])('%s truncates an element label with a title', (_, ui, role) => {
+    render(ui)
+    const item = screen.getByRole(role)
+    const labels = item.querySelectorAll('[data-truncate]')
+    setWidths(labels[0], 400)
+
+    fireEvent.pointerEnter(item)
+
+    expect(Array.from(labels, label => label.textContent)).toEqual([LONG])
+    expect(item.getAttribute('title')).toBe(LONG)
   })
 
   it('keeps a Tabs count outside the truncating label', () => {
