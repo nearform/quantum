@@ -4,9 +4,7 @@ import type * as React from 'react'
 
 type OnOpenChange = ((open: boolean) => void) | undefined
 
-const openedToggles = new Map<HTMLElement, OnOpenChange>()
-
-const findControllingToggle = (menu: HTMLElement): HTMLElement | null => {
+const findMenuToggle = (menu: HTMLElement): HTMLElement | null => {
   if (!menu.id) return null
   const candidates =
     menu.ownerDocument.querySelectorAll<HTMLElement>('[aria-controls]')
@@ -16,23 +14,6 @@ const findControllingToggle = (menu: HTMLElement): HTMLElement | null => {
   }
   return null
 }
-
-const findOpenedToggle = (onOpenChange: OnOpenChange): HTMLElement | null => {
-  for (const toggle of openedToggles.keys()) {
-    if (!toggle.isConnected || toggle.getAttribute('aria-expanded') !== 'true')
-      openedToggles.delete(toggle)
-  }
-  const sharingHandler = [...openedToggles.keys()].filter(
-    toggle => openedToggles.get(toggle) === onOpenChange
-  )
-  return sharingHandler.length === 1 ? sharingHandler[0] : null
-}
-
-const findMenuToggle = (
-  menu: HTMLElement,
-  onOpenChange: OnOpenChange
-): HTMLElement | null =>
-  findControllingToggle(menu) ?? findOpenedToggle(onOpenChange)
 
 export const menuButtonHandlers = ({
   open,
@@ -47,9 +28,7 @@ export const menuButtonHandlers = ({
 }) => ({
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
-    if (event.defaultPrevented) return
-    if (!open) openedToggles.set(event.currentTarget, onOpenChange)
-    onOpenChange?.(!open)
+    if (!event.defaultPrevented) onOpenChange?.(!open)
   },
   onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event)
@@ -70,6 +49,23 @@ export const mobileMenuKeyDown =
     if (event.defaultPrevented || event.key !== 'Escape' || !onOpenChange)
       return
     event.preventDefault()
-    findMenuToggle(event.currentTarget, onOpenChange)?.focus()
+    findMenuToggle(event.currentTarget)?.focus()
     onOpenChange(false)
   }
+
+let warnedThisPass = false
+
+export const warnUnlinkedMenu = (component: string, prop: 'menuId' | 'id') => {
+  if (warnedThisPass) return
+  warnedThisPass = true
+  queueMicrotask(() => {
+    warnedThisPass = false
+  })
+
+  console.error(
+    `${component}: \`onOpenChange\` was passed without \`${prop}\`. Pass the ` +
+      'same `useId()` value as `menuId` on the menu button and `id` on the ' +
+      'mobile menu. Without it the button has no `aria-controls`, and ' +
+      'Escape in the menu closes it without returning focus to the button.'
+  )
+}

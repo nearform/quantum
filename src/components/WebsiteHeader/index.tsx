@@ -3,7 +3,11 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
-import { menuButtonHandlers, mobileMenuKeyDown } from '../../lib/mobileMenu.ts'
+import {
+  menuButtonHandlers,
+  mobileMenuKeyDown,
+  warnUnlinkedMenu
+} from '../../lib/mobileMenu.ts'
 import { cn } from '../../lib/utils.ts'
 
 const WebsiteHeader = React.forwardRef<
@@ -150,52 +154,56 @@ const WebsiteHeaderMenuButton = React.forwardRef<
       ...props
     },
     ref
-  ) => (
-    <button
-      ref={ref}
-      type="button"
-      aria-expanded={open}
-      aria-controls={menuId}
-      aria-label={open ? closeMenuLabel : openMenuLabel}
-      className={cn(
-        'quantum-reset inline-flex sm:hidden items-center gap-1',
-        'px-3 py-1.5 text-sm font-medium',
-        'text-foreground dark:text-foreground-dark',
-        'cursor-pointer',
-        'focus-visible:outline-hidden',
-        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
-        'rounded-sm',
-        className
-      )}
-      {...props}
-      {...menuButtonHandlers({ open, onOpenChange, onClick, onKeyDown })}
-    >
-      {children ?? (
-        <>
-          Menu{' '}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className={cn(
-              'transition-transform motion-reduce:transition-none',
-              open && 'rotate-180'
-            )}
-          >
-            <path
-              d="M4 6L8 10L12 6"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </>
-      )}
-    </button>
-  )
+  ) => {
+    if (process.env.NODE_ENV !== 'production' && onOpenChange && !menuId)
+      warnUnlinkedMenu('WebsiteHeaderMenuButton', 'menuId')
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={open ? closeMenuLabel : openMenuLabel}
+        className={cn(
+          'quantum-reset inline-flex sm:hidden items-center gap-1',
+          'px-3 py-1.5 text-sm font-medium',
+          'text-foreground dark:text-foreground-dark',
+          'cursor-pointer',
+          'focus-visible:outline-hidden',
+          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'rounded-sm',
+          className
+        )}
+        {...props}
+        {...menuButtonHandlers({ open, onOpenChange, onClick, onKeyDown })}
+      >
+        {children ?? (
+          <>
+            Menu{' '}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className={cn(
+                'transition-transform motion-reduce:transition-none',
+                open && 'rotate-180'
+              )}
+            >
+              <path
+                d="M4 6L8 10L12 6"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </>
+        )}
+      </button>
+    )
+  }
 )
 WebsiteHeaderMenuButton.displayName = 'WebsiteHeaderMenuButton'
 
@@ -209,6 +217,8 @@ const WebsiteHeaderMobileMenu = React.forwardRef<
   WebsiteHeaderMobileMenuProps
 >(({ className, open = false, onOpenChange, onKeyDown, ...props }, ref) => {
   if (!open) return null
+  if (process.env.NODE_ENV !== 'production' && onOpenChange && !props.id)
+    warnUnlinkedMenu('WebsiteHeaderMobileMenu', 'id')
   return (
     // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape bubbles up from the menu's links
     <div

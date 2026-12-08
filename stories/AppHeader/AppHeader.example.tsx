@@ -22,16 +22,9 @@ const Logo = () => (
   </span>
 )
 
-export const AppHeaderDemo = ({
-  linkMenu = true,
-  defaultOpen = false
-}: {
-  linkMenu?: boolean
-  defaultOpen?: boolean
-}) => {
-  const [menuOpen, setMenuOpen] = useState(defaultOpen)
-  const generatedId = useId()
-  const menuId = linkMenu ? generatedId : undefined
+export const AppHeaderDemo = () => {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <div className="w-full">
       <AppHeader>
@@ -123,19 +116,4 @@ export const AppHeaderWithoutMobileMenuDemo = () => (
       </AppHeaderActions>
     </AppHeader>
   </div>
-)
-
-export const AppHeaderTwoUnpairedMenusDemo = ({
-  secondOpen = false
-}: {
-  secondOpen?: boolean
-} = {}) => (
-  <>
-    <section aria-label="First">
-      <AppHeaderDemo linkMenu={false} />
-    </section>
-    <section aria-label="Second">
-      <AppHeaderDemo linkMenu={false} defaultOpen={secondOpen} />
-    </section>
-  </>
 )
