@@ -1,4 +1,11 @@
 import { useState } from 'react'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longUrl
+} from '../longContent'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Link, Notice } from '@/index'
@@ -145,4 +152,18 @@ export const TitleVariants: Story = {
       ))}
     </div>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <Notice variant="warning" title={longTitle} onDismiss={() => {}}>
+        Check {longUrl} before you continue.
+      </Notice>
+      <Notice variant="info">Your export is ready at {longUrl}</Notice>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

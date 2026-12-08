@@ -1,0 +1,300 @@
+/**
+ * @jest-environment jsdom
+ */
+import { describe, expect, it, jest } from '@jest/globals'
+import * as React from 'react'
+import { fireEvent, render, screen } from '@testing-library/react'
+
+import { BackLink } from '../src/components/BackLink'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage
+} from '../src/components/Breadcrumb'
+import { Button } from '../src/components/Button'
+import { Card, CardDescription, CardTitle } from '../src/components/Card'
+import { Chip } from '../src/components/Chip'
+import {
+  DocsList,
+  DocsListGroup,
+  DocsListGroupTrigger,
+  DocsListItem,
+  DocsListItems,
+  DocsListLink
+} from '../src/components/DocsList'
+import { Navigation, NavigationLink } from '../src/components/Navigation'
+import { PageHeader, PageHeaderTitle } from '../src/components/PageHeader'
+import { Stat, Stats } from '../src/components/Stats'
+import {
+  Subnav,
+  SubnavItem,
+  SubnavLink,
+  SubnavList
+} from '../src/components/Subnav'
+import { Tabs, TabsList, TabsTrigger } from '../src/components/Tabs'
+import {
+  syncTruncatedTitle,
+  truncateSlotChildren
+} from '../src/lib/textOverflow'
+
+const LONG = 'https://example.com/a/really/long/unbroken/path/to/a/resource'
+
+const setWidths = (
+  element: Element,
+  scrollWidth: number,
+  clientWidth = 100
+) => {
+  Object.defineProperty(element, 'scrollWidth', {
+    configurable: true,
+    value: scrollWidth
+  })
+  Object.defineProperty(element, 'clientWidth', {
+    configurable: true,
+    value: clientWidth
+  })
+}
+
+const truncatable = (text: string) => {
+  const element = document.createElement('a')
+  const label = document.createElement('span')
+  label.setAttribute('data-truncate', '')
+  label.textContent = text
+  element.appendChild(label)
+  return { element, label }
+}
+
+describe('syncTruncatedTitle', () => {
+  it('sets the full text as the title when the label is cut off', () => {
+    const { element, label } = truncatable(LONG)
+    setWidths(label, 400)
+
+    syncTruncatedTitle(element)
+
+    expect(element.getAttribute('title')).toBe(LONG)
+  })
+
+  it('sets no title when the label fits', () => {
+    const { element, label } = truncatable('Short')
+    setWidths(label, 50)
+
+    syncTruncatedTitle(element)
+
+    expect(element.hasAttribute('title')).toBe(false)
+  })
+
+  it('removes its own title once the label fits again', () => {
+    const { element, label } = truncatable(LONG)
+    setWidths(label, 400)
+    syncTruncatedTitle(element)
+    setWidths(label, 400, 600)
+
+    syncTruncatedTitle(element)
+
+    expect(element.hasAttribute('title')).toBe(false)
+  })
+
+  it('leaves a title the consumer set', () => {
+    const { element, label } = truncatable(LONG)
+    element.setAttribute('title', 'Custom')
+    setWidths(label, 400)
+
+    syncTruncatedTitle(element)
+
+    expect(element.getAttribute('title')).toBe('Custom')
+  })
+
+  it('checks the element itself when it is the truncating box', () => {
+    const element = document.createElement('a')
+    element.setAttribute('data-truncate', '')
+    element.textContent = LONG
+    setWidths(element, 400)
+
+    syncTruncatedTitle(element)
+
+    expect(element.getAttribute('title')).toBe(LONG)
+  })
+})
+
+describe('truncateSlotChildren', () => {
+  it('wraps text children and leaves elements alone', () => {
+    const { container } = render(
+      <p>{truncateSlotChildren(['Label', <svg key="icon" />], false)}</p>
+    )
+
+    expect(container.innerHTML).toBe(
+      '<p><span data-truncate="" class="min-w-0 truncate">Label</span><svg></svg></p>'
+    )
+  })
+
+  it('wraps the text inside an asChild element', () => {
+    const { container } = render(
+      <>{truncateSlotChildren(<a href="/docs">Docs</a>, true)}</>
+    )
+
+    expect(container.innerHTML).toBe(
+      '<a href="/docs"><span data-truncate="" class="min-w-0 truncate">Docs</span></a>'
+    )
+  })
+
+  it('leaves render-function children of an asChild element alone', () => {
+    const renderLabel = () => 'Docs'
+    const child = (
+      <a href="/docs">{renderLabel as unknown as React.ReactNode}</a>
+    )
+
+    const result = truncateSlotChildren(child, true)
+
+    expect(result).toBe(child)
+  })
+})
+
+describe('single-line items truncate', () => {
+  it.each<[string, React.ReactElement, string]>([
+    ['Button', <Button key="b">{LONG}</Button>, 'button'],
+    ['Chip', <Chip key="c">{LONG}</Chip>, 'button'],
+    [
+      'BackLink',
+      <BackLink key="bl" href="/">
+        {LONG}
+      </BackLink>,
+      'link'
+    ],
+    [
+      'BreadcrumbLink',
+      <BreadcrumbLink key="br" href="/">
+        {LONG}
+      </BreadcrumbLink>,
+      'link'
+    ],
+    [
+      'NavigationLink',
+      <Navigation key="n">
+        <NavigationLink href="/">{LONG}</NavigationLink>
+      </Navigation>,
+      'link'
+    ],
+    [
+      'SubnavLink',
+      <Subnav key="s" aria-label="Sub">
+        <SubnavList>
+          <SubnavItem>
+            <SubnavLink href="/">{LONG}</SubnavLink>
+          </SubnavItem>
+        </SubnavList>
+      </Subnav>,
+      'link'
+    ],
+    [
+      'DocsListLink',
+      <DocsList key="d">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink href="/">{LONG}</DocsListLink>
+          </DocsListItem>
+        </DocsListItems>
+      </DocsList>,
+      'link'
+    ],
+    [
+      'DocsListGroupTrigger',
+      <DocsList key="dg">
+        <DocsListItems>
+          <DocsListGroup>
+            <DocsListGroupTrigger>{LONG}</DocsListGroupTrigger>
+          </DocsListGroup>
+        </DocsListItems>
+      </DocsList>,
+      'button'
+    ],
+    [
+      'TabsTrigger',
+      <Tabs key="t" defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a">{LONG}</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+      'tab'
+    ]
+  ])('%s shows the full label as a title when cut off', (_, ui, role) => {
+    render(ui)
+    const control = screen.getByRole(role)
+    const box = control.matches('[data-truncate]')
+      ? control
+      : control.querySelector('[data-truncate]')!
+    setWidths(box, 400)
+
+    fireEvent.pointerEnter(control)
+
+    expect(control.getAttribute('title')).toBe(LONG)
+  })
+
+  it('shows the current breadcrumb in full as a title when cut off', () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{LONG}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    )
+    const page = screen.getByText(LONG)
+    setWidths(page, 400)
+
+    fireEvent.pointerEnter(page)
+
+    expect(page.getAttribute('title')).toBe(LONG)
+  })
+
+  it('still calls a consumer onPointerEnter', () => {
+    const onPointerEnter = jest.fn()
+    render(<Button onPointerEnter={onPointerEnter}>{LONG}</Button>)
+
+    fireEvent.pointerEnter(screen.getByRole('button'))
+
+    expect(onPointerEnter).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps a Tabs count outside the truncating label', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="a" count={3}>
+            {LONG}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    )
+
+    const label = screen.getByRole('tab').querySelector('[data-truncate]')
+
+    expect(label?.textContent).toBe(LONG)
+  })
+})
+
+describe('prose slots wrap long words', () => {
+  it.each<[string, React.ReactElement]>([
+    ['CardTitle', <CardTitle key="t">{LONG}</CardTitle>],
+    ['CardDescription', <CardDescription key="d">{LONG}</CardDescription>],
+    [
+      'PageHeaderTitle',
+      <PageHeader key="p">
+        <PageHeaderTitle>{LONG}</PageHeaderTitle>
+      </PageHeader>
+    ],
+    [
+      'Stat label',
+      <Stats key="s">
+        <Stat label={LONG} value="3" />
+      </Stats>
+    ]
+  ])('%s breaks an unbroken string', (_, ui) => {
+    render(<Card>{ui}</Card>)
+
+    expect(screen.getByText(LONG).className).toMatch(
+      /\bmin-w-0\b.*\bwrap-break-word\b|\bwrap-break-word\b.*\bmin-w-0\b/
+    )
+  })
+})

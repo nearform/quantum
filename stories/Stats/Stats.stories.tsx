@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longUrl,
+  longWord
+} from '../longContent'
 
 import { BsDiagram2, BsFileEarmarkPlus, BsPeople, BsStar } from '@/assets'
 import { Stat, Stats } from '@/index'
@@ -47,5 +54,19 @@ export const WithoutIcon: Story = {
     icon: undefined,
     label: 'Downloads',
     value: '1.2k'
+  }
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame className="">
+      <Stats>
+        <Stat icon={BsPeople} label={longWord} value={20} />
+        <Stat icon={BsDiagram2} label={longUrl} value={3} />
+      </Stats>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }

@@ -6,6 +6,10 @@ import { Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateTextChildren,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 
 const tabsVariants = cva([
   'flex',
@@ -32,6 +36,7 @@ const tabsTriggerVariants = cva(
     'rounded-md',
     'font-semibold',
     'whitespace-nowrap',
+    'max-w-full',
     'transition-colors',
     'outline-hidden',
     'cursor-pointer',
@@ -70,6 +75,7 @@ const tabsTriggerVariants = cva(
 const tabsCountVariants = cva(
   [
     'inline-flex',
+    'shrink-0',
     'items-center',
     'justify-center',
     'rounded-full',
@@ -239,13 +245,16 @@ interface TabsTriggerProps
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   TabsTriggerProps
->(({ className, size, count, children, ...props }, ref) => (
+>(({ className, size, count, children, onPointerEnter, ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(tabsTriggerVariants({ size }), tabsTriggerSnap, className)}
+    onPointerEnter={withTruncatedTitle(onPointerEnter)}
     {...props}
   >
-    <Slottable>{children}</Slottable>
+    <Slottable>
+      {props.asChild ? children : truncateTextChildren(children)}
+    </Slottable>
     {count != null && typeof count !== 'boolean' && (
       <span className={tabsCountVariants({ size })}>{count}</span>
     )}

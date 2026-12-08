@@ -203,7 +203,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         {titled ? (
           <div className="flex min-w-0 items-start gap-2">
             {iconNode}
-            <div className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-1 wrap-break-word">
               <div className="font-semibold">{title}</div>
               {description != null && <div>{description}</div>}
               {children != null && <div>{children}</div>}
@@ -212,7 +212,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         ) : (
           <div className="flex min-w-0 items-center justify-center gap-2">
             {iconNode}
-            <div className="min-w-0">
+            <div className="min-w-0 wrap-break-word">
               {description != null && <div>{description}</div>}
               {children}
             </div>

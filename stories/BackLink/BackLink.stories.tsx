@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 import * as React from 'react'
 
 import { BackLink } from '@/index'
@@ -59,5 +61,16 @@ export const AsChild: Story = {
   },
   argTypes: {
     children: { control: false }
+  }
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <BackLink href="#">Back to {longWord}</BackLink>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }

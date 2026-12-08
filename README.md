@@ -55,6 +55,7 @@ import { Button, ButtonGroup } from '@nearform/quantum'
 - [Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs): version floor, JS configs and silent build failures
 - [Theming](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs): overriding tokens, loading Inter, and opening in the right theme
 - [Accessibility](https://nearform.github.io/quantum/?path=/docs/guides-accessibility--docs): what the components handle and what is left to you
+- [Long content](https://nearform.github.io/quantum/?path=/docs/guides-long-content--docs): which text wraps, which truncates, and how to give it room
 
 ## Contributing
 

@@ -2,6 +2,11 @@ import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateText,
+  withTruncatedTitle,
+  wrapText
+} from '../../lib/textOverflow.tsx'
 
 const SubnavContext = React.createContext<
   React.Dispatch<React.SetStateAction<string | undefined>> | undefined
@@ -64,7 +69,11 @@ const SubnavHeading = React.forwardRef<HTMLHeadingElement, SubnavHeadingProps>(
       <Comp
         ref={ref}
         id={headingId}
-        className={cn('text-sm font-semibold leading-normal', className)}
+        className={cn(
+          'text-sm font-semibold leading-normal',
+          wrapText,
+          className
+        )}
         {...props}
       >
         {children}
@@ -104,6 +113,7 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
       asChild = false,
       active = false,
       'aria-current': ariaCurrent,
+      onPointerEnter,
       ...props
     },
     ref
@@ -113,8 +123,11 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
+        data-truncate=""
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-flex py-0.5',
+          'block w-fit max-w-full py-0.5',
+          truncateText,
           'rounded-sm',
           'cursor-pointer',
           'underline-offset-2 hover:underline',

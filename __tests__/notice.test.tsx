@@ -46,7 +46,7 @@ describe('Notice', () => {
     )
 
     expect(html).toContain(
-      '<div class="min-w-0">Add an API key in <a href="/settings">Settings</a>.</div>'
+      '<div class="min-w-0 wrap-break-word">Add an API key in <a href="/settings">Settings</a>.</div>'
     )
   })
 
@@ -60,7 +60,9 @@ describe('Notice', () => {
       </Notice>
     )
 
-    expect(html).toMatch(/<div class="min-w-0"><p>First<\/p><ul>/)
+    expect(html).toMatch(
+      /<div class="min-w-0 wrap-break-word"><p>First<\/p><ul>/
+    )
   })
 
   it('keeps the centred single-line layout without a title', () => {

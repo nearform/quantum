@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 
 import { Navigation, NavigationLink } from '@/index'
 
@@ -37,4 +39,20 @@ export const WithActiveLink: Story = {
       ))}
     </Navigation>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame className="">
+      <Navigation>
+        <NavigationLink href="#" active>
+          {longWord}
+        </NavigationLink>
+        <NavigationLink href="#">Settings</NavigationLink>
+      </Navigation>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

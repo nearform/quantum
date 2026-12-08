@@ -182,7 +182,13 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn('col-start-2', 'row-start-1', 'font-medium', className)}
+    className={cn(
+      'col-start-2',
+      'row-start-1',
+      'font-medium',
+      'wrap-break-word',
+      className
+    )}
     {...props}
   />
 ))
@@ -197,6 +203,7 @@ const ToastDescription = React.forwardRef<
     className={cn(
       'col-start-2',
       'row-start-2',
+      'wrap-break-word',
       'text-foreground-muted',
       'dark:text-foreground-muted-dark',
       className
