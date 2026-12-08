@@ -1136,6 +1136,35 @@ describe('DateInput', () => {
       expect(onValueChange).toHaveBeenCalledTimes(1)
     })
 
+    it('reports an out-of-range date again when the locale changes its text', () => {
+      const onValueChange = jest.fn()
+      const element = (locale: typeof fr) => (
+        <DateInput
+          value={new Date(2030, 0, 5)}
+          max={new Date(2029, 11, 31)}
+          format="d MMMM yyyy"
+          locale={locale}
+          onValueChange={onValueChange}
+        />
+      )
+      mount(element(enUS))
+      expect(onValueChange).toHaveBeenLastCalledWith(null, {
+        text: '5 January 2030',
+        invalid: true,
+        reason: 'range'
+      })
+
+      rerender(element(fr))
+
+      expect(onValueChange).toHaveBeenCalledTimes(2)
+      expect(onValueChange).toHaveBeenLastCalledWith(null, {
+        text: '5 janvier 2030',
+        invalid: true,
+        reason: 'range'
+      })
+      expect(textInput().value).toBe('5 janvier 2030')
+    })
+
     it('reads and writes month names in the locale', () => {
       const onValueChange = jest.fn()
       mount(
