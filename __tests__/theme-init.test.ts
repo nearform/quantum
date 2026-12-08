@@ -7,7 +7,6 @@ import fs from 'fs'
 import path from 'path'
 
 import { themeInitScript } from '../src/theme-init'
-import * as ThemeToggleModule from '../src/components/ThemeToggle'
 import * as entryPoint from '../src/index'
 import { describeIfBuilt } from './helpers/built'
 
@@ -65,8 +64,7 @@ describe('themeInitScript', () => {
     expect(html.classList.contains('dark')).toBe(false)
   })
 
-  it('is the same script ThemeToggle and the package root export', () => {
-    expect(ThemeToggleModule.themeInitScript).toBe(themeInitScript)
+  it('is exported from the package root', () => {
     expect(entryPoint.themeInitScript).toBe(themeInitScript)
   })
 

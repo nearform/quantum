@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 
 import { Checkbox, type CheckboxProps } from '../Checkbox/index.tsx'

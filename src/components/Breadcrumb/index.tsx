@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 
