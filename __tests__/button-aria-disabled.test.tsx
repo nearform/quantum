@@ -9,6 +9,12 @@ import userEvent from '@testing-library/user-event'
 import { Button } from '../src/components/Button'
 import { HeroButton } from '../src/components/HeroButton'
 import { IconButton } from '../src/components/IconButton'
+import {
+  Modal,
+  ModalContent,
+  ModalTitle,
+  ModalTrigger
+} from '../src/components/Modal'
 
 type Handlers = {
   onClick?: React.MouseEventHandler<HTMLButtonElement>
@@ -146,4 +152,74 @@ describe('aria-disabled tertiary', () => {
       expect(classes).toContain('dark:aria-disabled:bg-transparent')
     }
   )
+})
+
+describe.each([
+  ['Button', Button],
+  ['HeroButton', HeroButton]
+] as const)('aria-disabled asChild %s', (_name, Component) => {
+  it('does not run the child onClick or onKeyDown', async () => {
+    const user = userEvent.setup()
+    const onClick = jest.fn()
+    const onKeyDown = jest.fn()
+    const onChildClick = jest.fn()
+    const onChildKeyDown = jest.fn()
+    render(
+      <Component asChild aria-disabled="true" onClick={onClick}>
+        <a href="#pay" onClick={onChildClick} onKeyDown={onChildKeyDown}>
+          Pay
+        </a>
+      </Component>
+    )
+    const link = screen.getByRole('link', { name: 'Pay' })
+
+    await user.click(link)
+    link.focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onChildClick).not.toHaveBeenCalled()
+    expect(onChildKeyDown).not.toHaveBeenCalled()
+    expect(onKeyDown).not.toHaveBeenCalled()
+  })
+
+  it('does not open a ModalTrigger', async () => {
+    const user = userEvent.setup()
+    render(
+      <Modal>
+        <Component asChild aria-disabled="true">
+          <ModalTrigger>Open</ModalTrigger>
+        </Component>
+        <ModalContent>
+          <ModalTitle>Dialog</ModalTitle>
+        </ModalContent>
+      </Modal>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open' })
+
+    await user.click(trigger)
+    trigger.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('still opens a ModalTrigger when not aria-disabled', async () => {
+    const user = userEvent.setup()
+    render(
+      <Modal>
+        <Component asChild>
+          <ModalTrigger>Open</ModalTrigger>
+        </Component>
+        <ModalContent>
+          <ModalTitle>Dialog</ModalTitle>
+        </ModalContent>
+      </Modal>
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
 })

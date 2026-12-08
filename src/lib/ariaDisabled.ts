@@ -1,6 +1,6 @@
 'use client'
 
-import type * as React from 'react'
+import * as React from 'react'
 
 type Booleanish = boolean | 'true' | 'false' | undefined
 
@@ -32,4 +32,23 @@ export const guardAriaDisabled = <E extends HTMLElement>(
       onKeyDown?.(event)
     }
   }
+}
+
+export const guardAriaDisabledChild = (
+  ariaDisabled: Booleanish,
+  children: React.ReactNode
+): React.ReactNode => {
+  if (
+    !isAriaDisabled(ariaDisabled) ||
+    !React.isValidElement<ActivationHandlers<HTMLElement>>(children)
+  )
+    return children
+
+  return React.cloneElement(
+    children,
+    guardAriaDisabled(ariaDisabled, {
+      onClick: children.props.onClick,
+      onKeyDown: children.props.onKeyDown
+    })
+  )
 }

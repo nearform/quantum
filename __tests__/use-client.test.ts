@@ -36,7 +36,8 @@ const handlerHelpers = [
   'withTruncatedTitle',
   'menuButtonHandlers',
   'mobileMenuKeyDown',
-  'guardAriaDisabled'
+  'guardAriaDisabled',
+  'guardAriaDisabledChild'
 ]
 
 const clientOnlyApi = new RegExp(`\\b(${clientOnlyApis.join('|')})\\b`)

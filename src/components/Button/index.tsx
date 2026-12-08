@@ -11,7 +11,10 @@ import {
   withTruncatedTitle
 } from '../../lib/textOverflow.tsx'
 import { inertChild } from '../../lib/inertChild.ts'
-import { guardAriaDisabled } from '../../lib/ariaDisabled.ts'
+import {
+  guardAriaDisabled,
+  guardAriaDisabledChild
+} from '../../lib/ariaDisabled.ts'
 
 const buttonVariants = cva(
   [
@@ -225,7 +228,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
-    const slotted = inert ? inertChild(children) : children
+    const slotted = inert
+      ? inertChild(children)
+      : guardAriaDisabledChild(props['aria-disabled'], children)
     const handlers = guardAriaDisabled(props['aria-disabled'], {
       onClick,
       onKeyDown
