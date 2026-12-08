@@ -112,7 +112,7 @@ export const button = {
   danger: {
     DEFAULT: feedback.error.DEFAULT,
     hover: {
-      DEFAULT: colors.red['700']
+      DEFAULT: colors.red['800']
     },
     focus: {
       DEFAULT: colors.red['800']
