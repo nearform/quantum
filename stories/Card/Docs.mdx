@@ -79,8 +79,9 @@ the card toggles the checkbox. The checkbox is named by `title` and described
 by `description`.
 
 `SwitchCard` names the switch with `label`. The remove button is icon-only,
-so it is named with `removeLabel`, which defaults to "Remove". Name it for
-what it removes, for example "Remove notifications".
+so it is named with `removeLabel`. When `label` is a string it defaults to
+"Remove" followed by the label, for example "Remove Email", so several cards
+don't all read as "Remove". Pass `removeLabel` when `label` is not a string.
 
 `CardTitle` renders an `h3`. If that level does not fit your page's heading
 outline, pass your own heading with `asChild` so the outline doesn't skip a
@@ -216,7 +217,7 @@ Takes the props of `Switch`, including `checked`, `defaultChecked`,
     <tr>
       <td>removeLabel</td>
       <td>`string`</td>
-      <td>`"Remove"`</td>
+      <td>`` `Remove ${label}` `` for a string label, otherwise `"Remove"`</td>
     </tr>
     <tr>
       <td>className</td>
