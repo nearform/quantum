@@ -143,7 +143,7 @@ export const LongContent: Story = {
 
 const steps = ['Home', 'Org', 'Team', 'Project']
 
-const expectCollapsedTo = async (
+const expectLinksCollapsedTo = async (
   canvasElement: HTMLElement,
   parent: string
 ) => {
@@ -156,7 +156,14 @@ const expectCollapsedTo = async (
       canvas.getByRole('link', { name, hidden: true })
     ).not.toBeVisible()
   }
-  await expect(canvas.getByText('Page')).not.toBeVisible()
+}
+
+const expectCollapsedTo = async (
+  canvasElement: HTMLElement,
+  parent: string
+) => {
+  await expectLinksCollapsedTo(canvasElement, parent)
+  await expect(within(canvasElement).getByText('Page')).not.toBeVisible()
 }
 
 export const MobileWithSeparators: Story = {
@@ -275,5 +282,57 @@ export const MobileShortTrail: Story = {
     await expect(link).toBeVisible()
     await expect(link.querySelector('[data-breadcrumb-back]')).not.toBeVisible()
     await expect(within(canvasElement).getByText('Page')).toBeVisible()
+  }
+}
+
+const LinksOnlyTrail = ({
+  names,
+  separators
+}: {
+  names: string[]
+  separators: boolean
+}) => (
+  <Breadcrumb>
+    <BreadcrumbList>
+      {names.map((name, index) => (
+        <React.Fragment key={name}>
+          {separators && index > 0 && <BreadcrumbSeparator />}
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">{name}</BreadcrumbLink>
+          </BreadcrumbItem>
+        </React.Fragment>
+      ))}
+    </BreadcrumbList>
+  </Breadcrumb>
+)
+
+export const MobileLinksOnly: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => <LinksOnlyTrail names={steps} separators />,
+  play: async ({ canvasElement }) => {
+    await expectLinksCollapsedTo(canvasElement, 'Team')
+  }
+}
+
+export const MobileLinksOnlyWithoutSeparators: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => <LinksOnlyTrail names={steps} separators={false} />,
+  play: async ({ canvasElement }) => {
+    await expectLinksCollapsedTo(canvasElement, 'Team')
+  }
+}
+
+export const MobileLinksOnlyShortTrail: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => <LinksOnlyTrail names={['Home', 'Org']} separators />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const name of ['Home', 'Org']) {
+      const link = canvas.getByRole('link', { name })
+      await expect(link).toBeVisible()
+      await expect(
+        link.querySelector('[data-breadcrumb-back]')
+      ).not.toBeVisible()
+    }
   }
 }

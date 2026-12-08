@@ -39,8 +39,10 @@ Below the `sm` breakpoint, a trail of three or more steps shows only the parent
 page, with a back arrow in front of it. This keeps a deep trail from wrapping
 onto several lines above the page title. Shorter trails show in full.
 
-The parent is the item just before the `BreadcrumbPage`, so the trail needs a
-`BreadcrumbPage` for the collapse to apply. `BreadcrumbSeparator` items are
+The parent is the item just before the `BreadcrumbPage`, or any other item
+with `aria-current="page"`. A trail with no current page, made only of links,
+treats its last link as the current page and collapses to the link before it.
+`BreadcrumbSeparator` items are
 skipped, so the collapse works with them, without them, or with separators
 drawn inside each item. A custom `icon` on the parent link is hidden while the
 trail is collapsed, so only the back arrow shows. Pass `collapse={false}` to

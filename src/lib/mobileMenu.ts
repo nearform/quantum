@@ -4,7 +4,9 @@ import type * as React from 'react'
 
 type OnOpenChange = ((open: boolean) => void) | undefined
 
-const findMenuToggle = (menu: HTMLElement): HTMLElement | null => {
+let lastToggle: HTMLElement | null = null
+
+const findControllingToggle = (menu: HTMLElement): HTMLElement | null => {
   if (!menu.id) return null
   const candidates =
     menu.ownerDocument.querySelectorAll<HTMLElement>('[aria-controls]')
@@ -12,6 +14,17 @@ const findMenuToggle = (menu: HTMLElement): HTMLElement | null => {
     const ids = element.getAttribute('aria-controls')?.split(/\s+/) ?? []
     if (ids.includes(menu.id)) return element
   }
+  return null
+}
+
+const findMenuToggle = (menu: HTMLElement): HTMLElement | null => {
+  const toggle = findControllingToggle(menu)
+  if (toggle) return toggle
+  if (
+    lastToggle?.isConnected &&
+    lastToggle.getAttribute('aria-expanded') === 'true'
+  )
+    return lastToggle
   return null
 }
 
@@ -28,7 +41,9 @@ export const menuButtonHandlers = ({
 }) => ({
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
-    if (!event.defaultPrevented) onOpenChange?.(!open)
+    if (event.defaultPrevented) return
+    if (!open) lastToggle = event.currentTarget
+    onOpenChange?.(!open)
   },
   onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event)

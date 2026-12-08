@@ -25,9 +25,14 @@ const Logo = () => (
   </span>
 )
 
-export const WebsiteHeaderDemo = () => {
+export const WebsiteHeaderDemo = ({
+  linkMenu = true
+}: {
+  linkMenu?: boolean
+}) => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuId = useId()
+  const generatedId = useId()
+  const menuId = linkMenu ? generatedId : undefined
   return (
     <div className="w-full">
       <WebsiteHeader>

@@ -41,3 +41,22 @@ export const MobileMenuKeyboard: Story = {
     await expect(toggle).toHaveFocus()
   }
 }
+
+export const MobileMenuKeyboardWithoutIds: Story = {
+  args: { linkMenu: false },
+  globals: { viewport: { value: 'mobile1' } },
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole('button', { name: 'Open menu' })
+    await expect(toggle).not.toHaveAttribute('aria-controls')
+    toggle.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+    await userEvent.tab()
+    await expect(toggle).not.toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(toggle).toHaveFocus()
+  }
+}

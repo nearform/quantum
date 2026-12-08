@@ -22,9 +22,10 @@ const Logo = () => (
   </span>
 )
 
-export const AppHeaderDemo = () => {
+export const AppHeaderDemo = ({ linkMenu = true }: { linkMenu?: boolean }) => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuId = useId()
+  const generatedId = useId()
+  const menuId = linkMenu ? generatedId : undefined
   return (
     <div className="w-full">
       <AppHeader>
