@@ -76,15 +76,17 @@ with an interaction test.
 Storybook tests run every story, its `play` function and an
 [axe](https://github.com/dequelabs/axe-core) scan through
 [`@storybook/addon-vitest`](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
-in a headless Chromium. Install the browser once with
-`npx playwright install chromium`, then run:
+in headless Chromium, Firefox and WebKit, so engine-specific layout bugs show up
+before Safari or Firefox users find them. Install the browsers once with
+`npx playwright install chromium firefox webkit`, then run:
 
 ```
 npm run test-storybook
 ```
 
 That watches for changes. CI runs `npm run test-storybook:ci`, which runs the
-suite once. Neither needs Storybook running. The **Run component tests** button
+suite once. Neither needs Storybook running. Add `-- --browser chromium` (or
+`firefox`, `webkit`) to run a single engine. The **Run component tests** button
 in Storybook's sidebar runs the same suite.
 
 The axe scan checks the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and

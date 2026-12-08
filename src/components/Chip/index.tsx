@@ -135,7 +135,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         )}
         <span
           aria-hidden="true"
-          className="box-border flex shrink-0 items-center justify-center w-6 h-6 p-2.5"
+          className="box-border flex shrink-0 items-center justify-center w-6 h-6"
         >
           <BsPlus
             className={cn(size == 'lg' ? 'h-4 w-4' : 'h-3 w-3', [
