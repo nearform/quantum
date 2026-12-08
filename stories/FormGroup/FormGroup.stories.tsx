@@ -59,13 +59,17 @@ export const Orientation: Story = {
     description: 'This is a hint'
   },
   render: props => (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-full flex-col gap-8">
       <FormGroup {...props} orientation="vertical" className="w-72">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
       </FormGroup>
-      <FormGroup {...props} orientation="horizontal" className="w-96">
+      <FormGroup
+        {...props}
+        orientation="horizontal"
+        className="w-96 max-w-full"
+      >
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
@@ -84,7 +88,7 @@ export const Orientation: Story = {
 export const Parts: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-full flex-col gap-6">
       <FormGroup {...props} description="This is a hint" className="w-72">
         <Label>Label</Label>
         <TextControl />
@@ -132,7 +136,7 @@ export const HintThenError: Story = {
     error: 'This is an error'
   },
   render: ({ error, ...props }) => (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-full flex-col gap-6">
       <FormGroup {...props} className="w-72">
         <Label>Label</Label>
         <TextControl />
@@ -155,8 +159,8 @@ export const Horizontal: Story = {
     description: 'This is a hint'
   },
   render: props => (
-    <div className="flex flex-col gap-6">
-      <FormGroup {...props} className="w-96">
+    <div className="flex max-w-full flex-col gap-6">
+      <FormGroup {...props} className="w-96 max-w-full">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
@@ -165,7 +169,7 @@ export const Horizontal: Story = {
         {...props}
         error="This is an error"
         description={undefined}
-        className="w-96"
+        className="w-96 max-w-full"
       >
         <Label>Label</Label>
         <TextControl variant="error" />
@@ -179,7 +183,7 @@ export const Horizontal: Story = {
 export const DisabledAndRequired: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-full flex-col gap-6">
       <FormGroup
         {...props}
         required
@@ -211,7 +215,7 @@ export const DisabledAndRequired: Story = {
 export const AnyControl: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-full flex-col gap-6">
       <FormGroup {...props} description="This is a hint" className="w-72">
         <Label>Select</Label>
         <SelectControl />

@@ -1,0 +1,112 @@
+# Theming
+
+## Overriding a token
+
+`global.css` carries our theme as CSS custom properties, and the utilities
+read them through `var()` rather than having the values baked in, so a token can
+be restyled without a Tailwind build:
+
+```css
+@import '@nearform/quantum/global.css';
+
+:root {
+  --color-accent: #123456;
+}
+```
+
+Your declaration is unlayered and ours is in the `theme` layer, so yours wins,
+and every utility that reads the token follows it — `bg-accent`,
+`[&>*:focus]:bg-accent`, `dark:bg-accent-dark` and the rest.
+
+The variable name is the token name with its namespace in front:
+`--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-brandGreen`,
+`--font-sans`, `--stroke-width-2`, `--animate-slideDown`. The same names are
+available as JS objects — `import { colors } from '@nearform/quantum'`.
+
+Only tokens our components actually use are emitted, so redeclaring one we do
+not reference has no effect; there is no utility reading it either way.
+
+This applies to the prebuilt stylesheet only. On the
+[Tailwind routes](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs)
+the plugin hands your build a JS theme and your build inlines the values, so
+there is nothing to override at runtime — change them in your own `@theme`
+block or Tailwind config instead.
+
+## Loading the typeface
+
+Quantum is set in [Inter](https://rsms.me/inter/). If your app already loads
+Inter, Quantum uses your copy: the `font-sans` stack starts with `'Inter'`, the
+family Google Fonts and a local install register, then `'Inter Variable'`, the
+one `@fontsource-variable/inter` registers.
+
+If neither exists, `global.css` falls back to a copy it ships as
+`'Quantum Inter'`: the variable font, every weight from 100 to 900, served from
+the package next to the stylesheet, with no third-party request. Browsers only
+download it when the stack reaches it, and then only the scripts a page uses
+(the Latin file is 48 kB). Your bundler resolves the font files the same way as
+any other `url()` in CSS.
+
+If you build your own stylesheet with the Tailwind plugin rather than importing
+`global.css`, import the fallback on its own:
+
+```css
+@import '@nearform/quantum/fonts.css';
+```
+
+If you load Inter from Google Fonts, ask for the weight range rather than the
+bare family. The bare family returns 400 only, and because `'Inter'` comes
+first the browser fakes the heavier weights from it instead of using the
+bundled copy:
+
+```html
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+  rel="stylesheet"
+/>
+```
+
+## Opening in the right theme
+
+`ThemeToggle` stores the chosen theme and sets the `.dark` class, but it runs
+after your app renders, so on its own a dark page opens light and then
+switches. `themeInitScript` closes that gap: it applies the stored choice, or
+the operating system's, before the first paint. Inline it at the start of the
+page's `<head>`, ahead of your stylesheet.
+
+It is published on its own as `@nearform/quantum/theme-init`, which imports
+nothing, so a build config can load it without React or any component. With
+Vite, inject it into `index.html`:
+
+```js
+// vite.config.js
+import { defineConfig } from 'vite'
+import { themeInitScript } from '@nearform/quantum/theme-init'
+
+export default defineConfig({
+  plugins: [
+    {
+      name: 'quantum-theme-init',
+      transformIndexHtml: () => [
+        { tag: 'script', children: themeInitScript, injectTo: 'head-prepend' }
+      ]
+    }
+  ]
+})
+```
+
+Where you render the `<head>` yourself, as in a Next.js root layout, import it
+from the package root and inline it there:
+
+```jsx
+import { themeInitScript } from '@nearform/quantum'
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+  </head>
+  ...
+</html>
+```
+
+`suppressHydrationWarning` is there because the script changes the `<html>`
+class before React hydrates it.

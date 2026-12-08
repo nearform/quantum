@@ -125,7 +125,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
   /**
    * v3's preflight set `cursor: pointer` on buttons and v4's does not, so
    * without this rule every button in the library turns into an arrow on
-   * upgrade. It has to come from the plugin: a consumer on any of the README's
+   * upgrade. It has to come from the plugin: a consumer on any of the documented
    * Tailwind routes loads `@plugin`/`plugins: [quantumPlugin]` and never
    * imports `dist/global.css`, so a `@layer base` block in `src/global.css`
    * would not reach them.
@@ -269,7 +269,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
     expect(loaded).toBe('function')
   })
 
-  // The README's JS-config routes load the CJS build through `require`.
+  // The documented JS-config routes load the CJS build through `require`.
   it('is requireable from CJS and carries the full theme', () => {
     const required = requireCjs(path.join(repoRoot, exported.require.default))
     const plugin = required.default ?? required

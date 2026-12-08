@@ -129,7 +129,11 @@ export const Sizes: Story = {
   render: props => (
     <div className="flex flex-col gap-3">
       {SIZES.map(size => (
-        <div key={size} data-size={size} className="flex items-center gap-2">
+        <div
+          key={size}
+          data-size={size}
+          className="flex flex-wrap items-center gap-2"
+        >
           {VARIANTS.map(variant => (
             <IconButton
               {...props}
