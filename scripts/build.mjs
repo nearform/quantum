@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
 const require = createRequire(import.meta.url)
-const typescriptPkg = require.resolve('typescript/package.json')
+const typescriptPkg = require.resolve('@typescript/native/package.json')
 const tsc = join(dirname(typescriptPkg), require(typescriptPkg).bin.tsc)
 const postcss = require.resolve('postcss-cli/index.js')
 
