@@ -23,5 +23,7 @@ module.exports = {
       { module: { type: 'commonjs' } }
     ]
   },
-  transformIgnorePatterns: [`/node_modules/(?!(${esmOnlyPattern})/)`]
+  transformIgnorePatterns: [
+    `^(?!.*/node_modules/(${esmOnlyPattern})/).*/node_modules/`
+  ]
 }
