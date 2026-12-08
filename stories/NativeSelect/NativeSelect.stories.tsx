@@ -16,7 +16,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['sm', 'lg']
+      options: ['sm', 'default', 'lg']
     },
     disabled: { control: 'boolean' },
     multiple: { control: 'boolean' }
@@ -47,6 +47,9 @@ const Template: StoryFn<NativeSelectProps> = (args, { id }) => (
 
 export const Default = Template.bind({})
 Default.args = {}
+
+export const Small = Template.bind({})
+Small.args = { size: 'sm' }
 
 export const Large = Template.bind({})
 Large.args = { size: 'lg' }

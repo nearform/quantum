@@ -100,12 +100,27 @@ describe('control height scale', () => {
 
   it.each([
     ['sm', 'h-9'],
-    ['lg', 'h-10']
+    ['default', 'h-10'],
+    ['lg', 'h-12'],
+    [undefined, 'h-10']
   ] as const)('sizes the Select trigger %s at %s', (size, height) => {
     const classes = triggerVariants({ size }).split(' ')
     expect(classes).toContain(height)
     expect(classes.filter(c => c.startsWith('py-'))).toEqual([])
   })
+
+  it.each([undefined, 'sm', 'default', 'lg'] as const)(
+    'gives Input and the Select trigger the same height for size %p',
+    size => {
+      const height = (classes: string[]) =>
+        classes.filter(c => /^h-\d+$/.test(c))
+      expect(height(triggerVariants({ size }).split(' '))).toEqual(
+        height(
+          classesOf(<Input type="text" variant="primary" size={size} />, 'div')
+        )
+      )
+    }
+  )
 
   it.each([
     ['sm', 'h-9'],
