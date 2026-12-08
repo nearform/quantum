@@ -20,8 +20,14 @@
       }
     },
     "./tailwind-plugin": {
-      "import": "./dist/esm/tailwind-plugin.js",
-      "require": "./dist/tailwind-plugin.js"
+      "import": {
+        "types": "./dist/esm/tailwind-plugin.d.ts",
+        "default": "./dist/esm/tailwind-plugin.js"
+      },
+      "require": {
+        "types": "./dist/tailwind-plugin.d.ts",
+        "default": "./dist/tailwind-plugin.js"
+      }
     },
     "./theme-init": {
       "import": {

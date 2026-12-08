@@ -218,11 +218,19 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
 
   it('exposes both an ESM and a CJS entry point', () => {
     expect(exported).toEqual({
-      import: './dist/esm/tailwind-plugin.js',
-      require: './dist/tailwind-plugin.js'
+      import: {
+        types: './dist/esm/tailwind-plugin.d.ts',
+        default: './dist/esm/tailwind-plugin.js'
+      },
+      require: {
+        types: './dist/tailwind-plugin.d.ts',
+        default: './dist/tailwind-plugin.js'
+      }
     })
-    expect(fs.existsSync(path.join(repoRoot, exported.import))).toBe(true)
-    expect(fs.existsSync(path.join(repoRoot, exported.require))).toBe(true)
+    for (const condition of [exported.import, exported.require]) {
+      expect(fs.existsSync(path.join(repoRoot, condition.types))).toBe(true)
+      expect(fs.existsSync(path.join(repoRoot, condition.default))).toBe(true)
+    }
   })
 
   // Tailwind resolves `@plugin` through the `import` condition. A CJS build
@@ -230,7 +238,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
   // every source-level test, so this must run against the real ESM artifact.
   it('is loadable via @plugin and emits Quantum utilities', async () => {
     const result = await postcss([tailwindcssPostcss()]).process(
-      `@plugin "${exported.import}";\n@tailwind base;\n@tailwind utilities;`,
+      `@plugin "${exported.import.default}";\n@tailwind base;\n@tailwind utilities;`,
       { from: path.join(repoRoot, 'fixture.test.css') }
     )
 
@@ -247,7 +255,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
   })
 
   it('is importable by the native Node ESM loader', () => {
-    const url = pathToFileURL(path.join(repoRoot, exported.import)).href
+    const url = pathToFileURL(path.join(repoRoot, exported.import.default)).href
     const loaded = execFileSync(
       process.execPath,
       [
@@ -263,7 +271,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
 
   // The README's JS-config routes load the CJS build through `require`.
   it('is requireable from CJS and carries the full theme', () => {
-    const required = requireCjs(path.join(repoRoot, exported.require))
+    const required = requireCjs(path.join(repoRoot, exported.require.default))
     const plugin = required.default ?? required
 
     expect(typeof plugin.handler).toBe('function')
@@ -314,7 +322,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * it: the plugin hands consumers a JS theme and Tailwind inlines those values
    * into the utilities, while `@theme` emits them as custom properties the
    * utilities then reference. So the same token is `color: #f4f8fa` on the
-   * plugin route and `--color-primary-10: #f4f8fa` here.
+   * plugin route and `--color-primary-10:#f4f8fa` here, minified.
    *
    * `boxShadow` is the exception that stays a literal: Tailwind has to rewrite
    * the colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
@@ -324,12 +332,11 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
-    colors: '--color-primary-10: #f4f8fa',
-    boxShadow: '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, #03e5a4)',
-    fontFamily: "--font-sans: 'Inter',",
-    strokeWidth: '--stroke-width-1: 1px',
-    animation:
-      '--animate-slideDown: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1)'
+    colors: '--color-primary-10:#f4f8fa',
+    boxShadow: '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,#03e5a4)',
+    fontFamily: '--font-sans:"Inter",',
+    strokeWidth: '--stroke-width-1:1px',
+    animation: '--animate-slideDown:slideDown .3s cubic-bezier(.87, 0, .13, 1)'
   } as const
 
   it('emits the configured declaration for every theme key', () => {
@@ -358,9 +365,9 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     const css = globalCss()
 
     const REFERENCES = {
-      colors: 'color: var(--color-primary-10)',
-      strokeWidth: 'stroke-width: var(--stroke-width-1)',
-      animation: 'animation: var(--animate-slideDown)',
+      colors: 'color:var(--color-primary-10)',
+      strokeWidth: 'stroke-width:var(--stroke-width-1)',
+      animation: 'animation:var(--animate-slideDown)',
       fontFamily: 'var(--default-font-family'
     } as const
 
@@ -404,7 +411,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     const css = globalCss()
 
     expect(css).toContain(':is(.dark')
-    expect(css).not.toContain('prefers-color-scheme: dark')
+    expect(css).not.toMatch(/prefers-color-scheme:\s*dark/)
   })
 
   /**
@@ -454,10 +461,12 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * specificity (0,1,1) against `.cursor-default`'s (0,1,0), so an unlayered
    * copy would outrank the utility and turn the trigger into a pointer — with
    * every other assertion in this file still green, since the rule would still
-   * be present and the layer statement would still read the same.
+   * be present and the layer order would still read the same.
    *
    * Hence counting: every occurrence in the file must be inside `@layer base`,
-   * and base must precede utilities in the order statement Tailwind emits.
+   * and base must precede utilities in layer order. That order is taken from
+   * each layer's first appearance, as the cascade does, because minifying drops
+   * Tailwind's `@layer theme, base, components, utilities;` statement.
    */
   it('layers that rule below utilities, so cursor-default still wins', () => {
     const css = globalCss()
@@ -466,16 +475,17 @@ describeBuilt('published global.css carries the Quantum theme', () => {
       `unlayered copies: ${countRule(css) - countRule(baseLayerOf(css))}`
     ).toBe('unlayered copies: 0')
 
-    // The statement that names `utilities`, not simply the first one — the file
-    // opens with a standalone `@layer properties;`.
-    const order = [...css.matchAll(/@layer ([^;{]+);/g)]
-      .map(([, names]) => names.split(', '))
-      .find(names => names.includes('utilities'))
+    const order = [
+      ...new Set(
+        [...css.matchAll(/@layer ([^;{]+)[;{]/g)].flatMap(([, names]) =>
+          names.split(',').map(name => name.trim())
+        )
+      )
+    ]
 
-    expect(order).toBeDefined()
-    expect(order!.indexOf('base')).toBeGreaterThan(-1)
-    expect(order!.indexOf('base')).toBeLessThan(order!.indexOf('utilities'))
-    expect(css).toContain('.cursor-default {')
+    expect(order.indexOf('base')).toBeGreaterThan(-1)
+    expect(order.indexOf('base')).toBeLessThan(order.indexOf('utilities'))
+    expect(css).toMatch(/\.cursor-default\s*\{/)
   })
 
   it('is resolvable through the exports map', () => {

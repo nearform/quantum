@@ -22,7 +22,7 @@ import quantumTheme from './theme.ts'
  * the `@layer base` block in `src/quantum.css` would not reach them. `addBase`
  * is what puts them in the `base` layer, below `utilities`.
  */
-export default plugin(
+const quantumPlugin: ReturnType<typeof plugin> = plugin(
   ({ addBase }) => {
     addBase(baseStyles)
   },
@@ -32,3 +32,5 @@ export default plugin(
     }
   }
 )
+
+export default quantumPlugin
