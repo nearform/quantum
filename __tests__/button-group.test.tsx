@@ -112,13 +112,14 @@ describe('ButtonGroup focus', () => {
     ['primary', primary],
     ['secondary', secondary]
   ])('draws the ring on keyboard focus for %s', (_variant, group) => {
-    expect(group).toContain('[&>*:focus-visible]:shadow-brandGreen')
-    expect(group).not.toContain('[&>*:focus]:shadow-brandGreen')
+    expect(group).toContain('[&>*:focus-visible]:focus-ring')
+    expect(group).not.toContain('[&>*:focus]:focus-ring')
   })
 
-  it('uses keyboard focus for the dark secondary ring', () => {
-    expect(secondary).toContain('dark:[&>*:focus-visible]:shadow-brandGreen10')
-    expect(secondary).not.toContain('dark:[&>*:focus]:shadow-brandGreen10')
+  it('draws the same ring in dark mode', () => {
+    expect(
+      secondary.filter(c => c.startsWith('dark:') && c.includes('shadow'))
+    ).toEqual([])
   })
 
   it('gives that ring room to paint', () => {

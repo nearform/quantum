@@ -31,7 +31,7 @@ const namedShadows = [
 
 describe('shadow utilities in components', () => {
   it('finds the named shadows to check', () => {
-    expect(namedShadows).toContain('brandGreen10')
+    expect(namedShadows).toContain('raised')
   })
 
   it.each(namedShadows)(

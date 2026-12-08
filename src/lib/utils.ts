@@ -1,5 +1,30 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+export const THEME_SHADOWS = [
+  'sm',
+  '',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  'blue',
+  'red',
+  'green',
+  'brandGreen',
+  'brandGreen10',
+  'raised',
+  'overlay',
+  'none'
+]
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      shadow: [{ shadow: THEME_SHADOWS }, 'focus-ring']
+    }
+  }
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

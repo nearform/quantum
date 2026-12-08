@@ -59,13 +59,11 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
           'hover:text-foreground hover:border-border',
           'aria-[current=page]:text-foreground',
           'aria-[current=page]:border-accent',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:focus-ring',
           'dark:text-foreground-muted-dark',
           'dark:hover:text-foreground-dark dark:hover:border-border-dark',
           'dark:aria-[current=page]:text-foreground-dark',
           'dark:aria-[current=page]:border-accent-dark',
-          'dark:focus-visible:shadow-brandGreen10',
           className
         )}
         {...props}

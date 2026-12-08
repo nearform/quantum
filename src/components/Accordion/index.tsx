@@ -93,7 +93,7 @@ const AccordionTrigger = React.forwardRef<
         <AccordionPrimitive.Trigger
           className={cn(
             'quantum-reset relative px-4 py-4 dark:text-white group flex flex-1 cursor-pointer items-center justify-between leading-none',
-            'focus-visible:z-10 focus-visible:outline-hidden focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+            'focus-visible:z-10 focus-visible:focus-ring',
             className
           )}
           {...props}

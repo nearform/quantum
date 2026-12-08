@@ -17,7 +17,7 @@ const splitButtonVariants = cva(
     'rounded-md',
     'font-sans',
     'transition-shadow',
-    'has-[:focus-visible]:shadow-brandGreen'
+    'has-[:focus-visible]:focus-ring'
   ],
   {
     variants: {
@@ -30,7 +30,6 @@ const splitButtonVariants = cva(
           'has-[:disabled]:border-button-secondary-border-disabled',
           'dark:border-button-secondary-border-dark',
           'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:has-[:focus-visible]:shadow-brandGreen10',
           'dark:has-[:disabled]:border-button-secondary-disabled-dark'
         ]
       },

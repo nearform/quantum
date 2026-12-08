@@ -68,7 +68,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
       data-divided={divided ? '' : undefined}
       className={cn(
         'relative box-border w-full overflow-auto rounded-lg font-sans',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+        'focus-visible:focus-ring',
         bordered &&
           'border border-border-subtle dark:border-border-subtle-dark',
         containerClassName
@@ -134,7 +134,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           onClick={onSort}
           className={cn(
             'quantum-reset inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold enabled:cursor-pointer',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+            'focus-visible:focus-ring',
             '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
             align === 'right' && 'flex-row-reverse'
           )}

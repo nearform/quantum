@@ -28,8 +28,7 @@ const CodeBlock = React.forwardRef<HTMLElement, CodeBlockProps>(
           'quantum-reset overflow-auto rounded-lg p-3 font-mono [tab-size:4]',
           'bg-background-subtle dark:bg-background-subtle-dark',
           'text-xs leading-normal',
-          'focus-visible:outline-hidden focus-visible:shadow-brandGreen',
-          'dark:focus-visible:shadow-brandGreen10'
+          'focus-visible:focus-ring'
         )}
       >
         <code

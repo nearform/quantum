@@ -13,7 +13,7 @@ const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
         'py-1 px-1.5',
         'rounded-sm',
         'dark:text-white',
-        'focus-visible:shadow-brandGreen focus-visible:underline dark:focus-visible:shadow-brandGreen10'
+        'focus-visible:focus-ring focus-visible:underline'
       ],
       inline: [
         'inline',
@@ -21,7 +21,7 @@ const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
         'underline underline-offset-2 decoration-1',
         'hover:decoration-2',
         'focus-visible:decoration-2',
-        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10'
+        'focus-visible:focus-ring'
       ]
     },
     selected: {

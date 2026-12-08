@@ -48,9 +48,7 @@ const PageNumberStyles = cva([
   'active:text-primary-10',
   'dark:active:bg-accent-dark',
   'dark:active:text-accent',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
+  'focus-visible:focus-ring'
 ])
 
 const PageNumberActiveStyles = cva([
@@ -79,9 +77,7 @@ const StepButtonStyles = cva([
   'dark:enabled:hover:bg-button-tertiary-hover-dark',
   'disabled:text-foreground-subtle',
   'dark:disabled:text-foreground-subtle-dark',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
+  'focus-visible:focus-ring'
 ])
 
 const noOfSiblings = 1

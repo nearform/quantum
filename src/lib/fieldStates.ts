@@ -31,8 +31,7 @@ const box: Record<FieldState, string[]> = {
 export const fieldWrapperStates: Record<FieldState, string[]> = {
   primary: [
     ...box.primary,
-    'focus-within:shadow-brandGreen',
-    'dark:focus-within:shadow-brandGreen10',
+    'focus-within:focus-ring',
     'hover:focus-within:border-border-focus',
     'dark:hover:focus-within:border-border-focus-dark'
   ],
@@ -51,8 +50,7 @@ export const fieldWrapperStates: Record<FieldState, string[]> = {
 export const fieldControlStates: Record<FieldState, string[]> = {
   primary: [
     ...box.primary,
-    'focus-visible:shadow-brandGreen',
-    'dark:focus-visible:shadow-brandGreen10',
+    'focus-visible:focus-ring',
     'hover:focus-visible:border-border-focus',
     'dark:hover:focus-visible:border-border-focus-dark'
   ],

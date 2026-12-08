@@ -118,7 +118,7 @@ describe('Navigation', () => {
       expect.arrayContaining(['px-6', 'border-b'])
     )
     expect(screen.getByRole('link').className.split(' ')).toEqual(
-      expect.arrayContaining(['ml-auto', 'focus-visible:shadow-brandGreen'])
+      expect.arrayContaining(['ml-auto', 'focus-visible:focus-ring'])
     )
   })
 })

@@ -16,8 +16,7 @@ const linkClasses = [
   'text-sm leading-normal text-left',
   'cursor-pointer',
   'hover:bg-background-alt dark:hover:bg-background-alt-dark',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10'
+  'focus-visible:focus-ring'
 ]
 
 const DocsList = React.forwardRef<

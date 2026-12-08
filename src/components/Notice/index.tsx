@@ -8,11 +8,7 @@ import { BsXLg } from 'react-icons/bs'
 import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 
-const focusClasses = [
-  'outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
-]
+const focusClasses = ['outline-hidden', 'focus-visible:focus-ring']
 
 const noticeVariants = cva(
   [

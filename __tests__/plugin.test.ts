@@ -134,14 +134,16 @@ describe('tailwind plugin supplies the Quantum theme', () => {
         )
     ]
   ])(
-    'resolves the focus ring on the focused element through %s',
+    'resolves the focus-ring utility on the focused element through %s',
     async (_route, build) => {
-      const css = (await build()).build(['focus-visible:shadow-brandGreen'])
-      const rule = css.slice(css.indexOf('.focus-visible\\:shadow-brandGreen'))
+      const css = (await build()).build(['focus-visible:focus-ring'])
+      const rule = css.slice(css.indexOf('.focus-visible\\:focus-ring'))
 
+      expect(rule).toMatch(/^[^{]*:focus-visible \{/)
       expect(rule).toMatch(
         /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, var\(--color-brandMidnight-100, #000e38\)\)/
       )
+      expect(rule).toMatch(/^[^}]*outline-style: none/)
       expect(css).not.toContain('var(--shadow-brandGreen)')
     }
   )
@@ -155,9 +157,10 @@ describe('tailwind plugin supplies the Quantum theme', () => {
         seen.push(args)
         return undefined
       },
-      // Not optional padding: the handler calls `addBase`, and the container
+      // Not optional padding: the handler calls `addBase` and `addUtilities`, and the container
       // cast below would let a missing key through to a runtime TypeError.
-      addBase: () => undefined
+      addBase: () => undefined,
+      addUtilities: () => undefined
     } as unknown as Parameters<typeof qPlugin.handler>[0])
 
     expect(seen).toEqual([])

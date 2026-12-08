@@ -201,9 +201,7 @@ describe('SplitButton styling', () => {
       mount({ variant })
       const wrapper = action().parentElement!
 
-      expect(wrapper.className).toContain(
-        'has-[:focus-visible]:shadow-brandGreen'
-      )
+      expect(wrapper.className).toContain('has-[:focus-visible]:focus-ring')
     }
   )
 

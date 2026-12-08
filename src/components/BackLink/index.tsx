@@ -16,8 +16,8 @@ const backLinkVariants = cva(
     'text-foreground dark:text-foreground-dark',
     'cursor-pointer',
     'hover:underline',
-    'focus-visible:outline-hidden focus-visible:underline',
-    'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10'
+    'focus-visible:underline',
+    'focus-visible:focus-ring'
   ],
   {
     variants: {

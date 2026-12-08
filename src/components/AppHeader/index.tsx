@@ -42,8 +42,7 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
         className={cn(
           'quantum-reset inline-flex items-center shrink-0',
           'text-foreground dark:text-foreground-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           'rounded-sm',
           className
         )}
@@ -95,8 +94,7 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
           'hover:text-foreground dark:hover:text-foreground-dark',
           'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground-dark',
           'aria-[current=page]:bg-background dark:aria-[current=page]:bg-background-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}
@@ -168,8 +166,7 @@ const AppHeaderMenuButton = React.forwardRef<
           'cursor-pointer',
           'text-foreground dark:text-foreground-dark',
           'hover:bg-background dark:hover:bg-background-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}

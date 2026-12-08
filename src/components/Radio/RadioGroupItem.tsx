@@ -35,9 +35,7 @@ const radioVariant = cva(
       'disabled:opacity-50',
       'disabled:cursor-not-allowed',
       'text-foreground-inverse',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen',
-      'dark:focus-visible:shadow-brandGreen10'
+      'focus-visible:focus-ring'
     ],
     ['data-[state=checked]:bg-border'],
     ['dark:bg-background-alt-dark', 'dark:data-[state=checked]:bg-border-dark']

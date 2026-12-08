@@ -49,7 +49,7 @@ const tabsTriggerVariants = cva(
     'text-foreground',
     'hover:bg-background-subtle',
     'focus-visible:bg-background-subtle',
-    'focus-visible:shadow-brandGreen',
+    'focus-visible:focus-ring',
     'data-[state=active]:bg-accent',
     'data-[state=active]:text-foreground-inverse',
     'disabled:cursor-default',
@@ -58,7 +58,6 @@ const tabsTriggerVariants = cva(
     'dark:text-foreground-dark',
     'dark:hover:bg-background-subtle-dark',
     'dark:focus-visible:bg-background-subtle-dark',
-    'dark:focus-visible:shadow-brandGreen10',
     'dark:data-[state=active]:bg-accent-dark',
     'dark:data-[state=active]:text-foreground-inverse-dark',
     'dark:disabled:text-foreground-subtle-dark',
@@ -134,8 +133,7 @@ const tabsContentVariants = cva([
   'flex-1',
   'rounded-lg',
   'outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
+  'focus-visible:focus-ring'
 ])
 
 const Tabs = React.forwardRef<
