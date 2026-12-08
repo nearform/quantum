@@ -22,12 +22,10 @@ const findOpenedToggle = (onOpenChange: OnOpenChange): HTMLElement | null => {
     if (!toggle.isConnected || toggle.getAttribute('aria-expanded') !== 'true')
       openedToggles.delete(toggle)
   }
-  const open = [...openedToggles.keys()]
-  const sharingHandler = open.filter(
+  const sharingHandler = [...openedToggles.keys()].filter(
     toggle => openedToggles.get(toggle) === onOpenChange
   )
-  if (sharingHandler.length === 1) return sharingHandler[0]
-  return open.length === 1 ? open[0] : null
+  return sharingHandler.length === 1 ? sharingHandler[0] : null
 }
 
 const findMenuToggle = (

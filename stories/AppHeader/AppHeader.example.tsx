@@ -22,8 +22,14 @@ const Logo = () => (
   </span>
 )
 
-export const AppHeaderDemo = ({ linkMenu = true }: { linkMenu?: boolean }) => {
-  const [menuOpen, setMenuOpen] = useState(false)
+export const AppHeaderDemo = ({
+  linkMenu = true,
+  defaultOpen = false
+}: {
+  linkMenu?: boolean
+  defaultOpen?: boolean
+}) => {
+  const [menuOpen, setMenuOpen] = useState(defaultOpen)
   const generatedId = useId()
   const menuId = linkMenu ? generatedId : undefined
   return (
@@ -119,13 +125,17 @@ export const AppHeaderWithoutMobileMenuDemo = () => (
   </div>
 )
 
-export const AppHeaderTwoUnpairedMenusDemo = () => (
+export const AppHeaderTwoUnpairedMenusDemo = ({
+  secondOpen = false
+}: {
+  secondOpen?: boolean
+} = {}) => (
   <>
     <section aria-label="First">
       <AppHeaderDemo linkMenu={false} />
     </section>
     <section aria-label="Second">
-      <AppHeaderDemo linkMenu={false} />
+      <AppHeaderDemo linkMenu={false} defaultOpen={secondOpen} />
     </section>
   </>
 )

@@ -82,3 +82,21 @@ export const TwoUnpairedMenusKeyboard: Story = {
     await expect(firstToggle).toHaveFocus()
   }
 }
+
+export const UnpairedMenuOpenedByCode: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => AppHeaderTwoUnpairedMenusDemo({ secondOpen: true }),
+  play: async ({ canvas, userEvent }) => {
+    const first = within(canvas.getByRole('region', { name: 'First' }))
+    const second = within(canvas.getByRole('region', { name: 'Second' }))
+    const firstToggle = first.getByRole('button', { name: 'Open menu' })
+    await userEvent.click(firstToggle)
+    await expect(firstToggle).toHaveAttribute('aria-expanded', 'true')
+
+    const secondToggle = second.getByRole('button', { name: 'Close menu' })
+    second.getByRole('link', { name: 'Projects' }).focus()
+    await userEvent.keyboard('{Escape}')
+    await expect(secondToggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(firstToggle).not.toHaveFocus()
+  }
+}
