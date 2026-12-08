@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longUrl,
+  longWord
+} from '../longContent'
 
 import { BsHouse } from '@/assets'
 import {
@@ -89,4 +96,31 @@ export const CustomSeparator: Story = {
       </BreadcrumbList>
     </Breadcrumb>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame className="">
+      <Breadcrumb>
+        <BreadcrumbList collapse={false}>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#" icon={BsHouse}>
+              Home
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">{longWord}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{longUrl}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

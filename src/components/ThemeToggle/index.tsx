@@ -1,11 +1,12 @@
+'use client'
+
 import * as React from 'react'
 import { BsMoon, BsSun } from 'react-icons/bs'
 
 import { IconButton, type IconButtonProps } from '../IconButton/index.tsx'
 import {
   DARK_SCHEME_QUERY as DARK_QUERY,
-  THEME_STORAGE_KEY as STORAGE_KEY,
-  themeInitScript
+  THEME_STORAGE_KEY as STORAGE_KEY
 } from '../../theme-init.ts'
 
 type Theme = 'light' | 'dark'
@@ -141,4 +142,4 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
 
 ThemeToggle.displayName = 'ThemeToggle'
 
-export { ThemeToggle, themeInitScript, type ThemeToggleProps, type Theme }
+export { ThemeToggle, type ThemeToggleProps, type Theme }

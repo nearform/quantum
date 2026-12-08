@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 
@@ -7,6 +9,11 @@ import {
   type IconType
 } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateSlotChildren,
+  truncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 
 const Breadcrumb = React.forwardRef<
   HTMLElement,
@@ -46,7 +53,10 @@ const BreadcrumbItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <li
     ref={ref}
-    className={cn('inline-flex items-center gap-2', className)}
+    className={cn(
+      'inline-flex min-w-0 max-w-full items-center gap-2',
+      className
+    )}
     {...props}
   />
 ))
@@ -58,13 +68,24 @@ interface BreadcrumbLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
 }
 
 const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
-  ({ className, asChild = false, icon: Icon, children, ...props }, ref) => {
+  (
+    {
+      className,
+      asChild = false,
+      icon: Icon,
+      children,
+      onPointerEnter,
+      ...props
+    },
+    ref
+  ) => {
     const Comp = asChild ? Slot : 'a'
     return (
       <Comp
         ref={ref}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-flex items-center gap-2',
+          'inline-flex min-w-0 max-w-full items-center gap-2',
           'rounded-sm',
           'underline underline-offset-2',
           'cursor-pointer',
@@ -86,7 +107,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
             aria-hidden="true"
           />
         ) : null}
-        <Slottable>{children}</Slottable>
+        <Slottable>{truncateSlotChildren(children, asChild)}</Slottable>
       </Comp>
     )
   }
@@ -96,11 +117,14 @@ BreadcrumbLink.displayName = 'BreadcrumbLink'
 const BreadcrumbPage = React.forwardRef<
   HTMLSpanElement,
   React.HTMLAttributes<HTMLSpanElement>
->(({ className, ...props }, ref) => (
+>(({ className, onPointerEnter, ...props }, ref) => (
   <span
     ref={ref}
     aria-current="page"
+    data-truncate=""
+    onPointerEnter={withTruncatedTitle(onPointerEnter)}
     className={cn(
+      truncateText,
       'font-semibold text-foreground dark:text-foreground-dark',
       className
     )}

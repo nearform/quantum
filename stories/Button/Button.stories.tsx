@@ -1,4 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longWord
+} from '../longContent'
 import { expect } from 'storybook/test'
 import { Button } from '@/components/Button'
 import { BsChevronLeft, BsChevronRight } from '@/assets'
@@ -181,7 +187,7 @@ export const Sizes: Story = {
 
 export const DisabledLink: Story = {
   render: () => (
-    <div className="flex items-start gap-2">
+    <div className="flex flex-wrap items-start gap-2">
       {VARIANTS.map(variant => (
         <Button key={variant} variant={variant} asChild disabled>
           <a href="#checkout">{variant}</a>
@@ -197,5 +203,20 @@ export const DisabledLink: Story = {
       expect(link.getAttribute('aria-disabled')).toBe('true')
       expect(link.getAttribute('tabindex')).toBe('-1')
     }
+  }
+}
+
+export const LongContent: Story = {
+  args: { children: longTitle },
+  render: () => (
+    <LongContentFrame>
+      <Button>{longTitle}</Button>
+      <Button variant="secondary" rightSideChild={<BsChevronRight />}>
+        Download {longWord}.pdf
+      </Button>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }

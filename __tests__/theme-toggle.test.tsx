@@ -7,7 +7,8 @@ import * as React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 
-import { ThemeToggle, themeInitScript } from '../src/components/ThemeToggle'
+import { ThemeToggle } from '../src/components/ThemeToggle'
+import { themeInitScript } from '../src/theme-init'
 
 Object.defineProperty(window, 'matchMedia', {
   value: (query: string) => ({

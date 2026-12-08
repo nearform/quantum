@@ -77,7 +77,8 @@ describe('NativeSelect', () => {
   it.each([
     [undefined, undefined],
     ['error', 'lg'],
-    ['success', 'sm']
+    ['success', 'sm'],
+    [undefined, 'default']
   ] as const)(
     'is drawn exactly like SelectTrigger (variant %p, size %p)',
     (variant, size) => {

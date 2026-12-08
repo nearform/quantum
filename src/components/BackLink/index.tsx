@@ -1,13 +1,16 @@
+'use client'
+
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { BsArrowLeft } from '../../assets/index.ts'
 import { cn } from '../../lib/utils.ts'
+import { withTruncatedTitle } from '../../lib/textOverflow.tsx'
 
 const backLinkVariants = cva(
   [
-    'inline-flex items-center gap-1.5',
+    'inline-flex max-w-full items-center gap-1.5',
     'rounded-sm',
     'text-sm font-semibold leading-normal',
     'text-foreground dark:text-foreground-dark',
@@ -39,16 +42,32 @@ interface BackLinkProps
 type LinkChildren = React.ReactNode | ((...args: never[]) => React.ReactNode)
 
 const BackLink = React.forwardRef<HTMLAnchorElement, BackLinkProps>(
-  ({ className, size, asChild = false, children = 'Back', ...props }, ref) => {
+  (
+    {
+      className,
+      size,
+      asChild = false,
+      children = 'Back',
+      onPointerEnter,
+      ...props
+    },
+    ref
+  ) => {
     const renderContent = (label: React.ReactNode) => (
       <>
         <BsArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span className={size === 'sm' ? 'sr-only' : undefined}>{label}</span>
+        <span
+          data-truncate=""
+          className={size === 'sm' ? 'sr-only' : 'min-w-0 truncate'}
+        >
+          {label}
+        </span>
       </>
     )
     const linkProps = {
       ref,
       className: cn(backLinkVariants({ size }), className),
+      onPointerEnter: withTruncatedTitle(onPointerEnter),
       ...props
     }
 

@@ -7,6 +7,7 @@ import { Checkbox } from '../Checkbox/index.tsx'
 import { IconButton } from '../IconButton/index.tsx'
 import { Switch } from '../Switch/index.tsx'
 import { cn } from '../../lib/utils.ts'
+import { wrapText } from '../../lib/textOverflow.tsx'
 
 const selectedClasses = [
   'border-brandGreen-100',
@@ -98,7 +99,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(
   ) => {
     const classes = cn(
       cardVariants({ variant, interactive, selected }),
-      'block p-4',
+      'block min-w-0 p-4',
       className
     )
 
@@ -131,7 +132,11 @@ interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
 
 const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, asChild = false, children, ...props }, ref) => {
-    const classes = cn('text-lg font-medium leading-normal', className)
+    const classes = cn(
+      'text-lg font-medium leading-normal',
+      wrapText,
+      className
+    )
 
     if (asChild) {
       const child = React.Children.only(children) as React.ReactElement<{
@@ -164,6 +169,7 @@ const CardDescription = React.forwardRef<
     ref={ref}
     className={cn(
       'text-xs text-foreground-muted dark:text-foreground-muted-dark',
+      wrapText,
       className
     )}
     {...props}
@@ -211,14 +217,20 @@ const SelectableCard = React.forwardRef<
         aria-describedby={description ? descriptionId : undefined}
         {...props}
       />
-      <span className="flex flex-col gap-0.5">
-        <span id={titleId} className="text-sm font-medium leading-normal">
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span
+          id={titleId}
+          className={cn('text-sm font-medium leading-normal', wrapText)}
+        >
           {title}
         </span>
         {description && (
           <span
             id={descriptionId}
-            className="text-xs text-foreground-muted dark:text-foreground-muted-dark"
+            className={cn(
+              'text-xs text-foreground-muted dark:text-foreground-muted-dark',
+              wrapText
+            )}
           >
             {description}
           </span>
@@ -266,6 +278,7 @@ const SwitchCard = React.forwardRef<
           htmlFor={switchId}
           className={cn(
             'flex-1 text-xs font-medium',
+            wrapText,
             disabled ? 'cursor-not-allowed' : 'cursor-pointer'
           )}
         >

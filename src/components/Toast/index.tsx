@@ -4,14 +4,8 @@ import * as React from 'react'
 import * as ToastPrimitive from '@radix-ui/react-toast'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import {
-  BsCheckCircleFill,
-  BsExclamationCircleFill,
-  BsInfoCircleFill,
-  BsQuestionCircleFill,
-  BsXLg,
-  type IconType
-} from '../../assets/index.ts'
+import { BsXLg } from '../../assets/index.ts'
+import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 
 const focusClasses = [
@@ -110,26 +104,6 @@ const toastVariants = cva(
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>['variant']>
 
-const toastIcons: Record<ToastVariant, { icon: IconType; className: string }> =
-  {
-    success: {
-      icon: BsCheckCircleFill,
-      className: 'text-feedback-success dark:text-feedback-success-dark'
-    },
-    error: {
-      icon: BsExclamationCircleFill,
-      className: 'text-feedback-error dark:text-feedback-error-dark'
-    },
-    warning: {
-      icon: BsQuestionCircleFill,
-      className: 'text-orange-400 dark:text-orange-300'
-    },
-    info: {
-      icon: BsInfoCircleFill,
-      className: 'text-blue-600 dark:text-blue-400'
-    }
-  }
-
 interface ToastProps
   extends
     React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>,
@@ -143,7 +117,7 @@ const Toast = React.forwardRef<
   ToastProps
 >(({ className, variant, icon, type, children, ...props }, ref) => {
   const resolved = variant ?? 'info'
-  const { icon: Icon, className: iconClassName } = toastIcons[resolved]
+  const { icon: Icon, className: iconClassName } = severityIcons[resolved]
 
   return (
     <ToastPrimitive.Root
@@ -182,7 +156,13 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn('col-start-2', 'row-start-1', 'font-medium', className)}
+    className={cn(
+      'col-start-2',
+      'row-start-1',
+      'font-medium',
+      'wrap-break-word',
+      className
+    )}
     {...props}
   />
 ))
@@ -197,6 +177,7 @@ const ToastDescription = React.forwardRef<
     className={cn(
       'col-start-2',
       'row-start-2',
+      'wrap-break-word',
       'text-foreground-muted',
       'dark:text-foreground-muted-dark',
       className

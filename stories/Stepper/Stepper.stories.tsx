@@ -26,7 +26,7 @@ const meta = {
     }
   },
   render: args => (
-    <Stepper {...args} className="w-[880px]">
+    <Stepper {...args} className="w-[880px] max-w-full">
       {steps.map(step => (
         <StepperItem
           key={step.id}
@@ -55,7 +55,7 @@ export const Vertical: Story = {
     orientation: 'vertical'
   },
   render: args => (
-    <Stepper {...args} className="w-[480px]">
+    <Stepper {...args} className="w-[480px] max-w-full">
       {steps.map(step => (
         <StepperItem
           key={step.id}
@@ -81,7 +81,7 @@ export const ItemStatus: Story = {
     orientation: 'vertical'
   },
   render: args => (
-    <Stepper {...args} className="w-[480px]">
+    <Stepper {...args} className="w-[480px] max-w-full">
       <StepperItem title="Create the project" status="complete" />
       <StepperItem title="Invite your team" />
       <StepperItem title="Connect a repository" status="complete" />
@@ -118,7 +118,7 @@ const WizardDemo = () => {
   const [currentStep, setCurrentStep] = React.useState(0)
 
   return (
-    <div className="flex w-[880px] flex-col gap-6">
+    <div className="flex w-[880px] max-w-full flex-col gap-6">
       <Stepper currentStep={currentStep}>
         {steps.map(step => (
           <StepperItem

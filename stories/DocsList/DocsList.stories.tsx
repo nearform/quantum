@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longUrl,
+  longWord
+} from '../longContent'
 import { useState } from 'react'
 
 import {
@@ -127,4 +134,31 @@ function ControlledExample() {
 
 export const Controlled: Story = {
   render: () => <ControlledExample />
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <DocsList className="w-full p-2">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink href="#" active>
+              {longUrl}
+            </DocsListLink>
+          </DocsListItem>
+          <DocsListGroup>
+            <DocsListGroupTrigger>{longWord}</DocsListGroupTrigger>
+            <DocsListGroupContent>
+              <DocsListItem>
+                <DocsListLink href="#">{longWord}.pdf</DocsListLink>
+              </DocsListItem>
+            </DocsListGroupContent>
+          </DocsListGroup>
+        </DocsListItems>
+      </DocsList>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

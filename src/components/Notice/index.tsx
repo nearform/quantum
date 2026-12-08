@@ -3,14 +3,8 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import {
-  BsCheckCircleFill,
-  BsExclamationCircleFill,
-  BsExclamationTriangleFill,
-  BsInfoCircleFill,
-  BsXLg,
-  type IconType
-} from '../../assets/index.ts'
+import { BsXLg, type IconType } from '../../assets/index.ts'
+import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 
 const focusClasses = [
@@ -100,33 +94,21 @@ const noticeVariants = cva(
 
 type NoticeVariant = NonNullable<VariantProps<typeof noticeVariants>['variant']>
 
+const filledIconClassName =
+  'text-foreground-inverse dark:text-foreground-inverse-dark'
+
 const noticeIcons: Record<
   NoticeVariant,
   { icon: IconType; className: string }
 > = {
+  ...severityIcons,
   'warning-filled': {
-    icon: BsExclamationTriangleFill,
-    className: 'text-foreground-inverse dark:text-foreground-inverse-dark'
-  },
-  warning: {
-    icon: BsExclamationTriangleFill,
-    className: 'text-feedback-warning dark:text-feedback-warning-dark'
+    icon: severityIcons.warning.icon,
+    className: filledIconClassName
   },
   'info-filled': {
-    icon: BsInfoCircleFill,
-    className: 'text-foreground-inverse dark:text-foreground-inverse-dark'
-  },
-  info: {
-    icon: BsInfoCircleFill,
-    className: 'text-foreground-muted dark:text-foreground-muted-dark'
-  },
-  success: {
-    icon: BsCheckCircleFill,
-    className: 'text-feedback-success dark:text-feedback-success-dark'
-  },
-  error: {
-    icon: BsExclamationCircleFill,
-    className: 'text-feedback-error dark:text-feedback-error-dark'
+    icon: severityIcons.info.icon,
+    className: filledIconClassName
   }
 }
 
@@ -203,7 +185,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         {titled ? (
           <div className="flex min-w-0 items-start gap-2">
             {iconNode}
-            <div className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-1 wrap-break-word">
               <div className="font-semibold">{title}</div>
               {description != null && <div>{description}</div>}
               {children != null && <div>{children}</div>}
@@ -212,7 +194,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         ) : (
           <div className="flex min-w-0 items-center justify-center gap-2">
             {iconNode}
-            <div className="min-w-0">
+            <div className="min-w-0 wrap-break-word">
               {description != null && <div>{description}</div>}
               {children}
             </div>

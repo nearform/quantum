@@ -1,4 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle
+} from '../longContent'
 
 import { BsThreeDots } from '@/assets'
 import {
@@ -117,4 +123,20 @@ export const MobileWithBackLink: Story = {
     size: 'sm'
   },
   decorators: Mobile.decorators
+}
+
+export const LongContent: Story = {
+  render: args => (
+    <LongContentFrame className="">
+      <PageHeader {...args}>
+        <PageHeaderTitle count="216 Results">{longTitle}</PageHeaderTitle>
+        <PageHeaderActions>
+          <MoreOptions />
+        </PageHeaderActions>
+      </PageHeader>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -62,7 +64,7 @@ const PageHeaderTitle = React.forwardRef<
       <Comp
         ref={ref}
         className={cn(
-          'min-w-0 font-semibold leading-tight',
+          'min-w-0 font-semibold leading-tight wrap-break-word',
           size === 'sm' ? 'text-sm' : 'text-xl',
           className
         )}
