@@ -11,6 +11,10 @@ import {
   withTruncatedTitle
 } from '../../lib/textOverflow.tsx'
 import { inertChild } from '../../lib/inertChild.ts'
+import {
+  guardAriaDisabled,
+  guardAriaDisabledChild
+} from '../../lib/ariaDisabled.ts'
 
 const buttonVariants = cva(
   [
@@ -21,7 +25,8 @@ const buttonVariants = cva(
     'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
     'cursor-pointer',
-    'disabled:cursor-default'
+    'disabled:cursor-default',
+    'aria-disabled:cursor-default'
   ],
   {
     variants: {
@@ -123,7 +128,9 @@ const buttonVariants = cva(
           'dark:active:bg-button-tertiary-hover-dark',
           'active:shadow-none',
           'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'aria-disabled:text-foreground-subtle',
+          'aria-disabled:bg-transparent',
+          'dark:aria-disabled:bg-transparent'
         ],
         success: [
           'bg-button-success',
@@ -210,6 +217,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       type,
       onClick,
+      onKeyDown,
       onPointerEnter,
       ...props
     },
@@ -220,7 +228,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
-    const slotted = inert ? inertChild(children) : children
+    const slotted = inert
+      ? inertChild(children)
+      : guardAriaDisabledChild(props['aria-disabled'], children)
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onKeyDown
+    })
 
     return (
       <Comp
@@ -232,7 +246,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
-        onClick={inert ? undefined : onClick}
+        onClick={inert ? undefined : handlers.onClick}
+        onKeyDown={handlers.onKeyDown}
         onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >

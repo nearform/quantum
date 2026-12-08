@@ -15,7 +15,7 @@ const classList = (element: HTMLElement) => Array.from(element.classList)
 
 const pointerBlocking = (element: HTMLElement) =>
   classList(element).filter(name =>
-    /^(.*aria-disabled:)?(pointer-events-none|cursor-default)$/.test(name)
+    /^(.*aria-disabled:)?pointer-events-none$/.test(name)
   )
 
 const components = [

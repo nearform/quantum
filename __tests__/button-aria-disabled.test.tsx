@@ -1,0 +1,225 @@
+/**
+ * @jest-environment jsdom
+ */
+import { describe, expect, it, jest } from '@jest/globals'
+import * as React from 'react'
+import { createEvent, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+
+import { Button } from '../src/components/Button'
+import { HeroButton } from '../src/components/HeroButton'
+import { IconButton } from '../src/components/IconButton'
+import {
+  Modal,
+  ModalContent,
+  ModalTitle,
+  ModalTrigger
+} from '../src/components/Modal'
+
+type Handlers = {
+  onClick?: React.MouseEventHandler<HTMLButtonElement>
+  onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>
+  onPointerEnter?: React.PointerEventHandler<HTMLButtonElement>
+  'aria-disabled'?: boolean | 'true' | 'false'
+}
+
+const components = [
+  ['Button', (props: Handlers) => <Button {...props}>Delete</Button>],
+  [
+    'IconButton',
+    (props: Handlers) => <IconButton icon={<svg />} label="Delete" {...props} />
+  ],
+  [
+    'HeroButton',
+    (props: Handlers) => <HeroButton {...props}>Delete</HeroButton>
+  ]
+] as const
+
+const classList = (element: HTMLElement) => Array.from(element.classList)
+
+describe.each(components)('aria-disabled %s', (_name, Component) => {
+  const setup = (props: Handlers = {}) => {
+    const handlers = {
+      onClick: jest.fn(),
+      onKeyDown: jest.fn(),
+      onPointerEnter: jest.fn()
+    }
+    render(
+      <form onSubmit={event => event.preventDefault()}>
+        <Component aria-disabled="true" {...handlers} {...props} />
+      </form>
+    )
+    return { button: screen.getByRole('button', { name: 'Delete' }), handlers }
+  }
+
+  it('does not run onClick when hovered and clicked', async () => {
+    const user = userEvent.setup()
+    const { button, handlers } = setup()
+
+    await user.hover(button)
+    await user.click(button)
+
+    expect(handlers.onPointerEnter).toHaveBeenCalledTimes(1)
+    expect(handlers.onClick).not.toHaveBeenCalled()
+  })
+
+  it('prevents the default action of a click', () => {
+    const { button } = setup()
+
+    const click = createEvent.click(button)
+    fireEvent(button, click)
+
+    expect(click.defaultPrevented).toBe(true)
+  })
+
+  it.each(['{Enter}', ' '])(
+    'does not run onClick or onKeyDown for %j',
+    async key => {
+      const user = userEvent.setup()
+      const { button, handlers } = setup()
+
+      button.focus()
+      await user.keyboard(key)
+
+      expect(handlers.onClick).not.toHaveBeenCalled()
+      expect(handlers.onKeyDown).not.toHaveBeenCalled()
+    }
+  )
+
+  it('still passes other keys to onKeyDown', async () => {
+    const user = userEvent.setup()
+    const { button, handlers } = setup()
+
+    button.focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+  })
+
+  it('stays focusable', async () => {
+    const user = userEvent.setup()
+    const { button } = setup()
+
+    await user.tab()
+
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('accepts a boolean aria-disabled', async () => {
+    const user = userEvent.setup()
+    const { button, handlers } = setup({ 'aria-disabled': true })
+
+    await user.click(button)
+
+    expect(handlers.onClick).not.toHaveBeenCalled()
+  })
+
+  it.each([false, 'false'] as const)(
+    'runs onClick when aria-disabled is %j',
+    async value => {
+      const user = userEvent.setup()
+      const { button, handlers } = setup({ 'aria-disabled': value })
+
+      await user.click(button)
+      button.focus()
+      await user.keyboard('{Enter}')
+
+      expect(handlers.onClick).toHaveBeenCalledTimes(2)
+    }
+  )
+
+  it('shows the default cursor rather than a pointer', () => {
+    const { button } = setup()
+
+    expect(classList(button)).toContain('aria-disabled:cursor-default')
+  })
+})
+
+describe('aria-disabled tertiary', () => {
+  it.each([
+    ['Button', () => <Button variant="tertiary">Delete</Button>],
+    [
+      'IconButton',
+      () => <IconButton variant="tertiary" icon={<svg />} label="Delete" />
+    ]
+  ] as const)(
+    '%s keeps a transparent background on hover and press',
+    (_name, renderButton) => {
+      render(renderButton())
+      const classes = classList(screen.getByRole('button'))
+
+      expect(classes).toContain('aria-disabled:bg-transparent')
+      expect(classes).toContain('dark:aria-disabled:bg-transparent')
+    }
+  )
+})
+
+describe.each([
+  ['Button', Button],
+  ['HeroButton', HeroButton]
+] as const)('aria-disabled asChild %s', (_name, Component) => {
+  it('does not run the child onClick or onKeyDown', async () => {
+    const user = userEvent.setup()
+    const onClick = jest.fn()
+    const onKeyDown = jest.fn()
+    const onChildClick = jest.fn()
+    const onChildKeyDown = jest.fn()
+    render(
+      <Component asChild aria-disabled="true" onClick={onClick}>
+        <a href="#pay" onClick={onChildClick} onKeyDown={onChildKeyDown}>
+          Pay
+        </a>
+      </Component>
+    )
+    const link = screen.getByRole('link', { name: 'Pay' })
+
+    await user.click(link)
+    link.focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onChildClick).not.toHaveBeenCalled()
+    expect(onChildKeyDown).not.toHaveBeenCalled()
+    expect(onKeyDown).not.toHaveBeenCalled()
+  })
+
+  it('does not open a ModalTrigger', async () => {
+    const user = userEvent.setup()
+    render(
+      <Modal>
+        <Component asChild aria-disabled="true">
+          <ModalTrigger>Open</ModalTrigger>
+        </Component>
+        <ModalContent>
+          <ModalTitle>Dialog</ModalTitle>
+        </ModalContent>
+      </Modal>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open' })
+
+    await user.click(trigger)
+    trigger.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('still opens a ModalTrigger when not aria-disabled', async () => {
+    const user = userEvent.setup()
+    render(
+      <Modal>
+        <Component asChild>
+          <ModalTrigger>Open</ModalTrigger>
+        </Component>
+        <ModalContent>
+          <ModalTitle>Dialog</ModalTitle>
+        </ModalContent>
+      </Modal>
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+})

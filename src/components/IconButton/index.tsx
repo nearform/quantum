@@ -1,8 +1,11 @@
+'use client'
+
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { buttonVariants } from '../Button/index.tsx'
 import { cn } from '../../lib/utils.ts'
+import { guardAriaDisabled } from '../../lib/ariaDisabled.ts'
 
 /**
  * An icon button is a `Button` with the label taken out, so it takes its
@@ -162,6 +165,8 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       label,
       type = 'button',
       'aria-label': ariaLabel,
+      onClick,
+      onKeyDown,
       ...props
     },
     ref
@@ -218,6 +223,11 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       warnUnnamed()
     }
 
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onKeyDown
+    })
+
     return (
       <button
         ref={ref}
@@ -229,6 +239,8 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           iconButtonVariants({ size, shape }),
           className
         )}
+        onClick={handlers.onClick}
+        onKeyDown={handlers.onKeyDown}
         {...props}
       >
         {icon}
