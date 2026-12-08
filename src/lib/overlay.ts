@@ -12,3 +12,5 @@ export const overlaySurface = [
 ]
 
 export const overlay = [...overlaySurface, 'shadow-overlay', 'z-overlay']
+
+export const overlayCollisionPadding = 8

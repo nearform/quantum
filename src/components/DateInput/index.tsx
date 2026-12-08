@@ -9,6 +9,7 @@ import { enGB } from 'date-fns/locale/en-GB'
 import type { Matcher } from 'react-day-picker'
 
 import { assertsInvalid, cn } from '../../lib/utils.ts'
+import { overlayCollisionPadding } from '../../lib/overlay.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
 import { Label } from '../Label/index.tsx'
 import { BsCalendar3 } from 'react-icons/bs'
@@ -396,8 +397,9 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
           <PopoverPrimitive.Content
             align="start"
             sideOffset={4}
+            collisionPadding={overlayCollisionPadding}
             aria-label={calendarLabel}
-            className="z-overlay rounded-lg shadow-overlay outline-hidden"
+            className="z-overlay max-h-[var(--radix-popover-content-available-height)] overflow-y-auto rounded-lg shadow-overlay outline-hidden"
             onOpenAutoFocus={event => event.preventDefault()}
           >
             <Calendar

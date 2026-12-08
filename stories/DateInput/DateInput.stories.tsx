@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { de } from 'date-fns/locale'
+import { expect, screen } from 'storybook/test'
 
 import { DateInputDemo as DateInput } from './DateInput.example'
 
@@ -127,5 +128,34 @@ export const Large: Story = {
   args: {
     labelText: 'Date of birth',
     size: 'lg'
+  }
+}
+
+const phoneLandscape = {
+  name: 'Phone landscape',
+  styles: { width: '667px', height: '375px' },
+  type: 'mobile'
+} as const
+
+export const ShortViewport: Story = {
+  args: {
+    labelText: 'Start date',
+    value: new Date(2024, 5, 15),
+    calendarProps: { showWeekNumber: true, fixedWeeks: true }
+  },
+  parameters: { viewport: { options: { phoneLandscape } } },
+  globals: { viewport: { value: 'phoneLandscape' } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose date' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Choose date' })
+    const previous = await screen.findByRole('button', {
+      name: /previous month/i
+    })
+    const overlay = dialog.getBoundingClientRect()
+    const button = previous.getBoundingClientRect()
+    await expect(overlay.top).toBeGreaterThanOrEqual(0)
+    await expect(overlay.bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(button.top).toBeGreaterThanOrEqual(overlay.top)
+    await expect(button.bottom).toBeLessThanOrEqual(overlay.bottom)
   }
 }

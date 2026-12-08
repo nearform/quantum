@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import * as SeparatorPrimitive from '@radix-ui/react-separator'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 
-import { overlay } from '../../lib/overlay.ts'
+import { overlay, overlayCollisionPadding } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 
 const popoverVariants = cva([
@@ -14,6 +14,8 @@ const popoverVariants = cva([
   'text-sm font-normal',
   'outline-hidden',
   'min-w-72',
+  'max-h-[var(--radix-popover-content-available-height)]',
+  'overflow-y-auto',
   'pl-2 pr-[20px] py-3'
 ])
 
@@ -33,7 +35,14 @@ const PopoverContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
 >(
   (
-    { className, align = 'center', sideOffset = 4, children, ...props },
+    {
+      className,
+      align = 'center',
+      sideOffset = 4,
+      collisionPadding = overlayCollisionPadding,
+      children,
+      ...props
+    },
     ref
   ) => (
     <PopoverPrimitive.Portal>
@@ -41,6 +50,7 @@ const PopoverContent = React.forwardRef<
         ref={ref}
         align={align}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         className={cn(popoverVariants(), className)}
         {...props}
       >

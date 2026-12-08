@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, screen } from 'storybook/test'
 
 import {
   Popover,
@@ -58,6 +59,39 @@ export const Default: Story = {
       </PopoverContent>
     </Popover>
   )
+}
+
+const phoneLandscape = {
+  name: 'Phone landscape',
+  styles: { width: '667px', height: '375px' },
+  type: 'mobile'
+} as const
+
+export const ShortViewport: Story = {
+  render: props => (
+    <Popover {...props}>
+      <PopoverTrigger asChild>
+        <Button>Open Popover</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="space-y-1 pb-1">
+          {[...items, ...items].map(({ label }, index) => (
+            <Link key={index}>{label}</Link>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  ),
+  parameters: { viewport: { options: { phoneLandscape } } },
+  globals: { viewport: { value: 'phoneLandscape' } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open Popover' }))
+    const dialog = await screen.findByRole('dialog')
+    const { top, bottom } = dialog.getBoundingClientRect()
+    await expect(top).toBeGreaterThanOrEqual(0)
+    await expect(bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight)
+  }
 }
 
 export const HeaderFooterAndScrollingContent: Story = {
