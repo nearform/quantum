@@ -103,4 +103,8 @@ See [CONTRIBUTING.md](https://github.com/nearform/quantum/blob/main/CONTRIBUTING
 To report a vulnerability, follow [SECURITY.md](https://github.com/nearform/quantum/blob/main/SECURITY.md)
 rather than opening an issue.
 
+## License
+
+[MIT](https://github.com/nearform/quantum/blob/main/LICENSE) © Nearform Ltd
+
 [![banner](https://raw.githubusercontent.com/nearform/.github/refs/heads/master/assets/os-banner-green.svg)](https://www.nearform.com/contact/?utm_source=open-source&utm_medium=banner&utm_campaign=os-project-pages)

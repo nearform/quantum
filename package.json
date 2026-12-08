@@ -70,15 +70,16 @@
   },
   "files": [
     "dist/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nearform/quantum.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Nearform Ltd (https://nearform.com)",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/nearform/quantum/issues"
   },
