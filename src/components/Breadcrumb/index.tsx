@@ -36,8 +36,10 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, BreadcrumbListProps>(
         'text-xs leading-normal',
         'text-foreground-muted dark:text-foreground-muted-dark',
         collapse && [
-          'max-sm:[&:has(>li:nth-last-child(5))>li:not(:nth-last-child(3))]:hidden',
-          'max-sm:[&:has(>li:nth-last-child(5))>li:nth-last-child(3)_[data-breadcrumb-back]]:block'
+          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li]:hidden',
+          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))]:inline-flex',
+          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))_[data-breadcrumb-back]]:block',
+          'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))_[data-breadcrumb-icon]]:hidden'
         ],
         className
       )}
@@ -103,6 +105,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
         />
         {Icon ? (
           <Icon
+            data-breadcrumb-icon=""
             className="h-3.5 w-3.5 shrink-0 text-foreground dark:text-foreground-dark"
             aria-hidden="true"
           />

@@ -6,6 +6,7 @@ import * as React from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+import { BsHouse } from '../src/assets'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -230,7 +231,9 @@ const renderTrail = (collapse?: boolean) =>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+          <BreadcrumbLink href="/components" icon={BsHouse}>
+            Components
+          </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -241,19 +244,27 @@ const renderTrail = (collapse?: boolean) =>
   )
 
 describe('Breadcrumb on small screens', () => {
-  it('collapses to the parent link below sm by default', () => {
+  it('collapses to the item before the current page below sm by default', () => {
     renderTrail()
 
     expect(screen.getByRole('list').className).toContain(
-      'max-sm:[&:has(>li:nth-last-child(5))>li:not(:nth-last-child(3))]:hidden'
+      'max-sm:[&:has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])>li:not([role=presentation]):has(~li_[aria-current=page]):not(:has(~li:not([role=presentation])~li_[aria-current=page]))]:inline-flex'
     )
   })
 
-  it('only collapses trails of three or more steps', () => {
+  it('only collapses trails of three or more steps, ignoring separators', () => {
     renderTrail()
 
     expect(screen.getByRole('list').className).toContain(
-      ':has(>li:nth-last-child(5))'
+      ':has(>li:not([role=presentation])~li:not([role=presentation])~li_[aria-current=page])'
+    )
+  })
+
+  it('hides the custom icon on the collapsed parent', () => {
+    renderTrail()
+
+    expect(screen.getByRole('list').className).toContain(
+      '_[data-breadcrumb-icon]]:hidden'
     )
   })
 
@@ -271,6 +282,17 @@ describe('Breadcrumb on small screens', () => {
     expect(arrow.getAttribute('aria-hidden')).toBe('true')
     expect(arrow.getAttribute('class')).toContain('hidden')
     expect(link.textContent).toBe('Components')
+  })
+
+  it('marks the custom icon so the collapse can hide it', () => {
+    renderTrail()
+    const link = screen.getByRole('link', { name: 'Components' })
+    const icon = link.querySelector('[data-breadcrumb-icon]')!
+
+    expect(icon.getAttribute('aria-hidden')).toBe('true')
+    expect(
+      link.querySelector('[data-breadcrumb-back] ~ [data-breadcrumb-icon]')
+    ).not.toBeNull()
   })
 })
 
