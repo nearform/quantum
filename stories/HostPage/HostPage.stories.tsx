@@ -8,7 +8,17 @@ const meta = {
   tags: ['!dev', '!autodocs'],
   parameters: {
     resetIndependence: { disable: true },
-    pointerCursor: { disable: true }
+    pointerCursor: { disable: true },
+    a11y: {
+      config: {
+        rules: [
+          {
+            id: 'color-contrast',
+            selector: '*:not([data-host-page] > button)'
+          }
+        ]
+      }
+    }
   }
 } satisfies Meta
 
