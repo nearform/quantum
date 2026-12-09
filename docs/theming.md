@@ -36,6 +36,13 @@ It draws `shadow-focus`. An invalid or valid field swaps it for
 `shadow-focus-error` or `shadow-focus-success`, a 4px ring in
 `--color-feedback-error-ring` or `--color-feedback-success-ring`.
 
+Draw the ring with these utilities (or `@apply focus-ring` in your own CSS),
+not with `box-shadow: var(--shadow-focus)`. The utilities carry the shadow's
+value, so its colours are looked up on the focused element. The
+`--shadow-focus` variable is declared on `:root`, and a `var()` inside a custom
+property is resolved where it is declared, so it keeps the `:root` colours and
+ignores a theme or nested override.
+
 `shadow-brandGreen10` is deprecated and goes in 2.0.
 
 The variable name is the token name with its namespace in front:
