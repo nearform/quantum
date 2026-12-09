@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/index'
+import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from '@/index'
 import { LongContentFrame, overflowingElements, longWord } from '../longContent'
 
 import { TabsDemo, TabsStates } from './Tabs.example'
@@ -87,12 +87,19 @@ export const LongContent: Story = {
             {longWord}
           </TabsTrigger>
           <TabsTrigger value="short">Inbox {5}</TabsTrigger>
+          <TabsTrigger value="element">
+            <span>Notifications and alerts</span>
+            <Badge>3</Badge>
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="long" className="p-4 text-sm">
           The long panel.
         </TabsContent>
         <TabsContent value="short" className="p-4 text-sm">
           The overview panel.
+        </TabsContent>
+        <TabsContent value="element" className="p-4 text-sm">
+          The notifications panel.
         </TabsContent>
       </Tabs>
     </LongContentFrame>

@@ -50,10 +50,26 @@ const isText = (child: React.ReactNode): child is string | number =>
 export const isTextOnly = (children: React.ReactNode) =>
   React.Children.toArray(children).every(isText)
 
+const isDecorative = (child: React.ReactNode) => {
+  if (!React.isValidElement<{ 'aria-hidden'?: unknown }>(child)) return false
+  const hidden = child.props['aria-hidden']
+  return child.type === 'svg' || hidden === true || hidden === 'true'
+}
+
 export const truncateTextChildren = (children: React.ReactNode) => {
   const items = React.Children.toArray(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
-    return [<TruncateText key="label">{items}</TruncateText>]
+    const labelIndex = items.findIndex(child => !isDecorative(child))
+    if (labelIndex === -1) {
+      return [<TruncateText key="label">{items}</TruncateText>]
+    }
+    return items.map((child, index) =>
+      index === labelIndex ? (
+        <TruncateText key="label">{child}</TruncateText>
+      ) : (
+        child
+      )
+    )
   }
   const result: React.ReactNode[] = []
   let run: (string | number)[] = []
