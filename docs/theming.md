@@ -49,13 +49,21 @@ block or Tailwind config instead.
 
 ## Light and dark mode
 
-The semantic tokens switch value under `.dark`. `bg-accent`, `text-foreground`
-and `border-border` are already right in both modes, so a component writes one
-class per colour rather than a light class and a `dark:` twin. Reach for
-`dark:` only when dark mode should paint a _different_ token, such as
-`text-white dark:text-foreground-inverse` on a fill that is dark in light mode
-and light in dark mode. The raw palettes (`grey-*`, `blue-*`,
-`brandMidnight-*` …) do not switch.
+Dark mode is entirely the `.dark` token block. The semantic and component
+tokens switch value under `.dark`, so `bg-accent`, `text-foreground` and
+`border-border` are already right in both modes, and Quantum's components carry
+no `dark:` classes at all. A test fails if one is added to `src/components` or
+`src/lib`. The raw palettes (`grey-*`, `blue-*`, `brandMidnight-*` …) do not
+switch.
+
+Because nothing in a component asks for dark mode by name, overriding a token
+inside `.dark { … }` restyles every component that uses it. The `dark` variant
+is still defined, so your own code can use `dark:` classes.
+
+The same blocks set `color-scheme`: `dark` on `.dark` and `light` on `.light`.
+The browser then draws native scrollbars, date pickers, select menus and other
+form controls to match. Quantum leaves `:root` alone, so a page without either
+class keeps its own `color-scheme`.
 
 To give a token its own dark value, redeclare it under `.dark`:
 
@@ -72,8 +80,8 @@ To give a token its own dark value, redeclare it under `.dark`:
 A `.light` class restores the light values inside a `.dark` page, for a light
 pane next to a dark one. It resets the tokens to our defaults, so if you
 override a token on `:root`, override it on `:root, .light`. `dark:` classes
-still match inside `.light`, because the `dark` variant only looks for a
-`.dark` ancestor.
+in your own code still match inside `.light`, because the `dark` variant only
+looks for a `.dark` ancestor.
 
 ### The `-dark` tokens
 

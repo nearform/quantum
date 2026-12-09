@@ -10,10 +10,12 @@ export default {
     '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)'
   },
   '.dark': {
+    colorScheme: 'dark',
     '--quantum-focus-ring': 'var(--color-white, #fff)',
     ...darkScheme
   },
   '.light': {
+    colorScheme: 'light',
     '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)',
     ...lightScheme
   },

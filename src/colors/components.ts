@@ -50,6 +50,13 @@ export const checkbox = {
   }
 }
 
+export const progress = {
+  ring: {
+    DEFAULT: 'transparent',
+    dark: colors.grey['400']
+  }
+}
+
 export const separator = {
   DEFAULT: colors.grey['300'],
   dark: border.subtle.dark

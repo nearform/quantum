@@ -71,7 +71,6 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
           triggerVariants({ variant, size }),
           'peer',
           'cursor-pointer',
-          'dark:[color-scheme:dark]',
           // A list box shows its options, so it takes their height and has
           // no chevron to make room for
           multiple ? 'h-auto' : 'appearance-none pr-8',
