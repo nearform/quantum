@@ -41,6 +41,7 @@ const SEMANTIC = [
   'feedback',
   'button',
   'disabled',
+  'focus-ring',
   'card',
   'calendar',
   'checkbox',
@@ -87,6 +88,14 @@ describe('semantic colour tokens switch under .dark', () => {
     }
   )
 
+  it.each(schemeTokens)(
+    'gives --color-$name the same light value on :root and under .light',
+    ({ name }) => {
+      const root = declarations(blockOf(GENERATED, '@theme'))
+      expect(light[`--color-${name}`]).toBe(root[`--color-${name}`])
+    }
+  )
+
   it('keeps the -dark tokens as aliases for this release', () => {
     for (const { name, dark: value } of schemeTokens) {
       expect(GENERATED).toContain(`--color-${name}-dark: ${value};`)
@@ -107,11 +116,15 @@ describe('semantic colour tokens switch under .dark', () => {
     expect(dark['--color-grey-900']).toBeUndefined()
   })
 
-  it('flips the focus ring with the rest of the scheme', () => {
-    expect(dark['--quantum-focus-ring']).toBe('var(--color-white, #fff)')
-    expect(light['--quantum-focus-ring']).toBe(
-      'var(--color-brandMidnight-100, #000e38)'
+  it('flips the focus ring edge with the rest of the scheme', () => {
+    expect(light['--color-focus-ring-edge']).toBe('#000e38')
+    expect(dark['--color-focus-ring-edge']).toBe(
+      'var(--color-focus-ring-edge-dark, #fff)'
     )
+  })
+
+  it('no longer resolves the deprecated --quantum-focus-ring in a theme block', () => {
+    expect(GENERATED).not.toMatch(/--quantum-focus-ring:/)
   })
 
   it('selects each theme by data-theme as well as the class', () => {
@@ -121,12 +134,11 @@ describe('semantic colour tokens switch under .dark', () => {
 
   it('sets color-scheme on .dark and .light but leaves :root alone', () => {
     expect(
-      [
-        blockOf(GENERATED, DARK_THEME),
-        blockOf(GENERATED, LIGHT_THEME),
-        blockOf(GENERATED.slice(GENERATED.indexOf('@layer base')), ':root')
-      ].map(block => block.match(/color-scheme:\s*(\w+)/)?.[1])
-    ).toEqual(['dark', 'light', undefined])
+      [blockOf(GENERATED, DARK_THEME), blockOf(GENERATED, LIGHT_THEME)].map(
+        block => block.match(/color-scheme:\s*(\w+)/)?.[1]
+      )
+    ).toEqual(['dark', 'light'])
+    expect(GENERATED).not.toMatch(/:root[^{]*\{[^}]*color-scheme/)
   })
 })
 

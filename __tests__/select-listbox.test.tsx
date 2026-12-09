@@ -82,9 +82,7 @@ describe('SelectItem highlighted indicator', () => {
 
     expect(classes).toContain('data-[highlighted]:bg-background-alt')
     expect(classes).toContain('data-[highlighted]:inset-ring-2')
-    expect(classes).toContain(
-      'data-[highlighted]:inset-ring-(--quantum-focus-ring)'
-    )
+    expect(classes).toContain('data-[highlighted]:inset-ring-focus-ring-edge')
   })
 
   it('does not draw an outer ring, outline or separate focus-visible ring', () => {

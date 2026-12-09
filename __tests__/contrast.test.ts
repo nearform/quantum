@@ -8,7 +8,7 @@ import { border } from '../src/colors/border'
 import { button } from '../src/colors/button'
 import { feedback } from '../src/colors/feedback'
 import { foreground } from '../src/colors/foreground'
-import baseStyles, { DARK_THEME } from '../src/tailwind-base'
+import baseStyles, { DARK_THEME, LIGHT_THEME } from '../src/tailwind-base'
 import { severityIcons, type Severity } from '../src/lib/severity'
 import theme from '../src/theme'
 
@@ -404,17 +404,20 @@ describe('the focus indicator', () => {
   } as const
 
   it('draws the contrast ring from brandMidnight-100 and white', () => {
-    expect(baseStyles[':root']['--quantum-focus-ring']).toBe(
-      `var(--color-brandMidnight-100, ${ring.light})`
-    )
-    expect(baseStyles[DARK_THEME]['--quantum-focus-ring']).toBe(
-      `var(--color-white, ${ring.dark})`
+    const block = (selector: string) =>
+      (baseStyles as unknown as Record<string, Record<string, string>>)[
+        selector
+      ]
+
+    expect(block(LIGHT_THEME)['--color-focus-ring-edge']).toBe(ring.light)
+    expect(block(DARK_THEME)['--color-focus-ring-edge']).toBe(
+      `var(--color-focus-ring-edge-dark, ${ring.dark})`
     )
   })
 
   it('keeps the brand green halo inside the contrast ring', () => {
     expect(theme.boxShadow.focus).toBe(
-      `0px 0px 0px 4px var(--color-brandGreen-100, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, ${ring.light}))`
+      `0px 0px 0px 4px var(--color-brandGreen-100, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-focus-ring-edge, ${ring.light}))`
     )
   })
 

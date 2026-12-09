@@ -161,6 +161,8 @@
   --color-disabled-border-dark: #374151;
   --color-disabled-foreground: #6B7280;
   --color-disabled-foreground-dark: #6B7280;
+  --color-focus-ring-edge: #000e38;
+  --color-focus-ring-edge-dark: #fff;
   --color-card-border: #6B7280;
   --color-card-border-dark: #374151;
   --color-card-border-hover: #1F2A37;
@@ -320,7 +322,7 @@
   --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.05);
   --shadow-blue: 0px 0px 0px 4px var(--color-blue-400, #76A9FA);
   --shadow-brandGreen10: 0px 0px 0px 4px var(--color-brandGreen-10, #e5fcf5);
-  --shadow-focus: 0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38));
+  --shadow-focus: 0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-focus-ring-edge, #000e38));
   --shadow-focus-error: 0px 0px 0px 4px var(--color-feedback-error-ring, #F05252);
   --shadow-focus-success: 0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E);
   --shadow-raised: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);
@@ -384,12 +386,8 @@
    registers the same rules through `addBase` for consumers who never import
    this stylesheet. */
 @layer base {
-  :root {
-    --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
-  }
   [data-theme="dark"], .dark {
     color-scheme: dark;
-    --quantum-focus-ring: var(--color-white, #fff);
     --color-foreground: var(--color-foreground-dark, #FFF);
     --color-foreground-muted: var(--color-foreground-muted-dark, #D1D5DB);
     --color-foreground-subtle: var(--color-foreground-subtle-dark, #6B7280);
@@ -455,6 +453,7 @@
     --color-disabled-fill: var(--color-disabled-fill-dark, #1F2A37);
     --color-disabled-border: var(--color-disabled-border-dark, #374151);
     --color-disabled-foreground: var(--color-disabled-foreground-dark, #6B7280);
+    --color-focus-ring-edge: var(--color-focus-ring-edge-dark, #fff);
     --color-card-border: var(--color-card-border-dark, #374151);
     --color-card-border-hover: var(--color-card-border-hover-dark, #9CA3AF);
     --color-card-filled: var(--color-card-filled-dark, #000e38);
@@ -476,7 +475,6 @@
   }
   [data-theme="light"], .light {
     color-scheme: light;
-    --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
     --color-foreground: #111928;
     --color-foreground-muted: #4B5563;
     --color-foreground-subtle: #6B7280;
@@ -542,6 +540,7 @@
     --color-disabled-fill: #F9FAFB;
     --color-disabled-border: #D1D5DB;
     --color-disabled-foreground: #6B7280;
+    --color-focus-ring-edge: #000e38;
     --color-card-border: #6B7280;
     --color-card-border-hover: #1F2A37;
     --color-card-filled: #F5FAFF;
