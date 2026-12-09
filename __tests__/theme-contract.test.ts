@@ -15,7 +15,10 @@ if (process.env.QUANTUM_WRITE_THEME_CSS === '1') {
   fs.writeFileSync(DOCS, withThemeTokens(fs.readFileSync(DOCS, 'utf8')))
 }
 
-const contractColours = Object.values(themeTokens.color).flatMap(group =>
+const contractColours = [
+  ...Object.values(themeTokens.color),
+  themeTokens.focusRing
+].flatMap(group =>
   group.tokens.map(token => token.variable.replace(/^--color-/, ''))
 )
 
@@ -150,10 +153,12 @@ const PENDING: Record<string, string[]> = {
 describe('the theme contract', () => {
   it('lists every colour that switches with the theme, less the deprecated ones', () => {
     expect([...contractColours].sort()).toEqual(
-      schemeTokens
-        .map(({ name }) => name)
-        .filter(name => !deprecatedColorTokens.includes(name))
-        .sort()
+      [
+        ...schemeTokens
+          .map(({ name }) => name)
+          .filter(name => !deprecatedColorTokens.includes(name)),
+        'brandGreen-100'
+      ].sort()
     )
   })
 

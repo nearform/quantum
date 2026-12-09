@@ -1,4 +1,5 @@
 import { colors } from './colors/base.ts'
+import { focusRing } from './colors/focus.ts'
 import { schemeTokens } from './colorScheme.ts'
 
 export type ThemeToken = {
@@ -75,7 +76,7 @@ export const themeTokens = {
   ) as Record<ThemeColorGroup, ThemeTokenGroup>,
   focusRing: {
     purpose:
-      'The focus ring: a halo, and an outer edge that keeps it visible on any fill.',
+      'The focus ring: a halo, and an outer edge that keeps it visible on any fill. Both are read where the ring is drawn, so each can be set per theme or on any element.',
     tokens: [
       {
         variable: '--color-brandGreen-100',
@@ -83,9 +84,9 @@ export const themeTokens = {
         dark: colors.brandGreen['100']
       },
       {
-        variable: '--quantum-focus-ring',
-        light: colors.brandMidnight['100'],
-        dark: '#fff'
+        variable: '--color-focus-ring-edge',
+        light: focusRing.edge.DEFAULT,
+        dark: focusRing.edge.dark
       }
     ]
   },

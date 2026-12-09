@@ -36,7 +36,7 @@ export default {
     /** @deprecated Use the `focus-ring` utility. Removed in 2.0. */
     brandGreen10: '0px 0px 0px 4px var(--color-brandGreen-10, #e5fcf5)',
     focus:
-      '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38))',
+      '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)',
     'focus-error': '0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)',
     'focus-success':
       '0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)',

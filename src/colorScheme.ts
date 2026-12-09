@@ -8,6 +8,7 @@ const SEMANTIC = [
   'feedback',
   'button',
   'disabled',
+  'focus-ring',
   'card',
   'calendar',
   'checkbox',
