@@ -92,6 +92,245 @@ and are removed in 2.0: write `bg-accent` instead of `dark:bg-accent-dark`. Unti
 then, `.dark` reads `--color-accent-dark` before falling back to our value, so a
 `--color-accent-dark` override you already have keeps working.
 
+## The theme contract
+
+A theme is a set of values for the tokens below, and nothing else. Quantum's
+components take their colours only from these tokens, so setting all of them,
+on `:root` and under `.dark`, restyles every component. A test fails if a
+component paints a colour from outside the list: a raw palette class such as
+`bg-grey-200`, `bg-white` or `text-black`, or an arbitrary value such as
+`bg-[#123456]`. System colours under `forced-colors:` are the one exception.
+
+These are not part of the contract and do not change between themes: the raw
+palettes (`grey-*`, `brandGreen-*` …), the `shadow-sm` to `shadow-2xl` scale,
+the stroke widths, and the radius scale, which is Tailwind's own.
+
+With `global.css`, every token below can be overridden at runtime. On the
+Tailwind plugin routes the colour tokens can too, but your build inlines the
+fonts and shadows, so set those in your own `@theme` block.
+
+The same list is exported for code, grouped the same way as `colors`:
+`themeTokens.color.accent` describes the tokens under `colors.accent`.
+
+```js
+import { themeTokens } from '@nearform/quantum'
+
+themeTokens.color.accent.tokens.map(token => token.variable)
+// ['--color-accent', '--color-accent-foreground', '--color-accent-alt']
+```
+
+<!-- theme-tokens:start -->
+
+<!-- Generated from src/themeTokens.ts by `npm run build:theme`. -->
+
+### Colour
+
+#### `foreground`
+
+Text and icons on the page and its surfaces.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-foreground` | `#111928` | `#FFF` |
+| `--color-foreground-muted` | `#4B5563` | `#D1D5DB` |
+| `--color-foreground-subtle` | `#6B7280` | `#6B7280` |
+| `--color-foreground-inverse` | `#FFF` | `#111928` |
+
+#### `background`
+
+Page, surface, subtle and inverse fills.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-background` | `#FFF` | `#000` |
+| `--color-background-alt` | `#F3F4F6` | `#374151` |
+| `--color-background-subtle` | `#F9FAFB` | `#1F2A37` |
+| `--color-background-surface` | `#FFF` | `#111928` |
+| `--color-background-inverse` | `#111928` | `#FFF` |
+
+#### `accent`
+
+The brand emphasis fill and the text drawn on it.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-accent` | `#000e38` | `#f4f8fa` |
+| `--color-accent-foreground` | `#f4f8fa` | `#000e38` |
+| `--color-accent-alt` | `#0c3d60` | `#4B5563` |
+
+#### `border`
+
+Control edges, dividers and overlay outlines.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-border` | `#6B7280` | `#6B7280` |
+| `--color-border-hover` | `#1F2A37` | `#97a1b8` |
+| `--color-border-focus` | `#0c3d60` | `#9CA3AF` |
+| `--color-border-subtle` | `#f4f8fa` | `#374151` |
+| `--color-border-overlay` | `#E5E7EB` | `#374151` |
+
+#### `feedback`
+
+Success, warning, error and info: text, tints, field fills, rings and edges.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-feedback-success` | `#0E9F6E` | `#84E1BC` |
+| `--color-feedback-success-subtle` | `#F3FAF7` | `#000` |
+| `--color-feedback-success-strong` | `#046C4E` | `#84E1BC` |
+| `--color-feedback-success-field` | `#F3FAF7` | `#374151` |
+| `--color-feedback-success-ring` | `#0E9F6E` | `#31C48D` |
+| `--color-feedback-warning` | `#FACA15` | `#FACA15` |
+| `--color-feedback-warning-subtle` | `#FDFDEA` | `#000` |
+| `--color-feedback-warning-strong` | `#9F580A` | `#FACA15` |
+| `--color-feedback-error` | `#C81E1E` | `#F8B4B4` |
+| `--color-feedback-error-subtle` | `#FDF2F2` | `#000` |
+| `--color-feedback-error-strong` | `#C81E1E` | `#F8B4B4` |
+| `--color-feedback-error-field` | `#FDF2F2` | `#374151` |
+| `--color-feedback-error-ring` | `#F05252` | `#F98080` |
+| `--color-feedback-error-border` | `#C81E1E` | `#F98080` |
+| `--color-feedback-info` | `#3F83F8` | `#A4CAFE` |
+| `--color-feedback-info-subtle` | `#F5FAFF` | `#000` |
+| `--color-feedback-info-strong` | `#2165E3` | `#A4CAFE` |
+
+#### `button`
+
+Fill, text and edge of each Button variant at rest and in each state.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-button-primary` | `#000e38` | `#f4f8fa` |
+| `--color-button-primary-hover` | `#0c3d60` | `#97a1b8` |
+| `--color-button-primary-focus` | `#000e38` | `#f4f8fa` |
+| `--color-button-primary-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-secondary` | `#FFF` | `#111928` |
+| `--color-button-secondary-hover` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-secondary-focus` | `#F3F4F6` | `#374151` |
+| `--color-button-secondary-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-secondary-border` | `#6B7280` | `#6B7280` |
+| `--color-button-secondary-border-hover` | `#1F2A37` | `#97a1b8` |
+| `--color-button-secondary-border-disabled` | `#f4f8fa` | `#1F2A37` |
+| `--color-button-separator` | `#f4f8fa` | `#6B7280` |
+| `--color-button-link` | `currentColor` | `#FFF` |
+| `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
+| `--color-button-success-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-warning-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-danger-disabled` | `#F9FAFB` | `#1F2A37` |
+
+#### `card`
+
+Card edges and the filled Card.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-card-border` | `#6B7280` | `#374151` |
+| `--color-card-border-hover` | `#1F2A37` | `#9CA3AF` |
+| `--color-card-filled` | `#F5FAFF` | `#000e38` |
+
+#### `calendar`
+
+Selected days, date ranges and days outside the month.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-calendar-selected` | `#000e38` | `#03e5a4` |
+| `--color-calendar-range` | `#9CA3AF` | `#374151` |
+| `--color-calendar-range-edge` | `#000e38` | `#03e5a4` |
+| `--color-calendar-range-foreground` | `#111928` | `#FFF` |
+| `--color-calendar-outside` | `#6B7280` | `#9CA3AF` |
+
+#### `checkbox`
+
+The Checkbox edge inside a selected table row.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-checkbox-selected-row` | `#6B7280` | `#9CA3AF` |
+
+#### `progress`
+
+The ring around the ProgressBar track.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-progress-ring` | `transparent` | `#9CA3AF` |
+
+#### `separator`
+
+The Separator line.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-separator` | `#D1D5DB` | `#374151` |
+
+#### `slider`
+
+The disabled Slider thumb.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-slider-thumb-disabled` | `#374151` | `#D1D5DB` |
+
+#### `steps`
+
+The current dot in StepsIndicator.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-steps-selected` | `#03e5a4` | `#f4f8fa` |
+
+#### `stepper`
+
+The current step in Stepper.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-stepper-current` | `#111928` | `#000` |
+| `--color-stepper-current-foreground` | `#FFF` | `#FFF` |
+
+#### `tabs`
+
+The count badge on a tab.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-tabs-count` | `#FFF` | `#FFF` |
+| `--color-tabs-count-foreground` | `#111928` | `#111928` |
+| `--color-tabs-count-border` | `#f4f8fa` | `transparent` |
+
+### Focus ring
+
+The focus ring: a halo, and an outer edge that keeps it visible on any fill.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-brandGreen-100` | `#03e5a4` | `#03e5a4` |
+| `--quantum-focus-ring` | `#000e38` | `#fff` |
+
+### Type and elevation
+
+#### Fonts
+
+Typefaces for interface text and code.
+
+| Token | Default |
+| --- | --- |
+| `--font-sans` | `'Inter', 'Inter Variable', 'Quantum Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"` |
+| `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` |
+
+#### Shadows
+
+Elevation of raised surfaces and of overlays.
+
+| Token | Default |
+| --- | --- |
+| `--shadow-raised` | `0px 2px 10px 0px rgba(0, 0, 0, 0.05)` |
+| `--shadow-overlay` | `0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08)` |
+
+<!-- theme-tokens:end -->
+
 ## Loading the typeface
 
 Quantum is set in [Inter](https://rsms.me/inter/). If your app already loads
