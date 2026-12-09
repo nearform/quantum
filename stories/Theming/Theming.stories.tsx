@@ -22,7 +22,7 @@ export const OverriddenColourReachesFocusRing: Story = {
       <div style={{ '--color-focus-ring-halo': OVERRIDE } as CSSProperties}>
         <Button>Overridden</Button>
       </div>
-      <div style={{ '--color-brandGreen-100': OVERRIDE } as CSSProperties}>
+      <div style={{ '--color-brandAlt-100': OVERRIDE } as CSSProperties}>
         <Button>Palette</Button>
       </div>
     </div>

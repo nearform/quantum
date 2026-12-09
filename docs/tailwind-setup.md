@@ -15,15 +15,15 @@ small radii render square.
 The `4.1.18` floor is not cosmetic: Tailwind versions from `4.0.0` to `4.1.17`
 drop every theme key containing an uppercase letter
 ([tailwindlabs/tailwindcss#18114](https://github.com/tailwindlabs/tailwindcss/issues/18114)).
-On those versions our `brandGreen` tokens and the `slideDown`/`slideUp`
+On those versions our `brandAlt` tokens and the `slideDown`/`slideUp`
 animations vanish with no error, so focus rings and the Accordion animation
 silently stop working while lowercase tokens keep resolving.
 
-Those camelCase names are deliberate and are not changing. `bg-brandGreen-100`,
-`text-brandMidnight-80` and `animate-slideDown` are the spellings in your
-markup; renaming them to v4's idiomatic `brand-green` would rewrite every one
-of those class names in every consuming app. Raising the floor to `4.1.18` is
-the price of keeping them, and it is the cheaper of the two.
+Those camelCase names are deliberate. `bg-brandAlt-100` and
+`animate-slideDown` are the spellings in your markup; renaming them to v4's
+idiomatic `brand-alt` would rewrite every one of those class names in every
+consuming app. Raising the floor to `4.1.18` is the price of keeping them, and
+it is the cheaper of the two.
 
 **Tailwind v4 also raises the browser baseline** to Safari 16.4, Chrome 111
 and Firefox 128. If you need to support anything older, stay on the previous
@@ -141,7 +141,7 @@ Tailwind applies your `.gitignore` rules while expanding a `**` pattern, so a
 `dist` entry — the default in a Vite scaffold — makes it skip the very directory
 our classes live in, and every Quantum utility silently disappears from the
 output. Measured against this package at Tailwind `4.1.18` and `4.3.2`, that
-glob produces 4.5 kB with no `brandGreen` where the directory form produces
+glob produces 4.5 kB with no `brandAlt` where the directory form produces
 55 kB with it, and reports no error either way. It applies whether or not the
 project is a git repository — the ignore file alone is enough.
 
@@ -183,9 +183,9 @@ element quietly keeps whatever colour it inherits:
   semantic tokens (`foreground-muted`, `background-subtle`, `border`, ...),
   which switch to their dark value in the dark theme, or a hue we do have: `grey`, `blue`,
   `red`, `orange`, `yellow`, `green`, `teal`, `indigo`, `purple`, `pink`.
-- **One of our ramps without a shade.** `brandGreen`, `brandMidnight`, `grey`
-  and the other hues have no default, so `bg-brandGreen` and
-  `border-brandGreen` are nothing: write `bg-brandGreen-100`. So are
+- **One of our ramps without a shade.** `brandAlt`, `brand`, `grey`
+  and the other hues have no default, so `bg-brandAlt` and
+  `border-brandAlt` are nothing: write `bg-brandAlt-100`. So are
   `shadow-brandGreen`, `shadow-red` and `shadow-green`, removed in 2.0: the
   rings are `focus-ring`, `shadow-focus-error` and `shadow-focus-success`.
 

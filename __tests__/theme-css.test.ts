@@ -55,9 +55,9 @@ describe('the generated Tailwind stylesheet', () => {
   })
 
   /**
-   * `brandGreen`, `brandMidnight` and the `slideDown`/`slideUp` animations are
-   * camelCase, and that spelling is public API: renaming them to the idiomatic
-   * `--color-brand-green` would rename the utility to `bg-brand-green` across
+   * `brandAlt` and the `slideDown`/`slideUp` animations are camelCase, and
+   * that spelling is public API: renaming them to the idiomatic
+   * `--color-brand-alt` would rename the utility to `bg-brand-alt` across
    * every consumer. The decision on record is to keep the camelCase names, which
    * is why package.json floors `tailwindcss` at `4.1.18` — `4.0.0`–`4.1.17` drop
    * theme keys containing an uppercase letter (tailwindlabs/tailwindcss#18114).
@@ -66,9 +66,8 @@ describe('the generated Tailwind stylesheet', () => {
     const css = themeCss()
 
     for (const variable of [
-      '--color-brandGreen-100',
-      '--color-primary-80',
-      '--color-brandMidnight-100',
+      '--color-brandAlt-100',
+      '--color-brand-100',
       '--animate-slideDown',
       '--animate-slideUp'
     ]) {
@@ -77,6 +76,14 @@ describe('the generated Tailwind stylesheet', () => {
       )
     }
   })
+
+  it.each(['primary', 'secondary', 'brandMidnight', 'brandGreen'])(
+    'no longer emits the %s palette',
+    name => {
+      expect(Object.keys(colors)).not.toContain(name)
+      expect(themeCss()).not.toContain(`--color-${name}-`)
+    }
+  )
 })
 
 const COLOUR_UTILITY =

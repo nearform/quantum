@@ -69,13 +69,7 @@ const COLOUR_UTILITIES = [
   'to'
 ]
 
-const RAW_RAMPS = [
-  ...Object.keys(palette),
-  'white',
-  'black',
-  'primary',
-  'secondary'
-]
+const RAW_RAMPS = [...Object.keys(palette), 'white', 'black']
 
 const rawRamp = new RegExp(`^(?:${RAW_RAMPS.join('|')})(?:-\\d+)?$`)
 const rawColourValue =
@@ -180,13 +174,13 @@ describe('colours outside the theme contract', () => {
     ['bg-grey-200', true],
     ['hover:text-white', true],
     ['text-black', true],
-    ['bg-primary', true],
-    ['border-brandGreen-100/50', true],
-    ['has-[[data-state=checked]]:outline-brandGreen-100', true],
+    ['bg-brand-100', true],
+    ['border-brandAlt-100/50', true],
+    ['has-[[data-state=checked]]:outline-brandAlt-100', true],
     ['bg-[#123456]', true],
     ['text-[rgb(0,0,0)]', true],
     ['bg-[var(--color-grey-100)]', true],
-    ['ring-[var(--color-brandGreen-100)]', true],
+    ['ring-[var(--color-brandAlt-100)]', true],
     ['ring-[var(--color-focus-ring-halo)]', false],
     ['fill-[red]', true],
     ['!bg-white', true],

@@ -44,7 +44,7 @@ property is resolved where it is declared, so it keeps the `:root` colours and
 ignores a theme or nested override.
 
 The variable name is the token name with its namespace in front:
-`--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-focus`,
+`--color-brandAlt-100`, `--color-foreground-muted`, `--shadow-focus`,
 `--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are
 available as JS objects — `import { colors } from '@nearform/quantum'`.
 
@@ -57,7 +57,7 @@ the plugin hands your build a JS theme and your build inlines most values. The
 semantic tokens (`foreground`, `background`, `accent`, `border`, `feedback`
 and `button`) are the exception: the plugin hands them over as
 `var(--color-accent, #000e38)`, so they can be overridden at runtime the same
-way. Change the raw palettes (`grey-*`, `brandGreen-*` …) in your own `@theme`
+way. Change the raw palettes (`grey-*`, `brandAlt-*` …) in your own `@theme`
 block or Tailwind config instead.
 
 ## Themes
@@ -74,7 +74,7 @@ The semantic and component tokens take their value from whichever theme the
 nearest `data-theme` ancestor names, so `bg-accent`, `text-foreground` and
 `border-border` are already right in every theme, and Quantum's components carry
 no `dark:` classes at all. A test fails if one is added to `src/components` or
-`src/lib`. The raw palettes (`grey-*`, `blue-*`, `brandMidnight-*` …) do not
+`src/lib`. The raw palettes (`grey-*`, `blue-*`, `brand-*` …) do not
 switch. A page with no `data-theme` anywhere gets the light values from `:root`.
 
 Each block also sets `color-scheme` (`light` or `dark`), so the browser draws
@@ -170,6 +170,14 @@ code, see
 - **The focus ring halo.** The halo reads `--color-focus-ring-halo`, not the
   palette colour `--color-brandGreen-100`. Redeclaring `--color-brandGreen-100`
   no longer moves the halo; set `--color-focus-ring-halo` instead.
+- **The brand palettes.** `brandMidnight` is now `brand` and `brandGreen` is
+  now `brandAlt`, so `bg-brandMidnight-100` becomes `bg-brand-100` and
+  `--color-brandGreen-100` becomes `--color-brandAlt-100`. The `primary` and
+  `secondary` aliases of those palettes are gone: replace `primary-N` with
+  `brand-N` and `secondary-N` with `brandAlt-N`. Better still, use the
+  semantic token for the role (`accent`, `accent-alt`, `focus-ring-halo` …),
+  which follows the theme where a raw palette does not. `button-primary`,
+  `button-secondary` and the `variant` props are unchanged.
 
 ## Creating a theme
 
@@ -482,7 +490,7 @@ component paints a colour from outside the list: a raw palette class such as
 `bg-[#123456]`. System colours under `forced-colors:` are the one exception.
 
 These are not part of the contract and do not change between themes: the raw
-palettes (`grey-*`, `brandGreen-*` …), the `shadow-sm` to `shadow-2xl` scale,
+palettes (`grey-*`, `brandAlt-*` …), the `shadow-sm` to `shadow-2xl` scale,
 the stroke widths, and the radius scale, which is Tailwind's own.
 
 With `global.css`, the colour and font tokens below can be overridden at

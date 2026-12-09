@@ -197,10 +197,10 @@ describe('the Tailwind plugin route', () => {
   })
 
   it('generates no -dark utilities and keeps the raw palettes plain', async () => {
-    const css = await build(['bg-accent-dark', 'bg-brandGreen-100'])
+    const css = await build(['bg-accent-dark', 'bg-brandAlt-100'])
 
     expect(css).not.toContain('.bg-accent-dark')
-    expect(css).toContain(`background-color: ${colors.brandGreen['100']}`)
+    expect(css).toContain(`background-color: ${colors.brandAlt['100']}`)
   })
 })
 
@@ -265,6 +265,6 @@ describe('what dark mode painted with a light token before tokens switched', () 
   })
 
   it('keeps navy text on the pale current page in dark mode', () => {
-    expect(colors.primary['100']).toBe(colors.accent.DEFAULT)
+    expect(colors.brand['100']).toBe(colors.accent.DEFAULT)
   })
 })

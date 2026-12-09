@@ -12,16 +12,6 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-primary-10: #f4f8fa;
-  --color-primary-30: #97a1b8;
-  --color-primary-50: #526288;
-  --color-primary-80: #0c3d60;
-  --color-primary-100: #000e38;
-  --color-secondary-10: #e5fcf5;
-  --color-secondary-30: #b2f7e1;
-  --color-secondary-50: #78edc4;
-  --color-secondary-80: #32ebae;
-  --color-secondary-100: #03e5a4;
   --color-foreground: #111928;
   --color-foreground-muted: #4B5563;
   --color-foreground-subtle: #6B7280;
@@ -215,16 +205,16 @@
   --color-pink-700: #D95477;
   --color-pink-800: #A02042;
   --color-pink-900: #731837;
-  --color-brandMidnight-10: #f4f8fa;
-  --color-brandMidnight-30: #97a1b8;
-  --color-brandMidnight-50: #526288;
-  --color-brandMidnight-80: #0c3d60;
-  --color-brandMidnight-100: #000e38;
-  --color-brandGreen-10: #e5fcf5;
-  --color-brandGreen-30: #b2f7e1;
-  --color-brandGreen-50: #78edc4;
-  --color-brandGreen-80: #32ebae;
-  --color-brandGreen-100: #03e5a4;
+  --color-brand-10: #f4f8fa;
+  --color-brand-30: #97a1b8;
+  --color-brand-50: #526288;
+  --color-brand-80: #0c3d60;
+  --color-brand-100: #000e38;
+  --color-brandAlt-10: #e5fcf5;
+  --color-brandAlt-30: #b2f7e1;
+  --color-brandAlt-50: #78edc4;
+  --color-brandAlt-80: #32ebae;
+  --color-brandAlt-100: #03e5a4;
 
   /* boxShadow replaces Tailwind's defaults rather than extending them. */
   --shadow-*: initial;

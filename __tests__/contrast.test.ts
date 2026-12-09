@@ -399,11 +399,11 @@ describe('a surface is distinguishable from the page it sits on', () => {
 
 describe('the focus indicator', () => {
   const ring = {
-    light: colors.brandMidnight[100],
+    light: colors.brand[100],
     dark: palette.white.DEFAULT
   } as const
 
-  it('draws the contrast ring from brandMidnight-100 and white', () => {
+  it('draws the contrast ring from brand-100 and white', () => {
     const block = (selector: string) =>
       (baseStyles as unknown as Record<string, Record<string, string>>)[
         selector
@@ -415,7 +415,7 @@ describe('the focus indicator', () => {
 
   it('keeps the brand green halo inside the contrast ring', () => {
     expect(theme.boxShadow.focus).toBe(
-      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
+      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandAlt[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
     )
   })
 
@@ -431,7 +431,7 @@ describe('the focus indicator', () => {
   it.each(surfaceCases('dark'))(
     'clears 3:1 with the dark mode halo on %s',
     (_name, surface) => {
-      expect(ratioOf(colors.brandGreen[10], surface)).toBeGreaterThanOrEqual(
+      expect(ratioOf(colors.brandAlt[10], surface)).toBeGreaterThanOrEqual(
         AA_NON_TEXT
       )
     }
