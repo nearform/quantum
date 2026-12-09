@@ -153,7 +153,12 @@ const WebsiteHeaderMenuButton = React.forwardRef<
     },
     ref
   ) => {
-    if (process.env.NODE_ENV !== 'production' && onOpenChange && !menuId)
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      onOpenChange &&
+      !menuId &&
+      !props['aria-controls']
+    )
       warnUnlinkedMenu('WebsiteHeaderMenuButton', 'menuId')
     return (
       <button

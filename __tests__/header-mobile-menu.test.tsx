@@ -25,6 +25,7 @@ import {
   WebsiteHeaderMenuButton,
   WebsiteHeaderMobileMenu
 } from '../src/components/WebsiteHeader'
+import { resetUnlinkedMenuWarnings } from '../src/lib/mobileMenu'
 
 const headers = [
   [
@@ -174,6 +175,7 @@ describe.each(headers)(
       let error: jest.Spied<typeof console.error>
 
       beforeEach(() => {
+        resetUnlinkedMenuWarnings()
         error = jest.spyOn(console, 'error').mockImplementation(() => {})
       })
 
@@ -209,6 +211,30 @@ describe.each(headers)(
         expect(messages).toHaveLength(2)
         expect(messages.some(m => m.includes('`menuId`'))).toBe(true)
         expect(messages.some(m => m.includes('`id`.'))).toBe(true)
+      })
+
+      it('logs only once across later re-renders', async () => {
+        const { rerender } = render(
+          <MenuButton open={false} onOpenChange={() => {}} />
+        )
+        await Promise.resolve()
+        rerender(<MenuButton open onOpenChange={() => {}} />)
+        await Promise.resolve()
+        rerender(<MenuButton open={false} onOpenChange={() => {}} />)
+        expect(warnings()).toHaveLength(1)
+      })
+
+      it('stays quiet when the button is linked with aria-controls', () => {
+        render(
+          <>
+            <MenuButton open onOpenChange={() => {}} aria-controls="menu" />
+            <MobileMenu id="menu" open onOpenChange={() => {}} />
+          </>
+        )
+        expect(warnings()).toHaveLength(0)
+        expect(screen.getByRole('button').getAttribute('aria-controls')).toBe(
+          'menu'
+        )
       })
 
       it('stays quiet when the ids are paired', () => {

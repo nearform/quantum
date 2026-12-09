@@ -151,7 +151,12 @@ const AppHeaderMenuButton = React.forwardRef<
     },
     ref
   ) => {
-    if (process.env.NODE_ENV !== 'production' && onOpenChange && !menuId)
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      onOpenChange &&
+      !menuId &&
+      !props['aria-controls']
+    )
       warnUnlinkedMenu('AppHeaderMenuButton', 'menuId')
     return (
       <button
