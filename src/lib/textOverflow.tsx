@@ -1,5 +1,7 @@
 import * as React from 'react'
 
+import { Badge } from '../components/Badge/index.tsx'
+
 export const wrapText = ['min-w-0', 'wrap-break-word']
 
 export const truncateText = ['min-w-0', 'truncate']
@@ -50,16 +52,21 @@ const isText = (child: React.ReactNode): child is string | number =>
 export const isTextOnly = (children: React.ReactNode) =>
   React.Children.toArray(children).every(isText)
 
-const isDecorative = (child: React.ReactNode) => {
+const isNotLabel = (child: React.ReactNode) => {
   if (!React.isValidElement<{ 'aria-hidden'?: unknown }>(child)) return false
   const hidden = child.props['aria-hidden']
-  return child.type === 'svg' || hidden === true || hidden === 'true'
+  return (
+    child.type === 'svg' ||
+    child.type === Badge ||
+    hidden === true ||
+    hidden === 'true'
+  )
 }
 
 export const truncateTextChildren = (children: React.ReactNode) => {
   const items = React.Children.toArray(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
-    const labelIndex = items.findIndex(child => !isDecorative(child))
+    const labelIndex = items.findIndex(child => !isNotLabel(child))
     if (labelIndex === -1) {
       return [<TruncateText key="label">{items}</TruncateText>]
     }

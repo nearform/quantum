@@ -196,6 +196,23 @@ describe('truncateSlotChildren', () => {
     )
   })
 
+  it('skips a leading Badge when picking the element label', () => {
+    render(
+      <p data-testid="item">
+        {truncateSlotChildren(
+          [<Badge key="count">3</Badge>, <span key="label">Label</span>],
+          false
+        )}
+      </p>
+    )
+
+    const labels = screen
+      .getByTestId('item')
+      .querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual(['Label'])
+  })
+
   it('wraps icon-only children as one piece', () => {
     const { container } = render(<p>{truncateSlotChildren(<svg />, false)}</p>)
 
