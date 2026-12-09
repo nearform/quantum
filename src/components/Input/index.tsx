@@ -287,7 +287,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           ref={setRefs}
           aria-describedby={describedBy}
-          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           onChange={handleChange}
           {...props}
         />

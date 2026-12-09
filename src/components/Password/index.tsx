@@ -128,7 +128,7 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
           className={cn(passwordVariants({ variant: state }), className)}
           ref={ref}
           aria-describedby={describedBy}
-          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           {...props}
           type={isMaskOn ? 'password' : 'text'}
         />

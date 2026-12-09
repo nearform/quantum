@@ -87,7 +87,11 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             className
           )}
           {...props}
-          aria-invalid={fieldAriaInvalid(isInvalid, props['aria-invalid'])}
+          aria-invalid={fieldAriaInvalid(
+            isInvalid,
+            props['aria-invalid'],
+            invalid
+          )}
         />
         {!multiple && (
           <BsChevronDown

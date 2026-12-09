@@ -37,7 +37,7 @@ const SelectTrigger = React.forwardRef<
         className
       )}
       {...props}
-      aria-invalid={fieldAriaInvalid(isInvalid, props['aria-invalid'])}
+      aria-invalid={fieldAriaInvalid(isInvalid, props['aria-invalid'], invalid)}
     >
       {children}
       <SelectPrimitive.Icon asChild className="ml-6">

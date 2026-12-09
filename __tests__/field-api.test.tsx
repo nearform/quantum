@@ -84,6 +84,15 @@ describe.each(textFields)('%s field text', (_name, selector, render) => {
     ).toBeUndefined()
   })
 
+  it('drops an incoming aria-invalid when invalid is false', () => {
+    const control = elementOf(
+      render({ invalid: false, 'aria-invalid': true }),
+      selector
+    )
+
+    expect(control.getAttribute('aria-invalid')).toBeUndefined()
+  })
+
   it('flags the control from invalid alone', () => {
     const control = elementOf(render({ invalid: true }), selector)
 
@@ -148,6 +157,21 @@ describe('a field with its own message inside a FormGroup', () => {
   })
 })
 
+describe('FormGroup error with invalid={false} on the control', () => {
+  it('neither styles nor announces the control as invalid', () => {
+    const html = elementOf(
+      <FormGroup error="Wrong">
+        <Input aria-label="Name" invalid={false} />
+      </FormGroup>
+    )
+    const input = html.querySelector('input')!
+    const wrapper = (input.parentNode!.getAttribute('class') ?? '').split(' ')
+
+    expect(input.getAttribute('aria-invalid')).toBeUndefined()
+    expect(wrapper).toEqual(expect.arrayContaining(fieldWrapperStates.primary))
+  })
+})
+
 describe('FormGroup error', () => {
   it('draws the error state on an Input it wraps', () => {
     const html = elementOf(
@@ -208,6 +232,12 @@ describe.each([
     expect((control.getAttribute('class') ?? '').split(' ')).toEqual(
       expect.arrayContaining(fieldControlStates.error)
     )
+  })
+
+  it('drops an incoming aria-invalid when invalid is false', () => {
+    const control = elementOf(render(false, true), selector)
+
+    expect(control.getAttribute('aria-invalid')).toBeUndefined()
   })
 
   it('is not invalid by default', () => {

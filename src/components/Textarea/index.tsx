@@ -95,7 +95,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={cn(textareaVariants({ variant: state }), className)}
           ref={ref}
           aria-describedby={describedBy}
-          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           {...props}
           disabled={disabled}
         />

@@ -25,8 +25,12 @@ export const resolveInvalid = (
 
 export const fieldAriaInvalid = (
   isInvalid: boolean,
-  ariaInvalid: AriaInvalid
-) => (assertsInvalid(ariaInvalid) ? ariaInvalid : isInvalid || undefined)
+  ariaInvalid: AriaInvalid,
+  invalid?: boolean
+) => {
+  if (invalid === false && !isInvalid) return undefined
+  return assertsInvalid(ariaInvalid) ? ariaInvalid : isInvalid || undefined
+}
 
 export const useFieldIds = (
   id: string | undefined,

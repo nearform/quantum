@@ -386,7 +386,11 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
               readOnly={readOnly}
               placeholder={placeholder ?? formatText}
               aria-describedby={describedBy}
-              aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
+              aria-invalid={fieldAriaInvalid(
+                isInvalid,
+                ariaInvalid,
+                invalidProp
+              )}
               {...props}
             />
             <span id={formatHintId} className="sr-only">
