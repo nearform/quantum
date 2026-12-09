@@ -38,15 +38,19 @@ const COLOR_PURPOSES = {
     'Fill, text and edge of each Button variant at rest and in each state.',
   disabled:
     'Every disabled component: the fill, edge and text of a disabled control, and the text of a disabled tab, page, step, option or day.',
-  card: 'Card edges and the filled Card.',
+  card: 'Card edges, the selected Card edge and the filled Card.',
   calendar: 'Selected days, date ranges and days outside the month.',
   checkbox: 'The Checkbox edge inside a selected table row.',
+  control: 'The tick and dash on a Checkbox and the dot on a selected Radio.',
+  meter: 'The stripes on a striped Meter segment.',
   progress: 'The ring around the ProgressBar track.',
+  scrollbar: 'The scrollbar thumb in Popover and Select.',
   separator: 'The Separator line.',
   slider: 'The disabled Slider thumb.',
   steps: 'The current dot in StepsIndicator.',
   stepper: 'The current step in Stepper.',
-  tabs: 'The count badge on a tab.'
+  tabs: 'The count badge on a tab.',
+  track: 'The ProgressBar and Slider track.'
 } as const
 
 export type ThemeColorGroup = keyof typeof COLOR_PURPOSES

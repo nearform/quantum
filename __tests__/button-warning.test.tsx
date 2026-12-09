@@ -35,8 +35,9 @@ describe('warning Button', () => {
   })
 
   it('writes dark text on the yellow rather than white', () => {
-    expect(warning).toContain('text-grey-900')
-    expect(warning).not.toContain('text-white')
+    expect(warning).toContain('text-button-warning-foreground')
+    expect(button.warning.foreground.DEFAULT).toBe(text)
+    expect(button.warning.foreground.dark).toBe(text)
   })
 
   it.each([

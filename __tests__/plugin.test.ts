@@ -342,7 +342,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     const css = globalCss()
 
     const REFERENCES = {
-      colors: 'border-color:var(--color-brandGreen-100)',
+      colors: 'border-color:var(--color-card-selected)',
       strokeWidth: 'stroke-width:var(--stroke-width-1)',
       animation: 'animation:var(--animate-slideDown)',
       fontFamily: 'font-family:var(--font-sans)'

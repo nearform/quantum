@@ -12,12 +12,16 @@ const SEMANTIC = [
   'card',
   'calendar',
   'checkbox',
+  'control',
+  'meter',
   'progress',
+  'scrollbar',
   'separator',
   'slider',
   'steps',
   'stepper',
-  'tabs'
+  'tabs',
+  'track'
 ] as const
 
 type Node = { [key: string]: string | Node }

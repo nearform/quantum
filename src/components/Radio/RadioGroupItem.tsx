@@ -35,7 +35,7 @@ const radioVariant = cva(
       'disabled:cursor-not-allowed',
       'disabled:bg-disabled-fill',
       'disabled:border-disabled-border',
-      'enabled:text-white',
+      'enabled:text-control-indicator',
       'disabled:text-disabled-foreground',
       'focus-visible:focus-ring'
     ],

@@ -127,29 +127,6 @@ const outsideContract = (file: string) =>
     .map(([word]) => word.replace(/[,;]$/, ''))
     .filter(isOutsideContract)
 
-const PENDING: Record<string, string[]> = {
-  'components/Button/index.tsx': ['text-white', 'text-grey-900', 'text-white'],
-  'components/Card/index.tsx': [
-    'border-brandGreen-100',
-    'outline-brandGreen-100',
-    'has-[[data-state=checked]]:border-brandGreen-100',
-    'has-[[data-state=checked]]:outline-brandGreen-100',
-    'hover:border-brandGreen-100'
-  ],
-  'components/Checkbox/index.tsx': [
-    'enabled:data-[state=checked]:text-white',
-    'enabled:data-[state=indeterminate]:text-white'
-  ],
-  'components/Meter/index.tsx': [
-    'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,rgba(255,255,255,0.4)_2px,rgba(255,255,255,0.4)_4px)]'
-  ],
-  'components/Popover/index.tsx': ['bg-grey-200'],
-  'components/ProgressBar/index.tsx': ['bg-grey-500'],
-  'components/Radio/RadioGroupItem.tsx': ['enabled:text-white'],
-  'components/Select/index.tsx': ['bg-grey-200'],
-  'components/Slider/index.tsx': ['bg-grey-500']
-}
-
 describe('the theme contract', () => {
   it('lists every colour that switches with the theme, less the deprecated ones', () => {
     expect([...contractColours].sort()).toEqual(
@@ -202,15 +179,8 @@ describe('colours outside the theme contract', () => {
   })
 
   it.each(sourceFiles)('%s uses only contract colours', file => {
-    expect(outsideContract(file)).toEqual(PENDING[file] ?? [])
+    expect(outsideContract(file)).toEqual([])
   })
-
-  it.each(Object.keys(PENDING))(
-    'lists %s as pending only while the file exists',
-    file => {
-      expect(sourceFiles).toContain(file)
-    }
-  )
 
   it.each([
     ['bg-grey-200', true],

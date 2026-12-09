@@ -138,14 +138,14 @@ describe('Checkbox in a selected table row', () => {
 })
 
 describe('Slider track', () => {
-  it('paints the track grey-500 in both modes', () => {
+  it('paints the track from the track token in both modes', () => {
     mount(<Slider defaultValue={[50]} aria-label="Volume" />)
 
     // A thumb sits in a positioning wrapper beside the track, inside the root
     const thumb = container!.querySelector('[role="slider"]')
     const track = thumb?.parentElement?.parentElement?.firstElementChild
 
-    expect(classesOf(track)).toContain('bg-grey-500')
+    expect(classesOf(track)).toContain('bg-track')
     expect(classesOf(track).filter(name => name.startsWith('dark:'))).toEqual(
       []
     )

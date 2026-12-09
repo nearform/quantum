@@ -99,7 +99,7 @@ const buttonVariants = cva(
         ],
         success: [
           'bg-button-success',
-          'text-white',
+          'text-button-success-foreground',
           'hover:bg-button-success-hover',
           'focus-visible:bg-button-success-focus',
           'focus-visible:focus-ring',
@@ -111,7 +111,7 @@ const buttonVariants = cva(
         ],
         warning: [
           'bg-button-warning',
-          'text-grey-900',
+          'text-button-warning-foreground',
           'hover:bg-button-warning-hover',
           'focus-visible:bg-button-warning-focus',
           'focus-visible:focus-ring',
@@ -123,7 +123,7 @@ const buttonVariants = cva(
         ],
         danger: [
           'bg-button-danger',
-          'text-white',
+          'text-button-danger-foreground',
           'hover:bg-button-danger-hover',
           'focus-visible:bg-button-danger',
           'focus-visible:focus-ring',

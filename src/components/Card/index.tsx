@@ -10,17 +10,17 @@ import { cn } from '../../lib/utils.ts'
 import { wrapText } from '../../lib/textOverflow.tsx'
 
 const selectedClasses = [
-  'border-brandGreen-100',
+  'border-card-selected',
   'outline-1',
   '-outline-offset-2',
-  'outline-brandGreen-100'
+  'outline-card-selected'
 ]
 
 const checkedClasses = [
-  'has-[[data-state=checked]]:border-brandGreen-100',
+  'has-[[data-state=checked]]:border-card-selected',
   'has-[[data-state=checked]]:outline-1',
   'has-[[data-state=checked]]:-outline-offset-2',
-  'has-[[data-state=checked]]:outline-brandGreen-100'
+  'has-[[data-state=checked]]:outline-card-selected'
 ]
 
 const cardVariants = cva(
@@ -56,7 +56,7 @@ const cardVariants = cva(
       {
         interactive: true,
         selected: true,
-        class: ['hover:border-brandGreen-100']
+        class: ['hover:border-card-selected']
       }
     ],
     defaultVariants: {

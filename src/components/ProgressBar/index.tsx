@@ -43,7 +43,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         data-state={indeterminate ? 'indeterminate' : 'determinate'}
         className={cn(
           'relative box-border h-1.5 w-full overflow-hidden rounded-full',
-          'bg-grey-500 ring-1 ring-progress-ring',
+          'bg-track ring-1 ring-progress-ring',
           'forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-transparent forced-colors:ring-0',
           className
         )}

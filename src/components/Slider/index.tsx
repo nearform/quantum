@@ -20,7 +20,7 @@ const trackVariants = cva([
     'w-full',
     'overflow-hidden',
     'rounded-full',
-    'bg-grey-500',
+    'bg-track',
     'data-[disabled]:bg-disabled-border'
   ]
 ])

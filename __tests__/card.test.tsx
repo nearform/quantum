@@ -87,8 +87,8 @@ describe('Card', () => {
 
     const plain = container!.querySelector('[data-testid="plain"]')!
     const selected = container!.querySelector('[data-testid="selected"]')!
-    expect(plain.className).not.toContain('border-brandGreen-100')
-    expect(selected.className).toContain('border-brandGreen-100')
+    expect(plain.className).not.toContain('border-card-selected')
+    expect(selected.className).toContain('border-card-selected')
   })
   describe('asChild', () => {
     const RouterLink = React.forwardRef<

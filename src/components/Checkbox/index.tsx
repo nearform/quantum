@@ -35,9 +35,9 @@ const checkboxVariants = cva(
     ],
     [
       'enabled:data-[state=checked]:bg-border',
-      'enabled:data-[state=checked]:text-white',
+      'enabled:data-[state=checked]:text-control-indicator',
       'enabled:data-[state=indeterminate]:bg-border',
-      'enabled:data-[state=indeterminate]:text-white'
+      'enabled:data-[state=indeterminate]:text-control-indicator'
     ]
   ],
   {
