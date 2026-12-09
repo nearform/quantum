@@ -20,18 +20,17 @@ export const card = {
   }
 }
 
+const calendarSelected = {
+  DEFAULT: accent.DEFAULT,
+  dark: colors.brandGreen['100']
+}
+
 export const calendar = {
-  selected: {
-    DEFAULT: accent.DEFAULT,
-    dark: colors.brandGreen['100']
-  },
+  selected: calendarSelected,
   range: {
     DEFAULT: colors.grey['400'],
-    dark: colors.brandMidnight['80'],
-    edge: {
-      DEFAULT: accent.DEFAULT,
-      dark: colors.blue['400']
-    },
+    dark: colors.grey['700'],
+    edge: { ...calendarSelected },
     foreground: {
       DEFAULT: foreground.DEFAULT,
       dark: foreground.dark
