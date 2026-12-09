@@ -8,6 +8,7 @@ import type { Locale } from 'date-fns'
 import { enGB } from 'date-fns/locale/en-GB'
 import type { Matcher } from 'react-day-picker'
 
+import { usePortalTheme } from '../../lib/portalTheme.tsx'
 import { cn } from '../../lib/utils.ts'
 import { overlayCollisionPadding } from '../../lib/overlay.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
@@ -360,6 +361,8 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       disabledDays.push({ after: startOfDay(upper) })
     }
 
+    const { anchor, themeRef } = usePortalTheme()
+
     const field = (
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
         <PopoverPrimitive.Anchor asChild>
@@ -410,10 +413,12 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
                 <BsCalendar3 aria-hidden="true" />
               </PopoverPrimitive.Trigger>
             )}
+            {anchor}
           </div>
         </PopoverPrimitive.Anchor>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
+            ref={themeRef}
             align="start"
             sideOffset={4}
             collisionPadding={overlayCollisionPadding}

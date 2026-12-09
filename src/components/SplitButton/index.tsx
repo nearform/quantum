@@ -5,6 +5,7 @@ import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { overlay, overlayCollisionPadding } from '../../lib/overlay.ts'
+import { usePortalTheme } from '../../lib/portalTheme.tsx'
 import { cn } from '../../lib/utils.ts'
 import { BsChevronDown } from 'react-icons/bs'
 
@@ -168,52 +169,57 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       ...props
     },
     ref
-  ) => (
-    <DropdownMenuPrimitive.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
-      modal={false}
-    >
-      <div className={cn(splitButtonVariants({ variant, size }), className)}>
-        <button
-          ref={ref}
-          // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
-          type={type}
-          disabled={disabled}
-          className={splitButtonSegmentVariants({
-            variant,
-            size,
-            segment: 'action'
-          })}
-          {...props}
-        >
-          {label}
-        </button>
-        <DropdownMenuPrimitive.Trigger
-          disabled={disabled}
-          aria-label={menuLabel}
-          className={splitButtonSegmentVariants({
-            variant,
-            size,
-            segment: 'trigger'
-          })}
-        >
-          <BsChevronDown aria-hidden="true" className="h-3 w-3" />
-        </DropdownMenuPrimitive.Trigger>
-      </div>
-      <DropdownMenuPrimitive.Portal>
-        <DropdownMenuPrimitive.Content
-          align={align}
-          sideOffset={4}
-          collisionPadding={overlayCollisionPadding}
-          className={cn(splitButtonMenuVariants(), menuClassName)}
-        >
-          {children}
-        </DropdownMenuPrimitive.Content>
-      </DropdownMenuPrimitive.Portal>
-    </DropdownMenuPrimitive.Root>
-  )
+  ) => {
+    const { anchor, themeRef } = usePortalTheme()
+    return (
+      <DropdownMenuPrimitive.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        modal={false}
+      >
+        <div className={cn(splitButtonVariants({ variant, size }), className)}>
+          <button
+            ref={ref}
+            // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
+            type={type}
+            disabled={disabled}
+            className={splitButtonSegmentVariants({
+              variant,
+              size,
+              segment: 'action'
+            })}
+            {...props}
+          >
+            {label}
+          </button>
+          <DropdownMenuPrimitive.Trigger
+            disabled={disabled}
+            aria-label={menuLabel}
+            className={splitButtonSegmentVariants({
+              variant,
+              size,
+              segment: 'trigger'
+            })}
+          >
+            <BsChevronDown aria-hidden="true" className="h-3 w-3" />
+          </DropdownMenuPrimitive.Trigger>
+          {anchor}
+        </div>
+        <DropdownMenuPrimitive.Portal>
+          <DropdownMenuPrimitive.Content
+            ref={themeRef}
+            align={align}
+            sideOffset={4}
+            collisionPadding={overlayCollisionPadding}
+            className={cn(splitButtonMenuVariants(), menuClassName)}
+          >
+            {children}
+          </DropdownMenuPrimitive.Content>
+        </DropdownMenuPrimitive.Portal>
+      </DropdownMenuPrimitive.Root>
+    )
+  }
 )
 SplitButton.displayName = 'SplitButton'
 

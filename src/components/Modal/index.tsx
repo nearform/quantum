@@ -5,6 +5,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { BsXLg } from 'react-icons/bs'
+import { usePortalTheme } from '../../lib/portalTheme.tsx'
 import { cn } from '../../lib/utils.ts'
 
 const Modal = DialogPrimitive.Root
@@ -30,21 +31,27 @@ ModalOverlay.displayName = DialogPrimitive.Overlay.displayName
 const ModalContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <ModalPortal>
-    <ModalOverlay />
-    <DialogPrimitive.Content
-      ref={ref}
-      className={cn(
-        'box-border fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 font-sans leading-normal shadow-overlay bg-background-surface sm:rounded-lg',
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </DialogPrimitive.Content>
-  </ModalPortal>
-))
+>(({ className, children, ...props }, ref) => {
+  const { anchor, themeRef, contentRef } = usePortalTheme(ref)
+  return (
+    <>
+      {anchor}
+      <ModalPortal>
+        <ModalOverlay ref={themeRef} />
+        <DialogPrimitive.Content
+          ref={contentRef}
+          className={cn(
+            'box-border fixed left-[50%] top-[50%] z-overlay grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-6 font-sans leading-normal shadow-overlay bg-background-surface sm:rounded-lg',
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </DialogPrimitive.Content>
+      </ModalPortal>
+    </>
+  )
+})
 ModalContent.displayName = DialogPrimitive.Content.displayName
 
 const headerVariants = cva(

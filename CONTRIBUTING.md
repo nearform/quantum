@@ -119,7 +119,9 @@ a theme to the run and the menu, add it to `THEMES` in `.storybook/scheme.ts`
 and import its CSS in `.storybook/global.css`.
 
 Popups that portal to `document.body` (Modal, Popover, Select, DateInput,
-SortAndShow, SplitButton) take the theme of the pane they were opened from.
+SortAndShow, SplitButton) take the theme of the pane they were opened from,
+because the components copy it across themselves (see "Themes nest" in
+`docs/theming.md`); Storybook does nothing extra for them.
 The Storybook tests ignore side by side and scan a single copy of each story.
 
 ## Writing stories
