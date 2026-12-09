@@ -30,11 +30,11 @@ body {
   border: 0 !important;
 }
 
-body:has([data-color-grid]) {
+body:has(#storybook-root [data-color-grid]) {
   padding: 0 !important;
 }
 
-body:has([data-color-grid]) #storybook-root {
+#storybook-root:has([data-color-grid]) {
   display: flex;
   width: 100%;
   min-height: 100vh;
