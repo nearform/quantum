@@ -83,7 +83,7 @@ const backgroundOfClass = (container: HTMLElement, className: string) => {
 }
 
 export const DarkModeClassNameOverride: Story = {
-  globals: { scheme: 'dark' },
+  globals: { scheme: 'dark', theme: 'single' },
   args: {
     value: 40,
     'aria-label': 'Uploading report.pdf',
