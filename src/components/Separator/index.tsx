@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils.ts'
 type SeparatorOrientation = 'horizontal' | 'vertical'
 
 const separatorLineVariants = cva(
-  ['box-border', 'shrink-0', 'border-grey-300', 'dark:border-border-subtle'],
+  ['box-border', 'shrink-0', 'border-separator'],
   {
     variants: {
       orientation: {

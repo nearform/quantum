@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
 
 const labelVariants = cva(
-  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground',
+  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-foreground',
   {
     variants: {
       size: {

@@ -35,7 +35,7 @@ const calendarVariants = cva([], {
         'items-center',
         'justify-between',
         'bg-transparent',
-        'dark:text-foreground-muted'
+        'text-foreground-muted'
       ],
       nav_button: [
         'quantum-reset',
@@ -106,14 +106,10 @@ const calendarVariants = cva([], {
       today: ['font-semibold'],
       selected: [
         'font-semibold',
-        'bg-accent',
-        'text-foreground-inverse',
-        'dark:bg-brandGreen-100'
+        'bg-calendar-selected',
+        'text-foreground-inverse'
       ],
-      outside: [
-        'not-data-selected:text-grey-500',
-        'dark:not-data-selected:text-grey-400'
-      ],
+      outside: ['not-data-selected:text-calendar-outside'],
       disabled: ['text-foreground-muted', 'opacity-50']
     }
   }
@@ -124,11 +120,7 @@ const calendarVariants = cva([], {
  * `<td>`. `!` pins the range surface above `selected`'s rather than leaving the
  * winner to the order Tailwind happens to emit the two backgrounds in.
  */
-const rangeEdge = [
-  'bg-accent!',
-  'text-foreground-inverse!',
-  'dark:bg-blue-400!'
-]
+const rangeEdge = ['bg-calendar-range-edge!', 'text-foreground-inverse!']
 
 function CalendarChevron(props: React.ComponentProps<typeof Chevron>) {
   switch (props.orientation) {
@@ -175,7 +167,7 @@ function Calendar({
         range_start: cn(rangeEdge, 'rounded-l-full! rounded-r-none!'),
         range_end: cn(rangeEdge, 'rounded-r-full! rounded-l-none!'),
         range_middle:
-          'rounded-none! bg-grey-400! text-grey-900! dark:bg-primary-80! dark:text-white!',
+          'rounded-none! bg-calendar-range! text-calendar-range-foreground!',
         outside: calendarVariants({ component: 'outside' }),
         disabled: calendarVariants({ component: 'disabled' }),
         hidden: 'invisible',

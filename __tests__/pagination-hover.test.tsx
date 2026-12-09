@@ -90,9 +90,8 @@ describe('Pagination current page', () => {
     expect(current).toEqual(
       expect.arrayContaining([
         'bg-accent',
-        'text-primary-10',
-        'dark:text-primary-100',
-        'dark:hover:text-primary-100'
+        'text-accent-foreground',
+        'hover:text-accent-foreground'
       ])
     )
     expect(current.filter(name => name.includes('primary-30'))).toEqual([])
@@ -104,7 +103,7 @@ describe('Pagination current page', () => {
     expect(pageNumber).toEqual(
       expect.arrayContaining([
         'active:bg-accent',
-        'dark:active:text-primary-100'
+        'active:text-accent-foreground'
       ])
     )
   })

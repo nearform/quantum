@@ -6,7 +6,15 @@ const SEMANTIC = [
   'accent',
   'border',
   'feedback',
-  'button'
+  'button',
+  'card',
+  'calendar',
+  'checkbox',
+  'separator',
+  'slider',
+  'steps',
+  'stepper',
+  'tabs'
 ] as const
 
 type Node = { [key: string]: string | Node }

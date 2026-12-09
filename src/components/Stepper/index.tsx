@@ -105,10 +105,7 @@ const stepperNumberVariants = cva(
     variants: {
       status: {
         complete: ['bg-background-subtle text-foreground'],
-        current: [
-          'bg-background-inverse text-foreground-inverse',
-          'dark:bg-background dark:text-foreground'
-        ],
+        current: ['bg-stepper-current text-stepper-current-foreground'],
         upcoming: ['bg-background-subtle text-foreground-muted']
       }
     }

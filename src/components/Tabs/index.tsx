@@ -79,16 +79,13 @@ const tabsCountVariants = cva(
     'justify-center',
     'rounded-full',
     'border',
-    'border-border-subtle',
-    'bg-background',
-    'text-foreground',
+    'border-tabs-count-border',
+    'bg-tabs-count',
+    'text-tabs-count-foreground',
+    'group-data-[state=active]:bg-background',
+    'group-data-[state=active]:text-foreground',
     'font-semibold',
-    'tabular-nums',
-    'dark:border-transparent',
-    'dark:bg-background-inverse',
-    'dark:text-foreground-inverse',
-    'dark:group-data-[state=active]:bg-background',
-    'dark:group-data-[state=active]:text-foreground'
+    'tabular-nums'
   ],
   {
     variants: {

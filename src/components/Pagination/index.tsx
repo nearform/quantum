@@ -43,18 +43,15 @@ const PageNumberStyles = cva([
   'text-foreground-muted',
   'hover:bg-button-tertiary-hover',
   'active:bg-accent',
-  'active:text-primary-10',
-  'dark:active:text-primary-100',
+  'active:text-accent-foreground',
   'focus-visible:focus-ring'
 ])
 
 const PageNumberActiveStyles = cva([
   'bg-accent',
-  'text-primary-10',
+  'text-accent-foreground',
   'hover:bg-accent',
-  'hover:text-primary-10',
-  'dark:text-primary-100',
-  'dark:hover:text-primary-100'
+  'hover:text-accent-foreground'
 ])
 
 const StepButtonStyles = cva([
