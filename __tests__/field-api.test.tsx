@@ -2,7 +2,8 @@ import { describe, expect, it } from '@jest/globals'
 import * as React from 'react'
 
 import { DateInput } from '../src/components/DateInput'
-import { FormGroup } from '../src/components/FormGroup'
+import { FieldError, FormGroup } from '../src/components/FormGroup'
+import { Label } from '../src/components/Label'
 import { Input } from '../src/components/Input'
 import { NativeSelect } from '../src/components/NativeSelect'
 import { Password } from '../src/components/Password'
@@ -56,28 +57,28 @@ describe.each(textFields)('%s field text', (_name, selector, render) => {
   it('shows the hint and describes the control with it', () => {
     const html = elementOf(render({ id: 'f', hint: 'Help' }))
 
-    expect(html.querySelector('#f-hint')?.textContent).toBe('Help')
+    expect(html.querySelector('#f-field-hint')?.textContent).toBe('Help')
     expect(
       html.querySelector(selector)?.getAttribute('aria-describedby')
-    ).toContain('f-hint')
+    ).toContain('f-field-hint')
   })
 
   it('replaces the hint with the error and flags the control', () => {
     const html = elementOf(render({ id: 'f', hint: 'Help', error: 'Wrong' }))
     const control = html.querySelector(selector)!
-    const message = html.querySelector('#f-error')!
+    const message = html.querySelector('#f-field-error')!
 
-    expect(html.querySelector('#f-hint')).toBeNull()
+    expect(html.querySelector('#f-field-hint')).toBeNull()
     expect(message.textContent).toBe('Wrong')
     expect(message.getAttribute('role')).toBe('alert')
-    expect(control.getAttribute('aria-describedby')).toContain('f-error')
+    expect(control.getAttribute('aria-describedby')).toContain('f-field-error')
     expect(control.getAttribute('aria-invalid')).toBe('true')
   })
 
   it('shows an error without the flag when invalid is false', () => {
     const html = elementOf(render({ id: 'f', error: 'Wrong', invalid: false }))
 
-    expect(html.querySelector('#f-error')?.textContent).toBe('Wrong')
+    expect(html.querySelector('#f-field-error')?.textContent).toBe('Wrong')
     expect(
       html.querySelector(selector)?.getAttribute('aria-invalid')
     ).toBeUndefined()
@@ -104,6 +105,46 @@ describe.each(textFields)('%s field text', (_name, selector, render) => {
           : fieldWrapperStates.error
       )
     )
+  })
+})
+
+describe('a field with its own message inside a FormGroup', () => {
+  it('keeps its own error in aria-describedby when the group has none', () => {
+    const input = elementOf(
+      <FormGroup controlId="f">
+        <Input aria-label="Name" error="Wrong" />
+      </FormGroup>,
+      'input'
+    )
+
+    expect(input.getAttribute('aria-describedby')).toBe('f-field-error')
+  })
+
+  it('does not share an id with the group error', () => {
+    const html = elementOf(
+      <FormGroup controlId="f" error="Group">
+        <Input aria-label="Name" error="Own" />
+        <FieldError />
+      </FormGroup>
+    )
+    const ids = html.querySelectorAll('[id]').map(el => el.getAttribute('id'))
+
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(html.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'f-error f-field-error'
+    )
+  })
+
+  it('does not share an id with a Label hint', () => {
+    const html = elementOf(
+      <FormGroup controlId="f">
+        <Label hint="Group hint">Name</Label>
+        <Input hint="Own hint" />
+      </FormGroup>
+    )
+    const ids = html.querySelectorAll('[id]').map(el => el.getAttribute('id'))
+
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })
 

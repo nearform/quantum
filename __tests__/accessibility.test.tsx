@@ -121,9 +121,9 @@ describe('Input accessibility', () => {
     )
 
     const input = openingTag(html, 'input')
-    expect(attribute(input, 'aria-describedby')).toBe('email-hint')
+    expect(attribute(input, 'aria-describedby')).toBe('email-field-hint')
     expect(attribute(input, 'aria-labelledby')).toBeUndefined()
-    expect(html).toContain('id="email-hint"')
+    expect(html).toContain('id="email-field-hint"')
   })
 
   it('keeps a caller-supplied description alongside its own', () => {
@@ -139,7 +139,7 @@ describe('Input accessibility', () => {
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy email-hint'
+      'policy email-field-hint'
     )
   })
 
@@ -203,7 +203,7 @@ describe('DateInput accessibility', () => {
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy start-format start-hint'
+      'policy start-format start-field-hint'
     )
     expect(openingTag(html, 'span', 'id="start-format"')).toContain('sr-only')
     expect(html).toContain('>DD/MM/YYYY</span>')
@@ -256,7 +256,7 @@ describe('Textarea accessibility', () => {
     )
 
     const textarea = openingTag(html, 'textarea')
-    expect(attribute(textarea, 'aria-describedby')).toBe('bio-hint')
+    expect(attribute(textarea, 'aria-describedby')).toBe('bio-field-hint')
     expect(attribute(textarea, 'aria-labelledby')).toBeUndefined()
   })
 })

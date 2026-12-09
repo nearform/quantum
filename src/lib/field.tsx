@@ -35,15 +35,17 @@ export const useFieldIds = (
 ) => {
   const generatedId = React.useId()
   const controlId = id ?? generatedId
-  const hintId = `${controlId}-hint`
-  const errorId = `${controlId}-error`
+  const hintId = `${controlId}-field-hint`
+  const errorId = `${controlId}-field-error`
   const messageId = error ? errorId : hint ? hintId : undefined
+  const tokens = [...describedBy, messageId].flatMap(
+    ids => ids?.split(/\s+/).filter(Boolean) ?? []
+  )
   return {
     controlId,
     hintId,
     errorId,
-    describedBy:
-      [...describedBy, messageId].filter(Boolean).join(' ') || undefined
+    describedBy: [...new Set(tokens)].join(' ') || undefined
   }
 }
 
