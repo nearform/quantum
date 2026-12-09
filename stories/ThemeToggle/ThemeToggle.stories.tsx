@@ -2,7 +2,7 @@ import * as React from 'react'
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 
-import { ThemeToggle } from '@/index'
+import { setTheme, ThemeToggle } from '@/index'
 
 const subscribeToPage = (onChange: () => void) => {
   const observer = new MutationObserver(onChange)
@@ -108,6 +108,41 @@ export const DarkToolbar: Story = {
   play: async context => {
     await expect(document.body.dataset.theme).toBe('dark')
     await Default.play?.(context)
+  }
+}
+
+export const OceanPair: Story = {
+  args: {
+    themes: ['ocean-light', 'ocean-dark'],
+    light: 'ocean-light',
+    dark: 'ocean-dark'
+  },
+  beforeEach: () => {
+    const stored = localStorage.getItem('theme')
+    setTheme('ocean-light')
+    return () => {
+      if (stored === null) localStorage.removeItem('theme')
+      else localStorage.setItem('theme', stored)
+    }
+  },
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button')
+    const page = document.documentElement
+    const surface = canvas.getByText('Page surface').parentElement!
+    const background = () => getComputedStyle(surface).backgroundColor
+    const lightBackground = background()
+
+    await expect(page.dataset.theme).toBe('ocean-light')
+    await expect(button).toHaveAccessibleName('Use dark theme')
+
+    await userEvent.click(button)
+    await expect(page.dataset.theme).toBe('ocean-dark')
+    await expect(button).toHaveAccessibleName('Use light theme')
+    await expect(background()).not.toBe(lightBackground)
+
+    await userEvent.click(button)
+    await expect(page.dataset.theme).toBe('ocean-light')
+    await expect(background()).toBe(lightBackground)
   }
 }
 

@@ -20,6 +20,12 @@ const isBuiltIn = (name: string | null): name is 'light' | 'dark' =>
 
 const appThemes = new Set<string>()
 
+/**
+ * The pair the toggle switches between and the system picks from. Every
+ * mounted toggle writes its own, so with the defaults it is Quantum's own.
+ */
+const pair = { light: 'light', dark: 'dark' }
+
 const isKnown = (name: string | null): name is Theme =>
   isBuiltIn(name) || (name !== null && appThemes.has(name))
 
@@ -45,7 +51,11 @@ function systemQuery(): MediaQueryList | null {
     : null
 }
 
-const systemTheme = (): Theme => (systemQuery()?.matches ? 'dark' : 'light')
+const systemTheme = (): Theme =>
+  systemQuery()?.matches ? pair.dark : pair.light
+
+const followsSystem = (name: string) =>
+  isBuiltIn(name) || name === pair.light || name === pair.dark
 
 function resolveTheme(): Theme {
   return (
@@ -75,7 +85,7 @@ function subscribe(onChange: () => void) {
 
   const media = systemQuery()
   const onSystemChange = () => {
-    if (!readStored() && isBuiltIn(getSnapshot())) applyTheme(systemTheme())
+    if (!readStored() && followsSystem(getSnapshot())) applyTheme(systemTheme())
   }
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY && event.key !== null) return
@@ -108,6 +118,17 @@ interface ThemeToggleProps extends Omit<
    * these; any other stored value follows the system.
    */
   themes?: readonly string[]
+  /**
+   * The theme a click from the dark one switches to, and the one followed when
+   * the system prefers light and nothing is stored, as in
+   * `createThemeInitScript`'s defaults. Counts as a known theme.
+   */
+  light?: string
+  /**
+   * The theme a click switches to from any other, and the one followed when
+   * the system prefers dark and nothing is stored. Counts as a known theme.
+   */
+  dark?: string
   lightLabel?: string
   darkLabel?: string
 }
@@ -117,6 +138,8 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
     {
       onThemeChange,
       themes,
+      light = 'light',
+      dark = 'dark',
       lightLabel = 'Use light theme',
       darkLabel = 'Use dark theme',
       ...props
@@ -131,20 +154,24 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
 
     React.useEffect(() => {
       themes?.forEach(name => appThemes.add(name))
-    }, [themes])
+      appThemes.add(light)
+      appThemes.add(dark)
+      pair.light = light
+      pair.dark = dark
+    }, [themes, light, dark])
 
     React.useEffect(() => {
       applyTheme(resolveTheme())
     }, [])
 
     const toggle = () => {
-      const next: Theme = theme === 'dark' ? 'light' : 'dark'
+      const next: Theme = theme === dark ? light : dark
       setTheme(next)
       notify()
       onThemeChange?.(next)
     }
 
-    const dark = theme === 'dark'
+    const isDark = theme === dark
 
     return (
       <IconButton
@@ -152,9 +179,9 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
         variant="tertiary"
         size="sm"
         icon={
-          dark ? <BsSun aria-hidden="true" /> : <BsMoon aria-hidden="true" />
+          isDark ? <BsSun aria-hidden="true" /> : <BsMoon aria-hidden="true" />
         }
-        label={dark ? lightLabel : darkLabel}
+        label={isDark ? lightLabel : darkLabel}
         onClick={toggle}
         {...props}
       />

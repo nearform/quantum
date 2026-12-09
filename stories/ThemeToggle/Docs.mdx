@@ -6,17 +6,23 @@ import * as ThemeToggleStories from './ThemeToggle.stories'
 
 # ThemeToggle
 
-A button that switches `<html>` between the light and dark themes by setting
-`data-theme` (and the deprecated `dark` class), and stores the choice in
-`localStorage`. It falls back to `prefers-color-scheme` when nothing is stored,
-and tolerates blocked storage.
+A button that switches `<html>` between a light and a dark theme by setting
+`data-theme`, and stores the choice in `localStorage`. It falls back to
+`prefers-color-scheme` when nothing is stored, and tolerates blocked storage.
 
-On a page with themes of your own, it reports whichever theme `data-theme`
-names, and a click from any theme other than dark switches to dark. Pass your
-theme names as `themes` (the list you give `createThemeInitScript`) so that a
-stored one, including one chosen in another tab, is applied; any other stored
-value follows the system. To offer
-more than two themes, build a picker on `setTheme(name)`; see
+By default it switches between our own `light` and `dark` themes. For a pair of
+your own, such as `ocean-light` and `ocean-dark`, pass them as `light` and
+`dark`, the same defaults you give `createThemeInitScript`. Clicking then
+switches between them, the system preference picks one of them when nothing
+is stored, and the icon and label treat your `dark` theme as dark. Both names
+count as known themes, so a stored one is applied.
+
+On a page with other themes of your own, it reports whichever theme
+`data-theme` names, and a click from any theme other than `dark` switches to
+`dark`. Pass your theme names as `themes` (the list you give
+`createThemeInitScript`) so that a stored one, including one chosen in another
+tab, is applied; any other stored value follows the system. To offer more than
+two themes, build a picker on `setTheme(name)`; see
 [Themes](?path=/docs/guides-theming--docs#adding-your-own-theme).
 
 It wraps [IconButton](?path=/docs/form-iconbutton--docs) — a sun in dark mode,
@@ -25,6 +31,18 @@ a moon in light mode — so its variants, sizes and shapes are the same.
 ### Default
 
 <Canvas of={ThemeToggleStories.Default} />
+
+### A theme pair of your own
+
+```tsx
+<ThemeToggle
+  themes={['ocean-light', 'ocean-dark']}
+  light="ocean-light"
+  dark="ocean-dark"
+/>
+```
+
+<Canvas of={ThemeToggleStories.OceanPair} />
 
 ### Circle
 
@@ -87,6 +105,16 @@ Everything `IconButton` takes except `icon`, `label` and `onClick`, plus:
       <td>themes</td>
       <td>`readonly string[]`</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td>light</td>
+      <td>`string`: the theme a click from `dark` switches to, and the one used when the system prefers light and nothing is stored</td>
+      <td>`"light"`</td>
+    </tr>
+    <tr>
+      <td>dark</td>
+      <td>`string`: the theme a click from any other switches to, and the one used when the system prefers dark and nothing is stored</td>
+      <td>`"dark"`</td>
     </tr>
     <tr>
       <td>variant</td>

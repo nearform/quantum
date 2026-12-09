@@ -10,18 +10,31 @@ import { act } from 'react-dom/test-utils'
 import { ThemeToggle } from '../src/components/ThemeToggle'
 import { setTheme, themeInitScript } from '../src/theme-init'
 
+let systemDark = false
+const systemListeners = new Set<() => void>()
+
 Object.defineProperty(window, 'matchMedia', {
   value: (query: string) => ({
-    matches: false,
+    get matches() {
+      return systemDark
+    },
     media: query,
     onchange: null,
     addListener: () => {},
     removeListener: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: (_: string, listener: () => void) =>
+      systemListeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) =>
+      systemListeners.delete(listener),
     dispatchEvent: () => false
   })
 })
+
+const setSystemDark = (dark: boolean) =>
+  act(() => {
+    systemDark = dark
+    systemListeners.forEach(listener => listener())
+  })
 
 const html = document.documentElement
 const roots: Root[] = []
@@ -30,6 +43,7 @@ beforeEach(() => {
   html.classList.remove('dark', 'light')
   html.removeAttribute('data-theme')
   localStorage.clear()
+  systemDark = false
 })
 
 afterEach(() => {
@@ -219,6 +233,111 @@ describe('ThemeToggle', () => {
 
       expect(html.dataset.theme).toBe('light')
     })
+  })
+
+  describe('with a theme pair of the app’s own', () => {
+    const OceanToggle = (
+      props: Partial<React.ComponentProps<typeof ThemeToggle>>
+    ) => <ThemeToggle light="ocean-light" dark="ocean-dark" {...props} />
+
+    it('switches between the pair and labels the dark half as dark', () => {
+      const changes: string[] = []
+      html.setAttribute('data-theme', 'ocean-light')
+      const button = mount(
+        <OceanToggle onThemeChange={theme => changes.push(theme)} />
+      ).querySelector('button')!
+
+      expect(labelOf(button)).toBe('Use dark theme')
+
+      act(() => button.click())
+
+      expect(html.dataset.theme).toBe('ocean-dark')
+      expect(localStorage.getItem('theme')).toBe('ocean-dark')
+      expect(labelOf(button)).toBe('Use light theme')
+
+      act(() => button.click())
+
+      expect(html.dataset.theme).toBe('ocean-light')
+      expect(labelOf(button)).toBe('Use dark theme')
+      expect(changes).toEqual(['ocean-dark', 'ocean-light'])
+    })
+
+    it.each([
+      [false, 'ocean-light'],
+      [true, 'ocean-dark']
+    ])(
+      'follows the system into the pair when nothing is stored (prefers dark: %p)',
+      (dark, expected) => {
+        systemDark = dark
+        mount(<OceanToggle />)
+
+        expect(html.dataset.theme).toBe(expected)
+      }
+    )
+
+    it('follows the system when it changes and nothing is stored', () => {
+      const button = mount(<OceanToggle />).querySelector('button')!
+
+      setSystemDark(true)
+
+      expect(html.dataset.theme).toBe('ocean-dark')
+      expect(labelOf(button)).toBe('Use light theme')
+
+      setSystemDark(false)
+
+      expect(html.dataset.theme).toBe('ocean-light')
+    })
+
+    it('keeps a stored choice when the system changes', () => {
+      localStorage.setItem('theme', 'ocean-light')
+      mount(<OceanToggle />)
+
+      setSystemDark(true)
+
+      expect(html.dataset.theme).toBe('ocean-light')
+    })
+
+    it('applies a stored half of the pair without themes', () => {
+      localStorage.setItem('theme', 'ocean-dark')
+      const button = mount(<OceanToggle />).querySelector('button')!
+
+      expect(html.dataset.theme).toBe('ocean-dark')
+      expect(labelOf(button)).toBe('Use light theme')
+    })
+
+    it('falls back to the pair when another tab clears storage', () => {
+      localStorage.setItem('theme', 'ocean-dark')
+      mount(<OceanToggle />)
+
+      act(() => {
+        window.dispatchEvent(
+          new StorageEvent('storage', { key: null, newValue: null })
+        )
+      })
+
+      expect(html.dataset.theme).toBe('ocean-light')
+    })
+
+    it('switches from a theme outside the pair to its dark half', () => {
+      html.setAttribute('data-theme', 'light')
+      const button = mount(<OceanToggle />).querySelector('button')!
+
+      act(() => button.click())
+
+      expect(html.dataset.theme).toBe('ocean-dark')
+    })
+  })
+
+  it('follows the system into its own themes without a pair', () => {
+    systemDark = true
+    const button = mount(<ThemeToggle />).querySelector('button')!
+
+    expect(html.dataset.theme).toBe('dark')
+
+    setSystemDark(false)
+
+    expect(html.dataset.theme).toBe('light')
+    expect(labelOf(button)).toBe('Use dark theme')
   })
 
   it('keeps multiple instances in sync', () => {
