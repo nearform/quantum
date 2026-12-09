@@ -43,6 +43,7 @@ export const feedback = {
       dark: colors.yellow['300']
     }
   },
+  /** @deprecated Unused. Removed in 2.0. */
   danger: {
     DEFAULT: colors.orange['400'],
     dark: colors.orange['300']

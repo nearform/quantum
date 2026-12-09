@@ -196,3 +196,21 @@ Reads in dark mode for the same reason `success` does, and disables onto the
 same surface.
 
 <ColorWrapper darkMode={true} colorPalette={aliasColors.button.danger} />
+
+## Deprecated tokens
+
+These tokens still appear in the swatches above, but no component uses them.
+They are deprecated and will be removed in 2.0, along with their `-dark` twins:
+
+- `accent-hover`, `accent-focus`
+- `feedback-danger`
+- `button-primary-selected`, `button-tertiary-selected`,
+  `button-success-selected`, `button-warning-selected`,
+  `button-danger-selected`
+- `button-secondary-border-focus`, `button-secondary-border-selected`
+- `button-danger-focus`
+
+The `shadow-blue` and `shadow-brandGreen10` shadows go in 2.0 too. Use the
+`focus-ring` utility in place of `shadow-brandGreen10`.
+`__tests__/unused-tokens.test.ts` fails if a token is added that nothing in
+`src/` uses.

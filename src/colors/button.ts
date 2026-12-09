@@ -9,17 +9,18 @@ export const button = {
     DEFAULT: accent.DEFAULT,
     dark: accent.dark,
     hover: {
-      DEFAULT: accent.hover.DEFAULT,
-      dark: accent.hover.dark
+      DEFAULT: colors.brandMidnight['80'],
+      dark: colors.brandMidnight['30']
     },
     focus: {
-      DEFAULT: accent.focus.DEFAULT,
+      DEFAULT: accent.DEFAULT,
       dark: accent.dark
     },
     disabled: {
       DEFAULT: background.subtle.DEFAULT,
       dark: background.subtle.dark
     },
+    /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
       dark: background.subtle.dark
@@ -47,6 +48,7 @@ export const button = {
         DEFAULT: border.hover.DEFAULT,
         dark: border.hover.dark
       },
+      /** @deprecated Unused. Removed in 2.0. */
       focus: {
         DEFAULT: border.DEFAULT,
         dark: border.focus.dark
@@ -55,6 +57,7 @@ export const button = {
         DEFAULT: border.subtle.DEFAULT,
         dark: background.subtle.dark
       },
+      /** @deprecated Unused. Removed in 2.0. */
       selected: {
         DEFAULT: colors.grey['100'],
         dark: background.subtle.dark
@@ -78,6 +81,7 @@ export const button = {
       DEFAULT: background.DEFAULT,
       dark: colors.blue['900']
     },
+    /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
       dark: background.subtle.dark
@@ -95,6 +99,7 @@ export const button = {
       DEFAULT: colors.grey['50'],
       dark: background.subtle.dark
     },
+    /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
       dark: background.subtle.dark
@@ -112,6 +117,7 @@ export const button = {
       DEFAULT: colors.grey['50'],
       dark: background.subtle.dark
     },
+    /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
       dark: background.subtle.dark
@@ -122,6 +128,7 @@ export const button = {
     hover: {
       DEFAULT: colors.red['800']
     },
+    /** @deprecated Unused. Removed in 2.0. */
     focus: {
       DEFAULT: colors.red['800']
     },
@@ -129,6 +136,7 @@ export const button = {
       DEFAULT: colors.grey['50'],
       dark: background.subtle.dark
     },
+    /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
       dark: background.subtle.dark
