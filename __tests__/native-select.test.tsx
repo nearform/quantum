@@ -149,9 +149,9 @@ describe('NativeSelect', () => {
     expect(chevronIn(el)).toBeNull()
   })
 
-  it('opens the browser list in the dark scheme in dark mode', () => {
+  it('leaves the browser list scheme to the theme', () => {
     const el = render(<NativeSelect aria-label="Fruit">{options}</NativeSelect>)
-    expect(selectIn(el).classList).toContain('dark:[color-scheme:dark]')
+    expect(selectIn(el).className).not.toContain('color-scheme')
   })
 
   it('reports changes and forwards the ref', () => {

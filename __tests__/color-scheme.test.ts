@@ -41,6 +41,7 @@ const SEMANTIC = [
   'card',
   'calendar',
   'checkbox',
+  'progress',
   'separator',
   'slider',
   'steps',
@@ -109,6 +110,16 @@ describe('semantic colour tokens switch under .dark', () => {
       'var(--color-brandMidnight-100, #000e38)'
     )
   })
+
+  it('sets color-scheme on .dark and .light but leaves :root alone', () => {
+    expect(
+      [
+        blockOf(GENERATED, '.dark'),
+        blockOf(GENERATED, '.light'),
+        blockOf(GENERATED.slice(GENERATED.indexOf('@layer base')), ':root')
+      ].map(block => block.match(/color-scheme:\s*(\w+)/)?.[1])
+    ).toEqual(['dark', 'light', undefined])
+  })
 })
 
 describe('the Tailwind plugin route', () => {
@@ -164,6 +175,8 @@ describe('the Tailwind plugin route', () => {
       `--color-accent: var(--color-accent-dark, ${colors.accent.dark})`
     )
     expect(css).toContain(`--color-accent: ${colors.accent.DEFAULT}`)
+    expect(blockOf(css, '.dark')).toContain('color-scheme: dark')
+    expect(blockOf(css, '.light')).toContain('color-scheme: light')
   })
 
   it('keeps the -dark aliases and the raw palettes as plain values', async () => {

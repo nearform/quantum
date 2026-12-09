@@ -10,6 +10,7 @@ const SEMANTIC = [
   'card',
   'calendar',
   'checkbox',
+  'progress',
   'separator',
   'slider',
   'steps',

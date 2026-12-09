@@ -179,6 +179,8 @@
   --color-calendar-outside-dark: #9CA3AF;
   --color-checkbox-selected-row: #6B7280;
   --color-checkbox-selected-row-dark: #9CA3AF;
+  --color-progress-ring: transparent;
+  --color-progress-ring-dark: #9CA3AF;
   --color-separator: #D1D5DB;
   --color-separator-dark: #374151;
   --color-slider-thumb-disabled: #374151;
@@ -386,6 +388,7 @@
     --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
   }
   .dark {
+    color-scheme: dark;
     --quantum-focus-ring: var(--color-white, #fff);
     --color-foreground: var(--color-foreground-dark, #FFF);
     --color-foreground-muted: var(--color-foreground-muted-dark, #D1D5DB);
@@ -458,6 +461,7 @@
     --color-calendar-range-foreground: var(--color-calendar-range-foreground-dark, #FFF);
     --color-calendar-outside: var(--color-calendar-outside-dark, #9CA3AF);
     --color-checkbox-selected-row: var(--color-checkbox-selected-row-dark, #9CA3AF);
+    --color-progress-ring: var(--color-progress-ring-dark, #9CA3AF);
     --color-separator: var(--color-separator-dark, #374151);
     --color-slider-thumb-disabled: var(--color-slider-thumb-disabled-dark, #D1D5DB);
     --color-steps-selected: var(--color-steps-selected-dark, #f4f8fa);
@@ -468,6 +472,7 @@
     --color-tabs-count-border: var(--color-tabs-count-border-dark, transparent);
   }
   .light {
+    color-scheme: light;
     --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
     --color-foreground: #111928;
     --color-foreground-muted: #4B5563;
@@ -540,6 +545,7 @@
     --color-calendar-range-foreground: #111928;
     --color-calendar-outside: #6B7280;
     --color-checkbox-selected-row: #6B7280;
+    --color-progress-ring: transparent;
     --color-separator: #D1D5DB;
     --color-slider-thumb-disabled: #374151;
     --color-steps-selected: #03e5a4;

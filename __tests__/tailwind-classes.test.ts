@@ -8,6 +8,7 @@ type DesignSystem = Awaited<ReturnType<typeof __unstable__loadDesignSystem>>
 
 const SRC = path.join(__dirname, '../src')
 const COMPONENTS = path.join(SRC, 'components')
+const LIB = path.join(SRC, 'lib')
 
 const loadStylesheet = async (id: string, base: string) => {
   const file =
@@ -78,14 +79,15 @@ const deadClasses = (ds: DesignSystem, tokens: string[]) => {
   return tokens.filter((token, i) => !css[i] && looksLikeClass(ds, token))
 }
 
-const componentFiles = (
-  fs.readdirSync(COMPONENTS, { recursive: true }) as string[]
-)
-  .filter(file => /\.tsx?$/.test(file))
-  .sort()
+const sourceFiles = (dir: string) =>
+  (fs.readdirSync(dir, { recursive: true }) as string[])
+    .filter(file => /\.tsx?$/.test(file))
+    .sort()
 
-const tokensIn = (file: string) => {
-  const source = fs.readFileSync(path.join(COMPONENTS, file), 'utf8')
+const componentFiles = sourceFiles(COMPONENTS)
+
+const tokensIn = (file: string, dir = COMPONENTS) => {
+  const source = fs.readFileSync(path.join(dir, file), 'utf8')
   const tokens = stringLiterals(source, file.endsWith('x')).flatMap(literal =>
     literal.split(/\s+/)
   )
@@ -135,5 +137,38 @@ describe('Tailwind classes in src/components', () => {
 
   it.each(componentFiles)('%s uses only classes that generate CSS', file => {
     expect(deadClasses(ds, tokensIn(file))).toEqual([])
+  })
+})
+
+const darkClasses = (tokens: string[]) =>
+  tokens.filter(token => splitVariants(token).variants.includes('dark'))
+
+describe('dark: classes in src/components and src/lib', () => {
+  const files = [
+    ...componentFiles.map(file => ({ dir: COMPONENTS, file })),
+    ...sourceFiles(LIB).map(file => ({ dir: LIB, file }))
+  ].map(({ dir, file }) => ({
+    file: path.relative(SRC, path.join(dir, file)),
+    found: darkClasses(tokensIn(file, dir))
+  }))
+
+  it('recognises a dark: class behind other variants', () => {
+    expect(
+      darkClasses([
+        'dark:bg-accent',
+        'hover:dark:text-foreground',
+        'data-[dark=true]:bg-accent',
+        'bg-accent',
+        'dark'
+      ])
+    ).toEqual(['dark:bg-accent', 'hover:dark:text-foreground'])
+  })
+
+  it('scans the lib sources', () => {
+    expect(files.some(({ file }) => file.startsWith('lib/'))).toBe(true)
+  })
+
+  it.each(files)('$file has no dark: classes', ({ found }) => {
+    expect(found).toEqual([])
   })
 })
