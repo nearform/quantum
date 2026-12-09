@@ -5,6 +5,7 @@ import path from 'path'
 import colors from '../src/colors'
 import { colors as palette } from '../src/colors/base'
 import theme from '../src/theme'
+import { deprecatedColorTokens } from '../src/themeTokens'
 
 type Node = { [key: string]: string | Node }
 
@@ -36,19 +37,7 @@ const SHADOW_TOKENS = Object.keys(theme.boxShadow).filter(
   name => !SHADOW_SCALE.includes(name)
 )
 
-const DEPRECATED_COLOURS = [
-  'accent-hover',
-  'accent-focus',
-  'feedback-danger',
-  'button-primary-selected',
-  'button-secondary-border-focus',
-  'button-secondary-border-selected',
-  'button-tertiary-selected',
-  'button-success-selected',
-  'button-warning-selected',
-  'button-danger-focus',
-  'button-danger-selected'
-]
+const DEPRECATED_COLOURS = deprecatedColorTokens
 const DEPRECATED_SHADOWS = ['blue', 'brandGreen10']
 
 const KEPT_COLOURS: string[] = []

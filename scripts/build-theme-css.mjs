@@ -1,5 +1,6 @@
 /**
- * Regenerates `src/quantum.css` from `src/theme.ts` and `src/tailwind-base.ts`.
+ * Regenerates `src/quantum.css` from `src/theme.ts` and `src/tailwind-base.ts`,
+ * and the theme contract table in `docs/theming.md` from `src/themeTokens.ts`.
  *
  * The renderer in `scripts/theme-css.ts` is TypeScript that imports `src/`
  * through extensionless specifiers, which Node cannot load on its own, so it
@@ -17,7 +18,11 @@ import { createRequire } from 'node:module'
 
 const jest = createRequire(import.meta.url).resolve('jest/bin/jest')
 
-execFileSync(process.execPath, [jest, '__tests__/theme-css.test.ts'], {
-  stdio: 'inherit',
-  env: { ...process.env, QUANTUM_WRITE_THEME_CSS: '1' }
-})
+execFileSync(
+  process.execPath,
+  [jest, '__tests__/theme-css.test.ts', '__tests__/theme-contract.test.ts'],
+  {
+    stdio: 'inherit',
+    env: { ...process.env, QUANTUM_WRITE_THEME_CSS: '1' }
+  }
+)
