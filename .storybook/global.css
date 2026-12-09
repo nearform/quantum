@@ -9,6 +9,7 @@
 /* The same generated theme the published stylesheet compiles against, so the
    preview cannot drift from what consumers get. */
 @import '../src/quantum.css';
+@import '../docs/themes/ocean.css';
 @source '../src';
 @source '../stories';
 @source './colorScheme.tsx';

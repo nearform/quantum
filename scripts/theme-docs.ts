@@ -82,3 +82,34 @@ export const withThemeTokens = (markdown: string) => {
     markdown.slice(end + END.length)
   )
 }
+
+export const EXAMPLE_START = '<!-- example-theme:start -->'
+export const EXAMPLE_END = '<!-- example-theme:end -->'
+
+export const exampleThemeMarkdown = (css: string) =>
+  [
+    EXAMPLE_START,
+    '',
+    '<!-- Copied from docs/themes/ocean.css by `npm run build:theme`. -->',
+    '',
+    '```css',
+    css.trimEnd(),
+    '```',
+    '',
+    EXAMPLE_END
+  ].join('\n')
+
+export const withExampleTheme = (markdown: string, css: string) => {
+  const start = markdown.indexOf(EXAMPLE_START)
+  const end = markdown.indexOf(EXAMPLE_END)
+  if (start === -1 || end === -1) {
+    throw new Error(
+      `docs/theming.md is missing ${EXAMPLE_START} or ${EXAMPLE_END}`
+    )
+  }
+  return (
+    markdown.slice(0, start) +
+    exampleThemeMarkdown(css) +
+    markdown.slice(end + EXAMPLE_END.length)
+  )
+}

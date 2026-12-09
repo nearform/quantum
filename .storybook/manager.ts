@@ -1,9 +1,16 @@
 import { addons } from 'storybook/manager-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
-import { initialScheme, schemeOf, storeScheme, type Scheme } from './scheme'
+import {
+  initialScheme,
+  modeOf,
+  schemeOf,
+  storeScheme,
+  type Scheme
+} from './scheme'
 import theme, { darkTheme } from './theme'
 
-const themeFor = (scheme: Scheme) => (scheme === 'dark' ? darkTheme : theme)
+const themeFor = (scheme: Scheme) =>
+  modeOf(scheme) === 'dark' ? darkTheme : theme
 
 addons.setConfig({
   theme: themeFor(initialScheme())

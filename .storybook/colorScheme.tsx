@@ -3,10 +3,10 @@ import type { Decorator } from '@storybook/react-vite'
 import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { isVitest } from './isVitest'
-import { schemeOf, type Scheme as Mode } from './scheme'
+import { pairOf, schemeOf, titleOf, type Scheme } from './scheme'
 
-let toggleMode: Mode = 'light'
-let bodyOverride: Mode | null = null
+let toggleMode: Scheme = 'light'
+let bodyOverride: Scheme | null = null
 const listeners = new Set<() => void>()
 
 const applyBodyTheme = () => {
@@ -32,18 +32,18 @@ const subscribe = (listener: () => void) => {
 export const useScheme = () =>
   React.useSyncExternalStore(subscribe, () => toggleMode)
 
-const setBodyOverride = (mode: Mode | null) => {
-  bodyOverride = mode
+const setBodyOverride = (scheme: Scheme | null) => {
+  bodyOverride = scheme
   applyBodyTheme()
 }
 
-let lastPane: Mode | null = null
+let lastPane: Scheme | null = null
 
 const trackPane = (event: Event) => {
   const target = event.target
   if (!(target instanceof Element)) return
   const pane = target.closest<HTMLElement>('[data-color-pane]')
-  if (pane) lastPane = pane.dataset.colorPane as Mode
+  if (pane) lastPane = pane.dataset.colorPane as Scheme
   else if (target.closest('#storybook-root, #storybook-docs')) lastPane = null
 }
 
@@ -57,28 +57,29 @@ const isPortal = (node: Node): node is HTMLElement =>
   !node.id.startsWith('storybook-') &&
   ![...node.classList].some(name => name.startsWith('sb-'))
 
-const darkPortals = new Map<Node, MutationObserver>()
+const panePortals = new Map<Node, MutationObserver>()
 
-const keepDark = (node: HTMLElement) => {
-  node.dataset.theme = 'dark'
+const keepPaneTheme = (node: HTMLElement, scheme: Scheme) => {
+  node.dataset.theme = scheme
   const observer = new MutationObserver(() => {
-    if (node.dataset.theme !== 'dark') node.dataset.theme = 'dark'
+    if (node.dataset.theme !== scheme) node.dataset.theme = scheme
   })
   observer.observe(node, { attributes: true, attributeFilter: ['data-theme'] })
-  darkPortals.set(node, observer)
+  panePortals.set(node, observer)
 }
 
 const release = (node: Node) => {
-  darkPortals.get(node)?.disconnect()
-  darkPortals.delete(node)
+  panePortals.get(node)?.disconnect()
+  panePortals.delete(node)
 }
 
 new MutationObserver(records => {
   for (const record of records) {
     record.removedNodes.forEach(release)
-    if (lastPane !== 'dark') continue
+    const pane = lastPane
+    if (!pane || pane === document.body.dataset.theme) continue
     record.addedNodes.forEach(node => {
-      if (isPortal(node)) keepDark(node)
+      if (isPortal(node)) keepPaneTheme(node, pane)
     })
   }
 }).observe(document.body, { childList: true })
@@ -98,25 +99,25 @@ const labelPosition: Record<Layout, string> = {
 }
 
 const Pane = ({
-  mode,
+  scheme,
   layout,
   children
 }: {
-  mode: Mode
+  scheme: Scheme
   layout: Layout
   children: React.ReactNode
 }) => (
   <section
-    data-color-pane={mode}
-    data-theme={mode}
-    aria-label={`${mode === 'dark' ? 'Dark' : 'Light'} mode`}
+    data-color-pane={scheme}
+    data-theme={scheme}
+    aria-label={`${titleOf(scheme)} theme`}
     className={`relative box-border min-w-0 overflow-x-auto bg-background text-foreground ${paneLayout[layout]}`}
   >
     <p
       aria-hidden
       className={`absolute m-0 ${labelPosition[layout]} font-sans text-xs text-foreground-muted`}
     >
-      {mode === 'dark' ? 'Dark' : 'Light'}
+      {titleOf(scheme)}
     </p>
     {children}
   </section>
@@ -173,11 +174,13 @@ const overflowWidth = (grid: HTMLElement) => {
 }
 
 const SideBySide = ({
+  scheme,
   layout,
   storyId,
   args,
   children
 }: {
+  scheme: Scheme
   layout: Layout
   storyId: string
   args: unknown
@@ -189,9 +192,11 @@ const SideBySide = ({
 
   const stacked = needed > 0 && width < needed * 2
 
+  const pair = pairOf(scheme)
+
   React.useLayoutEffect(() => {
     setNeeded(0)
-  }, [storyId, args])
+  }, [storyId, args, scheme])
 
   React.useLayoutEffect(() => {
     const el = grid.current
@@ -245,10 +250,10 @@ const SideBySide = ({
           : 'grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]'
       }`}
     >
-      <Pane mode="light" layout={layout}>
+      <Pane scheme={pair.light} layout={layout}>
         {children}
       </Pane>
-      <Pane mode="dark" layout={layout}>
+      <Pane scheme={pair.dark} layout={layout}>
         {children}
       </Pane>
     </div>
@@ -262,7 +267,7 @@ export const withColorScheme: Decorator = (Story, context) => {
   const sideBySide = context.globals.theme !== 'single' && !isVitest
 
   React.useLayoutEffect(() => {
-    setBodyOverride(sideBySide ? 'light' : null)
+    setBodyOverride(sideBySide ? pairOf(scheme).light : null)
     return () => setBodyOverride(null)
   }, [sideBySide, scheme])
 
@@ -271,7 +276,12 @@ export const withColorScheme: Decorator = (Story, context) => {
   const layout = (context.parameters.layout ?? 'padded') as Layout
 
   return (
-    <SideBySide layout={layout} storyId={context.id} args={context.args}>
+    <SideBySide
+      scheme={scheme}
+      layout={layout}
+      storyId={context.id}
+      args={context.args}
+    >
       <Story />
     </SideBySide>
   )

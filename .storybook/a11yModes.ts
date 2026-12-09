@@ -2,10 +2,9 @@ import axe, { type Result, type Spec } from 'axe-core'
 import type { ReactRenderer } from '@storybook/react-vite'
 import type { AfterEach } from 'storybook/internal/types'
 import { isVitest } from './isVitest'
+import { THEMES } from './scheme'
 
 const WCAG_22_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-
-const MODES = ['light', 'dark'] as const
 
 const describe = (violations: Result[]) =>
   violations
@@ -18,7 +17,7 @@ const describe = (violations: Result[]) =>
     )
     .join('\n\n')
 
-export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
+export const checkA11yInEveryTheme: AfterEach<ReactRenderer> = async ({
   canvasElement,
   parameters
 }) => {
@@ -40,8 +39,8 @@ export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
   const previousTheme = document.body.dataset.theme
 
   try {
-    for (const mode of MODES) {
-      document.body.dataset.theme = mode
+    for (const { name } of THEMES) {
+      document.body.dataset.theme = name
 
       const { violations } = await axe.run(canvasElement, {
         runOnly: { type: 'tag', values: WCAG_22_AA_TAGS },
@@ -51,7 +50,7 @@ export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
 
       if (violations.length > 0) {
         throw new Error(
-          `Accessibility violations in ${mode} mode:\n${describe(violations)}`
+          `Accessibility violations in the ${name} theme:\n${describe(violations)}`
         )
       }
     }
