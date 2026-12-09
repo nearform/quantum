@@ -60,7 +60,7 @@ the colour.
 ### A feedback descriptor on a dark surface
 
 The light half of a feedback descriptor is chosen against a white page, and
-three of the four do not survive a black one. Under `.dark` each token switches
+three of the four do not survive a black one. In the dark theme each token switches
 to its dark half on its own, so `text-feedback-error` is already the right weight
 in both modes:
 
@@ -120,8 +120,8 @@ The five feedback descriptors (`success`, `warning`, `danger`, `error` and
 `info`) name the role the colour plays rather than the hue it carries, so a control reaches for them by what it means (`border-feedback-success`,
 `text-feedback-error`) and not what it looks like.
 
-Each one is a light/dark pair like the rest of the theme, and switches under
-`.dark` on its own, so a variant writes `border-feedback-error` and is done. The dark
+Each one is a light/dark pair like the rest of the theme, and switches in the
+dark theme on its own, so a variant writes `border-feedback-error` and is done. The dark
 half is the `-300` stop of the same ramp in every case — see [A feedback
 descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface) for why
 it is that weight and not a nearer one.

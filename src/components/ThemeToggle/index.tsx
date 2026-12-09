@@ -5,26 +5,21 @@ import { BsMoon, BsSun } from 'react-icons/bs'
 
 import { IconButton, type IconButtonProps } from '../IconButton/index.tsx'
 import {
+  applyTheme as showTheme,
   DARK_SCHEME_QUERY as DARK_QUERY,
+  setTheme,
+  THEME_ATTRIBUTE,
   THEME_STORAGE_KEY as STORAGE_KEY
 } from '../../theme-init.ts'
 
-type Theme = 'light' | 'dark'
+/** A theme's name: `'light'`, `'dark'` or one of the app's own. */
+type Theme = 'light' | 'dark' | (string & {})
 
 function readStored(): Theme | null {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return stored === 'dark' || stored === 'light' ? stored : null
+    return localStorage.getItem(STORAGE_KEY) || null
   } catch {
     return null
-  }
-}
-
-function persistTheme(theme: Theme) {
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  } catch {
-    /* storage can be blocked */
   }
 }
 
@@ -47,9 +42,11 @@ function resolveTheme(): Theme {
 
 const listeners = new Set<() => void>()
 
+const notify = () => listeners.forEach(listener => listener())
+
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark')
-  listeners.forEach(listener => listener())
+  showTheme(theme)
+  notify()
 }
 
 function subscribe(onChange: () => void) {
@@ -58,7 +55,7 @@ function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange)
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class']
+    attributeFilter: ['class', THEME_ATTRIBUTE]
   })
 
   const media = systemQuery()
@@ -81,8 +78,13 @@ function subscribe(onChange: () => void) {
   }
 }
 
-const getSnapshot = (): Theme =>
-  document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+const getSnapshot = (): Theme => {
+  const root = document.documentElement
+  return (
+    root.getAttribute(THEME_ATTRIBUTE) ||
+    (root.classList.contains('dark') ? 'dark' : 'light')
+  )
+}
 
 const getServerSnapshot = (): Theme => 'light'
 
@@ -117,8 +119,8 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
 
     const toggle = () => {
       const next: Theme = theme === 'dark' ? 'light' : 'dark'
-      persistTheme(next)
-      applyTheme(next)
+      setTheme(next)
+      notify()
       onThemeChange?.(next)
     }
 

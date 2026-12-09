@@ -12,9 +12,9 @@ const dist = path.join(repoRoot, 'dist')
 
 const read = (file: string) => fs.readFileSync(path.join(dist, file), 'utf8')
 
-const CLASS_SELECTOR = /\.[A-Za-z_\\-]/
+const OPT_IN_SELECTOR = /\.[A-Za-z_\\-]|\[data-theme[=\]]/
 
-const selectorsWithoutAClass = (css: string) => {
+const selectorsWithoutOptIn = (css: string) => {
   const root = postcss.parse(css)
   root.walkAtRules(/keyframes$/, keyframes => {
     keyframes.remove()
@@ -27,7 +27,7 @@ const selectorsWithoutAClass = (css: string) => {
     )
     if (styles) {
       selectors.push(
-        ...rule.selectors.filter(selector => !CLASS_SELECTOR.test(selector))
+        ...rule.selectors.filter(selector => !OPT_IN_SELECTOR.test(selector))
       )
     }
   })
@@ -35,13 +35,13 @@ const selectorsWithoutAClass = (css: string) => {
 }
 
 describeIfBuilt(path.join(dist, 'global.css'))('global.css', () => {
-  it('styles no element that has not opted in with a class', () => {
-    expect(selectorsWithoutAClass(read('global.css'))).toEqual([])
+  it('styles no element that has not opted in with a class or data-theme', () => {
+    expect(selectorsWithoutOptIn(read('global.css'))).toEqual([])
   })
 })
 
 describe('the Tailwind plugin', () => {
-  it('styles no element that has not opted in with a class', async () => {
+  it('styles no element that has not opted in with a class or data-theme', async () => {
     const compiler = await compile('@plugin "quantum";\n@tailwind base;', {
       base: repoRoot,
       loadModule: async () => ({
@@ -51,13 +51,13 @@ describe('the Tailwind plugin', () => {
       })
     })
 
-    expect(selectorsWithoutAClass(compiler.build([]))).toEqual([])
+    expect(selectorsWithoutOptIn(compiler.build([]))).toEqual([])
   })
 })
 
 describeIfBuilt(path.join(dist, 'preflight.css'))('preflight.css', () => {
   it('resets the whole page', () => {
-    expect(selectorsWithoutAClass(read('preflight.css'))).toEqual(
+    expect(selectorsWithoutOptIn(read('preflight.css'))).toEqual(
       expect.arrayContaining(['*', 'html', 'h1', 'ul'])
     )
   })

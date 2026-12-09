@@ -5,16 +5,19 @@ const reset = '.quantum-reset'
 
 const MONO = defaultTheme.fontFamily.mono.join(', ')
 
+export const DARK_THEME = '[data-theme="dark"], .dark'
+export const LIGHT_THEME = '[data-theme="light"], .light'
+
 export default {
   ':root': {
     '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)'
   },
-  '.dark': {
+  [DARK_THEME]: {
     colorScheme: 'dark',
     '--quantum-focus-ring': 'var(--color-white, #fff)',
     ...darkScheme
   },
-  '.light': {
+  [LIGHT_THEME]: {
     colorScheme: 'light',
     '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)',
     ...lightScheme

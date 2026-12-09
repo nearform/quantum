@@ -94,7 +94,7 @@ export const DarkModeClassNameOverride: Story = {
       '[role="progressbar"]'
     )!
 
-    expect(track.closest('.dark')).not.toBeNull()
+    expect(track.closest('[data-theme="dark"]')).not.toBeNull()
     expect(getComputedStyle(track).backgroundColor).toBe(
       backgroundOfClass(canvasElement, 'bg-purple-600')
     )

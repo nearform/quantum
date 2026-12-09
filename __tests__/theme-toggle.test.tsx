@@ -8,7 +8,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 
 import { ThemeToggle } from '../src/components/ThemeToggle'
-import { themeInitScript } from '../src/theme-init'
+import { setTheme, themeInitScript } from '../src/theme-init'
 
 Object.defineProperty(window, 'matchMedia', {
   value: (query: string) => ({
@@ -28,6 +28,7 @@ const roots: Root[] = []
 
 beforeEach(() => {
   html.classList.remove('dark')
+  html.removeAttribute('data-theme')
   localStorage.clear()
 })
 
@@ -56,17 +57,19 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use dark theme')
   })
 
-  it('toggles the dark class on <html>, stores the choice and updates the label', () => {
+  it('toggles data-theme and the dark class on <html>, stores the choice and updates the label', () => {
     const button = mount(<ThemeToggle />).querySelector('button')!
 
     act(() => button.click())
 
+    expect(html.dataset.theme).toBe('dark')
     expect(html.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('theme')).toBe('dark')
     expect(labelOf(button)).toBe('Use light theme')
 
     act(() => button.click())
 
+    expect(html.dataset.theme).toBe('light')
     expect(html.classList.contains('dark')).toBe(false)
     expect(localStorage.getItem('theme')).toBe('light')
     expect(labelOf(button)).toBe('Use dark theme')
@@ -91,15 +94,47 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use light theme')
   })
 
-  it('follows the dark class when something else changes it', async () => {
+  it('follows data-theme when something else changes it', async () => {
     const button = mount(<ThemeToggle />).querySelector('button')!
 
     await act(async () => {
-      html.classList.add('dark')
+      html.setAttribute('data-theme', 'dark')
       await Promise.resolve()
     })
 
     expect(labelOf(button)).toBe('Use light theme')
+  })
+
+  it('follows setTheme', async () => {
+    const changes: string[] = []
+    const button = mount(
+      <ThemeToggle onThemeChange={theme => changes.push(theme)} />
+    ).querySelector('button')!
+
+    await act(async () => {
+      setTheme('dark')
+      await Promise.resolve()
+    })
+
+    expect(labelOf(button)).toBe('Use light theme')
+    expect(changes).toEqual([])
+  })
+
+  it('keeps a stored theme of the app’s own and switches from it to dark', () => {
+    localStorage.setItem('theme', 'ocean')
+    const changes: string[] = []
+    const button = mount(
+      <ThemeToggle onThemeChange={theme => changes.push(theme)} />
+    ).querySelector('button')!
+
+    expect(html.dataset.theme).toBe('ocean')
+    expect(html.classList.contains('dark')).toBe(false)
+    expect(labelOf(button)).toBe('Use dark theme')
+
+    act(() => button.click())
+
+    expect(html.dataset.theme).toBe('dark')
+    expect(changes).toEqual(['dark'])
   })
 
   it('keeps multiple instances in sync', () => {
@@ -125,10 +160,11 @@ describe('ThemeToggle', () => {
 describe('themeInitScript', () => {
   const run = () => new Function(themeInitScript)()
 
-  it('adds the dark class when dark is stored', () => {
+  it('sets data-theme and the dark class when dark is stored', () => {
     localStorage.setItem('theme', 'dark')
     run()
 
+    expect(html.dataset.theme).toBe('dark')
     expect(html.classList.contains('dark')).toBe(true)
   })
 

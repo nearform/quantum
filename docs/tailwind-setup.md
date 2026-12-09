@@ -66,23 +66,28 @@ missing from the output.
 
 ## Dark mode
 
-Dark mode is a `.dark` class on a parent element, usually `<html>`, and needs
-no setup. Our semantic colour tokens switch value under `.dark` on every route:
-the plugin registers the `.dark` block in the `base` layer and hands those
+Dark mode is `data-theme="dark"` on a parent element, usually `<html>`, and
+needs no setup. Our semantic colour tokens switch value under it on every route:
+the plugin registers the theme blocks in the `base` layer and hands those
 tokens to your build as `var(--color-…)` rather than as fixed values, so
 `bg-background` is already right in both modes. Quantum's components carry no
 `dark:` classes, so they don't depend on Tailwind's `dark` variant. See
-[Light and dark mode](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#light-and-dark-mode).
+[Themes](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#themes).
 
-If your own code uses `dark:` classes, point the variant at the same class.
+If your own code uses `dark:` classes, point the variant at the same attribute.
 Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media query,
-which follows the operating system rather than `.dark`:
+which follows the operating system rather than the theme you set:
 
 ```css
-@custom-variant dark (&:is(.dark, .dark *));
+@custom-variant dark (&:is([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
 ```
 
-In a JS config, the equivalent is `darkMode: 'class'`.
+The `.dark` half keeps matching the deprecated class until it is removed. In a
+JS config, the equivalent is
+`darkMode: ['variant', '&:is([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *)']`.
+
+A `dark:` class matches anywhere inside a dark theme, including inside a nested
+`data-theme="light"` pane, because the variant only looks for a dark ancestor.
 
 ## Paths are relative to the CSS file
 
@@ -177,7 +182,7 @@ element quietly keeps whatever colour it inherits:
   `grey`, so `bg-gray-100` is nothing, and there is no `amber`, `slate`,
   `zinc`, `emerald`, `cyan`, `sky`, `violet`, `rose` and so on. Use our
   semantic tokens (`foreground-muted`, `background-subtle`, `border`, ...),
-  which switch to their dark value under `.dark`, or a hue we do have: `grey`, `blue`,
+  which switch to their dark value in the dark theme, or a hue we do have: `grey`, `blue`,
   `red`, `orange`, `yellow`, `green`, `teal`, `indigo`, `purple`, `pink`.
 - **One of our ramps without a shade.** `brandGreen`, `brandMidnight`, `grey`
   and the other hues have no default, so `bg-brandGreen` and

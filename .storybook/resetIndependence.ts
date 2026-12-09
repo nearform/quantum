@@ -172,10 +172,11 @@ export const checkResetIndependence: AfterEach<ReactRenderer> = async ({
   const reset = document.createElement('style')
   reset.textContent = preflight
   document.head.append(still)
+  const previousTheme = document.body.dataset.theme
 
   try {
     for (const mode of MODES) {
-      document.body.classList.toggle('dark', mode === 'dark')
+      document.body.dataset.theme = mode
 
       let stable = false
       for (let attempt = 0; attempt < 2 && !stable; attempt++) {
@@ -205,6 +206,7 @@ export const checkResetIndependence: AfterEach<ReactRenderer> = async ({
   } finally {
     reset.remove()
     still.remove()
-    document.body.classList.remove('dark')
+    if (previousTheme) document.body.dataset.theme = previousTheme
+    else delete document.body.dataset.theme
   }
 }

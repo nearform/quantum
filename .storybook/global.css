@@ -19,12 +19,12 @@
 }
 
 @layer base {
-  .dark {
+  [data-theme='dark'] {
     --color-placeholder: #03e5a4;
     --color-placeholder-strong: #03e5a4;
   }
 
-  .light {
+  [data-theme='light'] {
     --color-placeholder: #e5fcf5;
     --color-placeholder-strong: #78edc4;
   }

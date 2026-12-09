@@ -37,10 +37,11 @@ export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
   noTransitions.textContent =
     '*, *::before, *::after { transition: none !important; }'
   document.head.append(noTransitions)
+  const previousTheme = document.body.dataset.theme
 
   try {
     for (const mode of MODES) {
-      document.body.classList.toggle('dark', mode === 'dark')
+      document.body.dataset.theme = mode
 
       const { violations } = await axe.run(canvasElement, {
         runOnly: { type: 'tag', values: WCAG_22_AA_TAGS },
@@ -55,7 +56,8 @@ export const checkA11yInBothModes: AfterEach<ReactRenderer> = async ({
       }
     }
   } finally {
-    document.body.classList.remove('dark')
+    if (previousTheme) document.body.dataset.theme = previousTheme
+    else delete document.body.dataset.theme
     noTransitions.remove()
   }
 }

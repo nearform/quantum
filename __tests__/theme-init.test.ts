@@ -1,12 +1,19 @@
 /**
  * @jest-environment jsdom
  */
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest
+} from '@jest/globals'
 import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 
-import { themeInitScript } from '../src/theme-init'
+import { setTheme, themeInitScript } from '../src/theme-init'
 import * as entryPoint from '../src/index'
 import { describeIfBuilt } from './helpers/built'
 
@@ -28,6 +35,7 @@ const runScript = () => new Function(themeInitScript)()
 
 beforeEach(() => {
   html.classList.remove('dark')
+  html.removeAttribute('data-theme')
   localStorage.clear()
 })
 
@@ -38,6 +46,7 @@ describe('themeInitScript', () => {
     localStorage.setItem('theme', 'dark')
     withSystemDark(false)
     runScript()
+    expect(html.dataset.theme).toBe('dark')
     expect(html.classList.contains('dark')).toBe(true)
   })
 
@@ -46,6 +55,16 @@ describe('themeInitScript', () => {
     localStorage.setItem('theme', 'light')
     withSystemDark(true)
     runScript()
+    expect(html.dataset.theme).toBe('light')
+    expect(html.classList.contains('dark')).toBe(false)
+  })
+
+  it('opens in a stored theme of the app’s own', () => {
+    html.classList.add('dark')
+    localStorage.setItem('theme', 'ocean')
+    withSystemDark(true)
+    runScript()
+    expect(html.dataset.theme).toBe('ocean')
     expect(html.classList.contains('dark')).toBe(false)
   })
 
@@ -54,6 +73,7 @@ describe('themeInitScript', () => {
     systemDark => {
       withSystemDark(systemDark)
       runScript()
+      expect(html.dataset.theme).toBe(systemDark ? 'dark' : 'light')
       expect(html.classList.contains('dark')).toBe(systemDark)
     }
   )
@@ -61,11 +81,47 @@ describe('themeInitScript', () => {
   it('opens light rather than throwing where there is no matchMedia', () => {
     withSystemDark(null)
     expect(runScript).not.toThrow()
+    expect(html.hasAttribute('data-theme')).toBe(false)
     expect(html.classList.contains('dark')).toBe(false)
   })
 
   it('is exported from the package root', () => {
     expect(entryPoint.themeInitScript).toBe(themeInitScript)
+    expect(entryPoint.setTheme).toBe(setTheme)
+  })
+})
+
+describe('setTheme', () => {
+  it('applies and stores a theme so the init script reopens it', () => {
+    setTheme('ocean')
+    expect(html.dataset.theme).toBe('ocean')
+    expect(localStorage.getItem('theme')).toBe('ocean')
+
+    html.removeAttribute('data-theme')
+    runScript()
+    expect(html.dataset.theme).toBe('ocean')
+  })
+
+  it('keeps the dark class in step for the dark theme only', () => {
+    setTheme('dark')
+    expect(html.classList.contains('dark')).toBe(true)
+
+    setTheme('ocean')
+    expect(html.classList.contains('dark')).toBe(false)
+  })
+
+  it('still switches the page when storage is blocked', () => {
+    const setItem = jest
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new Error('blocked')
+      })
+    try {
+      expect(() => setTheme('dark')).not.toThrow()
+      expect(html.dataset.theme).toBe('dark')
+    } finally {
+      setItem.mockRestore()
+    }
   })
 
   // The point of the module: a build config can load it without React

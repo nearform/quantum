@@ -6,7 +6,10 @@ import { ThemeToggle } from '@/index'
 
 const Surface = ({ children }: { children: React.ReactNode }) => {
   React.useEffect(
-    () => () => document.documentElement.classList.remove('dark'),
+    () => () => {
+      document.documentElement.classList.remove('dark')
+      document.documentElement.removeAttribute('data-theme')
+    },
     []
   )
 
@@ -58,8 +61,8 @@ export const Default: Story = {
 
     await userEvent.click(button)
     await expect(button.getAttribute('aria-label')).not.toBe(before)
-    await expect(document.documentElement.classList.contains('dark')).toBe(
-      before === 'Use dark theme'
+    await expect(document.documentElement.dataset.theme).toBe(
+      before === 'Use dark theme' ? 'dark' : 'light'
     )
 
     await userEvent.click(button)

@@ -9,14 +9,13 @@ let toggleMode: Mode = 'light'
 let bodyOverride: Mode | null = null
 const listeners = new Set<() => void>()
 
-const applyBodyClass = () => {
-  const mode = bodyOverride ?? toggleMode
-  document.body.classList.toggle('dark', mode === 'dark')
+const applyBodyTheme = () => {
+  document.body.dataset.theme = bodyOverride ?? toggleMode
 }
 
 const onGlobals = ({ globals }: { globals?: Record<string, unknown> }) => {
   toggleMode = schemeOf(globals)
-  applyBodyClass()
+  applyBodyTheme()
   listeners.forEach(listener => listener())
 }
 
@@ -35,7 +34,7 @@ export const useScheme = () =>
 
 const setBodyOverride = (mode: Mode | null) => {
   bodyOverride = mode
-  applyBodyClass()
+  applyBodyTheme()
 }
 
 let lastPane: Mode | null = null
@@ -61,11 +60,11 @@ const isPortal = (node: Node): node is HTMLElement =>
 const darkPortals = new Map<Node, MutationObserver>()
 
 const keepDark = (node: HTMLElement) => {
-  node.classList.add('dark')
+  node.dataset.theme = 'dark'
   const observer = new MutationObserver(() => {
-    if (!node.classList.contains('dark')) node.classList.add('dark')
+    if (node.dataset.theme !== 'dark') node.dataset.theme = 'dark'
   })
-  observer.observe(node, { attributes: true, attributeFilter: ['class'] })
+  observer.observe(node, { attributes: true, attributeFilter: ['data-theme'] })
   darkPortals.set(node, observer)
 }
 
@@ -109,12 +108,9 @@ const Pane = ({
 }) => (
   <section
     data-color-pane={mode}
+    data-theme={mode}
     aria-label={`${mode === 'dark' ? 'Dark' : 'Light'} mode`}
-    className={`relative box-border min-w-0 overflow-x-auto ${paneLayout[layout]} ${
-      mode === 'dark'
-        ? 'dark bg-background text-foreground'
-        : 'light bg-background text-foreground'
-    }`}
+    className={`relative box-border min-w-0 overflow-x-auto bg-background text-foreground ${paneLayout[layout]}`}
   >
     <p
       aria-hidden
