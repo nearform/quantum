@@ -24,27 +24,19 @@ const buttonGroupVariants = cva(
       variant: {
         primary: [
           '[&>*]:bg-button-primary',
-          '[&>*]:text-white',
+          '[&>*]:text-foreground-inverse',
           '[&>*:hover]:bg-button-primary-hover',
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
-          '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-primary',
-          'dark:[&>*]:text-foreground-inverse',
-          'dark:[&>*:hover]:bg-button-primary-hover',
-          'dark:[&>*:focus]:bg-button-primary'
+          '[&>*:disabled]:text-foreground-subtle'
         ],
         secondary: [
-          '[&>*]:bg-white',
-          '[&>*]:text-grey-900',
+          '[&>*]:bg-button-secondary',
+          '[&>*]:text-foreground',
           '[&>*:hover]:bg-button-secondary-hover',
           '[&>*:disabled]:bg-button-secondary-disabled',
           '[&>*:disabled]:border-button-secondary-border-disabled',
-          '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-secondary',
-          'dark:[&>*]:text-foreground',
-          'dark:[&>*:hover]:bg-button-secondary-hover',
-          'dark:[&>*:disabled]:border-button-secondary-disabled'
+          '[&>*:disabled]:text-foreground-subtle'
         ]
       },
       orientation: {

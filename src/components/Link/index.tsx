@@ -12,7 +12,7 @@ const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
         'flex items-center space-x-3',
         'py-1 px-1.5',
         'rounded-sm',
-        'dark:text-white',
+        'text-button-link',
         'focus-visible:focus-ring focus-visible:underline'
       ],
       inline: [
@@ -33,14 +33,13 @@ const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
     {
       variant: 'nav',
       selected: true,
-      className:
-        'cursor-default text-white dark:text-foreground-inverse bg-background-inverse'
+      className: 'cursor-default text-foreground-inverse bg-background-inverse'
     },
     {
       variant: 'nav',
       selected: false,
       className:
-        'hover:bg-grey-100 hover:underline dark:hover:bg-grey-700 focus-visible:bg-grey-100 dark:focus-visible:bg-grey-700'
+        'hover:bg-background-alt hover:underline focus-visible:bg-background-alt'
     },
     {
       variant: 'inline',

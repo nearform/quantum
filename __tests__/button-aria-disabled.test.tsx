@@ -149,7 +149,7 @@ describe('aria-disabled tertiary', () => {
       const classes = classList(screen.getByRole('button'))
 
       expect(classes).toContain('aria-disabled:bg-transparent')
-      expect(classes).toContain('dark:aria-disabled:bg-transparent')
+      expect(classes.filter(name => name.startsWith('dark:'))).toEqual([])
     }
   )
 })
