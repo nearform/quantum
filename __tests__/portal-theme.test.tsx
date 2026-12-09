@@ -101,6 +101,35 @@ describe('overlays opened inside a nested data-theme', () => {
     expect(ref.current).toBe(screen.getByRole('dialog'))
   })
 
+  it('run the cleanup a forwarded callback ref returns', () => {
+    const calls: Array<string> = []
+    const ref = (node: HTMLDivElement | null) => {
+      calls.push(node ? 'attach' : 'null')
+      return () => {
+        calls.push('cleanup')
+      }
+    }
+    const { unmount } = openPopover('dark', { ref })
+    unmount()
+    expect(calls).toEqual(
+      React.version.startsWith('18')
+        ? ['attach', 'null']
+        : ['attach', 'cleanup']
+    )
+  })
+
+  it('call a forwarded callback ref with null when it has no cleanup', () => {
+    const nodes: Array<HTMLDivElement | null> = []
+    const { unmount } = openPopover('dark', {
+      ref: (node: HTMLDivElement | null) => {
+        nodes.push(node)
+      }
+    })
+    const dialog = screen.getByRole('dialog')
+    unmount()
+    expect(nodes).toEqual([dialog, null])
+  })
+
   it('give the Select listbox the pane theme', () => {
     document.documentElement.dataset.theme = 'dark'
     render(

@@ -5,8 +5,8 @@ import * as React from 'react'
 type PossibleRef<T> = React.Ref<T> | undefined
 
 const setRef = <T,>(ref: PossibleRef<T>, node: T | null) => {
-  if (typeof ref === 'function') ref(node)
-  else if (ref) (ref as { current: T | null }).current = node
+  if (typeof ref === 'function') return ref(node)
+  if (ref) (ref as { current: T | null }).current = node
 }
 
 export const usePortalTheme = <T extends HTMLElement>(
@@ -26,7 +26,8 @@ export const usePortalTheme = <T extends HTMLElement>(
   const contentRef = React.useCallback(
     (node: T | null) => {
       themeRef(node)
-      setRef(forwardedRef, node)
+      const cleanup = setRef(forwardedRef, node)
+      if (typeof cleanup === 'function') return cleanup
     },
     [themeRef, forwardedRef]
   )
