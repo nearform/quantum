@@ -1,5 +1,7 @@
 import * as React from 'react'
 
+import { Badge } from '../components/Badge/index.tsx'
+
 export const wrapText = ['min-w-0', 'wrap-break-word']
 
 export const truncateText = ['min-w-0', 'truncate']
@@ -50,10 +52,45 @@ const isText = (child: React.ReactNode): child is string | number =>
 export const isTextOnly = (children: React.ReactNode) =>
   React.Children.toArray(children).every(isText)
 
+const isNotLabel = (child: React.ReactNode) => {
+  if (!React.isValidElement<{ 'aria-hidden'?: unknown }>(child)) return false
+  const hidden = child.props['aria-hidden']
+  return (
+    child.type === 'svg' ||
+    child.type === Badge ||
+    hidden === true ||
+    hidden === 'true'
+  )
+}
+
+const flattenFragments = (
+  children: React.ReactNode,
+  prefix = ''
+): React.ReactNode[] =>
+  React.Children.toArray(children).flatMap(child => {
+    if (!React.isValidElement(child)) return [child]
+    const key = `${prefix}${child.key ?? ''}`
+    if (child.type === React.Fragment) {
+      const inner = (child.props as { children?: React.ReactNode }).children
+      return flattenFragments(inner, key)
+    }
+    return [prefix ? React.cloneElement(child, { key }) : child]
+  })
+
 export const truncateTextChildren = (children: React.ReactNode) => {
-  const items = React.Children.toArray(children).filter(child => child !== '')
+  const items = flattenFragments(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
-    return [<TruncateText key="label">{items}</TruncateText>]
+    const start = items.findIndex(child => !isNotLabel(child))
+    if (start === -1) {
+      return [<TruncateText key="label">{items}</TruncateText>]
+    }
+    let end = items.length
+    while (isNotLabel(items[end - 1])) end--
+    return [
+      ...items.slice(0, start),
+      <TruncateText key="label">{items.slice(start, end)}</TruncateText>,
+      ...items.slice(end)
+    ]
   }
   const result: React.ReactNode[] = []
   let run: (string | number)[] = []

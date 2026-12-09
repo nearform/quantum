@@ -6,6 +6,7 @@ import * as React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 
 import { BackLink } from '../src/components/BackLink'
+import { Badge } from '../src/components/Badge'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -158,6 +159,104 @@ describe('truncateSlotChildren', () => {
 
     expect(container.innerHTML).toBe(
       '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span></p>'
+    )
+  })
+
+  it('wraps only the element label and leaves a later badge alone', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          [<span key="label">Label</span>, <Badge key="count">3</Badge>],
+          false
+        )}
+      </p>
+    )
+
+    expect(container.innerHTML).toContain(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
+    )
+  })
+
+  it('skips a leading decorative icon when picking the element label', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          [
+            <i key="icon" aria-hidden="true" />,
+            <span key="label">Label</span>,
+            <Badge key="count">3</Badge>
+          ],
+          false
+        )}
+      </p>
+    )
+
+    expect(container.innerHTML).toContain(
+      '<p><i aria-hidden="true"></i><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
+    )
+  })
+
+  it('skips a leading Badge when picking the element label', () => {
+    render(
+      <p data-testid="item">
+        {truncateSlotChildren(
+          [<Badge key="count">3</Badge>, <span key="label">Label</span>],
+          false
+        )}
+      </p>
+    )
+
+    const labels = screen
+      .getByTestId('item')
+      .querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual(['Label'])
+  })
+
+  it('wraps several element labels as one piece', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          [
+            <span key="a">First</span>,
+            <span key="b">Second</span>,
+            <Badge key="count">3</Badge>
+          ],
+          false
+        )}
+      </p>
+    )
+
+    const labels = container.querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual([
+      'FirstSecond'
+    ])
+  })
+
+  it('looks inside a fragment for the element label and badge', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          <>
+            <span>Label</span>
+            <Badge>3</Badge>
+          </>,
+          false
+        )}
+      </p>
+    )
+
+    expect(container.innerHTML).toContain(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
+    )
+  })
+
+  it('wraps icon-only children as one piece', () => {
+    const { container } = render(<p>{truncateSlotChildren(<svg />, false)}</p>)
+
+    expect(container.innerHTML).toBe(
+      '<p><span data-truncate="" class="min-w-0 truncate"><svg></svg></span></p>'
     )
   })
 
@@ -567,6 +666,84 @@ describe('single-line items truncate', () => {
 
     expect(label?.textContent).toBe(LONG)
   })
+  it.each<[string, (label: React.ReactNode) => React.ReactElement, string]>([
+    [
+      'TabsTrigger',
+      label => (
+        <Tabs defaultValue="a">
+          <TabsList aria-label="Sections">
+            <TabsTrigger value="a">{label}</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ),
+      'tab'
+    ],
+    [
+      'NavigationLink',
+      label => (
+        <Navigation>
+          <NavigationLink href="/">{label}</NavigationLink>
+        </Navigation>
+      ),
+      'link'
+    ],
+    [
+      'DocsListLink',
+      label => (
+        <DocsList>
+          <DocsListItems>
+            <DocsListItem>
+              <DocsListLink href="/">{label}</DocsListLink>
+            </DocsListItem>
+          </DocsListItems>
+        </DocsList>
+      ),
+      'link'
+    ],
+    [
+      'DocsListGroupTrigger',
+      label => (
+        <DocsList>
+          <DocsListGroup>
+            <DocsListGroupTrigger>{label}</DocsListGroupTrigger>
+          </DocsListGroup>
+        </DocsList>
+      ),
+      'button'
+    ],
+    [
+      'BreadcrumbLink',
+      label => (
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">{label}</BreadcrumbLink>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      ),
+      'link'
+    ]
+  ])(
+    '%s keeps a Badge after an element label outside the truncation',
+    (_, renderItem, role) => {
+      render(
+        renderItem([
+          <span key="label">{LONG}</span>,
+          <Badge key="count">3</Badge>
+        ])
+      )
+      const item = screen.getByRole(role)
+      const labels = item.querySelectorAll('[data-truncate]')
+      setWidths(labels[0], 400)
+
+      fireEvent.pointerEnter(item)
+
+      expect(Array.from(labels, label => label.textContent)).toEqual([LONG])
+      expect(screen.getByText('3').closest('[data-truncate]')).toBeNull()
+      expect(item.getAttribute('title')).toBe(LONG)
+    }
+  )
 })
 
 describe('Stat value', () => {

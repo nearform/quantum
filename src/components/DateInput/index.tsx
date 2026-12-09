@@ -418,7 +418,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
             sideOffset={4}
             collisionPadding={overlayCollisionPadding}
             aria-label={calendarLabel}
-            className="z-overlay max-h-[var(--radix-popover-content-available-height)] overflow-y-auto rounded-lg shadow-overlay outline-hidden"
+            className="z-overlay max-h-[var(--radix-popover-content-available-height)] overflow-x-hidden overflow-y-auto rounded-lg shadow-overlay outline-hidden"
             onOpenAutoFocus={event => event.preventDefault()}
           >
             <Calendar

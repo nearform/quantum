@@ -43,10 +43,12 @@ native `title` attribute. A `title` you pass yourself is left alone.
 
 Adjacent text in a label, such as `Inbox {count}`, truncates as one piece.
 Icons and other elements beside the text keep their size and stay centred;
-only the text is cut off. A label with no plain text, such as
-`<span>…</span>` or `<FormattedMessage />`, truncates as one piece instead, so
-an icon passed alongside it sits inline with the text rather than centred
-beside it. Button and Chip leave element labels whole. A small `BackLink` has no visible label, so it never
+only the text is cut off. When a label has no plain text, such as
+`<span>…</span>` or `<FormattedMessage />`, the elements between any leading
+and trailing icons or `Badge`s are the label and truncate as one piece. The
+icons and `Badge` counts around it keep their size. Give icons `aria-hidden="true"` (or pass an
+`<svg>` directly) so they are not taken for the label. An icon passed with no
+label is left whole. Button and Chip leave element labels whole. A small `BackLink` has no visible label, so it never
 gets a title.
 
 When a `SortAndShowControl` label and its value don't fit on one line, the

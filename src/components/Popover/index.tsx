@@ -15,7 +15,7 @@ const popoverVariants = cva([
   'outline-hidden',
   'min-w-72',
   'max-h-[var(--radix-popover-content-available-height)]',
-  'overflow-y-auto',
+  'overflow-x-hidden overflow-y-auto',
   'pl-2 pr-5 py-3'
 ])
 
