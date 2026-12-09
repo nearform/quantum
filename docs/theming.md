@@ -23,12 +23,12 @@ between themes, scope it to the theme instead; see
 [Overriding a token in one theme](#overriding-a-token-in-one-theme).
 
 The focus and field-state rings read the colour tokens where they are drawn, so
-redeclaring `--color-brandGreen-100` recolours the focus ring's halo and
+redeclaring `--color-focus-ring-halo` recolours the focus ring's halo and
 `--color-focus-ring-edge` its outer edge, on `:root`, in a theme's block or on
 any element.
 
-The ring itself is the `focus-ring` utility: a 4px `brandGreen-100` halo with a
-2px `--color-focus-ring-edge` outer edge, navy in the light theme and white in
+The ring itself is the `focus-ring` utility: a 4px `--color-focus-ring-halo`
+halo, brand green in both themes, with a 2px `--color-focus-ring-edge` outer edge, navy in the light theme and white in
 the dark one. Apply it
 with the state you want, such as `focus-visible:focus-ring` on a control or
 `focus-within:focus-ring` on a wrapper, to match our components in your own.
@@ -157,6 +157,9 @@ code, see
   used them.
 - **Shadows.** `shadow-blue` is gone, and so is `shadow-brandGreen10`: use the
   `focus-ring` utility in its place.
+- **The focus ring halo.** The halo reads `--color-focus-ring-halo`, not the
+  palette colour `--color-brandGreen-100`. Redeclaring `--color-brandGreen-100`
+  no longer moves the halo; set `--color-focus-ring-halo` instead.
 
 ## Creating a theme
 
@@ -273,7 +276,7 @@ every token in the contract and nothing else.
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: #e3eef1;
   --color-track: #58737c;
-  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-halo: #5ce1d6;
   --color-focus-ring-edge: #0b5563;
 }
 
@@ -360,7 +363,7 @@ every token in the contract and nothing else.
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: transparent;
   --color-track: #7f9ea6;
-  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-halo: #5ce1d6;
   --color-focus-ring-edge: #ffffff;
 }
 ```
@@ -446,7 +449,7 @@ these pairs in both variants:
   `accent-foreground` on `accent`; and the text on each Button fill;
 - control edges at 3:1 against the surface they sit on: `border`, `track` and
   `feedback-error-border`;
-- the focus ring: `--color-brandGreen-100` or `--color-focus-ring-edge` at 3:1
+- the focus ring: `--color-focus-ring-halo` or `--color-focus-ring-edge` at 3:1
   against the page, so one of the two stays visible on any fill.
 
 Disabled text is exempt, but keep `disabled-foreground` readable.
@@ -726,7 +729,7 @@ The focus ring: a halo, and an outer edge that keeps it visible on any fill. Bot
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-brandGreen-100` | `#03e5a4` | `#03e5a4` |
+| `--color-focus-ring-halo` | `#03e5a4` | `#03e5a4` |
 | `--color-focus-ring-edge` | `#000e38` | `#fff` |
 
 ### Ring shadows
@@ -735,7 +738,7 @@ The focus ring, and the ring on an invalid or valid field that has focus. Their 
 
 | Token | Default |
 | --- | --- |
-| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)` |
+| `--shadow-focus` | `0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)` |
 | `--shadow-focus-error` | `0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)` |
 | `--shadow-focus-success` | `0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)` |
 

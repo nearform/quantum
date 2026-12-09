@@ -88,6 +88,7 @@
   --color-disabled-fill: #F9FAFB;
   --color-disabled-border: #D1D5DB;
   --color-disabled-foreground: #6B7280;
+  --color-focus-ring-halo: #03e5a4;
   --color-focus-ring-edge: #000e38;
   --color-card-border: #6B7280;
   --color-card-border-hover: #1F2A37;
@@ -233,7 +234,7 @@
   --shadow-lg: 0px 4px 6px 0px rgba(0, 0, 0, 0.05);
   --shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.05);
   --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.05);
-  --shadow-focus: 0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38);
+  --shadow-focus: 0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38);
   --shadow-focus-error: 0px 0px 0px 4px var(--color-feedback-error-ring, #F05252);
   --shadow-focus-success: 0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E);
   --shadow-raised: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);
@@ -357,6 +358,7 @@
     --color-disabled-fill: #1F2A37;
     --color-disabled-border: #374151;
     --color-disabled-foreground: #6B7280;
+    --color-focus-ring-halo: #03e5a4;
     --color-focus-ring-edge: #fff;
     --color-card-border: #374151;
     --color-card-border-hover: #9CA3AF;
@@ -442,6 +444,7 @@
     --color-disabled-fill: #F9FAFB;
     --color-disabled-border: #D1D5DB;
     --color-disabled-foreground: #6B7280;
+    --color-focus-ring-halo: #03e5a4;
     --color-focus-ring-edge: #000e38;
     --color-card-border: #6B7280;
     --color-card-border-hover: #1F2A37;

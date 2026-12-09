@@ -81,7 +81,7 @@
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: #e3eef1;
   --color-track: #58737c;
-  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-halo: #5ce1d6;
   --color-focus-ring-edge: #0b5563;
 }
 
@@ -168,6 +168,6 @@
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: transparent;
   --color-track: #7f9ea6;
-  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-halo: #5ce1d6;
   --color-focus-ring-edge: #ffffff;
 }

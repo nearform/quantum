@@ -32,7 +32,7 @@ export default {
     xl: '0px 20px 25px -5px rgba(0, 0, 0, 0.05)',
     '2xl': '0px 25px 50px -12px rgba(0, 0, 0, 0.05)',
     focus:
-      '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)',
+      '0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)',
     'focus-error': '0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)',
     'focus-success':
       '0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)',
