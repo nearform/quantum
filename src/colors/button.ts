@@ -14,7 +14,7 @@ export const button = {
     },
     focus: {
       DEFAULT: accent.focus.DEFAULT,
-      dark: accent.focus.dark
+      dark: accent.dark
     },
     disabled: {
       DEFAULT: background.subtle.DEFAULT,
@@ -53,13 +53,21 @@ export const button = {
       },
       disabled: {
         DEFAULT: border.subtle.DEFAULT,
-        dark: border.subtle.dark
+        dark: background.subtle.dark
       },
       selected: {
         DEFAULT: colors.grey['100'],
         dark: background.subtle.dark
       }
     }
+  },
+  separator: {
+    DEFAULT: border.subtle.DEFAULT,
+    dark: border.dark
+  },
+  link: {
+    DEFAULT: 'currentColor',
+    dark: '#FFF'
   },
   tertiary: {
     hover: {

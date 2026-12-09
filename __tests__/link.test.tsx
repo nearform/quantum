@@ -12,7 +12,12 @@ describe('Link', () => {
     const classes = classesOf(renderToStaticMarkup(<Link href="/">Home</Link>))
 
     expect(classes).toEqual(
-      expect.arrayContaining(['flex', 'py-1', 'px-1.5', 'hover:bg-grey-100'])
+      expect.arrayContaining([
+        'flex',
+        'py-1',
+        'px-1.5',
+        'hover:bg-background-alt'
+      ])
     )
   })
 

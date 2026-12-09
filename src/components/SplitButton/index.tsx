@@ -25,12 +25,9 @@ const splitButtonVariants = cva(
         primary: [],
         secondary: [
           'border',
-          'border-border',
+          'border-button-secondary-border',
           'hover:border-button-secondary-border-hover',
-          'has-[:disabled]:border-button-secondary-border-disabled',
-          'dark:border-button-secondary-border',
-          'dark:hover:border-button-secondary-border-hover',
-          'dark:has-[:disabled]:border-button-secondary-disabled'
+          'has-[:disabled]:border-button-secondary-border-disabled'
         ]
       },
       size: {
@@ -63,36 +60,23 @@ const splitButtonSegmentVariants = cva(
       variant: {
         primary: [
           'bg-button-primary',
-          'text-white',
+          'text-foreground-inverse',
           'hover:bg-button-primary-hover',
           'focus-visible:bg-button-primary-focus',
           'active:bg-button-primary-focus',
           'data-[state=open]:bg-button-primary-focus',
           'disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:text-foreground-inverse',
-          'dark:focus-visible:bg-button-primary',
-          'dark:active:bg-button-primary',
-          'dark:data-[state=open]:bg-button-primary',
-          'dark:disabled:text-foreground-subtle'
+          'disabled:text-foreground-subtle'
         ],
         secondary: [
-          'bg-white',
-          'text-grey-900',
+          'bg-button-secondary',
+          'text-foreground',
           'hover:bg-button-secondary-hover',
-          'focus-visible:bg-white',
+          'focus-visible:bg-button-secondary',
           'active:bg-button-secondary-focus',
           'data-[state=open]:bg-button-secondary-focus',
           'disabled:bg-button-secondary-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-secondary',
-          'dark:text-foreground',
-          'dark:hover:bg-button-secondary-hover',
-          'dark:focus-visible:bg-button-secondary',
-          'dark:active:bg-button-secondary-focus',
-          'dark:data-[state=open]:bg-button-secondary-focus',
-          'dark:disabled:bg-button-secondary-disabled',
-          'dark:disabled:text-foreground-subtle'
+          'disabled:text-foreground-subtle'
         ]
       },
       segment: {
@@ -251,7 +235,7 @@ const SplitButtonSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn('-mx-1 my-1 h-px bg-border-subtle dark:bg-border', className)}
+    className={cn('-mx-1 my-1 h-px bg-button-separator', className)}
     {...props}
   />
 ))
