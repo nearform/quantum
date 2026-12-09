@@ -4,7 +4,27 @@ import { expect } from 'storybook/test'
 
 import { ThemeToggle } from '@/index'
 
+const subscribeToPage = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  })
+  return () => observer.disconnect()
+}
+
+const pageTheme = () =>
+  document.documentElement.getAttribute('data-theme') ?? undefined
+
 const Surface = ({ children }: { children: React.ReactNode }) => {
+  const theme = React.useSyncExternalStore(subscribeToPage, pageTheme)
+  const surface = React.useRef<HTMLDivElement>(null)
+  const [inPane, setInPane] = React.useState(false)
+
+  React.useLayoutEffect(() => {
+    setInPane(surface.current?.closest('[data-color-pane]') != null)
+  }, [])
+
   React.useEffect(
     () => () => {
       document.documentElement.classList.remove('dark')
@@ -14,7 +34,11 @@ const Surface = ({ children }: { children: React.ReactNode }) => {
   )
 
   return (
-    <div className="box-border flex w-80 items-center justify-between gap-4 rounded-lg border border-border bg-background p-4 text-foreground">
+    <div
+      ref={surface}
+      data-theme={inPane ? undefined : theme}
+      className="box-border flex w-80 items-center justify-between gap-4 rounded-lg border border-border bg-background p-4 text-foreground"
+    >
       <span className="font-sans text-sm">Page surface</span>
       {children}
     </div>
@@ -57,16 +81,34 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button')
+    const surface = canvas.getByText('Page surface').parentElement!
+    const background = () => getComputedStyle(surface).backgroundColor
     const before = button.getAttribute('aria-label')
+    const startBackground = background()
+
+    await expect(surface.dataset.theme).toBe(
+      before === 'Use dark theme' ? 'light' : 'dark'
+    )
 
     await userEvent.click(button)
     await expect(button.getAttribute('aria-label')).not.toBe(before)
     await expect(document.documentElement.dataset.theme).toBe(
       before === 'Use dark theme' ? 'dark' : 'light'
     )
+    await expect(background()).not.toBe(startBackground)
 
     await userEvent.click(button)
     await expect(button.getAttribute('aria-label')).toBe(before)
+    await expect(background()).toBe(startBackground)
+  }
+}
+
+export const DarkToolbar: Story = {
+  tags: ['!dev', '!autodocs'],
+  globals: { scheme: 'dark', theme: 'single' },
+  play: async context => {
+    await expect(document.body.dataset.theme).toBe('dark')
+    await Default.play?.(context)
   }
 }
 
