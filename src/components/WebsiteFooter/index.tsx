@@ -66,7 +66,7 @@ const linkColumnVariants = cva(
     'px-8',
     'pb-6',
     'gap-2',
-    'dark:text-white',
+    'text-foreground',
     '[&>a]:text-inherit',
     '[&>a]:no-underline',
     '[&>div]:font-semibold',

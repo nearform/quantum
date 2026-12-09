@@ -85,7 +85,9 @@ describe('Slider', () => {
 
     const thumb = container!.querySelector('[role="slider"]')!
     expect(thumb.tagName).toBe('SPAN')
-    expect(thumb.classList).toContain('data-[disabled]:bg-grey-700')
+    expect(thumb.classList).toContain(
+      'data-[disabled]:bg-slider-thumb-disabled'
+    )
     expect(thumb.classList).toContain('data-[disabled]:pointer-events-none')
     expect(thumb.classList).not.toContain('disabled:bg-grey-700')
   })

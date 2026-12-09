@@ -5,6 +5,16 @@ import { button } from './button.ts'
 import { accent } from './accent.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
+import {
+  calendar,
+  card,
+  checkbox,
+  separator,
+  slider,
+  stepper,
+  steps,
+  tabs
+} from './components.ts'
 
 export default {
   transparent: 'transparent',
@@ -17,6 +27,14 @@ export default {
   border: border,
   feedback: feedback,
   button: button,
+  card,
+  calendar,
+  checkbox,
+  separator,
+  slider,
+  steps,
+  stepper,
+  tabs,
   white: {
     DEFAULT: '#fff'
   },

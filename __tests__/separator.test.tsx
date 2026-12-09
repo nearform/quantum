@@ -58,10 +58,9 @@ describe('Separator', () => {
     expect(el.classList).not.toContain('border-t')
   })
 
-  it('uses grey-300 in light mode and the subtle border token in dark mode', () => {
+  it('draws its line with the separator token', () => {
     const el = render(<Separator />)
-    expect(el.classList).toContain('border-grey-300')
-    expect(el.classList).toContain('dark:border-border-subtle')
+    expect(el.classList).toContain('border-separator')
   })
 
   it('is decorative by default', () => {

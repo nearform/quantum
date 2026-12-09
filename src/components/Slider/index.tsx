@@ -35,14 +35,13 @@ const thumbVariants = cva([
     'rounded-full',
     'bg-accent',
     'border-2',
-    'border-white',
+    'border-background-surface',
     'shadow-sm',
     'transition-colors',
     'focus-visible:focus-ring',
     'data-[disabled]:pointer-events-none',
-    'data-[disabled]:bg-grey-700'
-  ],
-  ['dark:border-grey-900', 'dark:data-[disabled]:bg-grey-300']
+    'data-[disabled]:bg-slider-thumb-disabled'
+  ]
 ])
 
 const endLabelVariants = cva([

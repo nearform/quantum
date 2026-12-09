@@ -51,9 +51,7 @@ const Switch = React.forwardRef<
         'motion-reduce:transition-none',
         'data-[state=checked]:translate-x-[22px]',
         'data-[state=unchecked]:translate-x-[2px]',
-        'data-[disabled]:bg-grey-300',
-        'dark:bg-black',
-        'dark:data-[disabled]:bg-grey-300'
+        'data-[disabled]:bg-grey-300'
       ])}
     />
   </SwitchPrimitives.Root>

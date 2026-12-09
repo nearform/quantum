@@ -37,7 +37,15 @@ const SEMANTIC = [
   'accent',
   'border',
   'feedback',
-  'button'
+  'button',
+  'card',
+  'calendar',
+  'checkbox',
+  'separator',
+  'slider',
+  'steps',
+  'stepper',
+  'tabs'
 ]
 
 describe('semantic colour tokens switch under .dark', () => {
@@ -212,16 +220,18 @@ describe('what dark mode painted with a light token before tokens switched', () 
     )
   })
 
-  it('keeps the StepsIndicator dots on brandMidnight-80 in dark mode', () => {
-    const steps = classesOf(
+  it('colours each StepsIndicator dot itself rather than through the group', () => {
+    const dots = classesOf(
       React.createElement(StepsIndicator, { length: 3 }),
-      '[role="group"]'
+      'svg'
     )
 
-    expect(steps).toEqual(
-      expect.arrayContaining(['text-accent-alt', 'dark:text-primary-80'])
+    expect(dots).toEqual(
+      expect.arrayContaining([
+        'text-accent-alt',
+        'data-[selected=true]:text-steps-selected'
+      ])
     )
-    expect(colors.primary['80']).toBe(colors.accent.alt.DEFAULT)
   })
 
   it('keeps navy text on the pale current page in dark mode', () => {

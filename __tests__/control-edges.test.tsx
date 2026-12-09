@@ -110,7 +110,7 @@ describe('field outlines', () => {
 })
 
 describe('Checkbox in a selected table row', () => {
-  it('lifts the dark edge to grey-400 inside a selected row', () => {
+  it('uses the selected-row edge token inside a selected row', () => {
     mount(
       <Table>
         <TableBody>
@@ -124,7 +124,7 @@ describe('Checkbox in a selected table row', () => {
     )
 
     expect(classesOf(container!.querySelector('[role="checkbox"]'))).toContain(
-      'dark:[tr[data-state=selected]_&]:border-grey-400'
+      '[tr[data-state=selected]_&]:border-checkbox-selected-row'
     )
   })
 

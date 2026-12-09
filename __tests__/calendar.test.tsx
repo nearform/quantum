@@ -171,7 +171,7 @@ describe('Calendar rendering', () => {
     const html = render({ selected: SELECTED })
     const cell = openingTag(cellFor(html, '2024-06-15'), 'td')
 
-    expect(classesOf(cell)).toContain('bg-accent')
+    expect(classesOf(cell)).toContain('bg-calendar-selected')
     expect(classesOf(cell)).toContain('text-foreground-inverse')
   })
 
@@ -186,9 +186,8 @@ describe('Calendar rendering', () => {
       classesOf(openingTag(cellFor(html, day), 'td'))
 
     expect(classesForDay('2024-06-10')).toContain('rounded-l-full!')
-    expect(classesForDay('2024-06-11')).toContain('bg-grey-400!')
-    expect(classesForDay('2024-06-11')).toContain('dark:bg-primary-80!')
-    expect(classesForDay('2024-06-10')).toContain('dark:bg-blue-400!')
+    expect(classesForDay('2024-06-11')).toContain('bg-calendar-range!')
+    expect(classesForDay('2024-06-10')).toContain('bg-calendar-range-edge!')
     expect(classesForDay('2024-06-12')).toContain('rounded-r-full!')
   })
 
@@ -197,8 +196,7 @@ describe('Calendar rendering', () => {
 
     // 2024-06-01 is a Saturday, so the Monday-first grid opens with five outside days.
     const outside = classesOf(openingTag(cellFor(html, '2024-05-27'), 'td'))
-    expect(outside).toContain('not-data-selected:text-grey-500')
-    expect(outside).toContain('dark:not-data-selected:text-grey-400')
+    expect(outside).toContain('not-data-selected:text-calendar-outside')
     expect(classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))).toContain(
       'opacity-50'
     )
@@ -213,8 +211,7 @@ describe('Calendar outside days', () => {
     expect(cell).toMatch(/\sdata-selected="true"/)
     expect(classesOf(cell)).toEqual(
       expect.arrayContaining([
-        'not-data-selected:text-grey-500',
-        'dark:not-data-selected:text-grey-400',
+        'not-data-selected:text-calendar-outside',
         'text-foreground-inverse'
       ])
     )

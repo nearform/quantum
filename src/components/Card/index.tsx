@@ -13,16 +13,14 @@ const selectedClasses = [
   'border-brandGreen-100',
   'outline-1',
   '-outline-offset-2',
-  'outline-brandGreen-100',
-  'dark:border-brandGreen-100'
+  'outline-brandGreen-100'
 ]
 
 const checkedClasses = [
   'has-[[data-state=checked]]:border-brandGreen-100',
   'has-[[data-state=checked]]:outline-1',
   'has-[[data-state=checked]]:-outline-offset-2',
-  'has-[[data-state=checked]]:outline-brandGreen-100',
-  'dark:has-[[data-state=checked]]:border-brandGreen-100'
+  'has-[[data-state=checked]]:outline-brandGreen-100'
 ]
 
 const cardVariants = cva(
@@ -37,23 +35,14 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        outline: [
-          'bg-background-surface',
-          'border-border',
-          'dark:border-grey-700'
-        ],
-        filled: [
-          'bg-feedback-info-subtle',
-          'border-transparent',
-          'dark:bg-brandMidnight-100'
-        ]
+        outline: ['bg-background-surface', 'border-card-border'],
+        filled: ['bg-card-filled', 'border-transparent']
       },
       interactive: {
         true: [
           'cursor-pointer',
           'transition-colors',
-          'hover:border-border-hover',
-          'dark:hover:border-grey-400',
+          'hover:border-card-border-hover',
           'focus-visible:focus-ring'
         ],
         false: ''
@@ -67,10 +56,7 @@ const cardVariants = cva(
       {
         interactive: true,
         selected: true,
-        class: [
-          'hover:border-brandGreen-100',
-          'dark:hover:border-brandGreen-100'
-        ]
+        class: ['hover:border-brandGreen-100']
       }
     ],
     defaultVariants: {

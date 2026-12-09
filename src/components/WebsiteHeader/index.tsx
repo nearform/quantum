@@ -93,9 +93,9 @@ const WebsiteHeaderLink = React.forwardRef<
           'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
-          'text-foreground-subtle dark:text-foreground-muted',
-          'hover:text-foreground dark:hover:text-foreground',
-          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground',
+          'text-foreground-muted',
+          'hover:text-foreground',
+          'aria-[current=page]:text-foreground',
           'focus-visible:focus-ring',
           className
         )}

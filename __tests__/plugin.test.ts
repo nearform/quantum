@@ -297,8 +297,8 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * Separate from `CANDIDATES` above on purpose, and not interchangeable with
    * it: the plugin hands consumers a JS theme and Tailwind inlines those values
    * into the utilities, while `@theme` emits them as custom properties the
-   * utilities then reference. So the same token is `color: #f4f8fa` on the
-   * plugin route and `--color-primary-10:#f4f8fa` here, minified.
+   * utilities then reference. So the same token is `border-color: #03e5a4` on
+   * the plugin route and `--color-brandGreen-100:#03e5a4` here, minified.
    *
    * `boxShadow` is the exception that is inlined: Tailwind has to rewrite the
    * colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
@@ -308,7 +308,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
-    colors: '--color-primary-10:#f4f8fa',
+    colors: '--color-brandGreen-100:#03e5a4',
     boxShadow:
       '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-brandGreen-100,#03e5a4))',
     fontFamily: '--font-sans:"Inter",',
@@ -342,7 +342,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     const css = globalCss()
 
     const REFERENCES = {
-      colors: 'color:var(--color-primary-10)',
+      colors: 'border-color:var(--color-brandGreen-100)',
       strokeWidth: 'stroke-width:var(--stroke-width-1)',
       animation: 'animation:var(--animate-slideDown)',
       fontFamily: 'font-family:var(--font-sans)'

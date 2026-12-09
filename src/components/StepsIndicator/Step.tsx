@@ -13,9 +13,7 @@ const stepVariant = cva(
     'text-inherit',
     'fill-current',
     'text-accent-alt',
-    'dark:text-accent-alt',
-    'data-[selected=true]:text-secondary-100',
-    'dark:data-[selected=true]:text-accent'
+    'data-[selected=true]:text-steps-selected'
   ],
   {
     variants: {

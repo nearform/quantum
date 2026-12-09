@@ -53,8 +53,7 @@ const checkboxVariants = cva(
         false: [
           'border-border',
           'data-[state=checked]:border-border',
-          'dark:data-[state=unchecked]:border-border',
-          'dark:[tr[data-state=selected]_&]:border-grey-400'
+          '[tr[data-state=selected]_&]:border-checkbox-selected-row'
         ]
       }
     },
