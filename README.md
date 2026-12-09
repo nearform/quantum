@@ -51,11 +51,13 @@ normalize.css can override our components. For example,
 `Input`, and `a { color: purple }` recolours `NavigationLink`.
 
 Loading the reset earlier doesn't help: an unlayered rule wins wherever it
-appears. Put the reset in the `base` layer instead. Quantum's component styles
-sit in later layers, so they win over it:
+appears. Put the reset in a layer of its own, declared before Quantum's layers,
+so every Quantum rule wins over it. Declare the order before you import Quantum:
 
 ```css
-@layer base {
+@layer reset, theme, base, components, utilities;
+
+@layer reset {
   /* your reset rules */
 }
 ```
@@ -63,8 +65,16 @@ sit in later layers, so they win over it:
 or, when you import it:
 
 ```css
-@import 'normalize.css' layer(base);
+@layer reset, theme, base, components, utilities;
+@import 'normalize.css' layer(reset);
+@import '@nearform/quantum/global.css';
 ```
+
+Avoid putting the reset in the `base` layer. Quantum's component utilities sit
+in later layers and still win, but each component's own reset (`.quantum-reset`)
+is in `base` too. Inside one layer the usual specificity and source-order rules
+apply, so a reset rule with a class or attribute selector that loads after
+Quantum, such as normalize's `[type='button']` rules, overrides it.
 
 If you also want Tailwind's page-wide reset (preflight), import it as well. The
 stylesheets shipped before 2.0 included it:
