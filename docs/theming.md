@@ -125,6 +125,13 @@ more block under a name of your choosing. See
 [Creating a theme](#creating-a-theme) for a complete example and how to select
 it, open in it and check it.
 
+For a light and dark pair, give `ThemeToggle` the pair and it switches between
+its halves:
+
+```jsx
+<ThemeToggle light="ocean-light" dark="ocean-dark" />
+```
+
 The theme doesn't define a `dark` variant. To use `dark:` classes in your own
 code, see
 [Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs#dark-mode).
@@ -387,14 +394,24 @@ import { setTheme } from '@nearform/quantum'
 </select>
 ```
 
-`ThemeToggle` switches between our own light and dark themes. It leaves a
-theme it finds on `<html>` alone when nothing is stored, so a custom theme
-applied by the init script or rendered on the server survives it mounting.
-Give it your theme names, `<ThemeToggle themes={['ocean-light', 'ocean-dark']} />`,
-and it also applies a stored one, including one chosen in another tab; any
-other stored value follows the operating system. Clicking it switches to our
-dark theme, then between our light and dark, so for a brand theme use your own
-picker instead.
+`ThemeToggle` switches between our own light and dark themes unless you give
+it a pair of your own as `light` and `dark`:
+
+```jsx
+<ThemeToggle
+  themes={['ocean-light', 'ocean-dark']}
+  light="ocean-light"
+  dark="ocean-dark"
+/>
+```
+
+Clicking it then switches between `ocean-light` and `ocean-dark`, and with
+nothing stored it follows the operating system into the pair, as
+`createThemeInitScript` does with the same defaults. It leaves a theme it finds
+on `<html>` alone when nothing is stored, so a theme applied by the init script
+or rendered on the server survives it mounting. Names in `themes`, `light` and
+`dark` are applied when stored, including when chosen in another tab; any
+other stored value follows the operating system.
 
 ### Open in it by default
 
@@ -415,7 +432,8 @@ Before the first paint, it opens a stored theme if it knows the name, which is
 it opens `ocean-dark` when the operating system prefers dark, and
 `ocean-light` when it doesn't. Inline it as
 [Opening in the right theme](#opening-in-the-right-theme) shows for
-`themeInitScript`.
+`themeInitScript`, and give `ThemeToggle` the same `light` and `dark` so it
+follows the operating system into the same pair.
 
 ### Check its contrast
 
