@@ -13,6 +13,9 @@ export const THEME_SHADOWS = [
   'green',
   'brandGreen',
   'brandGreen10',
+  'focus',
+  'focus-error',
+  'focus-success',
   'raised',
   'overlay',
   'none'

@@ -28,10 +28,16 @@ The ring itself is the `focus-ring` utility: a 4px `brandGreen-100` halo with a
 2px outer edge that is navy in light mode and white under `.dark`. Apply it
 with the state you want, such as `focus-visible:focus-ring` on a control or
 `focus-within:focus-ring` on a wrapper, to match our components in your own.
-`shadow-brandGreen10` is deprecated and goes in 2.0.
+It draws `shadow-focus`. An invalid or valid field swaps it for
+`shadow-focus-error` or `shadow-focus-success`, a 4px ring in
+`--color-feedback-error-ring` or `--color-feedback-success-ring`.
+
+The hue-named `shadow-brandGreen`, `shadow-red` and `shadow-green` are
+deprecated aliases of those three and go in 2.0, along with
+`shadow-brandGreen10`.
 
 The variable name is the token name with its namespace in front:
-`--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-brandGreen`,
+`--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-focus`,
 `--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are
 available as JS objects — `import { colors } from '@nearform/quantum'`.
 
@@ -105,9 +111,16 @@ These are not part of the contract and do not change between themes: the raw
 palettes (`grey-*`, `brandGreen-*` …), the `shadow-sm` to `shadow-2xl` scale,
 the stroke widths, and the radius scale, which is Tailwind's own.
 
-With `global.css`, every token below can be overridden at runtime. On the
-Tailwind plugin routes the colour tokens can too, but your build inlines the
-fonts and shadows, so set those in your own `@theme` block.
+With `global.css`, the colour and font tokens below can be overridden at
+runtime. On the Tailwind plugin routes the colour tokens can too, but your
+build inlines the fonts, so set those in your own `@theme` block.
+
+Shadows are inlined on every route: Tailwind writes a shadow's value into its
+utility, so redeclaring `--shadow-focus` or `--shadow-raised` at runtime has no
+effect. The colours inside them still read their tokens, so the ring shadows
+follow the focus ring tokens and `--color-feedback-error-ring` and
+`--color-feedback-success-ring` at runtime. To change a shadow's shape, set it
+in your own `@theme` block on the Tailwind routes.
 
 The same list is exported for code, grouped the same way as `colors`:
 `themeTokens.color.accent` describes the tokens under `colors.accent`.
@@ -308,6 +321,16 @@ The focus ring: a halo, and an outer edge that keeps it visible on any fill.
 | --- | --- | --- |
 | `--color-brandGreen-100` | `#03e5a4` | `#03e5a4` |
 | `--quantum-focus-ring` | `#000e38` | `#fff` |
+
+### Ring shadows
+
+The focus ring, and the ring on an invalid or valid field that has focus. Their colours come from the focus ring tokens and from `--color-feedback-error-ring` and `--color-feedback-success-ring`.
+
+| Token | Default |
+| --- | --- |
+| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38))` |
+| `--shadow-focus-error` | `0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)` |
+| `--shadow-focus-success` | `0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)` |
 
 ### Type and elevation
 

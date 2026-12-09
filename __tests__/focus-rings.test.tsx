@@ -133,14 +133,14 @@ describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
     )
   })
 
-  it.each([
-    ['error', 'red'],
-    ['success', 'green']
-  ] as const)('keeps a state-coloured ring on %s', (variant, hue) => {
-    expect(shadowsOf(classesFor(variant))).toEqual([
-      `${modifier}:shadow-${hue}`
-    ])
-  })
+  it.each(['error', 'success'] as const)(
+    'keeps a state-coloured ring on %s',
+    variant => {
+      expect(shadowsOf(classesFor(variant))).toEqual([
+        `${modifier}:shadow-focus-${variant}`
+      ])
+    }
+  )
 })
 
 describe.each([
@@ -167,12 +167,16 @@ describe.each([
 describe.each([
   ['red', 'error', colors.red[500], colors.red[400]],
   ['green', 'success', colors.green[500], colors.green[400]]
-] as const)('%s state ring', (name, state, light, dark) => {
+] as const)('%s state ring', (alias, state, light, dark) => {
   it('reads a ring token that switches from the 500 to the 400 shade', () => {
-    expect(theme.boxShadow[name]).toBe(
+    expect(theme.boxShadow[`focus-${state}`]).toBe(
       `0px 0px 0px 4px var(--color-feedback-${state}-ring, ${light})`
     )
     expect(feedback[state].ring).toEqual({ DEFAULT: light, dark })
+  })
+
+  it('keeps the deprecated hue-named alias identical', () => {
+    expect(theme.boxShadow[alias]).toBe(theme.boxShadow[`focus-${state}`])
   })
 
   it('clears 3:1 against the light page and container surfaces', () => {

@@ -18,8 +18,12 @@ const twoModeTable = ({ tokens }: ThemeTokenGroup) => [
 const defaults: Record<string, string> = {
   '--font-sans': theme.fontFamily.sans.join(', '),
   '--font-mono': theme.fontFamily.mono.join(', '),
-  '--shadow-raised': theme.boxShadow.raised,
-  '--shadow-overlay': theme.boxShadow.overlay
+  ...Object.fromEntries(
+    Object.entries(theme.boxShadow).map(([name, value]) => [
+      `--shadow-${name}`,
+      value
+    ])
+  )
 }
 
 const oneModeTable = ({ tokens }: ThemeTokenGroup) => [
@@ -52,6 +56,12 @@ export const themeTokensMarkdown = () =>
     themeTokens.focusRing.purpose,
     '',
     ...twoModeTable(themeTokens.focusRing),
+    '',
+    '### Ring shadows',
+    '',
+    themeTokens.ring.purpose,
+    '',
+    ...oneModeTable(themeTokens.ring),
     '',
     '### Type and elevation',
     '',
