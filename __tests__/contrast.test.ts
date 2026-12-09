@@ -415,7 +415,7 @@ describe('the focus indicator', () => {
 
   it('keeps the brand green halo inside the contrast ring', () => {
     expect(theme.boxShadow.focus).toBe(
-      `0px 0px 0px 4px var(--color-brandGreen-100, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
+      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandGreen[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
     )
   })
 

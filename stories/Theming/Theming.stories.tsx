@@ -19,8 +19,11 @@ export const OverriddenColourReachesFocusRing: Story = {
   render: () => (
     <div className="flex gap-4 p-4">
       <Button>Default</Button>
-      <div style={{ '--color-brandGreen-100': OVERRIDE } as CSSProperties}>
+      <div style={{ '--color-focus-ring-halo': OVERRIDE } as CSSProperties}>
         <Button>Overridden</Button>
+      </div>
+      <div style={{ '--color-brandGreen-100': OVERRIDE } as CSSProperties}>
+        <Button>Palette</Button>
       </div>
     </div>
   ),
@@ -34,10 +37,14 @@ export const OverriddenColourReachesFocusRing: Story = {
 
     const defaultRing = await ringOf('Default')
     const overriddenRing = await ringOf('Overridden')
+    const paletteRing = await ringOf('Palette')
 
     await expect(defaultRing).toContain(BRAND_GREEN)
     await expect(overriddenRing).toContain(OVERRIDE)
     await expect(overriddenRing).not.toContain(BRAND_GREEN)
+    await expect(paletteRing).toContain(BRAND_GREEN)
+    await expect(paletteRing).not.toContain(OVERRIDE)
+    ;(document.activeElement as HTMLElement).blur()
   }
 }
 
@@ -191,6 +198,43 @@ export const FocusRingEdgeFollowsItsScope: Story = {
     await expect(defaultRing).toContain('rgb(0, 14, 56)')
     await expect(oceanRing).toContain(BLUE)
     await expect(oceanRing).toContain(BRAND_GREEN)
+    await expect(inlineRing).toContain(RED)
+    await expect(inlineRing).not.toContain(BLUE)
+    ;(document.activeElement as HTMLElement).blur()
+  }
+}
+
+export const FocusRingHaloFollowsItsScope: Story = {
+  globals: { scheme: 'light', theme: 'single' },
+  render: () => (
+    <>
+      <style>{`[data-theme='ocean'] {
+        color-scheme: light;
+        --color-background: #ffffff;
+        --color-foreground-inverse: #ffffff;
+        --color-button-primary: #0b5c7a;
+        --color-focus-ring-halo: ${BLUE};
+      }`}</style>
+      <div className="flex gap-4 p-4">
+        <Button>Default</Button>
+        <div data-theme="ocean" className="flex gap-4 bg-background p-4">
+          <Button>Ocean</Button>
+          <div style={{ '--color-focus-ring-halo': RED } as CSSProperties}>
+            <Button>Inline</Button>
+          </div>
+        </div>
+      </div>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const defaultRing = await focusRingOf(canvasElement, 'Default')
+    const oceanRing = await focusRingOf(canvasElement, 'Ocean')
+    const inlineRing = await focusRingOf(canvasElement, 'Inline')
+
+    await expect(defaultRing).toContain(BRAND_GREEN)
+    await expect(oceanRing).toContain(BLUE)
+    await expect(oceanRing).not.toContain(BRAND_GREEN)
+    await expect(oceanRing).toContain('rgb(0, 14, 56)')
     await expect(inlineRing).toContain(RED)
     await expect(inlineRing).not.toContain(BLUE)
     ;(document.activeElement as HTMLElement).blur()

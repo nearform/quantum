@@ -69,7 +69,7 @@ const CANDIDATES = {
   'shadow-focus': {
     themeKey: 'boxShadow',
     declaration:
-      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-brandGreen-100, #03e5a4))'
+      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-focus-ring-halo, #03e5a4))'
   },
   'font-sans': { themeKey: 'fontFamily', declaration: "font-family: 'Inter'," },
   'font-mono': {
@@ -140,6 +140,9 @@ describe('tailwind plugin supplies the Quantum theme', () => {
       const rule = css.slice(css.indexOf('.focus-visible\\:focus-ring'))
 
       expect(rule).toMatch(/^[^{]*:focus-visible \{/)
+      expect(rule).toMatch(
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-halo, #03e5a4\)/
+      )
       expect(rule).toMatch(
         /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-edge, #000e38\)/
       )
@@ -297,8 +300,10 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * Separate from `CANDIDATES` above on purpose, and not interchangeable with
    * it: the plugin hands consumers a JS theme and Tailwind inlines those values
    * into the utilities, while `@theme` emits them as custom properties the
-   * utilities then reference. So the same token is `border-color: #03e5a4` on
-   * the plugin route and `--color-brandGreen-100:#03e5a4` here, minified.
+   * utilities then reference. So the same colour is `background-color: #03e5a4`
+   * on the plugin route and `--color-focus-ring-halo:#03e5a4` here, minified.
+   * Only colours something references are emitted, so this is a token the
+   * focus ring reads rather than a palette colour.
    *
    * `boxShadow` is the exception that is inlined: Tailwind has to rewrite the
    * colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
@@ -308,9 +313,9 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
-    colors: '--color-brandGreen-100:#03e5a4',
+    colors: '--color-focus-ring-halo:#03e5a4',
     boxShadow:
-      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-brandGreen-100,#03e5a4))',
+      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-focus-ring-halo,#03e5a4))',
     fontFamily: '--font-sans:"Inter",',
     strokeWidth: '--stroke-width-1:1px',
     animation: '--animate-slideDown:slideDown .3s cubic-bezier(.87, 0, .13, 1)'

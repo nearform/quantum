@@ -129,7 +129,7 @@ const outsideContract = (file: string) =>
 describe('the theme contract', () => {
   it('lists every colour that switches with the theme', () => {
     expect([...contractColours].sort()).toEqual(
-      [...schemeTokens.map(({ name }) => name), 'brandGreen-100'].sort()
+      schemeTokens.map(({ name }) => name).sort()
     )
   })
 
@@ -186,6 +186,8 @@ describe('colours outside the theme contract', () => {
     ['bg-[#123456]', true],
     ['text-[rgb(0,0,0)]', true],
     ['bg-[var(--color-grey-100)]', true],
+    ['ring-[var(--color-brandGreen-100)]', true],
+    ['ring-[var(--color-focus-ring-halo)]', false],
     ['fill-[red]', true],
     ['!bg-white', true],
     ['bg-accent', false],
