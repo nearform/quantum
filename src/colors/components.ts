@@ -76,7 +76,7 @@ export const progress = {
 
 export const scrollbar = {
   thumb: {
-    DEFAULT: colors.grey['200'],
+    DEFAULT: colors.grey['400'],
     dark: colors.grey['200']
   }
 }

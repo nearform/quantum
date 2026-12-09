@@ -103,7 +103,7 @@
   --color-control-indicator: #fff;
   --color-meter-stripe: rgba(255, 255, 255, 0.4);
   --color-progress-ring: transparent;
-  --color-scrollbar-thumb: #E5E7EB;
+  --color-scrollbar-thumb: #9CA3AF;
   --color-separator: #D1D5DB;
   --color-slider-thumb-disabled: #374151;
   --color-steps-selected: #03e5a4;
@@ -459,7 +459,7 @@
     --color-control-indicator: #fff;
     --color-meter-stripe: rgba(255, 255, 255, 0.4);
     --color-progress-ring: transparent;
-    --color-scrollbar-thumb: #E5E7EB;
+    --color-scrollbar-thumb: #9CA3AF;
     --color-separator: #D1D5DB;
     --color-slider-thumb-disabled: #374151;
     --color-steps-selected: #03e5a4;
