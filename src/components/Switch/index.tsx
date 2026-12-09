@@ -23,8 +23,8 @@ const switchVariants = cva([
     'disabled:cursor-not-allowed'
   ],
   [
-    'dark:enabled:data-[state=checked]:bg-accent-dark',
-    'dark:enabled:bg-foreground-subtle-dark',
+    'dark:enabled:data-[state=checked]:bg-accent',
+    'dark:enabled:bg-foreground-subtle',
     'dark:disabled:bg-grey-200'
   ],
   [

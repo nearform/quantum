@@ -35,8 +35,8 @@ const Subnav = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
           }
           className={cn(
             'box-border flex flex-col gap-4 font-sans leading-normal',
-            'bg-background-surface dark:bg-background-surface-dark',
-            'text-foreground dark:text-foreground-dark',
+            'bg-background-surface',
+            'text-foreground',
             className
           )}
           {...props}

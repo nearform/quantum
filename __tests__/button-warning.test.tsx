@@ -6,6 +6,7 @@ import { IconButton } from '../src/components/IconButton'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import { feedback } from '../src/colors/feedback'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 const AA_TEXT = 4.5
@@ -62,8 +63,9 @@ describe('warning Button', () => {
     expect(warning).toContain('focus-visible:focus-ring')
   })
 
-  it('gives its disabled state a dark background', () => {
-    expect(warning).toContain('dark:disabled:bg-button-warning-disabled-dark')
+  it('gives its disabled state a background that switches in dark mode', () => {
+    expect(warning).toContain('disabled:bg-button-warning-disabled')
+    expect(switchesInDark('bg-button-warning-disabled')).toBe(true)
   })
 
   it('reaches IconButton, which borrows the same variant', () => {

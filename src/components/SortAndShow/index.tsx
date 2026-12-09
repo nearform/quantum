@@ -21,7 +21,7 @@ const SortAndShow = React.forwardRef<
     ref={ref}
     className={cn(
       'box-border flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 font-sans',
-      'rounded-lg bg-background-surface dark:bg-background-surface-dark',
+      'rounded-lg bg-background-surface',
       className
     )}
     {...props}
@@ -59,10 +59,7 @@ const SortAndShowControl = React.forwardRef<
     >
       <span
         id={labelId}
-        className={cn(
-          wrapText,
-          'max-w-full font-semibold text-foreground dark:text-foreground-dark'
-        )}
+        className={cn(wrapText, 'max-w-full font-semibold text-foreground')}
       >
         {label}
       </span>
@@ -73,10 +70,10 @@ const SortAndShowControl = React.forwardRef<
           onPointerEnter={withTruncatedTitle()}
           className={cn(
             'quantum-reset inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1 -ml-1',
-            'text-foreground dark:text-foreground-dark',
+            'text-foreground',
             'cursor-pointer outline-hidden',
-            'hover:bg-background-alt dark:hover:bg-background-alt-dark',
-            'data-[state=open]:bg-background-alt dark:data-[state=open]:bg-background-alt-dark',
+            'hover:bg-background-alt',
+            'data-[state=open]:bg-background-alt',
             'focus-visible:focus-ring',
             'disabled:cursor-not-allowed disabled:opacity-50'
           )}

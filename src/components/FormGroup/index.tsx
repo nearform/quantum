@@ -69,12 +69,8 @@ const useFormGroup = () => React.useContext(FormGroupContext)
 const messageVariants = cva(['quantum-reset', 'font-sans', 'text-xs'], {
   variants: {
     tone: {
-      description: ['text-foreground-muted', 'dark:text-foreground-muted-dark'],
-      error: [
-        'font-medium',
-        'text-feedback-error',
-        'dark:text-feedback-error-dark'
-      ]
+      description: ['text-foreground-muted'],
+      error: ['font-medium', 'text-feedback-error']
     }
   },
   defaultVariants: {

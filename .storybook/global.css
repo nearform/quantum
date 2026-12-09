@@ -17,10 +17,6 @@ body {
   @apply bg-background text-foreground;
 }
 
-body.dark {
-  @apply bg-background-dark text-foreground-dark;
-}
-
 .docs-story:has([data-color-grid]) {
   padding: 0;
   display: block;

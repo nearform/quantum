@@ -35,7 +35,7 @@ export const ModalFormDemo = () => (
           </ModalCloseFooter>
         </Button>
         <div className="flex justify-center gap-4">
-          <div className="text-foreground-muted dark:text-foreground-muted-dark">
+          <div className="text-foreground-muted dark:text-foreground-muted">
             Additional text line
           </div>
           <div className="dark:text-primary-30 underline text-primary-100">

@@ -25,6 +25,7 @@ import {
   ToastViewport
 } from '../src/components/Toast'
 import type { ToastVariant } from '../src/components/Toast'
+import { switchesInDark } from './helpers/colorScheme'
 
 const actEnvironment = globalThis as typeof globalThis & {
   IS_REACT_ACT_ENVIRONMENT: boolean
@@ -85,7 +86,7 @@ const hasDarkCounterpart = (classNames: string[], name: string) => {
 
 const expectEveryColourPaired = (classNames: string[]) => {
   const unpaired = lightColourClasses(classNames).filter(
-    name => !hasDarkCounterpart(classNames, name)
+    name => !switchesInDark(name) && !hasDarkCounterpart(classNames, name)
   )
   expect(unpaired).toEqual([])
 }

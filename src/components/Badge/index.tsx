@@ -33,48 +33,36 @@ const badgeVariants = cva(
       'font-semibold',
       'whitespace-nowrap'
     ],
-    ['text-foreground', 'dark:text-foreground-dark', 'dark:bg-background-dark']
+    ['text-foreground']
   ],
   {
     variants: {
       variant: {
-        default: [
-          'bg-background',
-          'border-border-subtle',
-          'dark:border-border-subtle-dark'
-        ],
-        info: ['bg-blue-50', 'border-blue-500'],
+        default: ['bg-background', 'border-border-subtle'],
+        info: ['bg-blue-50', 'border-blue-500', 'dark:bg-background'],
         success: [
           'bg-green-50',
           'border-feedback-success',
-          'dark:border-feedback-success-dark'
+          'dark:bg-background'
         ],
         warning: [
           'bg-yellow-50',
           'border-feedback-warning',
-          'dark:border-feedback-warning-dark'
+          'dark:bg-background'
         ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:border-feedback-error-dark'
-        ],
+        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
         // The two flat variants keep `border-2` and paint it out rather than
         // dropping it, so they stay exactly the same size as the bordered ones
         // and a row of mixed badges still lines up.
         active: [
           'bg-foreground',
           'border-transparent',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
+          'text-foreground-inverse'
         ],
         disabled: [
           'bg-background-subtle',
           'border-transparent',
-          'text-foreground-subtle',
-          'dark:bg-background-subtle-dark',
-          'dark:text-foreground-subtle-dark'
+          'text-foreground-subtle'
         ]
       },
       // `min-w` matches the height, so a badge holding a single digit is a
@@ -103,9 +91,9 @@ const dotVariants = cva(['shrink-0', 'rounded-full'], {
     variant: {
       default: ['bg-current'],
       info: ['bg-blue-500'],
-      success: ['bg-feedback-success', 'dark:bg-feedback-success-dark'],
-      warning: ['bg-feedback-warning', 'dark:bg-feedback-warning-dark'],
-      error: ['bg-feedback-error', 'dark:bg-feedback-error-dark'],
+      success: ['bg-feedback-success'],
+      warning: ['bg-feedback-warning'],
+      error: ['bg-feedback-error'],
       active: ['bg-current'],
       disabled: ['bg-current']
     },

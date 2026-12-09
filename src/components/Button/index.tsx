@@ -47,20 +47,20 @@ const buttonVariants = cva(
           'aria-disabled:text-foreground-subtle',
           'disabled:border-button-primary-disabled',
           'aria-disabled:border-button-primary-disabled',
-          'dark:bg-button-primary-dark',
-          'dark:border-button-primary-dark',
-          'dark:text-foreground-inverse-dark',
-          'dark:hover:bg-button-primary-hover-dark',
-          'dark:hover:border-button-primary-hover-dark',
-          'dark:focus-visible:bg-button-primary-dark',
+          'dark:bg-button-primary',
+          'dark:border-button-primary',
+          'dark:text-foreground-inverse',
+          'dark:hover:bg-button-primary-hover',
+          'dark:hover:border-button-primary-hover',
+          'dark:focus-visible:bg-button-primary',
           'dark:focus-visible:border-brandGreen-30',
           'dark:active:border-transparent',
-          'dark:disabled:bg-button-primary-disabled-dark',
-          'dark:aria-disabled:bg-button-primary-disabled-dark',
+          'dark:disabled:bg-button-primary-disabled',
+          'dark:aria-disabled:bg-button-primary-disabled',
           'dark:disabled:text-foreground-subtle',
           'dark:aria-disabled:text-foreground-subtle',
-          'dark:disabled:border-button-primary-disabled-dark',
-          'dark:aria-disabled:border-button-primary-disabled-dark'
+          'dark:disabled:border-button-primary-disabled',
+          'dark:aria-disabled:border-button-primary-disabled'
         ],
         secondary: [
           'border-2',
@@ -78,20 +78,20 @@ const buttonVariants = cva(
           'aria-disabled:border-button-secondary-border-disabled',
           'disabled:text-foreground-subtle',
           'aria-disabled:text-foreground-subtle',
-          'dark:bg-button-secondary-dark',
-          'dark:border-button-secondary-border-dark',
+          'dark:bg-button-secondary',
+          'dark:border-button-secondary-border',
           'dark:text-white',
-          'dark:hover:bg-button-secondary-hover-dark',
-          'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:focus-visible:bg-button-secondary-dark',
-          'dark:active:border-button-secondary-border-dark',
+          'dark:hover:bg-button-secondary-hover',
+          'dark:hover:border-button-secondary-border-hover',
+          'dark:focus-visible:bg-button-secondary',
+          'dark:active:border-button-secondary-border',
           'dark:active:shadow-none',
-          'dark:disabled:bg-button-secondary-disabled-dark',
-          'dark:aria-disabled:bg-button-secondary-disabled-dark',
-          'dark:disabled:text-foreground-subtle-dark',
-          'dark:aria-disabled:text-foreground-subtle-dark',
-          'dark:disabled:border-button-secondary-disabled-dark',
-          'dark:aria-disabled:border-button-secondary-disabled-dark'
+          'dark:disabled:bg-button-secondary-disabled',
+          'dark:aria-disabled:bg-button-secondary-disabled',
+          'dark:disabled:text-foreground-subtle',
+          'dark:aria-disabled:text-foreground-subtle',
+          'dark:disabled:border-button-secondary-disabled',
+          'dark:aria-disabled:border-button-secondary-disabled'
         ],
         /**
          * The dark half of this variant was a text colour standing in for the
@@ -116,14 +116,13 @@ const buttonVariants = cva(
         tertiary: [
           'bg-transparent border-transparent',
           'text-foreground',
-          'dark:text-foreground-dark',
           'hover:bg-button-tertiary-hover',
-          'dark:hover:bg-button-tertiary-hover-dark',
+          'dark:hover:bg-button-tertiary-hover',
           'focus-visible:bg-button-tertiary-focus',
           'focus-visible:focus-ring',
-          'dark:focus-visible:bg-button-tertiary-focus-dark',
+          'dark:focus-visible:bg-button-tertiary-focus',
           'active:bg-button-tertiary-hover',
-          'dark:active:bg-button-tertiary-hover-dark',
+          'dark:active:bg-button-tertiary-hover',
           'active:shadow-none',
           'disabled:text-foreground-subtle',
           'aria-disabled:text-foreground-subtle',
@@ -140,9 +139,7 @@ const buttonVariants = cva(
           'disabled:bg-button-success-disabled',
           'aria-disabled:bg-button-success-disabled',
           'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-success-disabled-dark',
-          'dark:aria-disabled:bg-button-success-disabled-dark'
+          'aria-disabled:text-foreground-subtle'
         ],
         warning: [
           'bg-button-warning',
@@ -154,9 +151,7 @@ const buttonVariants = cva(
           'disabled:bg-button-warning-disabled',
           'aria-disabled:bg-button-warning-disabled',
           'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-warning-disabled-dark',
-          'dark:aria-disabled:bg-button-warning-disabled-dark'
+          'aria-disabled:text-foreground-subtle'
         ],
         danger: [
           'bg-button-danger',
@@ -168,9 +163,7 @@ const buttonVariants = cva(
           'disabled:bg-button-danger-disabled',
           'aria-disabled:bg-button-danger-disabled',
           'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-danger-disabled-dark',
-          'dark:aria-disabled:bg-button-danger-disabled-dark'
+          'aria-disabled:text-foreground-subtle'
         ]
       },
       size: {

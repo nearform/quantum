@@ -112,7 +112,7 @@ function ControlledExample() {
     <div className="flex flex-col items-start gap-4">
       <button
         type="button"
-        className="cursor-pointer border-0 bg-transparent p-0 font-sans text-sm text-foreground underline dark:text-foreground-dark"
+        className="cursor-pointer border-0 bg-transparent p-0 font-sans text-sm text-foreground underline"
         onClick={() => setOpen(!open)}
       >
         {open ? 'Collapse' : 'Expand'} Checks from outside

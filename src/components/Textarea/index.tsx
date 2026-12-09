@@ -73,7 +73,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           <Label
             id={`${textareaId}-label`}
             htmlFor={textareaId}
-            className="text-foreground dark:text-foreground-dark"
+            className="text-foreground"
           >
             {labelText}
           </Label>
@@ -87,10 +87,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           disabled={props.disabled ?? variant === 'disabled'}
         />
         {helpText && (
-          <span
-            id={helpTextId}
-            className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
-          >
+          <span id={helpTextId} className="text-sm text-foreground-muted">
             {helpText}
           </span>
         )}

@@ -21,20 +21,8 @@ const bubbleVariants = cva(
   {
     variants: {
       variant: {
-        received: [
-          'rounded-tl-sm',
-          'bg-background-alt',
-          'text-foreground',
-          'dark:bg-background-alt-dark',
-          'dark:text-foreground-dark'
-        ],
-        sent: [
-          'rounded-tr-sm',
-          'bg-accent',
-          'text-foreground-inverse',
-          'dark:bg-accent-dark',
-          'dark:text-foreground-inverse-dark'
-        ]
+        received: ['rounded-tl-sm', 'bg-background-alt', 'text-foreground'],
+        sent: ['rounded-tr-sm', 'bg-accent', 'text-foreground-inverse']
       }
     },
     defaultVariants: {
@@ -87,13 +75,13 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
           className={cn('flex flex-col', isSent ? 'items-end' : 'items-start')}
         >
           {name && !isSent && (
-            <span className="mb-1 text-xs font-medium text-foreground-muted dark:text-foreground-muted-dark">
+            <span className="mb-1 text-xs font-medium text-foreground-muted">
               {name}
             </span>
           )}
           <div className={cn(bubbleVariants({ variant }))}>{children}</div>
           {timestamp && (
-            <span className="mt-1 text-xs text-foreground-muted dark:text-foreground-muted-dark">
+            <span className="mt-1 text-xs text-foreground-muted">
               {timestamp}
             </span>
           )}
@@ -180,7 +168,6 @@ const ChatInput = React.forwardRef<HTMLFormElement, ChatInputProps>(
         onSubmit={handleSubmit}
         className={cn(
           'box-border flex items-end gap-2 border-t border-border p-3 font-sans',
-          'dark:border-border-dark',
           className
         )}
         {...props}
@@ -238,7 +225,6 @@ const ChatContainer = React.forwardRef<HTMLDivElement, ChatContainerProps>(
       className={cn(
         'box-border flex flex-col overflow-hidden rounded-lg border border-border font-sans',
         'bg-background',
-        'dark:border-border-dark dark:bg-background-dark',
         className
       )}
       {...props}

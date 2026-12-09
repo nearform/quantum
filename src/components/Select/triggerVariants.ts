@@ -34,8 +34,7 @@ const variants = cva(
         default: [
           ...fieldControlStates.primary,
           ...fieldTextStates.primary,
-          'data-[placeholder]:text-foreground-muted',
-          'dark:data-[placeholder]:text-foreground-muted-dark'
+          'data-[placeholder]:text-foreground-muted'
         ],
         error: [...fieldControlStates.error, ...fieldTextStates.error],
         success: [...fieldControlStates.success, ...fieldTextStates.success]

@@ -50,12 +50,12 @@ const buildAriaLabel = (
 
 const segmentColors: Record<string, { bg: string; overflow: string }> = {
   primary: {
-    bg: 'bg-accent dark:bg-accent-dark',
-    overflow: 'bg-feedback-error dark:bg-feedback-error-dark'
+    bg: 'bg-accent',
+    overflow: 'bg-feedback-error'
   },
   error: {
-    bg: 'bg-feedback-error dark:bg-feedback-error-dark',
-    overflow: 'bg-feedback-error dark:bg-feedback-error-dark'
+    bg: 'bg-feedback-error',
+    overflow: 'bg-feedback-error'
   }
 }
 
@@ -138,7 +138,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
           aria-label={ariaLabel}
           className={cn(
             'flex h-3 w-full overflow-hidden rounded-full',
-            'bg-border dark:bg-border-dark',
+            'bg-border',
             'forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-transparent'
           )}
         >
@@ -182,7 +182,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
                 aria-hidden="true"
                 className={cn(
                   'block h-5 w-0.5 rounded-full',
-                  'bg-foreground dark:bg-foreground-dark',
+                  'bg-foreground',
                   'forced-colors:bg-[Highlight]'
                 )}
               />

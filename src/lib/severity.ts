@@ -18,14 +18,14 @@ export const severityIcons: Record<
   },
   success: {
     icon: BsCheckCircleFill,
-    className: 'text-feedback-success dark:text-feedback-success-dark'
+    className: 'text-feedback-success'
   },
   warning: {
     icon: BsExclamationTriangleFill,
-    className: 'text-yellow-600 dark:text-feedback-warning-dark'
+    className: 'text-yellow-600 dark:text-feedback-warning'
   },
   error: {
     icon: BsExclamationCircleFill,
-    className: 'text-feedback-error dark:text-feedback-error-dark'
+    className: 'text-feedback-error'
   }
 }

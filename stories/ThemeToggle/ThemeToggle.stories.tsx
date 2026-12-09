@@ -11,7 +11,7 @@ const Surface = ({ children }: { children: React.ReactNode }) => {
   )
 
   return (
-    <div className="box-border flex w-80 items-center justify-between gap-4 rounded-lg border border-border bg-background p-4 text-foreground dark:border-border-dark dark:bg-background-dark dark:text-foreground-dark">
+    <div className="box-border flex w-80 items-center justify-between gap-4 rounded-lg border border-border bg-background p-4 text-foreground">
       <span className="font-sans text-sm">Page surface</span>
       {children}
     </div>

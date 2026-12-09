@@ -32,7 +32,7 @@ Import `themeInitScript` and drop it into `<head>` before the body paints:
 ```tsx
 import { themeInitScript } from '@nearform/quantum'
 
-<head>
+;<head>
   <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 </head>
 ```
@@ -42,11 +42,11 @@ The snippet reads `localStorage` and `prefers-color-scheme`, then adds the
 
 ## Dark mode
 
-The icon takes the page text colour — `text-foreground` in light, and
-`text-foreground-dark` once `<html>` has the `dark` class — so it reads
-against whatever background your page paints for each theme. That
-background is yours to set; for example `bg-background dark:bg-background-dark`
-on `<body>`.
+The icon takes the page text colour, `text-foreground`, which switches to its
+dark value once `<html>` has the `dark` class, so it reads against whatever
+background your page paints for each theme. That background is yours to set;
+for example `bg-background text-foreground` on `<body>` follows the theme on
+its own.
 
 Because the toggle sets the theme for the whole page, these previews show a
 single pane rather than light and dark side by side. Click the toggle to see

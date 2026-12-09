@@ -41,13 +41,11 @@ const PageNumberStyles = cva([
   'py-2',
   'rounded-md',
   'text-foreground-muted',
-  'dark:text-foreground-muted-dark',
+  'dark:text-foreground-muted',
   'hover:bg-button-tertiary-hover',
-  'dark:hover:bg-button-tertiary-hover-dark',
   'active:bg-accent',
   'active:text-primary-10',
-  'dark:active:bg-accent-dark',
-  'dark:active:text-accent',
+  'dark:active:text-primary-100',
   'focus-visible:focus-ring'
 ])
 
@@ -56,10 +54,8 @@ const PageNumberActiveStyles = cva([
   'text-primary-10',
   'hover:bg-accent',
   'hover:text-primary-10',
-  'dark:bg-accent-dark',
-  'dark:text-accent',
-  'dark:hover:bg-accent-dark',
-  'dark:hover:text-accent'
+  'dark:text-primary-100',
+  'dark:hover:text-primary-100'
 ])
 
 const StepButtonStyles = cva([
@@ -72,11 +68,8 @@ const StepButtonStyles = cva([
   'px-4',
   'rounded-md',
   'text-foreground',
-  'dark:text-foreground-dark',
   'enabled:hover:bg-button-tertiary-hover',
-  'dark:enabled:hover:bg-button-tertiary-hover-dark',
   'disabled:text-foreground-subtle',
-  'dark:disabled:text-foreground-subtle-dark',
   'focus-visible:focus-ring'
 ])
 
@@ -191,7 +184,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {pgNumber === totalPages && showRightDots ? (
                 <li
                   aria-hidden="true"
-                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted"
                 >
                   ...
                 </li>
@@ -215,7 +208,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {pgNumber === 1 && showLeftDots ? (
                 <li
                   aria-hidden="true"
-                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted"
                 >
                   ...
                 </li>

@@ -69,7 +69,7 @@ describe('severity icons', () => {
     expect(severityIcons.warning.icon).toBe(BsExclamationTriangleFill)
     expect(severityIcons.warning.className.split(' ')).toEqual([
       'text-yellow-600',
-      'dark:text-feedback-warning-dark'
+      'dark:text-feedback-warning'
     ])
   })
 

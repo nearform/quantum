@@ -52,7 +52,7 @@ const TabsDemo = ({
       <TabsContent
         key={value}
         value={value}
-        className="p-4 text-sm text-foreground dark:text-foreground-dark"
+        className="p-4 text-sm text-foreground"
       >
         The {label.toLowerCase()} panel.
       </TabsContent>
@@ -77,7 +77,7 @@ const TabsStates = ({ size }: Pick<TabsTriggerProps, 'size'>) => (
       <TabsContent
         key={value}
         value={value}
-        className="text-sm text-foreground dark:text-foreground-dark"
+        className="text-sm text-foreground"
       >
         The {value} tab panel.
       </TabsContent>

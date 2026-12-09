@@ -101,7 +101,7 @@ export const Stacked: Story = {
   render: () => {
     // The ring separates each avatar from the one it overlaps, so it takes the
     // colour of the surface behind them rather than a colour of its own.
-    const ring = 'ring-2 ring-background dark:ring-background-dark'
+    const ring = 'ring-2 ring-background'
 
     return (
       <div className="flex -space-x-2">

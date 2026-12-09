@@ -19,9 +19,9 @@ const AppHeader = React.forwardRef<
     className={cn(
       'box-border flex items-center justify-between',
       'w-full px-6 py-2 font-sans leading-normal',
-      'bg-background-surface dark:bg-background-surface-dark',
-      'border-b border-border-subtle dark:border-border-subtle-dark',
-      'text-foreground dark:text-foreground-dark',
+      'bg-background-surface',
+      'border-b border-border-subtle',
+      'text-foreground',
       className
     )}
     {...props}
@@ -41,7 +41,7 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
         ref={ref}
         className={cn(
           'quantum-reset inline-flex items-center shrink-0',
-          'text-foreground dark:text-foreground-dark',
+          'text-foreground',
           'focus-visible:focus-ring',
           'rounded-sm',
           className
@@ -90,10 +90,10 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
           'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
-          'text-foreground-subtle dark:text-foreground-muted-dark',
-          'hover:text-foreground dark:hover:text-foreground-dark',
-          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground-dark',
-          'aria-[current=page]:bg-background dark:aria-[current=page]:bg-background-dark',
+          'text-foreground-subtle dark:text-foreground-muted',
+          'hover:text-foreground dark:hover:text-foreground',
+          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground',
+          'aria-[current=page]:bg-background',
           'focus-visible:focus-ring',
           className
         )}
@@ -164,8 +164,8 @@ const AppHeaderMenuButton = React.forwardRef<
           'quantum-reset inline-flex sm:hidden items-center justify-center',
           'size-8 rounded-sm',
           'cursor-pointer',
-          'text-foreground dark:text-foreground-dark',
-          'hover:bg-background dark:hover:bg-background-dark',
+          'text-foreground',
+          'hover:bg-background',
           'focus-visible:focus-ring',
           className
         )}
@@ -222,8 +222,8 @@ const AppHeaderMobileMenu = React.forwardRef<
       className={cn(
         'box-border sm:hidden flex flex-col gap-1',
         'w-full px-6 py-3 font-sans leading-normal',
-        'bg-background-surface dark:bg-background-surface-dark',
-        'border-b border-border-subtle dark:border-border-subtle-dark',
+        'bg-background-surface',
+        'border-b border-border-subtle',
         className
       )}
       {...props}

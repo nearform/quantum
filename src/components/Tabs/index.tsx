@@ -55,12 +55,6 @@ const tabsTriggerVariants = cva(
     'disabled:cursor-default',
     'disabled:pointer-events-none',
     'disabled:text-foreground-subtle',
-    'dark:text-foreground-dark',
-    'dark:hover:bg-background-subtle-dark',
-    'dark:focus-visible:bg-background-subtle-dark',
-    'dark:data-[state=active]:bg-accent-dark',
-    'dark:data-[state=active]:text-foreground-inverse-dark',
-    'dark:disabled:text-foreground-subtle-dark',
     '[&_svg]:shrink-0'
   ],
   {
@@ -91,8 +85,10 @@ const tabsCountVariants = cva(
     'font-semibold',
     'tabular-nums',
     'dark:border-transparent',
-    'dark:group-data-[state=active]:bg-background-dark',
-    'dark:group-data-[state=active]:text-foreground-dark'
+    'dark:bg-background-inverse',
+    'dark:text-foreground-inverse',
+    'dark:group-data-[state=active]:bg-background',
+    'dark:group-data-[state=active]:text-foreground'
   ],
   {
     variants: {

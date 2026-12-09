@@ -8,6 +8,7 @@ import { accent } from '../src/colors/accent'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import { foreground } from '../src/colors/foreground'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 const groupClasses = (variant?: 'primary' | 'secondary') =>
@@ -16,14 +17,15 @@ const groupClasses = (variant?: 'primary' | 'secondary') =>
 const buttonClasses = (variant: 'primary' | 'secondary') =>
   classesOf(<Button variant={variant}>One</Button>)
 
-const hexOf = (suffix: string): string | undefined => {
+const hexOf = (suffix: string, mode: 'light' | 'dark'): string | undefined => {
   let node: unknown = palette
   for (const segment of suffix.split('-')) {
     if (typeof node !== 'object' || node === null) return undefined
     node = (node as Record<string, unknown>)[segment]
   }
   if (typeof node === 'object' && node !== null) {
-    node = (node as Record<string, unknown>).DEFAULT
+    const pair = node as Record<string, unknown>
+    node = mode === 'dark' && 'dark' in pair ? pair.dark : pair.DEFAULT
   }
   return typeof node === 'string' ? node.toLowerCase() : undefined
 }
@@ -40,9 +42,11 @@ const buttonColours = (classNames: string[], property: 'bg' | 'text') =>
 const parse = (classNames: string[], pattern: RegExp) =>
   classNames.flatMap(name => {
     const match = name.match(pattern)
-    const hex = match && hexOf(match[4])
+    if (!match) return []
+    const mode = match[1] ? 'dark' : 'light'
+    const hex = hexOf(match[4], mode)
     return hex
-      ? [{ mode: match[1] ? 'dark' : 'light', state: match[3] ?? '', hex }]
+      ? [{ mode, state: match[3] ?? '', hex, switches: switchesInDark(name) }]
       : []
   })
 
@@ -72,19 +76,18 @@ describe.each([
     }
   )
 
-  it('takes its dark surfaces from dark tokens', () => {
-    const lightTokensInDarkMode = group
+  it('takes its dark surfaces from tokens that switch under .dark', () => {
+    const fixedTokensInDarkMode = group
       .filter(name => /^dark:\[&>\*[^\]]*\]:bg-button-/.test(name))
-      .map(name => name.slice(name.lastIndexOf('bg-') + 'bg-'.length))
-      .filter(token => !token.endsWith('-dark'))
+      .filter(name => !switchesInDark(name))
 
-    expect(lightTokensInDarkMode).toEqual([])
+    expect(fixedTokensInDarkMode).toEqual([])
   })
 
   it('pairs every member surface it paints in light mode with a dark one', () => {
     const painted = memberColours(group, 'bg')
     const unpaired = painted
-      .filter(({ mode }) => mode === 'light')
+      .filter(({ mode, switches }) => mode === 'light' && !switches)
       .filter(
         light =>
           !painted.some(
@@ -130,13 +133,13 @@ describe('ButtonGroup focus', () => {
 
 describe('ButtonGroup in dark mode', () => {
   it('rests on the brand light blue, not white', () => {
-    expect(primary).toContain('dark:[&>*]:bg-button-primary-dark')
+    expect(primary).toContain('dark:[&>*]:bg-button-primary')
     expect(button.primary.dark).toBe(colors.brandMidnight['10'])
     expect(button.primary.dark).not.toBe('#FFF')
   })
 
   it('keeps one text colour across surfaces that are all light', () => {
-    expect(primary).toContain('dark:[&>*]:text-foreground-inverse-dark')
+    expect(primary).toContain('dark:[&>*]:text-foreground-inverse')
     expect(
       primary.filter(name => /^dark:\[&>\*:[a-z-]+\]:text-/.test(name))
     ).toEqual(['dark:[&>*:disabled]:text-foreground-subtle'])

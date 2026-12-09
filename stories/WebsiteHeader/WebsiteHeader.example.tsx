@@ -46,11 +46,11 @@ export const WebsiteHeaderDemo = () => {
           <a
             href="#example"
             aria-label="GitHub"
-            className="flex text-foreground no-underline dark:text-foreground-dark"
+            className="flex text-foreground no-underline dark:text-foreground"
           >
             <BsGithub size={20} />
           </a>
-          <span className="inline-flex items-center rounded border border-border-subtle dark:border-border-subtle-dark px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted-dark">
+          <span className="inline-flex items-center rounded border border-border-subtle px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted">
             npm
           </span>
           <Button size="sm">Get started</Button>
@@ -76,11 +76,11 @@ export const WebsiteHeaderDemo = () => {
           <a
             href="#example"
             aria-label="GitHub"
-            className="flex text-foreground no-underline dark:text-foreground-dark"
+            className="flex text-foreground no-underline dark:text-foreground"
           >
             <BsGithub size={20} />
           </a>
-          <span className="inline-flex items-center rounded border border-border-subtle dark:border-border-subtle-dark px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted-dark">
+          <span className="inline-flex items-center rounded border border-border-subtle px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted">
             npm
           </span>
           <Button size="sm">Get started</Button>
@@ -107,7 +107,7 @@ export const WebsiteHeaderWithoutMobileMenuDemo = () => (
         <a
           href="#example"
           aria-label="GitHub"
-          className="flex text-foreground no-underline dark:text-foreground-dark"
+          className="flex text-foreground no-underline"
         >
           <BsGithub size={20} />
         </a>

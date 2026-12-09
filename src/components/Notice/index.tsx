@@ -28,36 +28,15 @@ const noticeVariants = cva(
   {
     variants: {
       variant: {
-        'warning-filled': [
-          'bg-foreground',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
-        ],
+        'warning-filled': ['bg-foreground', 'text-foreground-inverse'],
         warning: [
           'border',
           'border-feedback-warning',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-warning-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ],
-        'info-filled': [
-          'bg-foreground',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
-        ],
-        info: [
-          'border',
-          'border-border',
-          'bg-background',
-          'text-foreground',
-          'dark:border-border-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
-        ],
+        'info-filled': ['bg-foreground', 'text-foreground-inverse'],
+        info: ['border', 'border-border', 'bg-background', 'text-foreground'],
         /**
          * The outcome of something the user just did. Drawn like `warning` --
          * the intent is carried by the border and the icon, on the page's own
@@ -69,19 +48,13 @@ const noticeVariants = cva(
           'border',
           'border-feedback-success',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-success-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ],
         error: [
           'border',
           'border-feedback-error',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-error-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ]
       }
     },
@@ -93,8 +66,7 @@ const noticeVariants = cva(
 
 type NoticeVariant = NonNullable<VariantProps<typeof noticeVariants>['variant']>
 
-const filledIconClassName =
-  'text-foreground-inverse dark:text-foreground-inverse-dark'
+const filledIconClassName = 'text-foreground-inverse'
 
 const noticeIcons: Record<
   NoticeVariant,
@@ -218,7 +190,6 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
               'justify-center',
               'rounded-sm',
               'hover:bg-foreground/10',
-              'dark:hover:bg-foreground-dark/10',
               '[&>svg]:h-3.5',
               '[&>svg]:w-3.5',
               ...focusClasses

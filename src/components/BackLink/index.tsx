@@ -13,7 +13,7 @@ const backLinkVariants = cva(
     'quantum-reset inline-flex max-w-full items-center gap-1.5',
     'rounded-sm',
     'font-sans text-sm font-semibold leading-normal',
-    'text-foreground dark:text-foreground-dark',
+    'text-foreground',
     'cursor-pointer',
     'hover:underline',
     'focus-visible:underline',

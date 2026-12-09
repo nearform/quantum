@@ -28,9 +28,9 @@ const splitButtonVariants = cva(
           'border-border',
           'hover:border-button-secondary-border-hover',
           'has-[:disabled]:border-button-secondary-border-disabled',
-          'dark:border-button-secondary-border-dark',
-          'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:has-[:disabled]:border-button-secondary-disabled-dark'
+          'dark:border-button-secondary-border',
+          'dark:hover:border-button-secondary-border-hover',
+          'dark:has-[:disabled]:border-button-secondary-disabled'
         ]
       },
       size: {
@@ -70,13 +70,13 @@ const splitButtonSegmentVariants = cva(
           'data-[state=open]:bg-button-primary-focus',
           'disabled:bg-button-primary-disabled',
           'disabled:text-foreground-subtle',
-          'dark:bg-button-primary-dark',
-          'dark:text-foreground-inverse-dark',
-          'dark:hover:bg-button-primary-hover-dark',
-          'dark:focus-visible:bg-button-primary-dark',
-          'dark:active:bg-button-primary-dark',
-          'dark:data-[state=open]:bg-button-primary-dark',
-          'dark:disabled:bg-button-primary-disabled-dark',
+          'dark:bg-button-primary',
+          'dark:text-foreground-inverse',
+          'dark:hover:bg-button-primary-hover',
+          'dark:focus-visible:bg-button-primary',
+          'dark:active:bg-button-primary',
+          'dark:data-[state=open]:bg-button-primary',
+          'dark:disabled:bg-button-primary-disabled',
           'dark:disabled:text-foreground-subtle'
         ],
         secondary: [
@@ -88,14 +88,14 @@ const splitButtonSegmentVariants = cva(
           'data-[state=open]:bg-button-secondary-focus',
           'disabled:bg-button-secondary-disabled',
           'disabled:text-foreground-subtle',
-          'dark:bg-button-secondary-dark',
-          'dark:text-foreground-dark',
-          'dark:hover:bg-button-secondary-hover-dark',
-          'dark:focus-visible:bg-button-secondary-dark',
-          'dark:active:bg-button-secondary-focus-dark',
-          'dark:data-[state=open]:bg-button-secondary-focus-dark',
-          'dark:disabled:bg-button-secondary-disabled-dark',
-          'dark:disabled:text-foreground-subtle-dark'
+          'dark:bg-button-secondary',
+          'dark:text-foreground',
+          'dark:hover:bg-button-secondary-hover',
+          'dark:focus-visible:bg-button-secondary',
+          'dark:active:bg-button-secondary-focus',
+          'dark:data-[state=open]:bg-button-secondary-focus',
+          'dark:disabled:bg-button-secondary-disabled',
+          'dark:disabled:text-foreground-subtle'
         ]
       },
       segment: {
@@ -149,10 +149,8 @@ const splitButtonItemVariants = cva([
   'select-none',
   'outline-hidden',
   'data-[highlighted]:bg-button-tertiary-hover',
-  'dark:data-[highlighted]:bg-button-tertiary-hover-dark',
   'data-[disabled]:pointer-events-none',
-  'data-[disabled]:text-foreground-subtle',
-  'dark:data-[disabled]:text-foreground-subtle-dark'
+  'data-[disabled]:text-foreground-subtle'
 ])
 
 interface SplitButtonProps
@@ -256,10 +254,7 @@ const SplitButtonSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn(
-      '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-dark',
-      className
-    )}
+    className={cn('-mx-1 my-1 h-px bg-border-subtle dark:bg-border', className)}
     {...props}
   />
 ))

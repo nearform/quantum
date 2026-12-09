@@ -23,9 +23,9 @@ const chevronVariants = cva(
   {
     variants: {
       variant: {
-        default: ['text-foreground', 'dark:text-foreground-muted-dark'],
-        error: ['text-red-700', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
+        default: ['text-foreground', 'dark:text-foreground-muted'],
+        error: ['text-red-700', 'dark:text-feedback-error'],
+        success: ['text-green-700', 'dark:text-feedback-success']
       }
     },
     defaultVariants: {

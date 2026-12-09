@@ -173,7 +173,7 @@ export const columns: ColumnDef<typeof features, Payment>[] = [
           <PopoverClose asChild>
             <button
               type="button"
-              className="w-full rounded-xs px-3 py-2 text-left hover:bg-background-subtle dark:hover:bg-background-subtle-dark"
+              className="w-full rounded-xs px-3 py-2 text-left hover:bg-background-subtle"
               onClick={() => navigator.clipboard?.writeText(row.original.id)}
             >
               Copy payment ID
@@ -291,7 +291,7 @@ export const DataTableDemo = ({
       </Table>
       <p
         aria-live="polite"
-        className="m-0 font-sans text-sm text-foreground-muted dark:text-foreground-muted-dark"
+        className="m-0 font-sans text-sm text-foreground-muted"
       >
         {table.getFilteredSelectedRowModel().rows.length} of{' '}
         {table.getFilteredRowModel().rows.length} row(s) selected.

@@ -54,7 +54,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
             aria-hidden="true"
             className={cn(
               'absolute inset-y-0 left-0 w-2/5 rounded-full',
-              'bg-accent dark:bg-accent-dark forced-colors:bg-[CanvasText]',
+              'bg-accent forced-colors:bg-[CanvasText]',
               'animate-progressIndeterminate',
               'motion-reduce:left-[30%] motion-reduce:animate-none'
             )}
@@ -64,7 +64,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
             aria-hidden="true"
             className={cn(
               'absolute inset-y-0 left-0 rounded-full',
-              'bg-accent dark:bg-accent-dark forced-colors:bg-[CanvasText]',
+              'bg-accent forced-colors:bg-[CanvasText]',
               'transition-[width] duration-300 motion-reduce:transition-none'
             )}
             style={{ width: `${percent}%` }}

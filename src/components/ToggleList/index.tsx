@@ -45,7 +45,6 @@ const ToggleListItem = React.forwardRef<
         className={cn(
           'box-border flex min-h-9 items-center gap-2 rounded-md px-2 py-1',
           'bg-background-subtle text-foreground',
-          'dark:bg-background-subtle-dark dark:text-foreground-dark',
           disabled && 'opacity-50',
           className
         )}

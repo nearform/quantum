@@ -81,7 +81,6 @@ describe('SelectItem highlighted indicator', () => {
     const classes = classesOf(items[0])
 
     expect(classes).toContain('data-[highlighted]:bg-background-alt')
-    expect(classes).toContain('dark:data-[highlighted]:bg-background-alt-dark')
     expect(classes).toContain('data-[highlighted]:inset-ring-2')
     expect(classes).toContain(
       'data-[highlighted]:inset-ring-(--quantum-focus-ring)'
@@ -129,8 +128,7 @@ describe('SelectLabel', () => {
       expect.arrayContaining([
         'text-xs',
         'font-medium',
-        'text-foreground-muted',
-        'dark:text-foreground-muted-dark'
+        'text-foreground-muted'
       ])
     )
     expect(classes).not.toContain('text-sm')

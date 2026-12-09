@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
+import { darkScheme, lightScheme } from './colorScheme.ts'
 
 const reset = '.quantum-reset'
 
@@ -9,7 +10,12 @@ export default {
     '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)'
   },
   '.dark': {
-    '--quantum-focus-ring': 'var(--color-white, #fff)'
+    '--quantum-focus-ring': 'var(--color-white, #fff)',
+    ...darkScheme
+  },
+  '.light': {
+    '--quantum-focus-ring': 'var(--color-brandMidnight-100, #000e38)',
+    ...lightScheme
   },
   [`${reset}, ${reset}::before, ${reset}::after, ${reset}::backdrop`]: {
     boxSizing: 'border-box',

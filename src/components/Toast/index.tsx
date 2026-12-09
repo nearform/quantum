@@ -57,7 +57,6 @@ const toastVariants = cva(
     'font-sans',
     'text-xs',
     'text-foreground',
-    'dark:text-foreground-dark',
     'shadow-raised',
     'data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)',
     'data-[swipe=cancel]:translate-x-0',
@@ -72,27 +71,15 @@ const toastVariants = cva(
         success: [
           'bg-green-50',
           'border-feedback-success',
-          'dark:bg-background-dark',
-          'dark:border-feedback-success-dark'
+          'dark:bg-background'
         ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:bg-background-dark',
-          'dark:border-feedback-error-dark'
-        ],
+        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
         warning: [
           'bg-yellow-50',
           'border-feedback-warning',
-          'dark:bg-background-dark',
-          'dark:border-feedback-warning-dark'
+          'dark:bg-background'
         ],
-        info: [
-          'bg-blue-50',
-          'border-border',
-          'dark:bg-background-dark',
-          'dark:border-border-dark'
-        ]
+        info: ['bg-blue-50', 'border-border', 'dark:bg-background']
       }
     },
     defaultVariants: {
@@ -178,7 +165,6 @@ const ToastDescription = React.forwardRef<
       'row-start-2',
       'wrap-break-word',
       'text-foreground-muted',
-      'dark:text-foreground-muted-dark',
       className
     )}
     {...props}
@@ -240,7 +226,6 @@ const ToastClose = React.forwardRef<
       'justify-center',
       'rounded-sm',
       'hover:bg-foreground/10',
-      'dark:hover:bg-foreground-dark/10',
       '[&>svg]:h-3',
       '[&>svg]:w-3',
       ...focusClasses,

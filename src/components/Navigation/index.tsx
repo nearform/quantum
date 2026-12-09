@@ -18,7 +18,6 @@ const Navigation = React.forwardRef<
     className={cn(
       'box-border flex items-center gap-1 font-sans',
       'border-b border-border-subtle',
-      'dark:border-border-subtle-dark',
       className
     )}
     {...props}
@@ -60,10 +59,9 @@ const NavigationLink = React.forwardRef<HTMLAnchorElement, NavigationLinkProps>(
           'aria-[current=page]:text-foreground',
           'aria-[current=page]:border-accent',
           'focus-visible:focus-ring',
-          'dark:text-foreground-muted-dark',
-          'dark:hover:text-foreground-dark dark:hover:border-border-dark',
-          'dark:aria-[current=page]:text-foreground-dark',
-          'dark:aria-[current=page]:border-accent-dark',
+          'dark:text-foreground-muted',
+          'dark:hover:text-foreground',
+          'dark:aria-[current=page]:text-foreground',
           className
         )}
         {...props}

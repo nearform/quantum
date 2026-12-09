@@ -71,21 +71,9 @@ const formVariants = cva(
   {
     variants: {
       variant: {
-        primary: [
-          ...fieldWrapperStates.primary,
-          'text-foreground-muted',
-          'dark:text-foreground-muted-dark'
-        ],
-        error: [
-          ...fieldWrapperStates.error,
-          'text-feedback-error',
-          'dark:text-feedback-error-dark'
-        ],
-        success: [
-          ...fieldWrapperStates.success,
-          'text-feedback-success',
-          'dark:text-feedback-success-dark'
-        ]
+        primary: [...fieldWrapperStates.primary, 'text-foreground-muted'],
+        error: [...fieldWrapperStates.error, 'text-feedback-error'],
+        success: [...fieldWrapperStates.success, 'text-feedback-success']
       },
       size: {
         sm: ['h-9'],
@@ -323,19 +311,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
-          <Label
-            htmlFor={inputId}
-            className="text-foreground dark:text-foreground-dark"
-          >
+          <Label htmlFor={inputId} className="text-foreground">
             {labelText}
           </Label>
         )}
         {field}
         {helpText && (
-          <span
-            id={helpTextId}
-            className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
-          >
+          <span id={helpTextId} className="text-sm text-foreground-muted">
             {helpText}
           </span>
         )}

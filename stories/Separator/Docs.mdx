@@ -13,7 +13,7 @@ controls, or two alternative actions. Built on
 ```tsx
 import { Separator } from '@nearform/quantum'
 
-<Separator className="my-8" />
+;<Separator className="my-8" />
 ```
 
 Use it in place of a hand-styled `<hr>`. Tailwind's preflight draws a bare
@@ -50,7 +50,7 @@ A vertical separator stacks the lines above and below the label.
 
 ## Colour and dark mode
 
-The line is `grey-300` in light mode and `border-subtle-dark` in dark mode.
+The line is `grey-300` in light mode and `border-subtle` in dark mode.
 The light-mode `border-subtle` token is too faint for a divider (1.07:1 on
 white), so Separator uses `grey-300` (1.47:1) instead. The label uses
 `foreground-muted`. Switch the theme in the toolbar to see the dark mode
