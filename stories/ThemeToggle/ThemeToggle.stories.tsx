@@ -79,6 +79,10 @@ export const Default: Story = {
     const before = button.getAttribute('aria-label')
     const startBackground = background()
 
+    await expect(surface.dataset.theme).toBe(
+      before === 'Use dark theme' ? 'light' : 'dark'
+    )
+
     await userEvent.click(button)
     await expect(button.getAttribute('aria-label')).not.toBe(before)
     await expect(document.documentElement.dataset.theme).toBe(
@@ -89,6 +93,15 @@ export const Default: Story = {
     await userEvent.click(button)
     await expect(button.getAttribute('aria-label')).toBe(before)
     await expect(background()).toBe(startBackground)
+  }
+}
+
+export const DarkToolbar: Story = {
+  tags: ['!dev', '!autodocs'],
+  globals: { scheme: 'dark', theme: 'single' },
+  play: async context => {
+    await expect(document.body.dataset.theme).toBe('dark')
+    await Default.play?.(context)
   }
 }
 
