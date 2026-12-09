@@ -36,12 +36,13 @@ jobs:
       - uses: nearform-actions/optic-release-automation-action@v4
         with:
           semver: ${{ github.event.inputs.semver }}
-          # prerelease-prefix and npm-tag only take effect on the workflow_dispatch run that opens
-          # the release PR: optic saves the npm tag in the PR's release metadata and publishes with
-          # that tag on merge, so the empty inputs on the pull_request run are not used.
+          # Only used by the workflow_dispatch run that bumps the version
           prerelease-prefix: ${{ github.event.inputs.prerelease-prefix }}
-          # Pre-releases go to the `next` dist-tag so `npm install` keeps getting the stable version
-          npm-tag: ${{ startsWith(github.event.inputs.semver, 'pre') && 'next' || 'latest' }}
+          # Pre-releases go to the `next` dist-tag so `npm install` keeps getting the stable version.
+          # workflow_dispatch: a pre* semver choice means a pre-release.
+          # pull_request (merge): the inputs are empty, so read the version from the release branch
+          # name instead; only pre-release versions contain a hyphen (release/v1.16.0-rc.0).
+          npm-tag: ${{ (startsWith(github.event.inputs.semver, 'pre') || (startsWith(github.head_ref, 'release/') && contains(github.head_ref, '-'))) && 'next' || 'latest' }}
           commit-message: 'chore: release {version}'
           publish-mode: oidc
           build-command: npm ci && npm run build
