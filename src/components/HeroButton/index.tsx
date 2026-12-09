@@ -37,7 +37,6 @@ const heroButtonVariants = cva(
           'aria-disabled:bg-button-primary-disabled',
           'disabled:text-foreground-subtle',
           'aria-disabled:text-foreground-subtle',
-          'dark:bg-button-primary',
           'dark:text-foreground-inverse',
           'dark:hover:bg-button-primary-hover',
           'dark:focus-visible:bg-button-primary',

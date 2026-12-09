@@ -47,11 +47,8 @@ const buttonVariants = cva(
           'aria-disabled:text-foreground-subtle',
           'disabled:border-button-primary-disabled',
           'aria-disabled:border-button-primary-disabled',
-          'dark:bg-button-primary',
-          'dark:border-button-primary',
           'dark:text-foreground-inverse',
           'dark:hover:bg-button-primary-hover',
-          'dark:hover:border-button-primary-hover',
           'dark:focus-visible:bg-button-primary',
           'dark:focus-visible:border-brandGreen-30',
           'dark:active:border-transparent',
@@ -59,7 +56,6 @@ const buttonVariants = cva(
           'dark:aria-disabled:bg-button-primary-disabled',
           'dark:disabled:text-foreground-subtle',
           'dark:aria-disabled:text-foreground-subtle',
-          'dark:disabled:border-button-primary-disabled',
           'dark:aria-disabled:border-button-primary-disabled'
         ],
         secondary: [

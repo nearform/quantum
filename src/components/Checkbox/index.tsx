@@ -40,10 +40,7 @@ const checkboxVariants = cva(
       'data-[state=indeterminate]:bg-border',
       'data-[state=indeterminate]:text-white'
     ],
-    [
-      'dark:data-[state=unchecked]:bg-background-alt',
-      'dark:data-[state=checked]:bg-border'
-    ]
+    ['dark:data-[state=unchecked]:bg-background-alt']
   ],
   {
     variants: {
@@ -66,7 +63,6 @@ const checkboxVariants = cva(
           'border-border',
           'data-[state=checked]:border-border',
           'dark:data-[state=unchecked]:border-border',
-          'dark:data-[state=checked]:border-border',
           'dark:[tr[data-state=selected]_&]:border-grey-400'
         ]
       }

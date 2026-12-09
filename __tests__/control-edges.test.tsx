@@ -145,8 +145,9 @@ describe('Slider track', () => {
     const thumb = container!.querySelector('[role="slider"]')
     const track = thumb?.parentElement?.parentElement?.firstElementChild
 
-    expect(classesOf(track)).toEqual(
-      expect.arrayContaining(['bg-grey-500', 'dark:bg-grey-500'])
+    expect(classesOf(track)).toContain('bg-grey-500')
+    expect(classesOf(track).filter(name => name.startsWith('dark:'))).toEqual(
+      []
     )
   })
 })

@@ -7,6 +7,7 @@ import {
 } from '../longContent'
 import { expect, fn, userEvent } from 'storybook/test'
 import { Button } from '@/components/Button'
+import { ButtonGroup } from '@/components/ButtonGroup'
 import { BsChevronLeft, BsChevronRight } from '@/assets'
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const
@@ -250,5 +251,47 @@ export const LongContent: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
+  }
+}
+
+const backgroundOfClass = (container: HTMLElement, className: string) => {
+  const swatch = document.createElement('span')
+  swatch.className = className
+  container.append(swatch)
+  const color = getComputedStyle(swatch).backgroundColor
+  swatch.remove()
+  return color
+}
+
+export const DarkModeClassNameOverride: Story = {
+  globals: { scheme: 'dark', theme: 'single' },
+  parameters: {
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } }
+  },
+  render: () => <Button className="bg-purple-600">Purple</Button>,
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('button')!
+
+    expect(button.closest('.dark')).not.toBeNull()
+    expect(getComputedStyle(button).backgroundColor).toBe(
+      backgroundOfClass(canvasElement, 'bg-purple-600')
+    )
+  }
+}
+
+export const DarkModeTertiaryInButtonGroup: Story = {
+  globals: { scheme: 'dark', theme: 'single' },
+  render: () => (
+    <ButtonGroup variant="secondary">
+      <Button variant="tertiary" aria-disabled="true">
+        Archived
+      </Button>
+    </ButtonGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('button')!
+
+    expect(button.closest('.dark')).not.toBeNull()
+    expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
   }
 }
