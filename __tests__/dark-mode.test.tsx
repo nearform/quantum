@@ -161,7 +161,7 @@ describe('Pagination in dark mode', () => {
     mount(
       <Pagination
         currentPage={currentPage}
-        setCurrentPage={() => {}}
+        onPageChange={() => {}}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={200}
       />

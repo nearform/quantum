@@ -227,11 +227,6 @@ export const DataTableDemo = ({
     table.setPageIndex(0)
   }
 
-  const setCurrentPage: React.Dispatch<React.SetStateAction<number>> = page =>
-    table.setPageIndex(index =>
-      typeof page === 'function' ? page(index + 1) - 1 : page - 1
-    )
-
   return (
     <div className="flex w-[720px] max-w-full flex-col gap-4">
       <Input
@@ -299,7 +294,7 @@ export const DataTableDemo = ({
       {table.getPageCount() > 1 && (
         <Pagination
           currentPage={pagination.pageIndex + 1}
-          setCurrentPage={setCurrentPage}
+          onPageChange={page => table.setPageIndex(page - 1)}
           numberOfItemsPerPage={pagination.pageSize}
           totalNumberOfFilteredItems={table.getFilteredRowModel().rows.length}
         />

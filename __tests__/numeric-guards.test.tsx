@@ -89,7 +89,7 @@ describe('Pagination with a bad numberOfItemsPerPage', () => {
       render(
         <Pagination
           currentPage={1}
-          setCurrentPage={() => {}}
+          onPageChange={() => {}}
           numberOfItemsPerPage={perPage}
           totalNumberOfFilteredItems={50}
         />
@@ -109,7 +109,7 @@ describe('Pagination with a bad numberOfItemsPerPage', () => {
     render(
       <Pagination
         currentPage={1}
-        setCurrentPage={() => {}}
+        onPageChange={() => {}}
         numberOfItemsPerPage={10.9}
         totalNumberOfFilteredItems={50}
       />
@@ -130,7 +130,7 @@ describe('Pagination with a bad currentPage or item count', () => {
     render(
       <Pagination
         currentPage={currentPage}
-        setCurrentPage={() => {}}
+        onPageChange={() => {}}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={50}
       />
@@ -147,7 +147,7 @@ describe('Pagination with a bad currentPage or item count', () => {
     render(
       <Pagination
         currentPage={1}
-        setCurrentPage={() => {}}
+        onPageChange={() => {}}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={items}
       />

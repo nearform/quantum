@@ -150,8 +150,8 @@ overruling it anyway.
     </tr>
     <tr>
       <td>variant</td>
-      <td>`'primary' | 'error' | 'success'`</td>
-      <td>-</td>
+      <td>`'primary' | 'success'`</td>
+      <td>`'primary'`</td>
     </tr>
     <tr>
       <td>size</td>
@@ -179,13 +179,23 @@ overruling it anyway.
       <td>`'Clear input'`</td>
     </tr>
     <tr>
-      <td>labelText</td>
+      <td>label</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>helpText</td>
-      <td>`string`</td>
+      <td>hint</td>
+      <td>`ReactNode`</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>invalid</td>
+      <td>`boolean`</td>
+      <td>`true` when `error` is set or `aria-invalid` asserts it</td>
+    </tr>
+    <tr>
+      <td>error</td>
+      <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
@@ -225,7 +235,7 @@ be the one you could not read.
 - The clear button has no text, so it carries an accessible name of its own.
   `clearLabel` renames it for its context — "Clear search" reads better than
   "Clear input" on a search field.
-- `labelText` is associated with the field, and `helpText` describes it rather
+- `label` is associated with the field, and `hint` describes it rather
   than naming it. An `aria-describedby` you pass in is kept alongside the help
   text rather than replaced by it.
 - Both icons are hidden from assistive technology. An icon passed in as

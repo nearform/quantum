@@ -30,7 +30,7 @@ describe('buttons contain only phrasing content', () => {
       <Pagination
         key="p"
         currentPage={1}
-        setCurrentPage={() => {}}
+        onPageChange={() => {}}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={50}
       />

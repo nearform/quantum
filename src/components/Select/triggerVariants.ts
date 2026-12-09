@@ -52,5 +52,16 @@ const variants = cva(
   }
 )
 
-export const triggerVariants = (props?: VariantProps<typeof variants>) =>
-  variants({ ...props, variant: props?.variant ?? 'default' })
+export interface TriggerVariantProps {
+  variant?: 'default' | 'success' | null
+  size?: VariantProps<typeof variants>['size']
+  /** Shows the error state. Defaults to whether `aria-invalid` asserts it. */
+  invalid?: boolean
+}
+
+export const triggerVariants = ({
+  variant,
+  size,
+  invalid
+}: TriggerVariantProps = {}) =>
+  variants({ size, variant: invalid ? 'error' : (variant ?? 'default') })

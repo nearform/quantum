@@ -112,7 +112,7 @@ interface ChoiceGroupFieldsetProps extends React.ComponentPropsWithoutRef<'field
   /** The group's name, rendered as its `<legend>`. */
   legend?: React.ReactNode
   /** Hint under the legend, reached through the fieldset's `aria-describedby`. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /** Validation message under the options, reached the same way. */
   error?: React.ReactNode
   /**
@@ -143,7 +143,7 @@ const ChoiceGroupFieldset = React.forwardRef<
   (
     {
       legend,
-      description,
+      hint,
       error,
       disabled,
       className,
@@ -154,7 +154,7 @@ const ChoiceGroupFieldset = React.forwardRef<
     ref
   ) => {
     const id = React.useId()
-    const descriptionId = `${id}-description`
+    const descriptionId = `${id}-hint`
     const errorId = `${id}-error`
 
     // The caller's own tokens first: the group's own messages are the most
@@ -162,7 +162,7 @@ const ChoiceGroupFieldset = React.forwardRef<
     const describedBy =
       [
         ariaDescribedBy,
-        description ? descriptionId : undefined,
+        hint ? descriptionId : undefined,
         error ? errorId : undefined
       ]
         .filter(Boolean)
@@ -195,7 +195,7 @@ const ChoiceGroupFieldset = React.forwardRef<
             <legend
               className={cn(
                 'quantum-reset p-0',
-                description ? 'mb-1' : 'mb-3',
+                hint ? 'mb-1' : 'mb-3',
                 disabled && 'text-disabled-foreground'
               )}
             >
@@ -203,9 +203,9 @@ const ChoiceGroupFieldset = React.forwardRef<
             </legend>
           </Label>
         )}
-        {description && (
+        {hint && (
           <p id={descriptionId} className={cn(choiceHintVariants(), 'mb-3')}>
-            {description}
+            {hint}
           </p>
         )}
         {children}
@@ -226,7 +226,7 @@ interface ChoiceItemProps {
   /** Where the hint is published, if there is one. */
   descriptionId: string
   label?: React.ReactNode
-  description?: React.ReactNode
+  hint?: React.ReactNode
   disabled?: boolean
   labelPosition: 'left' | 'right'
   /** The checkbox or radio itself. */
@@ -251,12 +251,12 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
   controlId,
   descriptionId,
   label,
-  description,
+  hint,
   disabled,
   labelPosition,
   children
 }) => {
-  if (!label && !description) return <>{children}</>
+  if (!label && !hint) return <>{children}</>
 
   const text = (
     <div
@@ -280,7 +280,7 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
           {label}
         </Label>
       )}
-      {description && (
+      {hint && (
         <p
           id={descriptionId}
           className={cn(
@@ -288,7 +288,7 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
             labelPosition === 'left' && 'text-right'
           )}
         >
-          {description}
+          {hint}
         </p>
       )}
     </div>

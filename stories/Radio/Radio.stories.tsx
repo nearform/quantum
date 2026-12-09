@@ -35,7 +35,7 @@ const meta = {
       control: 'inline-radio'
     },
     legend: { control: 'text' },
-    description: { control: 'text' },
+    hint: { control: 'text' },
     error: { control: 'text' },
     className: {
       table: {
@@ -72,7 +72,7 @@ export const Disabled: Story = {
 export const WithOptionHints: Story = {
   args: {
     legend: 'Delivery',
-    description: 'Charged when the order is dispatched',
+    hint: 'Charged when the order is dispatched',
     defaultValue: 'standard'
   },
   render: props => (
@@ -80,17 +80,13 @@ export const WithOptionHints: Story = {
       <Radio
         value="standard"
         label="Standard"
-        description="Three to five working days, free"
+        hint="Three to five working days, free"
       />
-      <Radio
-        value="express"
-        label="Express"
-        description="Next working day, £4.95"
-      />
+      <Radio value="express" label="Express" hint="Next working day, £4.95" />
       <Radio
         value="collect"
         label="Click and collect"
-        description="Ready in two hours at your chosen shop"
+        hint="Ready in two hours at your chosen shop"
       />
     </RadioGroup>
   )

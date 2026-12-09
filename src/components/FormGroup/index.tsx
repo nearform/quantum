@@ -44,7 +44,7 @@ const formGroupVariants = cva('box-border grid font-sans leading-normal', {
 
 interface FormGroupContextValue {
   /** Shown by `FieldDescription` unless it is given children of its own. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /** Shown by `FieldError` unless it is given children of its own. */
   error?: React.ReactNode
   descriptionId: string
@@ -81,7 +81,7 @@ const messageVariants = cva(['quantum-reset', 'font-sans', 'text-xs'], {
 type FieldMessageProps = React.ComponentPropsWithoutRef<'p'>
 
 /**
- * The hint under the control. Takes its text from the group's `description`,
+ * The hint under the control. Takes its text from the group's `hint`,
  * or from its own children when you would rather write it inline.
  *
  * Stands down while the group's `FieldError` has something to say, so the two
@@ -96,9 +96,7 @@ const FieldDescription = React.forwardRef<
   FieldMessageProps
 >(({ className, children, ...props }, ref) => {
   const group = useFormGroup()
-  const content = group?.errorShown
-    ? undefined
-    : (children ?? group?.description)
+  const content = group?.errorShown ? undefined : (children ?? group?.hint)
 
   if (!content) return null
 
@@ -155,7 +153,7 @@ interface FormGroupProps
   /** Given to the control and to the label's `htmlFor`. Generated when omitted. */
   controlId?: string
   /** Hint text, rendered wherever `<FieldDescription />` is placed. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /**
    * Validation message, rendered wherever `<FieldError />` is placed. Setting
    * it marks the control invalid.
@@ -227,7 +225,7 @@ const slotOf = (node: React.ReactNode): Slot | null => {
  * ```tsx
  * <FormGroup orientation="vertical" error="Pick a date in the future">
  *   <Label>Start date</Label>
- *   <Input type="date" variant="error" onClear={clear} />
+ *   <Input type="date" onClear={clear} />
  *   <FieldError />
  * </FormGroup>
  * ```
@@ -256,7 +254,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
       className,
       orientation = 'vertical',
       controlId,
-      description,
+      hint,
       error,
       invalid,
       disabled,
@@ -294,8 +292,9 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     const errorId = `${fieldId}-error`
 
     const labelElement = items[slots.indexOf('label')] as
-      React.ReactElement<{ hintText?: string; hintId?: string }> | undefined
-    const labelHintId = labelElement?.props.hintText
+      | React.ReactElement<{ hint?: React.ReactNode; hintId?: string }>
+      | undefined
+    const labelHintId = labelElement?.props.hint
       ? (labelElement.props.hintId ?? `${fieldId}-hint`)
       : undefined
 
@@ -319,7 +318,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     // The error replaces the hint rather than joining it, so on an invalid
     // field there is no hint left to describe the control with.
     const descriptionShown =
-      !errorShown && Boolean(contentOf('description', description))
+      !errorShown && Boolean(contentOf('description', hint))
     const isInvalid = invalid ?? Boolean(error || shownError)
 
     /**
@@ -473,8 +472,8 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     }
 
     const context = React.useMemo(
-      () => ({ description, error, descriptionId, errorId, errorShown }),
-      [description, error, descriptionId, errorId, errorShown]
+      () => ({ hint, error, descriptionId, errorId, errorShown }),
+      [hint, error, descriptionId, errorId, errorShown]
     )
 
     return (

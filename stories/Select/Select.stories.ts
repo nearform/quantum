@@ -46,7 +46,7 @@ export const Success: Story = {
 export const Error: Story = {
   args: {
     example: 'small',
-    variant: 'error'
+    invalid: true
   }
 }
 export const Long: Story = {

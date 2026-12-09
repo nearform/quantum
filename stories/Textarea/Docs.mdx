@@ -26,7 +26,7 @@ A textarea is a multi-line input field for users to enter longer text, such as c
 
 ## Dark mode
 
-The `error` and `success` variants drop their `-50` fill to
+The error state and the `success` variant drop their `-50` fill to
 `background-alt-dark` — the surface the resting field already uses — and the
 border and text take the dark half of their descriptor. The light weights are
 picked against a white page and do not survive a black one: `feedback-error` is
@@ -37,9 +37,12 @@ be the one you could not read.
 
 This component accepts all native HTML `<textarea>` attributes, plus:
 
-- `variant`: 'primary' | 'error' | 'success' | 'disabled'
-- `labelText`: string (optional)
-- `helpText`: string (optional)
+- `variant`: 'primary' | 'success' | 'disabled'
+- `label`: string (optional)
+- `hint`: ReactNode (optional), replaced by `error` while that is set
+- `invalid`: boolean (optional) -- the error state and `aria-invalid`; `true`
+  when `error` is set or `aria-invalid` asserts it
+- `error`: ReactNode (optional) -- the validation message under the field
 - `id`: string (optional, recommended for accessibility)
 
 ## Usage
@@ -51,8 +54,8 @@ import { Textarea, TextareaProps } from '@/components/Textarea'
 const TextareaDemo = ({
   variant,
   disabled,
-  labelText,
-  helpText,
+  label,
+  hint,
   id
 }: TextareaProps) => {
   const [value, setValue] = useState('')
@@ -65,8 +68,8 @@ const TextareaDemo = ({
       variant={variant}
       onChange={handleOnChange}
       disabled={disabled}
-      labelText={labelText}
-      helpText={helpText}
+      label={label}
+      hint={hint}
       id={id}
       rows={4}
     />

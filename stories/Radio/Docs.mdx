@@ -12,8 +12,8 @@ reach for [CheckboxGroup](?path=/docs/form-checkboxgroup--docs) instead.
 
 ```tsx
 <RadioGroup legend="Delivery" name="delivery" defaultValue="standard">
-  <Radio value="standard" label="Standard" description="3-5 working days" />
-  <Radio value="express" label="Express" description="Next working day" />
+  <Radio value="standard" label="Standard" hint="3-5 working days" />
+  <Radio value="express" label="Express" hint="Next working day" />
 </RadioGroup>
 ```
 
@@ -22,31 +22,39 @@ works inside a group, which is what makes exactly one of them selected and what
 moves the selection with the arrow keys.
 
 ## No default
+
 <Canvas of={RadioStories.NoDefault} />
 
 ## Default set
+
 <Canvas of={RadioStories.DefaultSet} />
 
 ## Disabled
+
 <Canvas of={RadioStories.Disabled} />
 
 ## Hints on a single option
+
 <Description of={RadioStories.WithOptionHints} />
 <Canvas of={RadioStories.WithOptionHints} />
 
 ## Horizontal
+
 <Description of={RadioStories.Horizontal} />
 <Canvas of={RadioStories.Horizontal} />
 
 ## With an error
+
 <Description of={RadioStories.WithAnError} />
 <Canvas of={RadioStories.WithAnError} />
 
 ## Labels on the left
+
 <Description of={RadioStories.LabelsOnTheLeft} />
 <Canvas of={RadioStories.LabelsOnTheLeft} />
 
 ## With ControlLabel
+
 <Description of={RadioStories.WithControlLabel} />
 <Canvas of={RadioStories.WithControlLabel} />
 
@@ -68,7 +76,7 @@ takes, plus the group's own text and layout.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -167,7 +175,7 @@ Everything Radix's radio group item takes, plus its own text.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>

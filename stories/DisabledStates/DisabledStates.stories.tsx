@@ -35,12 +35,12 @@ const DisabledForm = () => {
         <Input
           variant="primary"
           type="text"
-          labelText="Input"
+          label="Input"
           defaultValue="Ada Lovelace"
           disabled
         />
-        <Password labelText="Password" defaultValue="secret" disabled />
-        <DateInput labelText="Date" value={new Date(2024, 5, 15)} disabled />
+        <Password label="Password" defaultValue="secret" disabled />
+        <DateInput label="Date" value={new Date(2024, 5, 15)} disabled />
         <div className="flex flex-col gap-1">
           <Label htmlFor="disabled-native-select">Native select</Label>
           <NativeSelect id="disabled-native-select" defaultValue="a" disabled>
@@ -52,7 +52,7 @@ const DisabledForm = () => {
             <SelectValue placeholder="Select" />
           </SelectTrigger>
         </Select>
-        <Textarea labelText="Textarea" defaultValue="Notes" disabled />
+        <Textarea label="Textarea" defaultValue="Notes" disabled />
       </div>
       <div className="flex flex-wrap items-center gap-6">
         <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ const DisabledForm = () => {
       <TabsDemo withDisabled />
       <Pagination
         currentPage={page}
-        setCurrentPage={setPage}
+        onPageChange={setPage}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={50}
       />

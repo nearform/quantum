@@ -22,7 +22,7 @@ import { FormGroup, Label, FieldError } from '@nearform/quantum'
 const EmailField = ({ error }) => (
   <FormGroup error={error}>
     <Label>Email</Label>
-    <Input type="email" variant={error ? 'error' : 'primary'} onClear={clear} />
+    <Input type="email" onClear={clear} />
     <FieldError />
   </FormGroup>
 )
@@ -56,10 +56,8 @@ label.
 ### Errors
 
 `error` does two things: it gives `FieldError` something to render, and it
-marks the control `aria-invalid`. The control's own error styling is a
-separate `variant` on the control, so a field can be flagged to assistive
-technology without being repainted, and repainted without being flagged —
-which is what you want while a field is being typed into.
+marks the control `aria-invalid`. Quantum's fields read `aria-invalid` to draw
+their error state, so the control is repainted along with it.
 
 `invalid` splits those two apart when you need it to, and wins over `error` in
 both directions: on its own it flags a control that has no message to show,
@@ -105,7 +103,7 @@ direct children, and `disabled` and `required` stay on the root. A `Select`
 wrapped in a component of your own is a control like any other: the wrapper has
 to pass those props on to its trigger.
 
-A `Label` with `hintText` publishes the hint under `<id>-hint`, and the group
+A `Label` with `hint` publishes the hint under `<id>-hint`, and the group
 adds it to the control's `aria-describedby` alongside the description or error.
 
 <Canvas of={FormGroupStories.AnyControl} />
@@ -121,14 +119,12 @@ the label pointing at an element that does not exist.
 That matters most for a wrapper of your own. This looks fine and is not:
 
 ```tsx
-const Field = () => <Input type="text" variant="primary" onClear={clear} />
+const Field = () => <Input type="text" onClear={clear} />
 // FormGroup passes id and aria-describedby to Field; Field ignores both.
 ```
 
 ```tsx
-const Field = props => (
-  <Input type="text" variant="primary" onClear={clear} {...props} />
-)
+const Field = props => <Input type="text" onClear={clear} {...props} />
 // Now they reach the input.
 ```
 
@@ -209,7 +205,7 @@ field can sit on any of the three surfaces: `red-400` is 4.14:1 on
       <td>`"vertical"`</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`React.ReactNode`</td>
       <td>-</td>
     </tr>
@@ -253,9 +249,9 @@ import {
 } from '@nearform/quantum'
 
 // The message on the group, the placement in the children
-<FormGroup orientation="vertical" description="We never share it">
+<FormGroup orientation="vertical" hint="We never share it">
   <Label>Email</Label>
-  <Input type="email" variant="primary" onClear={clear} />
+  <Input type="email" onClear={clear} />
   <FieldDescription />
   <FieldError />
 </FormGroup>

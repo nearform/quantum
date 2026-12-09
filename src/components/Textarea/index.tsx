@@ -1,6 +1,5 @@
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
-import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 import {
   fieldControlDisabled,
@@ -9,6 +8,13 @@ import {
   fieldTextDisabled,
   fieldTextStates
 } from '../../lib/fieldStates.ts'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
 
 const textareaVariants = cva(
   [
@@ -39,10 +45,9 @@ const textareaVariants = cva(
   }
 )
 
-interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  variant?: 'primary' | 'error' | 'success' | 'disabled'
-  labelText?: string
-  helpText?: string
+interface TextareaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>, FieldTextProps {
+  variant?: 'primary' | 'success' | 'disabled'
   id?: string
 }
 
@@ -51,51 +56,50 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     {
       className,
       variant,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid,
+      error,
       id,
       'aria-describedby': ariaDescribedby,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
   ) => {
-    const generatedId = React.useId()
-    const textareaId = id ?? generatedId
-    const helpTextId = `${textareaId}-helptext`
-    const describedBy =
-      [ariaDescribedby, helpText ? helpTextId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined
+    const {
+      controlId: textareaId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(id, { hint, error }, ariaDescribedby)
+    const isInvalid = resolveInvalid(invalid, error, ariaInvalid)
+    const disabled = props.disabled ?? variant === 'disabled'
+    const state =
+      variant === 'disabled' ? 'disabled' : isInvalid ? 'error' : variant
 
     return (
-      <div className="box-border flex flex-col gap-3 font-sans leading-normal">
-        {labelText && (
-          <Label
-            id={`${textareaId}-label`}
-            htmlFor={textareaId}
-            className={cn(
-              (props.disabled ?? variant === 'disabled')
-                ? 'text-disabled-foreground'
-                : 'text-foreground'
-            )}
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={textareaId}
+        labelId={`${textareaId}-label`}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={disabled}
+        className="leading-normal"
+      >
         <textarea
           id={textareaId}
-          className={cn(textareaVariants({ variant }), className)}
+          className={cn(textareaVariants({ variant: state }), className)}
           ref={ref}
           aria-describedby={describedBy}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
           {...props}
-          disabled={props.disabled ?? variant === 'disabled'}
+          disabled={disabled}
         />
-        {helpText && (
-          <span id={helpTextId} className="text-sm text-foreground-muted">
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )

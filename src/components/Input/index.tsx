@@ -2,7 +2,6 @@
 
 import React from 'react'
 import { cn } from '../../lib/utils.ts'
-import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
 import { BsX, BsSearch } from 'react-icons/bs'
 import {
@@ -11,6 +10,14 @@ import {
   fieldWrapperDisabled,
   fieldWrapperStates
 } from '../../lib/fieldStates.ts'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  hasFieldText,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
 
 /**
  * The design draws the leading icon at 16x16, so the size is set here rather
@@ -82,6 +89,7 @@ const formVariants = cva(
       }
     },
     defaultVariants: {
+      variant: 'primary',
       size: 'default'
     }
   }
@@ -133,26 +141,27 @@ type InputType =
  * `<input>` here is `flex-grow` inside the field, so it was already being
  * overruled by the layout before it could mean anything.
  */
-interface InputProps extends Omit<React.HTMLProps<HTMLInputElement>, 'size'> {
-  variant: 'primary' | 'error' | 'success'
+interface InputProps
+  extends
+    Omit<React.HTMLProps<HTMLInputElement>, 'size' | 'label'>,
+    FieldTextProps {
+  variant?: 'primary' | 'success'
   size?: 'sm' | 'default' | 'lg'
-  type: InputType
+  type?: InputType
   formClassName?: string
   leftSideClassName?: string
   leftSideChild?: React.ReactNode
   rightSideChild?: React.ReactNode
-  labelText?: string
-  helpText?: string
   clearLabel?: string
   clearable?: boolean | 'auto'
   onClear?: () => void
 }
 
-const convertTypeToLeftComponent = (type: InputType) => {
+const convertTypeToLeftComponent = (type: InputType | undefined) => {
   const mapping: Partial<Record<InputType, React.ReactNode>> = {
     search: <BsSearch aria-hidden="true" />
   }
-  return mapping[type] ?? null
+  return (type && mapping[type]) ?? null
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -167,24 +176,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       size,
       leftSideChild,
       rightSideChild,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid,
+      error,
       clearLabel = 'Clear input',
       clearable = 'auto',
       onClear,
       onChange,
       'aria-describedby': ariaDescribedby,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
   ) => {
-    const generatedId = React.useId()
-    const inputId = id ?? generatedId
-    const helpTextId = `${inputId}-helptext`
-    const describedBy =
-      [ariaDescribedby, helpText ? helpTextId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined
+    const {
+      controlId: inputId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(id, { hint, error }, ariaDescribedby)
+    const isInvalid = resolveInvalid(invalid, error, ariaInvalid)
+    const state = isInvalid ? 'error' : (variant ?? 'primary')
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     const setRefs = React.useCallback(
@@ -253,7 +266,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     )
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
+      <div
+        className={cn(formVariants({ variant: state, size }), formClassName)}
+      >
         {leftSideComponent && (
           <div className={cn(leftSideVariants(), leftSideClassName)}>
             {leftSideComponent}
@@ -264,7 +279,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           type={type}
           className={cn(
             inputVariants({
-              variant,
+              variant: state,
               hideNativeClear:
                 onClear !== undefined && clearable !== false && !props.readOnly
             }),
@@ -272,6 +287,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           ref={setRefs}
           aria-describedby={describedBy}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid)}
           onChange={handleChange}
           {...props}
         />
@@ -304,29 +320,22 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       </div>
     )
 
-    if (!labelText && !helpText) {
+    if (!hasFieldText({ label, hint, error })) {
       return field
     }
 
     return (
-      <div className="box-border flex flex-col gap-3 font-sans">
-        {labelText && (
-          <Label
-            htmlFor={inputId}
-            className={cn(
-              props.disabled ? 'text-disabled-foreground' : 'text-foreground'
-            )}
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={inputId}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={props.disabled}
+      >
         {field}
-        {helpText && (
-          <span id={helpTextId} className="text-sm text-foreground-muted">
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )
