@@ -87,6 +87,15 @@ export const themeTokens = {
       }
     ]
   },
+  ring: {
+    purpose:
+      'The focus ring, and the ring on an invalid or valid field that has focus. Their colours come from the focus ring tokens and from `--color-feedback-error-ring` and `--color-feedback-success-ring`.',
+    tokens: [
+      { variable: '--shadow-focus' },
+      { variable: '--shadow-focus-error' },
+      { variable: '--shadow-focus-success' }
+    ]
+  },
   font: {
     purpose: 'Typefaces for interface text and code.',
     tokens: [{ variable: '--font-sans' }, { variable: '--font-mono' }]

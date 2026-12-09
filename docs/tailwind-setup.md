@@ -182,7 +182,9 @@ element quietly keeps whatever colour it inherits:
 - **One of our ramps without a shade.** `brandGreen`, `brandMidnight`, `grey`
   and the other hues have no default, so `bg-brandGreen` and
   `border-brandGreen` are nothing: write `bg-brandGreen-100`. A few names are
-  also shadows, and `shadow-brandGreen`, `shadow-red` and the like are fine.
+  also shadows, so `shadow-brandGreen`, `shadow-red` and `shadow-green` work,
+  but they are deprecated: use `focus-ring`, `shadow-focus-error` and
+  `shadow-focus-success`.
 
 `__tests__/palette-classes.test.ts` keeps both out of this library. It reads
 the names from Tailwind's palette and `import { colors } from

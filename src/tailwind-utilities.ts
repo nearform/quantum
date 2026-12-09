@@ -1,5 +1,5 @@
 export default {
   '.focus-ring': {
-    '@apply outline-hidden shadow-brandGreen': {}
+    '@apply outline-hidden shadow-focus': {}
   }
 }

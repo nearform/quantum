@@ -19,7 +19,7 @@ const files = [
 ]
 
 const HAND_WRITTEN_RING =
-  /(?<=^|[\s'"`:])shadow-(?:brandGreen\w*|\[[^\]\s]*brandGreen[^\]\s]*\])(?=[\s'"`]|$)/gm
+  /(?<=^|[\s'"`:])shadow-(?:focus|brandGreen\w*|\[[^\]\s]*brandGreen[^\]\s]*\])(?=[\s'"`]|$)/gm
 
 const handWrittenRings = (file: string) =>
   [...fs.readFileSync(file, 'utf8').matchAll(HAND_WRITTEN_RING)].map(
@@ -40,13 +40,16 @@ describe('focus rings in components', () => {
       "'dark:focus-visible:shadow-brandGreen10'",
       "'dark:focus-visible:shadow-[0_0_0_4px_var(--color-brandGreen-10)]'",
       "'focus-visible:focus-ring'",
+      "'focus-visible:shadow-focus'",
+      "'focus-visible:shadow-focus-error'",
       "'focus-visible:shadow-red'"
     ].join('\n')
 
     expect([...tokens.matchAll(HAND_WRITTEN_RING)].map(m => m[0])).toEqual([
       'shadow-brandGreen',
       'shadow-brandGreen10',
-      'shadow-[0_0_0_4px_var(--color-brandGreen-10)]'
+      'shadow-[0_0_0_4px_var(--color-brandGreen-10)]',
+      'shadow-focus'
     ])
   })
 
@@ -67,10 +70,11 @@ describe('cn() with the focus ring and named shadows', () => {
 
   it.each([
     ['focus-visible:focus-ring', 'focus-visible:shadow-none'],
+    ['focus-visible:focus-ring', 'focus-visible:shadow-focus-error'],
     ['focus-visible:focus-ring', 'focus-visible:shadow-red'],
     ['focus-visible:focus-ring', 'focus-visible:shadow-[0_0_0_2px_red]'],
     ['shadow-raised', 'shadow-none'],
-    ['focus-within:shadow-red', 'focus-within:focus-ring']
+    ['focus-within:shadow-focus-error', 'focus-within:focus-ring']
   ])('lets %s be replaced by a later %s', (ours, theirs) => {
     expect(cn(ours, theirs)).toBe(theirs)
   })

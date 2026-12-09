@@ -38,7 +38,13 @@ const SHADOW_TOKENS = Object.keys(theme.boxShadow).filter(
 )
 
 const DEPRECATED_COLOURS = deprecatedColorTokens
-const DEPRECATED_SHADOWS = ['blue', 'brandGreen10']
+const DEPRECATED_SHADOWS = [
+  'blue',
+  'red',
+  'green',
+  'brandGreen',
+  'brandGreen10'
+]
 
 const KEPT_COLOURS: string[] = []
 const KEPT_SHADOWS: string[] = []
@@ -106,7 +112,7 @@ describe('unused theme tokens', () => {
     )
     expect(COLOUR_TOKENS).not.toContain('grey-500')
     expect(COLOUR_TOKENS).not.toContain('foreground-muted-dark')
-    expect(SHADOW_TOKENS).toContain('brandGreen')
+    expect(SHADOW_TOKENS).toContain('focus-error')
     expect(SHADOW_TOKENS).not.toContain('md')
   })
 
