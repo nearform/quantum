@@ -37,63 +37,6 @@ const setBodyOverride = (scheme: Scheme | null) => {
   applyBodyTheme()
 }
 
-let lastPane: Scheme | null = null
-
-const trackPane = (event: Event) => {
-  const target = event.target
-  if (!(target instanceof Element)) return
-  const pane = target.closest<HTMLElement>('[data-color-pane]')
-  if (pane) lastPane = pane.dataset.colorPane as Scheme
-  else if (target.closest('#storybook-root, #storybook-docs')) lastPane = null
-}
-
-for (const type of ['pointerdown', 'pointerover', 'focusin', 'keydown']) {
-  document.addEventListener(type, trackPane, true)
-}
-
-const isPortal = (node: Node): node is HTMLElement =>
-  node instanceof HTMLElement &&
-  !['SCRIPT', 'STYLE', 'LINK'].includes(node.tagName) &&
-  !node.id.startsWith('storybook-') &&
-  ![...node.classList].some(name => name.startsWith('sb-'))
-
-const panePortals = new Map<Node, MutationObserver>()
-
-const keepPaneTheme = (node: HTMLElement, scheme: Scheme) => {
-  node.dataset.theme = scheme
-  const observer = new MutationObserver(() => {
-    if (node.dataset.theme !== scheme) node.dataset.theme = scheme
-  })
-  observer.observe(node, { attributes: true, attributeFilter: ['data-theme'] })
-  panePortals.set(node, observer)
-}
-
-const release = (node: Node) => {
-  panePortals.get(node)?.disconnect()
-  panePortals.delete(node)
-}
-
-const livePane = () => {
-  if (
-    lastPane &&
-    !document.querySelector(`[data-color-pane="${CSS.escape(lastPane)}"]`)
-  ) {
-    lastPane = null
-  }
-  return lastPane
-}
-
-new MutationObserver(records => {
-  for (const record of records) {
-    record.removedNodes.forEach(release)
-    const pane = livePane()
-    if (!pane || pane === document.body.dataset.theme) continue
-    record.addedNodes.forEach(node => {
-      if (isPortal(node)) keepPaneTheme(node, pane)
-    })
-  }
-}).observe(document.body, { childList: true })
-
 type Layout = 'centered' | 'padded' | 'fullscreen'
 
 const paneLayout: Record<Layout, string> = {

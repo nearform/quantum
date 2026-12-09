@@ -85,6 +85,16 @@ Quantum leaves `:root` alone, so a page without a theme keeps its own
 Themes nest: `data-theme="light"` on a wrapper inside a dark page gives that
 wrapper the light values, for a light pane next to a dark one.
 
+That includes overlays. Popover, Select, SortAndShow, the SplitButton menu, the
+DateInput calendar and Modal render at the end of `<body>`, outside the pane
+they were opened from, so each one copies the nearest `data-theme` around it
+onto its portalled element when it opens. A Select in
+`<aside data-theme="dark">` on a light page opens a dark listbox, and a Popover
+inside `data-theme="ocean-light"` opens in Ocean light. The copy is skipped when
+the overlay would get the same theme from `<body>` anyway, so a page-wide theme
+switch still reaches an open overlay. Set `data-theme` on the content yourself
+(`<PopoverContent data-theme="dark">`) to override it.
+
 ### Overriding a token in one theme
 
 Because nothing in a component asks for a theme by name, overriding a token in a

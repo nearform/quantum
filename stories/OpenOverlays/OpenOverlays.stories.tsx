@@ -1,7 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, screen } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/Popover'
-import { Button, Link, SortAndShow, SortAndShowControl } from '@/index'
+import {
+  Button,
+  Link,
+  Modal,
+  ModalContent,
+  ModalTitle,
+  ModalTrigger,
+  Select as QuantumSelect,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SortAndShow,
+  SortAndShowControl,
+  SplitButton,
+  SplitButtonItem
+} from '@/index'
 import { AppHeaderDemo } from '../AppHeader/AppHeader.example'
 import { DateInputDemo } from '../DateInput/DateInput.example'
 import { ModalFormDemo } from '../Modal/ModalForm.example'
@@ -121,4 +137,118 @@ export const AppHeaderMenu: Story = {
   globals: WebsiteHeaderMenu.globals,
   render: () => <AppHeaderDemo />,
   play: WebsiteHeaderMenu.play
+}
+
+const NESTED_THEMES = ['light', 'dark'] as const
+
+const NestedPane = ({ theme }: { theme: string }) => (
+  <section
+    data-theme={theme}
+    aria-label={`${theme} pane`}
+    className="flex flex-wrap items-start gap-4 bg-background p-4 text-foreground"
+  >
+    <div
+      data-testid="surface"
+      className="h-6 w-6 rounded-sm bg-background-surface"
+    />
+    <QuantumSelect>
+      <SelectTrigger aria-label={`${theme} select`} className="w-40">
+        <SelectValue placeholder="Pick one" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="easy">Easy</SelectItem>
+        <SelectItem value="hard">Hard</SelectItem>
+      </SelectContent>
+    </QuantumSelect>
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button>{`${theme} popover`}</Button>
+      </PopoverTrigger>
+      <PopoverContent aria-label={`${theme} popover content`}>
+        Popover body
+      </PopoverContent>
+    </Popover>
+    <SplitButton label="Save" menuLabel={`${theme} save options`}>
+      <SplitButtonItem>Save as draft</SplitButtonItem>
+    </SplitButton>
+    <Modal>
+      <ModalTrigger asChild>
+        <Button>{`${theme} modal`}</Button>
+      </ModalTrigger>
+      <ModalContent aria-describedby={undefined}>
+        <ModalTitle className="p-6">Modal in the {theme} pane</ModalTitle>
+      </ModalContent>
+    </Modal>
+  </section>
+)
+
+export const NestedThemes: Story = {
+  parameters: Select.parameters,
+  render: () => (
+    <div className="grid gap-4">
+      {NESTED_THEMES.map(theme => (
+        <NestedPane key={theme} theme={theme} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const background = (element: Element) =>
+      getComputedStyle(element).backgroundColor
+
+    for (const theme of NESTED_THEMES) {
+      const pane = within(canvas.getByRole('region', { name: `${theme} pane` }))
+      const surface = background(pane.getByTestId('surface'))
+
+      const openAndCompare = async (
+        name: string,
+        open: () => Promise<void>,
+        role: 'listbox' | 'dialog' | 'menu'
+      ) =>
+        step(`${name} in the ${theme} pane`, async () => {
+          await waitFor(
+            async () => {
+              if (!screen.queryByRole(role)) await open()
+              await expect(screen.getByRole(role)).toBeVisible()
+            },
+            { timeout: 3000 }
+          )
+          const overlay = screen.getByRole(role)
+          await expect(overlay.closest('[data-theme]')).toHaveAttribute(
+            'data-theme',
+            theme
+          )
+          await expect(background(overlay)).toBe(surface)
+          await userEvent.keyboard('{Escape}')
+          await waitFor(() => expect(screen.queryByRole(role)).toBeNull())
+        })
+
+      await openAndCompare(
+        'Select',
+        () => userEvent.click(pane.getByRole('combobox')),
+        'listbox'
+      )
+      await openAndCompare(
+        'Popover',
+        () =>
+          userEvent.click(
+            pane.getByRole('button', { name: `${theme} popover` })
+          ),
+        'dialog'
+      )
+      await openAndCompare(
+        'SplitButton menu',
+        () =>
+          userEvent.click(
+            pane.getByRole('button', { name: `${theme} save options` })
+          ),
+        'menu'
+      )
+      await openAndCompare(
+        'Modal',
+        () =>
+          userEvent.click(pane.getByRole('button', { name: `${theme} modal` })),
+        'dialog'
+      )
+    }
+  }
 }

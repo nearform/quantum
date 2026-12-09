@@ -7,6 +7,7 @@ import * as SeparatorPrimitive from '@radix-ui/react-separator'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 
 import { overlay, overlayCollisionPadding } from '../../lib/overlay.ts'
+import { usePortalTheme } from '../../lib/portalTheme.tsx'
 import { cn } from '../../lib/utils.ts'
 
 const popoverVariants = cva([
@@ -44,20 +45,26 @@ const PopoverContent = React.forwardRef<
       ...props
     },
     ref
-  ) => (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content
-        ref={ref}
-        align={align}
-        sideOffset={sideOffset}
-        collisionPadding={collisionPadding}
-        className={cn(popoverVariants(), className)}
-        {...props}
-      >
-        {children}
-      </PopoverPrimitive.Content>
-    </PopoverPrimitive.Portal>
-  )
+  ) => {
+    const { anchor, contentRef } = usePortalTheme(ref)
+    return (
+      <>
+        {anchor}
+        <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Content
+            ref={contentRef}
+            align={align}
+            sideOffset={sideOffset}
+            collisionPadding={collisionPadding}
+            className={cn(popoverVariants(), className)}
+            {...props}
+          >
+            {children}
+          </PopoverPrimitive.Content>
+        </PopoverPrimitive.Portal>
+      </>
+    )
+  }
 )
 PopoverContent.displayName = PopoverPrimitive.Content.displayName
 
