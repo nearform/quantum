@@ -106,3 +106,93 @@ export const CustomThemeBlock: Story = {
     )
   }
 }
+
+const RED = 'rgb(255, 0, 0)'
+const MAROON = 'rgb(153, 0, 0)'
+const BLUE = 'rgb(0, 0, 255)'
+const LIME = 'rgb(0, 255, 0)'
+const YELLOW = 'rgb(255, 255, 0)'
+const WHITE = 'rgb(255, 255, 255)'
+
+const focusRingOf = async (canvasElement: HTMLElement, name: string) => {
+  const button = within(canvasElement).getByRole('button', { name })
+  while (document.activeElement !== button) await userEvent.tab()
+  return getComputedStyle(button).boxShadow
+}
+
+export const OverridesScopedToEachTheme: Story = {
+  globals: { scheme: 'dark', theme: 'single' },
+  render: () => (
+    <>
+      <style>{`:root:not([data-theme]), [data-theme='light'] {
+        --color-button-primary: ${MAROON};
+        --color-foreground: ${MAROON};
+        --color-focus-ring-edge: ${LIME};
+      }
+      [data-theme='dark'] {
+        --color-button-primary: ${YELLOW};
+      }`}</style>
+      <div data-theme="dark" className="bg-background p-4 text-foreground">
+        <p className="quantum-reset font-sans leading-6">Dark text</p>
+        <Button>Dark</Button>
+        <div data-theme="light" className="bg-background p-4 text-foreground">
+          <p className="quantum-reset font-sans leading-6">Light text</p>
+          <Button>Light pane</Button>
+        </div>
+      </div>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const colourOf = (text: string) =>
+      getComputedStyle(within(canvasElement).getByText(text)).color
+
+    await expect(fillOf(canvasElement, 'Dark')).toBe(YELLOW)
+    await expect(fillOf(canvasElement, 'Light pane')).toBe(MAROON)
+    await expect(colourOf('Light text')).toBe(MAROON)
+    await expect(colourOf('Dark text')).not.toBe(MAROON)
+
+    const darkRing = await focusRingOf(canvasElement, 'Dark')
+    const lightRing = await focusRingOf(canvasElement, 'Light pane')
+
+    await expect(darkRing).toContain(WHITE)
+    await expect(darkRing).not.toContain(LIME)
+    await expect(lightRing).toContain(LIME)
+    ;(document.activeElement as HTMLElement).blur()
+  }
+}
+
+export const FocusRingEdgeFollowsItsScope: Story = {
+  globals: { scheme: 'light', theme: 'single' },
+  render: () => (
+    <>
+      <style>{`[data-theme='ocean'] {
+        color-scheme: light;
+        --color-background: #ffffff;
+        --color-foreground-inverse: #ffffff;
+        --color-button-primary: #0b5c7a;
+        --color-focus-ring-edge: ${BLUE};
+      }`}</style>
+      <div className="flex gap-4 p-4">
+        <Button>Default</Button>
+        <div data-theme="ocean" className="flex gap-4 bg-background p-4">
+          <Button>Ocean</Button>
+          <div style={{ '--color-focus-ring-edge': RED } as CSSProperties}>
+            <Button>Inline</Button>
+          </div>
+        </div>
+      </div>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const defaultRing = await focusRingOf(canvasElement, 'Default')
+    const oceanRing = await focusRingOf(canvasElement, 'Ocean')
+    const inlineRing = await focusRingOf(canvasElement, 'Inline')
+
+    await expect(defaultRing).toContain('rgb(0, 14, 56)')
+    await expect(oceanRing).toContain(BLUE)
+    await expect(oceanRing).toContain(BRAND_GREEN)
+    await expect(inlineRing).toContain(RED)
+    await expect(inlineRing).not.toContain(BLUE)
+    ;(document.activeElement as HTMLElement).blur()
+  }
+}

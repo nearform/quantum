@@ -6,6 +6,7 @@ import { accent } from './accent.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
 import { disabled } from './disabled.ts'
+import { focusRing } from './focus.ts'
 import {
   calendar,
   card,
@@ -30,6 +31,7 @@ export default {
   feedback: feedback,
   button: button,
   disabled,
+  'focus-ring': focusRing,
   card,
   calendar,
   checkbox,

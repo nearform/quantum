@@ -14,23 +14,34 @@ be restyled without a Tailwind build:
 }
 ```
 
-Your declaration is unlayered and ours is in the `theme` layer, so yours wins,
-and every utility that reads the token follows it — `bg-accent`,
-`[&>*:focus]:bg-accent` and the rest. A semantic token set on `:root` like this
-applies in every theme, dark included; see [Themes](#themes) to give each
-theme its own value. The focus and
-field-state rings read the colour tokens too, so redeclaring
-`--color-brandGreen-100` also recolours the focus ring. Its outer edge,
-`--quantum-focus-ring`, is resolved on `:root`, so override
-`--color-brandMidnight-100` there rather than on a nested element.
+Your declaration is unlayered and ours is in a layer, so yours wins, and every
+utility that reads the token follows it — `bg-accent`, `[&>*:focus]:bg-accent`
+and the rest. That includes our dark theme: unlayered beats layered whatever
+the selector, so a token set on plain `:root` applies in dark mode too, and it
+doesn't reach a nested light pane either. For anything that should differ
+between themes, scope it to the theme instead; see
+[Overriding a token in one theme](#overriding-a-token-in-one-theme).
+
+The focus and field-state rings read the colour tokens where they are drawn, so
+redeclaring `--color-brandGreen-100` recolours the focus ring's halo and
+`--color-focus-ring-edge` its outer edge, on `:root`, in a theme's block or on
+any element.
 
 The ring itself is the `focus-ring` utility: a 4px `brandGreen-100` halo with a
-2px outer edge that is navy in the light theme and white in the dark one. Apply it
+2px `--color-focus-ring-edge` outer edge, navy in the light theme and white in
+the dark one. Apply it
 with the state you want, such as `focus-visible:focus-ring` on a control or
 `focus-within:focus-ring` on a wrapper, to match our components in your own.
 It draws `shadow-focus`. An invalid or valid field swaps it for
 `shadow-focus-error` or `shadow-focus-success`, a 4px ring in
 `--color-feedback-error-ring` or `--color-feedback-success-ring`.
+
+Draw the ring with these utilities (or `@apply focus-ring` in your own CSS),
+not with `box-shadow: var(--shadow-focus)`. The utilities carry the shadow's
+value, so its colours are looked up on the focused element. The
+`--shadow-focus` variable is declared on `:root`, and a `var()` inside a custom
+property is resolved where it is declared, so it keeps the `:root` colours and
+ignores a theme or nested override.
 
 `shadow-brandGreen10` is deprecated and goes in 2.0.
 
@@ -79,13 +90,14 @@ wrapper the light values, for a light pane next to a dark one.
 ### Overriding a token in one theme
 
 Because nothing in a component asks for a theme by name, overriding a token in a
-theme's block restyles every component that uses it. To give the light and dark
-themes their own values, scope each override to its theme:
+theme's block restyles every component that uses it. Scope each override to the
+theme it belongs to:
 
 ```css
-:root,
+:root:not([data-theme]),
 [data-theme='light'] {
   --color-accent: #123456;
+  --color-focus-ring-edge: #123456;
 }
 
 [data-theme='dark'] {
@@ -93,8 +105,24 @@ themes their own values, scope each override to its theme:
 }
 ```
 
-Include `:root` in the light selector so that a page with no theme set gets
-your value as well.
+Each selector matches its own theme only, so:
+
+- the light value stays out of dark mode, and a token you only set for light
+  keeps our dark value;
+- a light pane inside a dark page, `<div data-theme="light">`, gets your light
+  value, because the pane matches `[data-theme='light']` itself;
+- `:root:not([data-theme])` covers a page that has no theme set at all. If
+  `themeInitScript` or your server always puts `data-theme` on `<html>`, you can
+  drop it.
+
+Don't write the light override on plain `:root` or `:root, [data-theme='light']`.
+`:root` is `<html>` whichever theme it is in, so the light value is applied there
+in dark mode too, and it only stays out if a dark override for the same token
+happens to come later in your CSS.
+
+If you still switch themes with the deprecated `.dark` class and no
+`data-theme`, write `:root:not([data-theme], .dark)` for light, and add `.light`
+and `.dark` to the theme selectors.
 
 ### Adding your own theme
 
@@ -112,8 +140,8 @@ block under a name of your choosing:
 }
 ```
 
-It doesn't build on our light or dark block: any token it leaves out keeps the
-light value from `:root`, so set every token in
+It doesn't build on our light or dark block: any token it leaves out is
+inherited from the theme around it, light or dark, so set every token in
 [the theme contract](#the-theme-contract) (`themeTokens` lists them for code),
 and set `color-scheme` so native controls match. Select it with
 `data-theme="ocean"`, on `<html>` for the whole page or on any element for part
@@ -402,12 +430,12 @@ The count badge on a tab.
 
 ### Focus ring
 
-The focus ring: a halo, and an outer edge that keeps it visible on any fill.
+The focus ring: a halo, and an outer edge that keeps it visible on any fill. Both are read where the ring is drawn, so each can be set per theme or on any element.
 
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--color-brandGreen-100` | `#03e5a4` | `#03e5a4` |
-| `--quantum-focus-ring` | `#000e38` | `#fff` |
+| `--color-focus-ring-edge` | `#000e38` | `#fff` |
 
 ### Ring shadows
 
@@ -415,7 +443,7 @@ The focus ring, and the ring on an invalid or valid field that has focus. Their 
 
 | Token | Default |
 | --- | --- |
-| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38))` |
+| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)` |
 | `--shadow-focus-error` | `0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)` |
 | `--shadow-focus-success` | `0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)` |
 

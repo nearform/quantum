@@ -141,7 +141,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
 
       expect(rule).toMatch(/^[^{]*:focus-visible \{/)
       expect(rule).toMatch(
-        /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, var\(--color-brandMidnight-100, #000e38\)\)/
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-edge, #000e38\)/
       )
       expect(rule).toMatch(/^[^}]*outline-style: none/)
       expect(css).not.toContain('var(--shadow-focus)')

@@ -3,7 +3,6 @@ import fs from 'fs'
 import path from 'path'
 import { themeCss } from '../scripts/theme-css'
 import colors from '../src/colors'
-import baseStyles, { DARK_THEME } from '../src/tailwind-base'
 import theme from '../src/theme'
 
 const GENERATED = path.join(__dirname, '../src/quantum.css')
@@ -174,28 +173,16 @@ describe('colours inside shadow and focus-ring values', () => {
       .join('')}`
   }
 
-  const values: [string, string][] = [
-    ...Object.entries(theme.boxShadow).map(
-      ([name, value]): [string, string] => [`--shadow-${name}`, value]
-    ),
-    ...Object.entries(baseStyles)
-      .filter(([, block]) => '--quantum-focus-ring' in block)
-      .map(([selector, block]): [string, string] => [
-        `${selector} --quantum-focus-ring`,
-        (block as Record<string, string>)['--quantum-focus-ring']
-      ])
-  ]
+  const values: [string, string][] = Object.entries(theme.boxShadow).map(
+    ([name, value]): [string, string] => [`--shadow-${name}`, value]
+  )
 
   const TOKEN_REFERENCE = /var\(--color-([A-Za-z0-9-]+),\s*([^)]+)\)/g
   const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi
 
   it('finds the values to check', () => {
     expect(values.map(([name]) => name)).toEqual(
-      expect.arrayContaining([
-        '--shadow-focus',
-        ':root --quantum-focus-ring',
-        `${DARK_THEME} --quantum-focus-ring`
-      ])
+      expect.arrayContaining(['--shadow-focus'])
     )
   })
 

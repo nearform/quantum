@@ -119,7 +119,7 @@ const itemVariants = cva([
     'hover:bg-background-alt',
     'data-[highlighted]:bg-background-alt',
     'data-[highlighted]:inset-ring-2',
-    'data-[highlighted]:inset-ring-(--quantum-focus-ring)'
+    'data-[highlighted]:inset-ring-focus-ring-edge'
   ]
 ])
 
