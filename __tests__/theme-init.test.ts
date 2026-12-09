@@ -78,6 +78,54 @@ describe('themeInitScript', () => {
     }
   )
 
+  describe('when code of your own toggles the dark class', () => {
+    const settle = () => new Promise(resolve => setTimeout(resolve))
+
+    it('moves data-theme with it, both ways', async () => {
+      localStorage.setItem('theme', 'light')
+      runScript()
+
+      html.classList.add('dark')
+      await settle()
+      expect(html.dataset.theme).toBe('dark')
+
+      html.classList.remove('dark')
+      await settle()
+      expect(html.dataset.theme).toBe('light')
+    })
+
+    it('switches a theme of the app’s own to dark', async () => {
+      localStorage.setItem('theme', 'ocean')
+      runScript()
+
+      html.classList.add('dark')
+      await settle()
+      expect(html.dataset.theme).toBe('dark')
+    })
+
+    it('leaves data-theme alone when other classes change', async () => {
+      localStorage.setItem('theme', 'light')
+      runScript()
+      html.setAttribute('data-theme', 'dark')
+
+      html.classList.add('js')
+      await settle()
+      html.classList.remove('js')
+      await settle()
+      expect(html.dataset.theme).toBe('dark')
+    })
+
+    it('agrees with setTheme', async () => {
+      localStorage.setItem('theme', 'dark')
+      runScript()
+
+      setTheme('ocean')
+      await settle()
+      expect(html.dataset.theme).toBe('ocean')
+      expect(html.classList.contains('dark')).toBe(false)
+    })
+  })
+
   it('opens light rather than throwing where there is no matchMedia', () => {
     withSystemDark(null)
     expect(runScript).not.toThrow()

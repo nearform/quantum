@@ -34,6 +34,26 @@ export function applyTheme(name: string) {
   root.classList.toggle('dark', name === 'dark')
 }
 
+const DARK_CLASS = /(^|\s)dark(\s|$)/
+
+/**
+ * Keeps `data-theme` in step when code of your own adds or removes the
+ * deprecated `.dark` class on `<html>`, so a page switched that way still
+ * switches. Pass it the records of a `MutationObserver` watching `<html>`'s
+ * `class` with `attributeOldValue`. Other class changes are ignored, and so is
+ * `data-theme` set on its own.
+ */
+export function followDarkClass(records: MutationRecord[]) {
+  const change = records.find(record => record.attributeName === 'class')
+  if (!change) return
+  const root = document.documentElement
+  const dark = root.classList.contains('dark')
+  if (dark === DARK_CLASS.test(change.oldValue ?? '')) return
+  const theme = root.getAttribute(THEME_ATTRIBUTE)
+  if (dark && theme !== 'dark') root.setAttribute(THEME_ATTRIBUTE, 'dark')
+  if (!dark && theme === 'dark') root.setAttribute(THEME_ATTRIBUTE, 'light')
+}
+
 /**
  * Switches the page to the theme called `name` and remembers it, so
  * `themeInitScript` opens the next visit in it and every `ThemeToggle`
@@ -51,8 +71,9 @@ export function setTheme(name: string) {
 
 /**
  * The script to inline, as a string. A stored theme name wins; otherwise it
- * follows the operating system's light or dark preference. It never throws:
- * storage can be blocked and `matchMedia` can be missing, and the page then
- * opens light.
+ * follows the operating system's light or dark preference. It then keeps
+ * `data-theme` in step with the `.dark` class, as `followDarkClass` does. It
+ * never throws: storage can be blocked and `matchMedia` can be missing, and the
+ * page then opens light.
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}')||(matchMedia('${DARK_SCHEME_QUERY}').matches?'dark':'light'),h=document.documentElement;h.setAttribute('${THEME_ATTRIBUTE}',t);h.classList.toggle('dark',t==='dark')}catch(e){}})()`
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}')||(matchMedia('${DARK_SCHEME_QUERY}').matches?'dark':'light'),h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`

@@ -145,10 +145,12 @@ and still work until they are removed. `setTheme`, `ThemeToggle` and
 `themeInitScript` keep the `.dark` class on `<html>` in step with the attribute
 until then.
 
-If your own code switches themes by toggling `.dark` on `<html>`, and you also
-use `themeInitScript` or `ThemeToggle`, switch your code to `setTheme`. Those
-two write `data-theme` as well, and an attribute left at `light` while only the
-class changes keeps the page light.
+If your own code switches themes by toggling `.dark` on `<html>`, it keeps
+working alongside `themeInitScript` and `ThemeToggle`: both watch the class and
+move `data-theme` to `dark` when it is added, and back to `light` when it is
+removed. Switching to `setTheme` is still the way forward, since the class goes
+when it is removed. If you run neither, a page that toggles `.dark` without
+`data-theme` works as before.
 
 The theme doesn't define a `dark` variant. To use `dark:` classes in your own
 code, see

@@ -105,6 +105,26 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use light theme')
   })
 
+  it('follows the dark class when something else changes it', async () => {
+    const button = mount(<ThemeToggle />).querySelector('button')!
+
+    await act(async () => {
+      html.classList.add('dark')
+      await Promise.resolve()
+    })
+
+    expect(html.dataset.theme).toBe('dark')
+    expect(labelOf(button)).toBe('Use light theme')
+
+    await act(async () => {
+      html.classList.remove('dark')
+      await Promise.resolve()
+    })
+
+    expect(html.dataset.theme).toBe('light')
+    expect(labelOf(button)).toBe('Use dark theme')
+  })
+
   it('follows setTheme', async () => {
     const changes: string[] = []
     const button = mount(
