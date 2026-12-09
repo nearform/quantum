@@ -386,7 +386,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
   it('drives dark mode from the .dark class, not the OS', () => {
     const css = globalCss()
 
-    expect(css).toContain(':is(.dark')
+    expect(css).toMatch(/\.dark\s*\{[^}]*color-scheme:\s*dark/)
     expect(css).not.toMatch(/prefers-color-scheme:\s*dark/)
   })
 

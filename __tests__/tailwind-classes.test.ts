@@ -144,6 +144,14 @@ const darkClasses = (tokens: string[]) =>
   tokens.filter(token => splitVariants(token).variants.includes('dark'))
 
 describe('dark: classes in src/components and src/lib', () => {
+  it('keeps the dark variant on the .dark class for consumers', async () => {
+    const ds = await loadQuantumDesignSystem()
+    const [css] = ds.candidatesToCss(['dark:bg-accent'])
+
+    expect(css).toContain(':is(.dark, .dark *)')
+    expect(css).not.toContain('prefers-color-scheme')
+  })
+
   const files = [
     ...componentFiles.map(file => ({ dir: COMPONENTS, file })),
     ...sourceFiles(LIB).map(file => ({ dir: LIB, file }))
