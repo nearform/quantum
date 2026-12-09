@@ -63,8 +63,22 @@ const isNotLabel = (child: React.ReactNode) => {
   )
 }
 
+const flattenFragments = (
+  children: React.ReactNode,
+  prefix = ''
+): React.ReactNode[] =>
+  React.Children.toArray(children).flatMap(child => {
+    if (!React.isValidElement(child)) return [child]
+    const key = `${prefix}${child.key ?? ''}`
+    if (child.type === React.Fragment) {
+      const inner = (child.props as { children?: React.ReactNode }).children
+      return flattenFragments(inner, key)
+    }
+    return [prefix ? React.cloneElement(child, { key }) : child]
+  })
+
 export const truncateTextChildren = (children: React.ReactNode) => {
-  const items = React.Children.toArray(children).filter(child => child !== '')
+  const items = flattenFragments(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
     const start = items.findIndex(child => !isNotLabel(child))
     if (start === -1) {

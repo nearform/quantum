@@ -234,6 +234,24 @@ describe('truncateSlotChildren', () => {
     ])
   })
 
+  it('looks inside a fragment for the element label and badge', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          <>
+            <span>Label</span>
+            <Badge>3</Badge>
+          </>,
+          false
+        )}
+      </p>
+    )
+
+    expect(container.innerHTML).toContain(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
+    )
+  })
+
   it('wraps icon-only children as one piece', () => {
     const { container } = render(<p>{truncateSlotChildren(<svg />, false)}</p>)
 
