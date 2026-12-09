@@ -10,15 +10,13 @@ const box: Record<FieldState, string[]> = {
   error: [
     'border-2',
     'border-feedback-error',
-    'bg-feedback-error-subtle',
-    'dark:bg-background-alt',
+    'bg-feedback-error-field',
     'hover:border-feedback-error-strong'
   ],
   success: [
     'border-2',
     'border-feedback-success',
-    'bg-feedback-success-subtle',
-    'dark:bg-background-alt',
+    'bg-feedback-success-field',
     'hover:border-feedback-success-strong'
   ]
 }
@@ -29,16 +27,8 @@ export const fieldWrapperStates: Record<FieldState, string[]> = {
     'focus-within:focus-ring',
     'hover:focus-within:border-border-focus'
   ],
-  error: [
-    ...box.error,
-    'focus-within:shadow-red',
-    'dark:focus-within:shadow-red-400'
-  ],
-  success: [
-    ...box.success,
-    'focus-within:shadow-green',
-    'dark:focus-within:shadow-green-400'
-  ]
+  error: [...box.error, 'focus-within:shadow-red'],
+  success: [...box.success, 'focus-within:shadow-green']
 }
 
 export const fieldControlStates: Record<FieldState, string[]> = {
@@ -47,16 +37,8 @@ export const fieldControlStates: Record<FieldState, string[]> = {
     'focus-visible:focus-ring',
     'hover:focus-visible:border-border-focus'
   ],
-  error: [
-    ...box.error,
-    'focus-visible:shadow-red',
-    'dark:focus-visible:shadow-red-400'
-  ],
-  success: [
-    ...box.success,
-    'focus-visible:shadow-green',
-    'dark:focus-visible:shadow-green-400'
-  ]
+  error: [...box.error, 'focus-visible:shadow-red'],
+  success: [...box.success, 'focus-visible:shadow-green']
 }
 
 export const fieldWrapperDisabled = [

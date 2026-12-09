@@ -1750,7 +1750,7 @@ describe('CheckboxGroup accessibility', () => {
 
     openingTags(html, 'button').forEach(button => {
       expect(attribute(button, 'aria-invalid')).toBeTruthy()
-      expect(button).toContain('border-feedback-error')
+      expect(button).toContain('border-feedback-error-border')
     })
 
     const valid = renderToStaticMarkup(
@@ -1872,7 +1872,7 @@ describe('RadioGroup accessibility', () => {
     expect(attribute(radio, 'aria-invalid')).toBe('true')
     // The border follows the attribute rather than the group, so the two
     // cannot come apart.
-    expect(radio).toContain('border-feedback-error')
+    expect(radio).toContain('border-feedback-error-border')
   })
 
   it('describes a single radio with the hint that belongs to it', () => {

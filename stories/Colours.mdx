@@ -129,8 +129,8 @@ it is that weight and not a nearer one.
 <ColorWrapper darkMode={true} colorPalette={aliasColors.feedback} />
 
 Every status but `danger` has two companions. `-subtle` is the pale fill behind
-a status (`bg-feedback-error-subtle` on a Toast, Chip, Badge or field). In dark
-mode it is the page background, so the border carries the status there.
+a status (`bg-feedback-error-subtle` on a Toast, Chip or Badge). In dark mode it
+is the page background, so the border carries the status there.
 
 <ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'subtle')} />
 
@@ -138,6 +138,22 @@ mode it is the page background, so the border carries the status there.
 light fill than the base colour gives (`text-feedback-warning-strong`).
 
 <ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'strong')} />
+
+`error` and `success` also carry the field states. `-field` is the fill of an
+error or success field: the `-subtle` tint in light, and the field's own
+`background-alt` in dark, where a field sits raised off the page. `-ring` is
+the 4px focus ring `shadow-red` and `shadow-green` draw, a lighter `-400` shade
+in dark mode.
+
+<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'field')} />
+
+<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'ring')} />
+
+`feedback-error-border` is the invalid border of a Checkbox or Radio. It is
+`red-400` in dark mode rather than `feedback-error`'s `red-300`, which reads as
+pale grey at that size.
+
+<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'border')} />
 
 ### Background
 <ColorWrapper darkMode={true} colorPalette={aliasColors.background} />
