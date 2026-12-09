@@ -197,9 +197,9 @@ describe('Calendar rendering', () => {
     // 2024-06-01 is a Saturday, so the Monday-first grid opens with five outside days.
     const outside = classesOf(openingTag(cellFor(html, '2024-05-27'), 'td'))
     expect(outside).toContain('not-data-selected:text-calendar-outside')
-    expect(classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))).toContain(
-      'opacity-50'
-    )
+    const disabled = classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))
+    expect(disabled).toContain('text-disabled-foreground')
+    expect(disabled.filter(c => c.startsWith('opacity-'))).toEqual([])
   })
 })
 

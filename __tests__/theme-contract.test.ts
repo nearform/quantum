@@ -134,21 +134,17 @@ const PENDING: Record<string, string[]> = {
     'hover:border-brandGreen-100'
   ],
   'components/Checkbox/index.tsx': [
-    'data-[state=checked]:text-white',
-    'data-[state=indeterminate]:text-white'
+    'enabled:data-[state=checked]:text-white',
+    'enabled:data-[state=indeterminate]:text-white'
   ],
   'components/Meter/index.tsx': [
     'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,rgba(255,255,255,0.4)_2px,rgba(255,255,255,0.4)_4px)]'
   ],
   'components/Popover/index.tsx': ['bg-grey-200'],
   'components/ProgressBar/index.tsx': ['bg-grey-500'],
-  'components/Radio/RadioGroupItem.tsx': ['text-white'],
+  'components/Radio/RadioGroupItem.tsx': ['enabled:text-white'],
   'components/Select/index.tsx': ['bg-grey-200'],
-  'components/Slider/index.tsx': ['bg-grey-500'],
-  'components/Switch/index.tsx': [
-    'disabled:bg-grey-200',
-    'data-[disabled]:bg-grey-300'
-  ]
+  'components/Slider/index.tsx': ['bg-grey-500']
 }
 
 describe('the theme contract', () => {

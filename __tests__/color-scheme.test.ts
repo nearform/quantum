@@ -38,6 +38,7 @@ const SEMANTIC = [
   'border',
   'feedback',
   'button',
+  'disabled',
   'card',
   'calendar',
   'checkbox',

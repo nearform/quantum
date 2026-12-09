@@ -124,7 +124,7 @@ describe('Checkbox in a selected table row', () => {
     )
 
     expect(classesOf(container!.querySelector('[role="checkbox"]'))).toContain(
-      '[tr[data-state=selected]_&]:border-checkbox-selected-row'
+      '[tr[data-state=selected]_&]:enabled:border-checkbox-selected-row'
     )
   })
 

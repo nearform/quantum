@@ -259,7 +259,7 @@ const stepperNavButtonVariants = cva([
   'focus-visible:underline',
   'focus-visible:focus-ring',
   'disabled:cursor-not-allowed disabled:no-underline',
-  'disabled:text-foreground-subtle'
+  'disabled:text-disabled-foreground'
 ])
 
 interface StepperNavProps extends Omit<

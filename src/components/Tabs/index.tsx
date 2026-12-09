@@ -54,7 +54,7 @@ const tabsTriggerVariants = cva(
     'data-[state=active]:text-foreground-inverse',
     'disabled:cursor-default',
     'disabled:pointer-events-none',
-    'disabled:text-foreground-subtle',
+    'disabled:text-disabled-foreground',
     '[&_svg]:shrink-0'
   ],
   {

@@ -237,7 +237,7 @@ describe('invalid Checkbox and Radio border', () => {
     ]
   ])('%s draws it with one class', (_name, element) => {
     const classes = classesOf(element, 'button')
-    expect(classes).toContain('border-feedback-error-border')
+    expect(classes).toContain('enabled:border-feedback-error-border')
     expect(classes.filter(c => /^dark:(border|bg)-/.test(c))).toEqual([])
   })
 })

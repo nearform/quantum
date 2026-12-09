@@ -65,7 +65,7 @@ const StepButtonStyles = cva([
   'rounded-md',
   'text-foreground',
   'enabled:hover:bg-button-tertiary-hover',
-  'disabled:text-foreground-subtle',
+  'disabled:text-disabled-foreground',
   'focus-visible:focus-ring'
 ])
 

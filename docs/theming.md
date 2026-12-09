@@ -223,7 +223,7 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-secondary-disabled` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-secondary-border` | `#6B7280` | `#6B7280` |
 | `--color-button-secondary-border-hover` | `#1F2A37` | `#97a1b8` |
-| `--color-button-secondary-border-disabled` | `#f4f8fa` | `#1F2A37` |
+| `--color-button-secondary-border-disabled` | `#D1D5DB` | `#374151` |
 | `--color-button-separator` | `#f4f8fa` | `#6B7280` |
 | `--color-button-link` | `currentColor` | `#FFF` |
 | `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
@@ -231,6 +231,16 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-success-disabled` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-warning-disabled` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-danger-disabled` | `#F9FAFB` | `#1F2A37` |
+
+#### `disabled`
+
+Every disabled component: the fill, edge and text of a disabled control, and the text of a disabled tab, page, step, option or day.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-disabled-fill` | `#F9FAFB` | `#1F2A37` |
+| `--color-disabled-border` | `#D1D5DB` | `#374151` |
+| `--color-disabled-foreground` | `#6B7280` | `#6B7280` |
 
 #### `card`
 

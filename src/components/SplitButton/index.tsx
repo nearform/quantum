@@ -66,7 +66,7 @@ const splitButtonSegmentVariants = cva(
           'active:bg-button-primary-focus',
           'data-[state=open]:bg-button-primary-focus',
           'disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground'
         ],
         secondary: [
           'bg-button-secondary',
@@ -76,7 +76,7 @@ const splitButtonSegmentVariants = cva(
           'active:bg-button-secondary-focus',
           'data-[state=open]:bg-button-secondary-focus',
           'disabled:bg-button-secondary-disabled',
-          'disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground'
         ]
       },
       segment: {
@@ -131,7 +131,7 @@ const splitButtonItemVariants = cva([
   'outline-hidden',
   'data-[highlighted]:bg-button-tertiary-hover',
   'data-[disabled]:pointer-events-none',
-  'data-[disabled]:text-foreground-subtle'
+  'data-[disabled]:text-disabled-foreground'
 ])
 
 interface SplitButtonProps

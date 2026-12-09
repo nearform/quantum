@@ -282,8 +282,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
          * A disabled field gets a disabled button: it keeps the field's
          * drawing, and it leaves the tab order and stops calling `onClear`
          * along with the input. A read-only field gets no button at all --
-         * disabling it there would also trip `[&:has(:disabled)]:border-none`
-         * on the field and take away the border a read-only field keeps.
+         * disabling it there would also trip `[&:has(:disabled)]` on the field
+         * and give a read-only field the disabled look.
          * A `rightSideChild` is still shown there, just not as a button.
          */}
         {props.readOnly || !showClearButton ? (
@@ -311,7 +311,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
-          <Label htmlFor={inputId} className="text-foreground">
+          <Label
+            htmlFor={inputId}
+            className={cn(
+              props.disabled ? 'text-disabled-foreground' : 'text-foreground'
+            )}
+          >
             {labelText}
           </Label>
         )}

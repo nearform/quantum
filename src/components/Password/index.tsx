@@ -147,7 +147,12 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     return (
       <div className="box-border flex flex-col gap-3 font-sans">
         {labelText && (
-          <Label htmlFor={inputId} className="text-foreground">
+          <Label
+            htmlFor={inputId}
+            className={cn(
+              props.disabled ? 'text-disabled-foreground' : 'text-foreground'
+            )}
+          >
             {labelText}
           </Label>
         )}

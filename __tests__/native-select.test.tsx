@@ -126,7 +126,7 @@ describe('NativeSelect', () => {
     }
   )
 
-  it('fades the chevron with the field when disabled', () => {
+  it('greys the chevron with the field when disabled', () => {
     const el = render(
       <NativeSelect aria-label="Fruit" disabled>
         {options}
@@ -134,7 +134,9 @@ describe('NativeSelect', () => {
     )
     expect(selectIn(el).disabled).toBe(true)
     expect(selectIn(el).classList).toContain('peer')
-    expect(chevronIn(el)?.classList).toContain('peer-disabled:opacity-50')
+    expect(chevronIn(el)?.classList).toContain(
+      'peer-disabled:text-disabled-foreground'
+    )
   })
 
   it('shows a list box with no chevron and no fixed height when multiple', () => {

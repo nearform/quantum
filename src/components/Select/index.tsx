@@ -115,7 +115,7 @@ const itemVariants = cva([
     'text-sm',
     'outline-hidden',
     'data-[disabled]:pointer-events-none',
-    'data-[disabled]:opacity-50',
+    'data-[disabled]:text-disabled-foreground',
     'hover:bg-background-alt',
     'data-[highlighted]:bg-background-alt',
     'data-[highlighted]:inset-ring-2',

@@ -148,7 +148,7 @@ describe('ButtonGroup in dark mode', () => {
     expect(primary).toContain('[&>*]:text-foreground-inverse')
     expect(
       primary.filter(name => /^\[&>\*:[a-z-]+\]:text-/.test(name))
-    ).toEqual(['[&>*:disabled]:text-foreground-subtle'])
+    ).toEqual(['[&>*:disabled]:text-disabled-foreground'])
   })
 })
 
