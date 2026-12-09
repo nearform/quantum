@@ -21,6 +21,14 @@ export const feedback = {
     strong: {
       DEFAULT: colors.green['700'],
       dark: colors.green['300']
+    },
+    field: {
+      DEFAULT: colors.green['50'],
+      dark: background.alt.dark
+    },
+    ring: {
+      DEFAULT: colors.green['500'],
+      dark: colors.green['400']
     }
   },
   warning: {
@@ -49,6 +57,28 @@ export const feedback = {
     strong: {
       DEFAULT: colors.red['700'],
       dark: colors.red['300']
+    },
+    field: {
+      DEFAULT: colors.red['50'],
+      dark: background.alt.dark
+    },
+    ring: {
+      DEFAULT: colors.red['500'],
+      dark: colors.red['400']
+    },
+    /**
+     * The invalid border of a Checkbox or Radio.
+     *
+     * `red-400` in dark mode: a border owes 3:1 under 1.4.11 on every surface
+     * a group can sit on. Not `feedback-error`'s dark `red-300`, which text
+     * takes because it owes 4.5:1 -- at 20px across, that weight reads as
+     * pale grey rather than as red, and the border's whole job is to say
+     * "this one". `red-400` is 4.14:1 at its worst, which is the dark surface
+     * a card puts under it.
+     */
+    border: {
+      DEFAULT: colors.red['700'],
+      dark: colors.red['400']
     }
   },
   info: {

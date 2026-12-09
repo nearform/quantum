@@ -7,6 +7,11 @@ import { NativeSelect } from '../src/components/NativeSelect'
 import { Password } from '../src/components/Password'
 import { Select, SelectTrigger, SelectValue } from '../src/components/Select'
 import { Textarea } from '../src/components/Textarea'
+import { Checkbox } from '../src/components/Checkbox'
+import { Radio, RadioGroup } from '../src/components/Radio'
+import { background } from '../src/colors/background'
+import { colors } from '../src/colors/base'
+import { feedback } from '../src/colors/feedback'
 import {
   type FieldState,
   fieldControlDisabled,
@@ -17,7 +22,29 @@ import {
   fieldWrapperDisabled,
   fieldWrapperStates
 } from '../src/lib/fieldStates'
-import { elementOf } from './helpers/markup'
+import { classesOf, elementOf } from './helpers/markup'
+
+const luminance = (hex: string) =>
+  [0, 2, 4]
+    .map(
+      i =>
+        parseInt(
+          hex.length === 4
+            ? hex
+                .slice(1)
+                .replace(/./g, c => c + c)
+                .slice(i, i + 2)
+            : hex.slice(i + 1, i + 3),
+          16
+        ) / 255
+    )
+    .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0)
+
+const ratioOf = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
 
 const states: FieldState[] = ['primary', 'error', 'success']
 
@@ -164,5 +191,53 @@ describe('Textarea with no variant', () => {
       elementOf(<Textarea aria-label="Notes" />, 'textarea')
     )
     expect(classes).toEqual(expect.arrayContaining(fieldControlStates.primary))
+  })
+})
+
+describe.each(['error', 'success'] as const)('%s field tokens', state => {
+  it('fills with the subtle tint in light and background-alt in dark', () => {
+    expect(feedback[state].field).toEqual({
+      DEFAULT: feedback[state].subtle.DEFAULT,
+      dark: background.alt.dark
+    })
+  })
+
+  it('switches through tokens rather than dark: classes', () => {
+    const all = [...fieldWrapperStates[state], ...fieldControlStates[state]]
+    expect(all).toContain(`bg-feedback-${state}-field`)
+    expect(all.filter(c => c.startsWith('dark:'))).toEqual([])
+  })
+})
+
+describe('invalid Checkbox and Radio border', () => {
+  it('is feedback-error in light and red-400 in dark', () => {
+    expect(feedback.error.border).toEqual({
+      DEFAULT: feedback.error.DEFAULT,
+      dark: colors.red[400]
+    })
+  })
+
+  it.each([
+    ['page', background.dark],
+    ['surface', background.surface.dark],
+    ['subtle', background.subtle.dark]
+  ])('clears 3:1 on the dark %s', (_name, surface) => {
+    expect(ratioOf(feedback.error.border.dark, surface)).toBeGreaterThanOrEqual(
+      3
+    )
+  })
+
+  it.each([
+    ['Checkbox', <Checkbox key="c" aria-invalid aria-label="Agree" />],
+    [
+      'Radio',
+      <RadioGroup key="r" invalid>
+        <Radio value="a" aria-label="A" />
+      </RadioGroup>
+    ]
+  ])('%s draws it with one class', (_name, element) => {
+    const classes = classesOf(element, 'button')
+    expect(classes).toContain('border-feedback-error-border')
+    expect(classes.filter(c => /^dark:(border|bg)-/.test(c))).toEqual([])
   })
 })

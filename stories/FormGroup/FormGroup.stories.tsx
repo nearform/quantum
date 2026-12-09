@@ -225,7 +225,7 @@ export const AnyControl: Story = {
         <Label>Date</Label>
         <input
           type="date"
-          className="box-border w-full rounded-lg border-2 border-feedback-error bg-feedback-error-subtle p-3 font-sans text-base text-feedback-error outline-hidden [&::-webkit-datetime-edit]:py-0 [&::-webkit-datetime-edit-month-field]:py-0 [&::-webkit-datetime-edit-day-field]:py-0 [&::-webkit-datetime-edit-year-field]:py-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0 dark:bg-background-alt dark:[color-scheme:dark]"
+          className="box-border w-full rounded-lg border-2 border-feedback-error bg-feedback-error-field p-3 font-sans text-base text-feedback-error outline-hidden [&::-webkit-datetime-edit]:py-0 [&::-webkit-datetime-edit-month-field]:py-0 [&::-webkit-datetime-edit-day-field]:py-0 [&::-webkit-datetime-edit-year-field]:py-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0 dark:[color-scheme:dark]"
         />
         <FieldError />
       </FormGroup>

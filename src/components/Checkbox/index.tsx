@@ -39,8 +39,7 @@ const checkboxVariants = cva(
       'data-[state=checked]:text-white',
       'data-[state=indeterminate]:bg-border',
       'data-[state=indeterminate]:text-white'
-    ],
-    ['dark:data-[state=unchecked]:bg-background-alt']
+    ]
   ],
   {
     variants: {
@@ -48,17 +47,9 @@ const checkboxVariants = cva(
        * Driven by the box's own `aria-invalid` rather than by a prop of its
        * own, so the box that announces itself as invalid is the box that looks
        * it and the two cannot drift apart.
-       *
-       * `red-400` in dark mode: `feedback-error` is 3.66:1 on the dark page
-       * background, and a border owes 3:1 under 1.4.11 on every surface a
-       * group can sit on. Not `FieldError`'s `red-300`, which the message
-       * takes because text owes 4.5:1 -- at 20px across, that weight reads as
-       * pale grey rather than as red, and the border's whole job is to say
-       * "this one". `red-400` is 4.14:1 at its worst, which is the dark
-       * surface a card puts under it.
        */
       invalid: {
-        true: ['border-feedback-error', 'dark:border-red-400'],
+        true: ['border-feedback-error-border'],
         false: [
           'border-border',
           'data-[state=checked]:border-border',

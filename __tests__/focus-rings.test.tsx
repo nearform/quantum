@@ -10,6 +10,7 @@ import { Textarea } from '../src/components/Textarea'
 import { accent } from '../src/colors/accent'
 import { background } from '../src/colors/background'
 import { button } from '../src/colors/button'
+import { feedback } from '../src/colors/feedback'
 import palette from '../src/colors'
 import { colors } from '../src/colors/base'
 import theme from '../src/theme'
@@ -136,9 +137,9 @@ describe.each(fields)('%s focus ring', (_name, modifier, primary, render) => {
     ['error', 'red'],
     ['success', 'green']
   ] as const)('keeps a state-coloured ring on %s', (variant, hue) => {
-    expect(shadowsOf(classesFor(variant)).sort()).toEqual(
-      [`${modifier}:shadow-${hue}`, `dark:${modifier}:shadow-${hue}-400`].sort()
-    )
+    expect(shadowsOf(classesFor(variant))).toEqual([
+      `${modifier}:shadow-${hue}`
+    ])
   })
 })
 
@@ -164,13 +165,14 @@ describe.each([
 })
 
 describe.each([
-  ['red', colors.red[500], colors.red[400]],
-  ['green', colors.green[500], colors.green[400]]
-] as const)('%s state ring', (name, light, dark) => {
-  it('draws shadow-%s in the 500 shade', () => {
+  ['red', 'error', colors.red[500], colors.red[400]],
+  ['green', 'success', colors.green[500], colors.green[400]]
+] as const)('%s state ring', (name, state, light, dark) => {
+  it('reads a ring token that switches from the 500 to the 400 shade', () => {
     expect(theme.boxShadow[name]).toBe(
-      `0px 0px 0px 4px var(--color-${name}-500, ${light})`
+      `0px 0px 0px 4px var(--color-feedback-${state}-ring, ${light})`
     )
+    expect(feedback[state].ring).toEqual({ DEFAULT: light, dark })
   })
 
   it('clears 3:1 against the light page and container surfaces', () => {
