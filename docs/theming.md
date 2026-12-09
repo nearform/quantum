@@ -670,7 +670,7 @@ The scrollbar thumb in Popover and Select.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-scrollbar-thumb` | `#E5E7EB` | `#E5E7EB` |
+| `--color-scrollbar-thumb` | `#9CA3AF` | `#E5E7EB` |
 
 #### `separator`
 
