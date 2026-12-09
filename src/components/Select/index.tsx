@@ -78,7 +78,7 @@ const SelectContent = React.forwardRef<
           orientation="vertical"
           className="box-border w-3 pr-1 py-2"
         >
-          <ScrollArea.Thumb className="bg-grey-200 w-2 rounded-lg" />
+          <ScrollArea.Thumb className="bg-scrollbar-thumb w-2 rounded-lg" />
         </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </SelectPrimitive.Content>

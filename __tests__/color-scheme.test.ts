@@ -45,12 +45,16 @@ const SEMANTIC = [
   'card',
   'calendar',
   'checkbox',
+  'control',
+  'meter',
   'progress',
+  'scrollbar',
   'separator',
   'slider',
   'steps',
   'stepper',
-  'tabs'
+  'tabs',
+  'track'
 ]
 
 describe('semantic colour tokens switch under .dark', () => {

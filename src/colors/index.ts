@@ -11,12 +11,16 @@ import {
   calendar,
   card,
   checkbox,
+  control,
+  meter,
   progress,
+  scrollbar,
   separator,
   slider,
   stepper,
   steps,
-  tabs
+  tabs,
+  track
 } from './components.ts'
 
 export default {
@@ -35,12 +39,16 @@ export default {
   card,
   calendar,
   checkbox,
+  control,
+  meter,
   progress,
+  scrollbar,
   separator,
   slider,
   steps,
   stepper,
   tabs,
+  track,
   white: {
     DEFAULT: '#fff'
   },

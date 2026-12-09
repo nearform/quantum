@@ -81,6 +81,10 @@ export const button = {
   },
   success: {
     DEFAULT: colors.green['600'],
+    foreground: {
+      DEFAULT: '#fff',
+      dark: '#fff'
+    },
     hover: {
       DEFAULT: colors.green['700']
     },
@@ -96,6 +100,10 @@ export const button = {
   },
   warning: {
     DEFAULT: feedback.warning.DEFAULT,
+    foreground: {
+      DEFAULT: colors.grey['900'],
+      dark: colors.grey['900']
+    },
     hover: {
       DEFAULT: colors.yellow['400']
     },
@@ -111,6 +119,10 @@ export const button = {
   },
   danger: {
     DEFAULT: feedback.error.DEFAULT,
+    foreground: {
+      DEFAULT: '#fff',
+      dark: '#fff'
+    },
     hover: {
       DEFAULT: colors.red['800']
     },

@@ -17,6 +17,10 @@ export const card = {
   filled: {
     DEFAULT: feedback.info.subtle.DEFAULT,
     dark: colors.brandMidnight['100']
+  },
+  selected: {
+    DEFAULT: colors.brandGreen['100'],
+    dark: colors.brandGreen['100']
   }
 }
 
@@ -49,10 +53,31 @@ export const checkbox = {
   }
 }
 
+export const control = {
+  indicator: {
+    DEFAULT: '#fff',
+    dark: '#fff'
+  }
+}
+
+export const meter = {
+  stripe: {
+    DEFAULT: 'rgba(255, 255, 255, 0.4)',
+    dark: 'rgba(255, 255, 255, 0.4)'
+  }
+}
+
 export const progress = {
   ring: {
     DEFAULT: 'transparent',
     dark: colors.grey['400']
+  }
+}
+
+export const scrollbar = {
+  thumb: {
+    DEFAULT: colors.grey['200'],
+    dark: colors.grey['200']
   }
 }
 
@@ -101,4 +126,9 @@ export const tabs = {
       dark: 'transparent'
     }
   }
+}
+
+export const track = {
+  DEFAULT: colors.grey['500'],
+  dark: colors.grey['500']
 }

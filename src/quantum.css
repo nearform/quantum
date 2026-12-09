@@ -135,6 +135,8 @@
   --color-button-tertiary-selected: #F3F4F6;
   --color-button-tertiary-selected-dark: #1F2A37;
   --color-button-success: #057A55;
+  --color-button-success-foreground: #fff;
+  --color-button-success-foreground-dark: #fff;
   --color-button-success-hover: #046C4E;
   --color-button-success-focus: #03543F;
   --color-button-success-disabled: #F9FAFB;
@@ -142,6 +144,8 @@
   --color-button-success-selected: #F3F4F6;
   --color-button-success-selected-dark: #1F2A37;
   --color-button-warning: #FACA15;
+  --color-button-warning-foreground: #111928;
+  --color-button-warning-foreground-dark: #111928;
   --color-button-warning-hover: #E3A008;
   --color-button-warning-focus: #E3A008;
   --color-button-warning-disabled: #F9FAFB;
@@ -149,6 +153,8 @@
   --color-button-warning-selected: #F3F4F6;
   --color-button-warning-selected-dark: #1F2A37;
   --color-button-danger: #C81E1E;
+  --color-button-danger-foreground: #fff;
+  --color-button-danger-foreground-dark: #fff;
   --color-button-danger-hover: #9B1C1C;
   --color-button-danger-focus: #9B1C1C;
   --color-button-danger-disabled: #F9FAFB;
@@ -169,6 +175,8 @@
   --color-card-border-hover-dark: #9CA3AF;
   --color-card-filled: #F5FAFF;
   --color-card-filled-dark: #000e38;
+  --color-card-selected: #03e5a4;
+  --color-card-selected-dark: #03e5a4;
   --color-calendar-selected: #000e38;
   --color-calendar-selected-dark: #03e5a4;
   --color-calendar-range: #9CA3AF;
@@ -181,8 +189,14 @@
   --color-calendar-outside-dark: #9CA3AF;
   --color-checkbox-selected-row: #6B7280;
   --color-checkbox-selected-row-dark: #9CA3AF;
+  --color-control-indicator: #fff;
+  --color-control-indicator-dark: #fff;
+  --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-meter-stripe-dark: rgba(255, 255, 255, 0.4);
   --color-progress-ring: transparent;
   --color-progress-ring-dark: #9CA3AF;
+  --color-scrollbar-thumb: #E5E7EB;
+  --color-scrollbar-thumb-dark: #E5E7EB;
   --color-separator: #D1D5DB;
   --color-separator-dark: #374151;
   --color-slider-thumb-disabled: #374151;
@@ -199,6 +213,8 @@
   --color-tabs-count-foreground-dark: #111928;
   --color-tabs-count-border: #f4f8fa;
   --color-tabs-count-border-dark: transparent;
+  --color-track: #6B7280;
+  --color-track-dark: #6B7280;
   --color-white: #fff;
   --color-black: #000;
   --color-grey-50: #F9FAFB;
@@ -444,10 +460,13 @@
     --color-button-tertiary-hover: var(--color-button-tertiary-hover-dark, #1F2A37);
     --color-button-tertiary-focus: var(--color-button-tertiary-focus-dark, #000E38);
     --color-button-tertiary-selected: var(--color-button-tertiary-selected-dark, #1F2A37);
+    --color-button-success-foreground: var(--color-button-success-foreground-dark, #fff);
     --color-button-success-disabled: var(--color-button-success-disabled-dark, #1F2A37);
     --color-button-success-selected: var(--color-button-success-selected-dark, #1F2A37);
+    --color-button-warning-foreground: var(--color-button-warning-foreground-dark, #111928);
     --color-button-warning-disabled: var(--color-button-warning-disabled-dark, #1F2A37);
     --color-button-warning-selected: var(--color-button-warning-selected-dark, #1F2A37);
+    --color-button-danger-foreground: var(--color-button-danger-foreground-dark, #fff);
     --color-button-danger-disabled: var(--color-button-danger-disabled-dark, #1F2A37);
     --color-button-danger-selected: var(--color-button-danger-selected-dark, #1F2A37);
     --color-disabled-fill: var(--color-disabled-fill-dark, #1F2A37);
@@ -457,13 +476,17 @@
     --color-card-border: var(--color-card-border-dark, #374151);
     --color-card-border-hover: var(--color-card-border-hover-dark, #9CA3AF);
     --color-card-filled: var(--color-card-filled-dark, #000e38);
+    --color-card-selected: var(--color-card-selected-dark, #03e5a4);
     --color-calendar-selected: var(--color-calendar-selected-dark, #03e5a4);
     --color-calendar-range: var(--color-calendar-range-dark, #374151);
     --color-calendar-range-edge: var(--color-calendar-range-edge-dark, #03e5a4);
     --color-calendar-range-foreground: var(--color-calendar-range-foreground-dark, #FFF);
     --color-calendar-outside: var(--color-calendar-outside-dark, #9CA3AF);
     --color-checkbox-selected-row: var(--color-checkbox-selected-row-dark, #9CA3AF);
+    --color-control-indicator: var(--color-control-indicator-dark, #fff);
+    --color-meter-stripe: var(--color-meter-stripe-dark, rgba(255, 255, 255, 0.4));
     --color-progress-ring: var(--color-progress-ring-dark, #9CA3AF);
+    --color-scrollbar-thumb: var(--color-scrollbar-thumb-dark, #E5E7EB);
     --color-separator: var(--color-separator-dark, #374151);
     --color-slider-thumb-disabled: var(--color-slider-thumb-disabled-dark, #D1D5DB);
     --color-steps-selected: var(--color-steps-selected-dark, #f4f8fa);
@@ -472,6 +495,7 @@
     --color-tabs-count: var(--color-tabs-count-dark, #FFF);
     --color-tabs-count-foreground: var(--color-tabs-count-foreground-dark, #111928);
     --color-tabs-count-border: var(--color-tabs-count-border-dark, transparent);
+    --color-track: var(--color-track-dark, #6B7280);
   }
   [data-theme="light"], .light {
     color-scheme: light;
@@ -531,10 +555,13 @@
     --color-button-tertiary-hover: #F9FAFB;
     --color-button-tertiary-focus: #FFF;
     --color-button-tertiary-selected: #F3F4F6;
+    --color-button-success-foreground: #fff;
     --color-button-success-disabled: #F9FAFB;
     --color-button-success-selected: #F3F4F6;
+    --color-button-warning-foreground: #111928;
     --color-button-warning-disabled: #F9FAFB;
     --color-button-warning-selected: #F3F4F6;
+    --color-button-danger-foreground: #fff;
     --color-button-danger-disabled: #F9FAFB;
     --color-button-danger-selected: #F3F4F6;
     --color-disabled-fill: #F9FAFB;
@@ -544,13 +571,17 @@
     --color-card-border: #6B7280;
     --color-card-border-hover: #1F2A37;
     --color-card-filled: #F5FAFF;
+    --color-card-selected: #03e5a4;
     --color-calendar-selected: #000e38;
     --color-calendar-range: #9CA3AF;
     --color-calendar-range-edge: #000e38;
     --color-calendar-range-foreground: #111928;
     --color-calendar-outside: #6B7280;
     --color-checkbox-selected-row: #6B7280;
+    --color-control-indicator: #fff;
+    --color-meter-stripe: rgba(255, 255, 255, 0.4);
     --color-progress-ring: transparent;
+    --color-scrollbar-thumb: #E5E7EB;
     --color-separator: #D1D5DB;
     --color-slider-thumb-disabled: #374151;
     --color-steps-selected: #03e5a4;
@@ -559,6 +590,7 @@
     --color-tabs-count: #FFF;
     --color-tabs-count-foreground: #111928;
     --color-tabs-count-border: #f4f8fa;
+    --color-track: #6B7280;
   }
   .quantum-reset, .quantum-reset::before, .quantum-reset::after, .quantum-reset::backdrop {
     box-sizing: border-box;

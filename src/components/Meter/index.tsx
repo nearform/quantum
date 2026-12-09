@@ -156,7 +156,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
                   isOverflow ? colors.overflow : colors.bg,
                   segment.pattern === 'striped' && [
                     'bg-[length:8px_8px]',
-                    'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,rgba(255,255,255,0.4)_2px,rgba(255,255,255,0.4)_4px)]',
+                    'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,var(--color-meter-stripe)_2px,var(--color-meter-stripe)_4px)]',
                     'forced-colors:bg-[repeating-linear-gradient(45deg,CanvasText,CanvasText_2px,Canvas_2px,Canvas_4px)]'
                   ],
                   !segment.pattern && 'forced-colors:bg-[CanvasText]'

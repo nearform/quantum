@@ -333,8 +333,11 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-link` | `currentColor` | `#FFF` |
 | `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
+| `--color-button-success-foreground` | `#fff` | `#fff` |
 | `--color-button-success-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-warning-foreground` | `#111928` | `#111928` |
 | `--color-button-warning-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-danger-foreground` | `#fff` | `#fff` |
 | `--color-button-danger-disabled` | `#F9FAFB` | `#1F2A37` |
 
 #### `disabled`
@@ -349,13 +352,14 @@ Every disabled component: the fill, edge and text of a disabled control, and the
 
 #### `card`
 
-Card edges and the filled Card.
+Card edges, the selected Card edge and the filled Card.
 
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--color-card-border` | `#6B7280` | `#374151` |
 | `--color-card-border-hover` | `#1F2A37` | `#9CA3AF` |
 | `--color-card-filled` | `#F5FAFF` | `#000e38` |
+| `--color-card-selected` | `#03e5a4` | `#03e5a4` |
 
 #### `calendar`
 
@@ -377,6 +381,22 @@ The Checkbox edge inside a selected table row.
 | --- | --- | --- |
 | `--color-checkbox-selected-row` | `#6B7280` | `#9CA3AF` |
 
+#### `control`
+
+The tick and dash on a Checkbox and the dot on a selected Radio.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-control-indicator` | `#fff` | `#fff` |
+
+#### `meter`
+
+The stripes on a striped Meter segment.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-meter-stripe` | `rgba(255, 255, 255, 0.4)` | `rgba(255, 255, 255, 0.4)` |
+
 #### `progress`
 
 The ring around the ProgressBar track.
@@ -384,6 +404,14 @@ The ring around the ProgressBar track.
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--color-progress-ring` | `transparent` | `#9CA3AF` |
+
+#### `scrollbar`
+
+The scrollbar thumb in Popover and Select.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-scrollbar-thumb` | `#E5E7EB` | `#E5E7EB` |
 
 #### `separator`
 
@@ -427,6 +455,14 @@ The count badge on a tab.
 | `--color-tabs-count` | `#FFF` | `#FFF` |
 | `--color-tabs-count-foreground` | `#111928` | `#111928` |
 | `--color-tabs-count-border` | `#f4f8fa` | `transparent` |
+
+#### `track`
+
+The ProgressBar and Slider track.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-track` | `#6B7280` | `#6B7280` |
 
 ### Focus ring
 
