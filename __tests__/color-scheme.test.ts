@@ -200,17 +200,15 @@ describe('components and stories', () => {
 
 describe('what dark mode painted with a light token before tokens switched', () => {
   it('keeps the dark feedback edge on a hovered error or success field', () => {
-    expect(fieldControlStates.error).toEqual(
-      expect.arrayContaining([
-        'hover:border-red-700',
-        'dark:hover:border-feedback-error'
-      ])
+    expect(fieldControlStates.error).toContain(
+      'hover:border-feedback-error-strong'
     )
-    expect(fieldControlStates.success).toEqual(
-      expect.arrayContaining([
-        'hover:border-green-700',
-        'dark:hover:border-feedback-success'
-      ])
+    expect(fieldControlStates.success).toContain(
+      'hover:border-feedback-success-strong'
+    )
+    expect(colors.feedback.error.strong.dark).toBe(colors.feedback.error.dark)
+    expect(colors.feedback.success.strong.dark).toBe(
+      colors.feedback.success.dark
     )
   })
 

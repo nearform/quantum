@@ -14,7 +14,7 @@ export const severityIcons: Record<
 > = {
   info: {
     icon: BsInfoCircleFill,
-    className: 'text-blue-600 dark:text-blue-400'
+    className: 'text-feedback-info-strong'
   },
   success: {
     icon: BsCheckCircleFill,
@@ -22,7 +22,7 @@ export const severityIcons: Record<
   },
   warning: {
     icon: BsExclamationTriangleFill,
-    className: 'text-yellow-600 dark:text-feedback-warning'
+    className: 'text-feedback-warning-strong'
   },
   error: {
     icon: BsExclamationCircleFill,

@@ -10,18 +10,16 @@ const box: Record<FieldState, string[]> = {
   error: [
     'border-2',
     'border-feedback-error',
-    'bg-red-50',
+    'bg-feedback-error-subtle',
     'dark:bg-background-alt',
-    'hover:border-red-700',
-    'dark:hover:border-feedback-error'
+    'hover:border-feedback-error-strong'
   ],
   success: [
     'border-2',
     'border-feedback-success',
-    'bg-green-50',
+    'bg-feedback-success-subtle',
     'dark:bg-background-alt',
-    'hover:border-green-700',
-    'dark:hover:border-feedback-success'
+    'hover:border-feedback-success-strong'
   ]
 }
 
@@ -74,7 +72,7 @@ export const fieldControlDisabled = [
 export const fieldTextStates: Record<FieldState, string[]> = {
   primary: ['text-foreground'],
   error: ['text-feedback-error'],
-  success: ['text-green-700', 'dark:text-feedback-success']
+  success: ['text-feedback-success-strong']
 }
 
 export const fieldTextDisabled = [

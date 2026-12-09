@@ -61,3 +61,19 @@ const remap = ({
   )
   return r
 }
+
+export const nested = (
+  colorPalette: Record<string, unknown>,
+  key: string
+): ColorPaletteType =>
+  Object.fromEntries(
+    Object.entries(colorPalette).flatMap(([token, value]) => {
+      const child =
+        value && typeof value === 'object'
+          ? (value as Record<string, unknown>)[key]
+          : undefined
+      return child && typeof child === 'object'
+        ? [[token, child as DarkMode]]
+        : []
+    })
+  )

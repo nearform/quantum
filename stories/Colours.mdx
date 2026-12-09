@@ -1,7 +1,7 @@
 import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
 import aliasColors from '@/colors'
 import { colors } from '@/colors/base'
-import { ColorWrapper } from './colorUtils.tsx'
+import { ColorWrapper, nested } from './colorUtils.tsx'
 
 <Meta title="Colours" />
 
@@ -116,8 +116,8 @@ it is lighter than `blue-600`, which would both invert the ramp and drop
 
 ### Feedback
 
-The four feedback descriptors name the role the colour plays rather than the hue
-it carries, so a control reaches for them by what it means (`border-feedback-success`,
+The five feedback descriptors (`success`, `warning`, `danger`, `error` and
+`info`) name the role the colour plays rather than the hue it carries, so a control reaches for them by what it means (`border-feedback-success`,
 `text-feedback-error`) and not what it looks like.
 
 Each one is a light/dark pair like the rest of the theme, and switches under
@@ -127,6 +127,18 @@ descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface) for why
 it is that weight and not a nearer one.
 
 <ColorWrapper darkMode={true} colorPalette={aliasColors.feedback} />
+
+Every status but `danger` has two companions. `-subtle` is the pale fill behind
+a status (`bg-feedback-error-subtle` on a Toast, Chip, Badge or field). In dark
+mode it is the page background, so the border carries the status there.
+
+<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'subtle')} />
+
+`-strong` is for text, icons and hover borders that need more contrast on a
+light fill than the base colour gives (`text-feedback-warning-strong`).
+
+<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'strong')} />
+
 ### Background
 <ColorWrapper darkMode={true} colorPalette={aliasColors.background} />
 

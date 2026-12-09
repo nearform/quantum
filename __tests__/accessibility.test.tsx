@@ -14,6 +14,8 @@ import {
   AccordionItem,
   AccordionTrigger
 } from '../src/components/Accordion'
+import { background } from '../src/colors/background'
+import { feedback } from '../src/colors/feedback'
 import { Avatar } from '../src/components/Avatar'
 import { Badge } from '../src/components/Badge'
 import { ButtonGroup } from '../src/components/ButtonGroup'
@@ -429,7 +431,7 @@ describe('Badge accessibility', () => {
 
       expect(classes).toContain('text-foreground')
       expect(classes).not.toMatch(/dark:text-/)
-      expect(classes).toMatch(/(?:^| )bg-[a-z]+-50(?: |$)/)
+      expect(classes).toContain(`bg-feedback-${variant}-subtle`)
       expect(classes).toMatch(/(?:^| )border-[a-z][a-z0-9-]*(?: |$)/)
     }
   })
@@ -453,8 +455,8 @@ describe('Badge accessibility', () => {
           'class'
         ) ?? ''
 
-      expect(classes).toContain('dark:bg-background')
-      expect(classes).not.toMatch(/dark:bg-[a-z]+-900/)
+      expect(classes).not.toMatch(/dark:bg-/)
+      expect(feedback[variant].subtle.dark).toBe(background.dark)
     }
   })
 

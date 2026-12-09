@@ -68,18 +68,10 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:bg-background'
-        ],
-        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:bg-background'
-        ],
-        info: ['bg-blue-50', 'border-border', 'dark:bg-background']
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info']
       }
     },
     defaultVariants: {

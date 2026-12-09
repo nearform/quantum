@@ -39,18 +39,10 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: ['bg-background', 'border-border-subtle'],
-        info: ['bg-blue-50', 'border-blue-500', 'dark:bg-background'],
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:bg-background'
-        ],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:bg-background'
-        ],
-        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info'],
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
         // The two flat variants keep `border-2` and paint it out rather than
         // dropping it, so they stay exactly the same size as the bordered ones
         // and a row of mixed badges still lines up.
@@ -90,7 +82,7 @@ const dotVariants = cva(['shrink-0', 'rounded-full'], {
   variants: {
     variant: {
       default: ['bg-current'],
-      info: ['bg-blue-500'],
+      info: ['bg-feedback-info'],
       success: ['bg-feedback-success'],
       warning: ['bg-feedback-warning'],
       error: ['bg-feedback-error'],

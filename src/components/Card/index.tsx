@@ -43,7 +43,7 @@ const cardVariants = cva(
           'dark:border-grey-700'
         ],
         filled: [
-          'bg-blue-50',
+          'bg-feedback-info-subtle',
           'border-transparent',
           'dark:bg-brandMidnight-100'
         ]
