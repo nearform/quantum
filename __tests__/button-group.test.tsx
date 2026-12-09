@@ -133,8 +133,7 @@ describe('ButtonGroup focus', () => {
 
 describe('ButtonGroup in dark mode', () => {
   it('rests on the brand light blue, not white', () => {
-    expect(primary).toContain('[&>*]:bg-button-primary')
-    expect(primary).not.toContain('dark:[&>*]:bg-button-primary')
+    expect(primary).toContain('dark:[&>*]:bg-button-primary')
     expect(button.primary.dark).toBe(colors.brandMidnight['10'])
     expect(button.primary.dark).not.toBe('#FFF')
   })

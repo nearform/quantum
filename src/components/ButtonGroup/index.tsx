@@ -29,6 +29,7 @@ const buttonGroupVariants = cva(
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
           '[&>*:disabled]:text-foreground-subtle',
+          'dark:[&>*]:bg-button-primary',
           'dark:[&>*]:text-foreground-inverse',
           'dark:[&>*:hover]:bg-button-primary-hover',
           'dark:[&>*:focus]:bg-button-primary'
