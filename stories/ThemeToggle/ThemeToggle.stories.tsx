@@ -18,6 +18,12 @@ const pageTheme = () =>
 
 const Surface = ({ children }: { children: React.ReactNode }) => {
   const theme = React.useSyncExternalStore(subscribeToPage, pageTheme)
+  const surface = React.useRef<HTMLDivElement>(null)
+  const [inPane, setInPane] = React.useState(false)
+
+  React.useLayoutEffect(() => {
+    setInPane(surface.current?.closest('[data-color-pane]') != null)
+  }, [])
 
   React.useEffect(
     () => () => {
@@ -29,7 +35,8 @@ const Surface = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div
-      data-theme={theme}
+      ref={surface}
+      data-theme={inPane ? undefined : theme}
       className="box-border flex w-80 items-center justify-between gap-4 rounded-lg border border-border bg-background p-4 text-foreground"
     >
       <span className="font-sans text-sm">Page surface</span>
