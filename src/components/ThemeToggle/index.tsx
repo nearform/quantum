@@ -16,9 +16,13 @@ import {
 /** A theme's name: `'light'`, `'dark'` or one of the app's own. */
 type Theme = 'light' | 'dark' | (string & {})
 
-function readStored(): Theme | null {
+const isBuiltIn = (name: string | null): name is 'light' | 'dark' =>
+  name === 'light' || name === 'dark'
+
+function readStored(): 'light' | 'dark' | null {
   try {
-    return localStorage.getItem(STORAGE_KEY) || null
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return isBuiltIn(stored) ? stored : null
   } catch {
     return null
   }
@@ -37,8 +41,14 @@ function systemQuery(): MediaQueryList | null {
     : null
 }
 
+const systemTheme = (): Theme => (systemQuery()?.matches ? 'dark' : 'light')
+
 function resolveTheme(): Theme {
-  return readStored() ?? (systemQuery()?.matches ? 'dark' : 'light')
+  return (
+    readStored() ??
+    document.documentElement.getAttribute(THEME_ATTRIBUTE) ??
+    systemTheme()
+  )
 }
 
 const listeners = new Set<() => void>()
@@ -65,12 +75,13 @@ function subscribe(onChange: () => void) {
 
   const media = systemQuery()
   const onSystemChange = () => {
-    if (!readStored()) applyTheme(media?.matches ? 'dark' : 'light')
+    if (!readStored() && isBuiltIn(getSnapshot())) applyTheme(systemTheme())
   }
   const onStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
-      applyTheme(resolveTheme())
-    }
+    if (event.key !== STORAGE_KEY && event.key !== null) return
+    const stored = readStored()
+    if (stored) applyTheme(stored)
+    else if (event.newValue === null) applyTheme(systemTheme())
   }
   media?.addEventListener('change', onSystemChange)
   window.addEventListener('storage', onStorage)

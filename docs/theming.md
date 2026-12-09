@@ -119,10 +119,9 @@ and set `color-scheme` so native controls match. Select it with
 `data-theme="ocean"`, on `<html>` for the whole page or on any element for part
 of it.
 
-`setTheme(name)` switches `<html>` to a theme and stores the choice, so
-[`themeInitScript`](#opening-in-the-right-theme) opens the next visit in it and
-every `ThemeToggle` on the page follows. An app with more than two themes can
-build its own picker on it:
+`setTheme(name)` switches `<html>` to a theme and stores the choice, and every
+`ThemeToggle` on the page follows. An app with more than two themes can build
+its own picker on it:
 
 ```jsx
 import { setTheme } from '@nearform/quantum'
@@ -134,8 +133,18 @@ import { setTheme } from '@nearform/quantum'
 </select>
 ```
 
-`setTheme` is also exported from `@nearform/quantum/theme-init`, which imports
-nothing.
+To open the next visit in a theme of your own, inline
+`createThemeInitScript(['ocean'])` instead of `themeInitScript` (see
+[Opening in the right theme](#opening-in-the-right-theme)). `themeInitScript`
+only trusts a stored `light` or `dark`, so a stale or unrelated value, such as
+a theme you've since dropped or a `system` written by other code, can't leave
+the page in a theme with no CSS. Both, and `setTheme`, are also exported from
+`@nearform/quantum/theme-init`, which imports nothing.
+
+`ThemeToggle` leaves a theme it finds on `<html>` alone when nothing is stored,
+so a custom theme applied by the init script or rendered on the server
+survives it mounting. Clicking it switches to dark, then between light and
+dark.
 
 ### The `.dark` and `.light` classes
 
@@ -471,9 +480,11 @@ bundled copy:
 `ThemeToggle` and `setTheme` store the chosen theme and set `data-theme` on
 `<html>`, but `ThemeToggle` runs after your app renders, so on its own a dark
 page opens light and then switches. `themeInitScript` closes that gap: before
-the first paint, it sets `data-theme` to the stored theme, whichever name it
-has, or to `light` or `dark` from the operating system's preference when
-nothing is stored. Inline it at the start of the page's `<head>`, ahead of your
+the first paint, it sets `data-theme` to the stored `light` or `dark`, or to
+`light` or `dark` from the operating system's preference when nothing usable
+is stored. For themes of your own, build the script with
+`createThemeInitScript(['ocean', 'forest'])`, which also applies those names
+when they are stored. Inline it at the start of the page's `<head>`, ahead of your
 stylesheet.
 
 It is published on its own as `@nearform/quantum/theme-init`, which imports

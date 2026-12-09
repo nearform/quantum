@@ -25,13 +25,15 @@ export const THEME_ATTRIBUTE = 'data-theme'
 export const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)'
 
 /**
- * Shows `name` on `<html>` without storing it. It sets `data-theme`, and also
- * the `.dark` class for the dark theme, which is deprecated but still matched.
+ * Shows `name` on `<html>` without storing it. It sets `data-theme`, and keeps
+ * the deprecated `.dark` and `.light` classes from contradicting it: `.dark`
+ * is set for the dark theme only, and `.light` is removed for any other.
  */
 export function applyTheme(name: string) {
   const root = document.documentElement
   root.setAttribute(THEME_ATTRIBUTE, name)
   root.classList.toggle('dark', name === 'dark')
+  if (name !== 'light') root.classList.remove('light')
 }
 
 const DARK_CLASS = /(^|\s)dark(\s|$)/
@@ -70,10 +72,25 @@ export function setTheme(name: string) {
 }
 
 /**
- * The script to inline, as a string. A stored theme name wins; otherwise it
- * follows the operating system's light or dark preference. It then keeps
+ * Builds the script to inline, as a string, for an app with themes of its own.
+ * A stored theme wins if it is `'light'`, `'dark'` or one of `themes`; any
+ * other stored value, such as a theme the app has since dropped or a `'system'`
+ * written by other code, is ignored, and the page follows the operating
+ * system's light or dark preference instead. The script then keeps
  * `data-theme` in step with the `.dark` class, as `followDarkClass` does. It
  * never throws: storage can be blocked and `matchMedia` can be missing, and the
  * page then opens light.
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}')||(matchMedia('${DARK_SCHEME_QUERY}').matches?'dark':'light'),h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`
+export function createThemeInitScript(themes: readonly string[] = []) {
+  const known = JSON.stringify(['light', 'dark', ...themes]).replace(
+    /</g,
+    '\\u003c'
+  )
+  return `(function(){try{var k=${known},s=localStorage.getItem('${THEME_STORAGE_KEY}'),t=k.indexOf(s)>-1?s:matchMedia('${DARK_SCHEME_QUERY}').matches?'dark':'light',h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');if(t!=='light')h.classList.remove('light');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`
+}
+
+/**
+ * The script to inline for the light and dark themes, as a string. It is
+ * `createThemeInitScript()`: only a stored `'light'` or `'dark'` is applied.
+ */
+export const themeInitScript = createThemeInitScript()

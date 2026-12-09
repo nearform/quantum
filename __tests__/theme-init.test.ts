@@ -13,7 +13,11 @@ import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 
-import { setTheme, themeInitScript } from '../src/theme-init'
+import {
+  createThemeInitScript,
+  setTheme,
+  themeInitScript
+} from '../src/theme-init'
 import * as entryPoint from '../src/index'
 import { describeIfBuilt } from './helpers/built'
 
@@ -34,7 +38,7 @@ const withSystemDark = (matches: boolean | null) => {
 const runScript = () => new Function(themeInitScript)()
 
 beforeEach(() => {
-  html.classList.remove('dark')
+  html.classList.remove('dark', 'light')
   html.removeAttribute('data-theme')
   localStorage.clear()
 })
@@ -59,13 +63,21 @@ describe('themeInitScript', () => {
     expect(html.classList.contains('dark')).toBe(false)
   })
 
-  it('opens in a stored theme of the app’s own', () => {
-    html.classList.add('dark')
-    localStorage.setItem('theme', 'ocean')
-    withSystemDark(true)
+  it.each(['ocean', 'system'])(
+    'follows the system when the stored %p is not a theme it knows',
+    stored => {
+      localStorage.setItem('theme', stored)
+      withSystemDark(true)
+      runScript()
+      expect(html.dataset.theme).toBe('dark')
+    }
+  )
+
+  it('removes a .light class when it opens in another theme', () => {
+    html.classList.add('light')
+    localStorage.setItem('theme', 'dark')
     runScript()
-    expect(html.dataset.theme).toBe('ocean')
-    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.classList.contains('light')).toBe(false)
   })
 
   it.each([true, false])(
@@ -135,7 +147,36 @@ describe('themeInitScript', () => {
 
   it('is exported from the package root', () => {
     expect(entryPoint.themeInitScript).toBe(themeInitScript)
+    expect(entryPoint.createThemeInitScript).toBe(createThemeInitScript)
     expect(entryPoint.setTheme).toBe(setTheme)
+  })
+})
+
+describe('createThemeInitScript', () => {
+  const runWith = (themes: string[]) =>
+    new Function(createThemeInitScript(themes))()
+
+  it('opens in a stored theme it was given', () => {
+    html.classList.add('dark', 'light')
+    localStorage.setItem('theme', 'ocean')
+    withSystemDark(true)
+    runWith(['ocean'])
+    expect(html.dataset.theme).toBe('ocean')
+    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.classList.contains('light')).toBe(false)
+  })
+
+  it('still follows the system for a name it was not given', () => {
+    localStorage.setItem('theme', 'forest')
+    withSystemDark(true)
+    runWith(['ocean'])
+    expect(html.dataset.theme).toBe('dark')
+  })
+
+  it('cannot close the inline script with a theme name', () => {
+    expect(createThemeInitScript(['</script><script>x()'])).not.toContain(
+      '</script>'
+    )
   })
 })
 
@@ -146,8 +187,14 @@ describe('setTheme', () => {
     expect(localStorage.getItem('theme')).toBe('ocean')
 
     html.removeAttribute('data-theme')
-    runScript()
+    new Function(createThemeInitScript(['ocean']))()
     expect(html.dataset.theme).toBe('ocean')
+  })
+
+  it('removes a .light class for any theme but light', () => {
+    html.classList.add('light')
+    setTheme('dark')
+    expect(html.classList.contains('light')).toBe(false)
   })
 
   it('keeps the dark class in step for the dark theme only', () => {

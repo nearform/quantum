@@ -27,7 +27,7 @@ const html = document.documentElement
 const roots: Root[] = []
 
 beforeEach(() => {
-  html.classList.remove('dark')
+  html.classList.remove('dark', 'light')
   html.removeAttribute('data-theme')
   localStorage.clear()
 })
@@ -140,8 +140,24 @@ describe('ThemeToggle', () => {
     expect(changes).toEqual([])
   })
 
-  it('keeps a stored theme of the app’s own and switches from it to dark', () => {
+  it('leaves a theme already on <html> alone when nothing is stored', () => {
+    html.setAttribute('data-theme', 'ocean')
+    const button = mount(<ThemeToggle />).querySelector('button')!
+
+    expect(html.dataset.theme).toBe('ocean')
+    expect(labelOf(button)).toBe('Use dark theme')
+  })
+
+  it('ignores a stored value that is not light or dark', () => {
+    localStorage.setItem('theme', 'system')
+    mount(<ThemeToggle />)
+
+    expect(html.dataset.theme).toBe('light')
+  })
+
+  it('keeps a theme of the app’s own that the init script applied and switches from it to dark', () => {
     localStorage.setItem('theme', 'ocean')
+    html.setAttribute('data-theme', 'ocean')
     const changes: string[] = []
     const button = mount(
       <ThemeToggle onThemeChange={theme => changes.push(theme)} />

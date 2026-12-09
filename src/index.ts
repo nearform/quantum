@@ -6,4 +6,8 @@ export type {
   ThemeTokenGroup
 } from './themeTokens.ts'
 export * from './components/index.ts'
-export { setTheme, themeInitScript } from './theme-init.ts'
+export {
+  createThemeInitScript,
+  setTheme,
+  themeInitScript
+} from './theme-init.ts'
