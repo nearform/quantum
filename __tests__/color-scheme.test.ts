@@ -123,8 +123,8 @@ describe('semantic colour tokens switch under .dark', () => {
     )
   })
 
-  it('no longer resolves the deprecated --quantum-focus-ring in a theme block', () => {
-    expect(GENERATED).not.toMatch(/--quantum-focus-ring:/)
+  it('drops the old --quantum-focus-ring variable', () => {
+    expect(GENERATED).not.toContain('--quantum-focus-ring')
   })
 
   it('selects each theme by data-theme as well as the class', () => {

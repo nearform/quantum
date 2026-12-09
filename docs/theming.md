@@ -196,13 +196,6 @@ and are removed in 2.0: write `bg-accent` instead of `dark:bg-accent-dark`. Unti
 then, the dark theme reads `--color-accent-dark` before falling back to our value, so a
 `--color-accent-dark` override you already have keeps working.
 
-### `--quantum-focus-ring`
-
-`--quantum-focus-ring` is deprecated and goes in 2.0; set
-`--color-focus-ring-edge` instead. We no longer set it, but the focus ring still
-reads it before `--color-focus-ring-edge`, so an override you already have keeps
-working until then.
-
 ## The theme contract
 
 A theme is a set of values for the tokens below, and nothing else. Quantum's
@@ -443,7 +436,7 @@ The focus ring, and the ring on an invalid or valid field that has focus. Their 
 
 | Token | Default |
 | --- | --- |
-| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-focus-ring-edge, #000e38))` |
+| `--shadow-focus` | `0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)` |
 | `--shadow-focus-error` | `0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)` |
 | `--shadow-focus-success` | `0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)` |
 
