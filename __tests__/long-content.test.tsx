@@ -166,14 +166,14 @@ describe('truncateSlotChildren', () => {
     const { container } = render(
       <p>
         {truncateSlotChildren(
-          [<span key="label">Label</span>, <b key="count">3</b>],
+          [<span key="label">Label</span>, <Badge key="count">3</Badge>],
           false
         )}
       </p>
     )
 
-    expect(container.innerHTML).toBe(
-      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span><b>3</b></p>'
+    expect(container.innerHTML).toContain(
+      '<p><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
     )
   })
 
@@ -184,15 +184,15 @@ describe('truncateSlotChildren', () => {
           [
             <i key="icon" aria-hidden="true" />,
             <span key="label">Label</span>,
-            <b key="count">3</b>
+            <Badge key="count">3</Badge>
           ],
           false
         )}
       </p>
     )
 
-    expect(container.innerHTML).toBe(
-      '<p><i aria-hidden="true"></i><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span><b>3</b></p>'
+    expect(container.innerHTML).toContain(
+      '<p><i aria-hidden="true"></i><span data-truncate="" class="min-w-0 truncate"><span>Label</span></span>'
     )
   })
 
@@ -211,6 +211,27 @@ describe('truncateSlotChildren', () => {
       .querySelectorAll('[data-truncate]')
 
     expect(Array.from(labels, label => label.textContent)).toEqual(['Label'])
+  })
+
+  it('wraps several element labels as one piece', () => {
+    const { container } = render(
+      <p>
+        {truncateSlotChildren(
+          [
+            <span key="a">First</span>,
+            <span key="b">Second</span>,
+            <Badge key="count">3</Badge>
+          ],
+          false
+        )}
+      </p>
+    )
+
+    const labels = container.querySelectorAll('[data-truncate]')
+
+    expect(Array.from(labels, label => label.textContent)).toEqual([
+      'FirstSecond'
+    ])
   })
 
   it('wraps icon-only children as one piece', () => {

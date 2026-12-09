@@ -66,17 +66,17 @@ const isNotLabel = (child: React.ReactNode) => {
 export const truncateTextChildren = (children: React.ReactNode) => {
   const items = React.Children.toArray(children).filter(child => child !== '')
   if (items.length > 0 && !items.some(isText)) {
-    const labelIndex = items.findIndex(child => !isNotLabel(child))
-    if (labelIndex === -1) {
+    const start = items.findIndex(child => !isNotLabel(child))
+    if (start === -1) {
       return [<TruncateText key="label">{items}</TruncateText>]
     }
-    return items.map((child, index) =>
-      index === labelIndex ? (
-        <TruncateText key="label">{child}</TruncateText>
-      ) : (
-        child
-      )
-    )
+    let end = items.length
+    while (isNotLabel(items[end - 1])) end--
+    return [
+      ...items.slice(0, start),
+      <TruncateText key="label">{items.slice(start, end)}</TruncateText>,
+      ...items.slice(end)
+    ]
   }
   const result: React.ReactNode[] = []
   let run: (string | number)[] = []
