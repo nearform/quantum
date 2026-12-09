@@ -47,7 +47,7 @@ const trackPane = (event: Event) => {
   else if (target.closest('#storybook-root, #storybook-docs')) lastPane = null
 }
 
-for (const type of ['pointerdown', 'focusin', 'keydown']) {
+for (const type of ['pointerdown', 'pointerover', 'focusin', 'keydown']) {
   document.addEventListener(type, trackPane, true)
 }
 
@@ -73,10 +73,20 @@ const release = (node: Node) => {
   panePortals.delete(node)
 }
 
+const livePane = () => {
+  if (
+    lastPane &&
+    !document.querySelector(`[data-color-pane="${CSS.escape(lastPane)}"]`)
+  ) {
+    lastPane = null
+  }
+  return lastPane
+}
+
 new MutationObserver(records => {
   for (const record of records) {
     record.removedNodes.forEach(release)
-    const pane = lastPane
+    const pane = livePane()
     if (!pane || pane === document.body.dataset.theme) continue
     record.addedNodes.forEach(node => {
       if (isPortal(node)) keepPaneTheme(node, pane)
