@@ -11,6 +11,7 @@ import {
   SplitButtonItem,
   type SplitButtonProps
 } from '../src/components/SplitButton'
+import { switchesInDark } from './helpers/colorScheme'
 
 const actEnvironment = globalThis as typeof globalThis & {
   IS_REACT_ACT_ENVIRONMENT: boolean
@@ -171,10 +172,12 @@ describe('SplitButton', () => {
 })
 
 describe('SplitButton styling', () => {
-  const lightBackgroundStates = (classNames: string[]) =>
-    classNames
-      .filter(name => !name.startsWith('dark:') && /(^|:)bg-/.test(name))
-      .map(name => name.slice(0, name.lastIndexOf('bg-')))
+  const stateOf = (name: string) => name.slice(0, name.lastIndexOf('bg-'))
+
+  const lightBackgrounds = (classNames: string[]) =>
+    classNames.filter(
+      name => !name.startsWith('dark:') && /(^|:)bg-/.test(name)
+    )
 
   const darkBackgroundStates = (classNames: string[]) =>
     classNames
@@ -182,13 +185,15 @@ describe('SplitButton styling', () => {
       .map(name => name.slice('dark:'.length, name.lastIndexOf('bg-')))
 
   it.each(['primary', 'secondary'] as const)(
-    'gives every %s background it paints a dark counterpart',
+    'gives every %s background it paints a dark value',
     variant => {
       mount({ variant })
       const classNames = action().className.split(' ')
 
-      const unpaired = lightBackgroundStates(classNames).filter(
-        state => !darkBackgroundStates(classNames).includes(state)
+      const unpaired = lightBackgrounds(classNames).filter(
+        name =>
+          !switchesInDark(name) &&
+          !darkBackgroundStates(classNames).includes(stateOf(name))
       )
 
       expect(unpaired).toEqual([])

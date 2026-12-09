@@ -133,7 +133,8 @@ describe('ButtonGroup focus', () => {
 
 describe('ButtonGroup in dark mode', () => {
   it('rests on the brand light blue, not white', () => {
-    expect(primary).toContain('dark:[&>*]:bg-button-primary')
+    expect(primary).toContain('[&>*]:bg-button-primary')
+    expect(primary).not.toContain('dark:[&>*]:bg-button-primary')
     expect(button.primary.dark).toBe(colors.brandMidnight['10'])
     expect(button.primary.dark).not.toBe('#FFF')
   })
@@ -142,7 +143,8 @@ describe('ButtonGroup in dark mode', () => {
     expect(primary).toContain('dark:[&>*]:text-foreground-inverse')
     expect(
       primary.filter(name => /^dark:\[&>\*:[a-z-]+\]:text-/.test(name))
-    ).toEqual(['dark:[&>*:disabled]:text-foreground-subtle'])
+    ).toEqual([])
+    expect(primary).toContain('[&>*:disabled]:text-foreground-subtle')
   })
 })
 

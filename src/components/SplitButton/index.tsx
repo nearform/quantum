@@ -70,13 +70,10 @@ const splitButtonSegmentVariants = cva(
           'data-[state=open]:bg-button-primary-focus',
           'disabled:bg-button-primary-disabled',
           'disabled:text-foreground-subtle',
-          'dark:bg-button-primary',
           'dark:text-foreground-inverse',
-          'dark:hover:bg-button-primary-hover',
           'dark:focus-visible:bg-button-primary',
           'dark:active:bg-button-primary',
           'dark:data-[state=open]:bg-button-primary',
-          'dark:disabled:bg-button-primary-disabled',
           'dark:disabled:text-foreground-subtle'
         ],
         secondary: [

@@ -21,8 +21,7 @@ const trackVariants = cva([
     'overflow-hidden',
     'rounded-full',
     'bg-grey-500'
-  ],
-  ['dark:bg-grey-500']
+  ]
 ])
 
 const rangeVariants = cva([['absolute', 'h-full', 'rounded-full', 'bg-accent']])
@@ -43,7 +42,7 @@ const thumbVariants = cva([
     'data-[disabled]:pointer-events-none',
     'data-[disabled]:bg-grey-700'
   ],
-  ['dark:bg-accent', 'dark:border-grey-900', 'dark:data-[disabled]:bg-grey-300']
+  ['dark:border-grey-900', 'dark:data-[disabled]:bg-grey-300']
 ])
 
 const endLabelVariants = cva([

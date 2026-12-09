@@ -41,7 +41,6 @@ const PageNumberStyles = cva([
   'py-2',
   'rounded-md',
   'text-foreground-muted',
-  'dark:text-foreground-muted',
   'hover:bg-button-tertiary-hover',
   'active:bg-accent',
   'active:text-primary-10',

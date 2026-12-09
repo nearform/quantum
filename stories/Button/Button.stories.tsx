@@ -252,3 +252,28 @@ export const LongContent: Story = {
     await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }
+
+const backgroundOfClass = (container: HTMLElement, className: string) => {
+  const swatch = document.createElement('span')
+  swatch.className = className
+  container.append(swatch)
+  const color = getComputedStyle(swatch).backgroundColor
+  swatch.remove()
+  return color
+}
+
+export const DarkModeClassNameOverride: Story = {
+  globals: { scheme: 'dark' },
+  parameters: {
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } }
+  },
+  render: () => <Button className="bg-purple-600">Purple</Button>,
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('button')!
+
+    expect(button.closest('.dark')).not.toBeNull()
+    expect(getComputedStyle(button).backgroundColor).toBe(
+      backgroundOfClass(canvasElement, 'bg-purple-600')
+    )
+  }
+}

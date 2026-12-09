@@ -170,12 +170,11 @@ describe('ProgressBar colours', () => {
     const bar = render(<ProgressBar aria-label="Upload" value={50} />)
 
     expect([classesOf(bar), classesOf(fillOf(bar))]).toEqual([
-      expect.arrayContaining([
-        'bg-grey-500',
-        'dark:bg-grey-500',
-        'dark:ring-grey-400'
-      ]),
+      expect.arrayContaining(['bg-grey-500', 'dark:ring-grey-400']),
       expect.arrayContaining(['bg-accent'])
     ])
+    expect(classesOf(bar).filter(name => name.startsWith('dark:bg-'))).toEqual(
+      []
+    )
   })
 })

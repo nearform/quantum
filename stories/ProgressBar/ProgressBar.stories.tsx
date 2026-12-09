@@ -1,5 +1,6 @@
 import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 
 import { ProgressBar } from '@/index'
 
@@ -69,5 +70,33 @@ export const Complete: Story = {
   args: {
     value: 100,
     'aria-label': 'Upload complete'
+  }
+}
+
+const backgroundOfClass = (container: HTMLElement, className: string) => {
+  const swatch = document.createElement('span')
+  swatch.className = className
+  container.append(swatch)
+  const color = getComputedStyle(swatch).backgroundColor
+  swatch.remove()
+  return color
+}
+
+export const DarkModeClassNameOverride: Story = {
+  globals: { scheme: 'dark' },
+  args: {
+    value: 40,
+    'aria-label': 'Uploading report.pdf',
+    className: 'bg-purple-600'
+  },
+  play: async ({ canvasElement }) => {
+    const track = canvasElement.querySelector<HTMLElement>(
+      '[role="progressbar"]'
+    )!
+
+    expect(track.closest('.dark')).not.toBeNull()
+    expect(getComputedStyle(track).backgroundColor).toBe(
+      backgroundOfClass(canvasElement, 'bg-purple-600')
+    )
   }
 }
