@@ -73,20 +73,33 @@ export function setTheme(name: string) {
 
 /**
  * Builds the script to inline, as a string, for an app with themes of its own.
- * A stored theme wins if it is `'light'`, `'dark'` or one of `themes`; any
- * other stored value, such as a theme the app has since dropped or a `'system'`
- * written by other code, is ignored, and the page follows the operating
- * system's light or dark preference instead. The script then keeps
+ * A stored theme wins if it is `'light'`, `'dark'`, one of `themes` or one of
+ * `defaults`; any other stored value, such as a theme the app has since dropped
+ * or a `'system'` written by other code, is ignored, and the page follows the
+ * operating system's preference instead. That opens `defaults.light` or
+ * `defaults.dark`, which are `'light'` and `'dark'` unless you name a theme of
+ * your own, such as `{ light: 'ocean-light', dark: 'ocean-dark' }` to make it
+ * the page's default. The script then keeps
  * `data-theme` in step with the `.dark` class, as `followDarkClass` does. It
  * never throws: storage can be blocked and `matchMedia` can be missing, and the
  * page then opens light.
  */
-export function createThemeInitScript(themes: readonly string[] = []) {
-  const known = JSON.stringify(['light', 'dark', ...themes]).replace(
-    /</g,
-    '\\u003c'
-  )
-  return `(function(){try{var k=${known},s=localStorage.getItem('${THEME_STORAGE_KEY}'),t=k.indexOf(s)>-1?s:matchMedia('${DARK_SCHEME_QUERY}').matches?'dark':'light',h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');if(t!=='light')h.classList.remove('light');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`
+export type ThemeDefaults = {
+  /** The theme to open when the system prefers light. Defaults to `'light'`. */
+  light?: string
+  /** The theme to open when the system prefers dark. Defaults to `'dark'`. */
+  dark?: string
+}
+
+const inlineJson = (value: unknown) =>
+  JSON.stringify(value).replace(/</g, '\\u003c')
+
+export function createThemeInitScript(
+  themes: readonly string[] = [],
+  { light = 'light', dark = 'dark' }: ThemeDefaults = {}
+) {
+  const known = inlineJson(['light', 'dark', ...themes, light, dark])
+  return `(function(){try{var k=${known},s=localStorage.getItem('${THEME_STORAGE_KEY}'),t=k.indexOf(s)>-1?s:matchMedia('${DARK_SCHEME_QUERY}').matches?${inlineJson(dark)}:${inlineJson(light)},h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');if(t!=='light')h.classList.remove('light');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`
 }
 
 /**

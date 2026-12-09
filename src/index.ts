@@ -11,3 +11,4 @@ export {
   setTheme,
   themeInitScript
 } from './theme-init.ts'
+export type { ThemeDefaults } from './theme-init.ts'

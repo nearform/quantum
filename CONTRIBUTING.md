@@ -107,9 +107,16 @@ descriptions stay wired to their own controls. The **Preview** menu in the
 toolbar switches to a single copy, which is better for wide components whose
 layout depends on the window width.
 
-The **Theme** menu in the toolbar switches Storybook itself between light and
-dark, and remembers the choice in the browser. It starts from the operating
-system's preference. In single view it sets the story's mode too.
+The **Theme** menu in the toolbar picks a theme: our light and dark, or the
+Ocean light and dark example from the theming guide (`docs/themes/ocean.css`).
+It switches Storybook itself between light and dark to match, and remembers
+the choice in the browser. It starts from the operating system's preference.
+Side by side shows the chosen theme's light and dark variants; in single view
+the story uses the chosen theme.
+
+The Storybook tests run axe on every story in each of those four themes. To add
+a theme to the run and the menu, add it to `THEMES` in `.storybook/scheme.ts`
+and import its CSS in `.storybook/global.css`.
 
 Popups that portal to `document.body` (Modal, Popover, Select, DateInput,
 SortAndShow, SplitButton) take the theme of the pane they were opened from.

@@ -1,16 +1,16 @@
 import './global.css'
 import { Preview } from '@storybook/react-vite'
-import { checkA11yInBothModes } from './a11yModes'
+import { checkA11yInEveryTheme } from './a11yModes'
 import { checkPointerCursors } from './pointerCursor'
 import { checkResetIndependence } from './resetIndependence'
 import { withColorScheme } from './colorScheme'
 import { DarkModeDocsContainer } from './DarkModeDocsContainer'
-import { initialScheme, SCHEME_GLOBAL } from './scheme'
+import { initialScheme, SCHEME_GLOBAL, THEMES } from './scheme'
 
 const preview: Preview = {
   decorators: [withColorScheme],
   afterEach: [
-    checkA11yInBothModes,
+    checkA11yInEveryTheme,
     checkResetIndependence,
     checkPointerCursors
   ],
@@ -20,10 +20,11 @@ const preview: Preview = {
       toolbar: {
         title: 'Theme',
         icon: 'sun',
-        items: [
-          { value: 'light', title: 'Light', icon: 'sun' },
-          { value: 'dark', title: 'Dark', icon: 'moon' }
-        ],
+        items: THEMES.map(({ name, title, mode }) => ({
+          value: name,
+          title,
+          icon: mode === 'dark' ? 'moon' : 'sun'
+        })),
         dynamicTitle: true
       }
     },
@@ -35,7 +36,7 @@ const preview: Preview = {
         items: [
           {
             value: 'side-by-side',
-            title: 'Light and dark side by side',
+            title: "The theme's light and dark variants side by side",
             icon: 'sidebyside'
           },
           {

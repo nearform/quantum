@@ -126,55 +126,10 @@ and `.dark` to the theme selectors.
 
 ### Adding your own theme
 
-A theme of your own, such as a client brand or a high-contrast mode, is one more
-block under a name of your choosing:
-
-```css
-[data-theme='ocean'] {
-  color-scheme: light;
-  --color-background: #ffffff;
-  --color-foreground: #0b2530;
-  --color-accent: #0b5c7a;
-  --color-button-primary: #0b5c7a;
-  /* …the rest of the theme contract */
-}
-```
-
-It doesn't build on our light or dark block: any token it leaves out is
-inherited from the theme around it, light or dark, so set every token in
-[the theme contract](#the-theme-contract) (`themeTokens` lists them for code),
-and set `color-scheme` so native controls match. Select it with
-`data-theme="ocean"`, on `<html>` for the whole page or on any element for part
-of it.
-
-`setTheme(name)` switches `<html>` to a theme and stores the choice, and every
-`ThemeToggle` on the page follows. An app with more than two themes can build
-its own picker on it:
-
-```jsx
-import { setTheme } from '@nearform/quantum'
-
-<select onChange={event => setTheme(event.target.value)}>
-  <option value="light">Light</option>
-  <option value="dark">Dark</option>
-  <option value="ocean">Ocean</option>
-</select>
-```
-
-To open the next visit in a theme of your own, inline
-`createThemeInitScript(['ocean'])` instead of `themeInitScript` (see
-[Opening in the right theme](#opening-in-the-right-theme)). `themeInitScript`
-only trusts a stored `light` or `dark`, so a stale or unrelated value, such as
-a theme you've since dropped or a `system` written by other code, can't leave
-the page in a theme with no CSS. Both, and `setTheme`, are also exported from
-`@nearform/quantum/theme-init`, which imports nothing.
-
-`ThemeToggle` leaves a theme it finds on `<html>` alone when nothing is stored,
-so a custom theme applied by the init script or rendered on the server
-survives it mounting. Give it the same list, `<ThemeToggle themes={['ocean']} />`,
-and it also applies a stored `ocean`, including one chosen in another tab; any
-other stored value follows the operating system, as in the init script. Clicking it switches to dark, then between light and
-dark.
+A theme of your own, such as a client brand or a high-contrast mode, is one
+more block under a name of your choosing. See
+[Creating a theme](#creating-a-theme) for a complete example and how to select
+it, open in it and check it.
 
 ### The `.dark` and `.light` classes
 
@@ -202,6 +157,296 @@ Each semantic token still has a `-dark` twin (`bg-accent-dark`,
 and are removed in 2.0: write `bg-accent` instead of `dark:bg-accent-dark`. Until
 then, the dark theme reads `--color-accent-dark` before falling back to our value, so a
 `--color-accent-dark` override you already have keeps working.
+
+## Creating a theme
+
+A theme of your own, such as a client brand or a high-contrast mode, is a block
+of CSS per variant, each under a name of your choosing. It uses nothing but the
+tokens in [the theme contract](#the-theme-contract) and the `data-theme`
+attribute, so it needs no Tailwind build and no change to Quantum.
+
+Ocean, below, is a worked example: a teal brand with a light and a dark
+variant that recolours the accent, the buttons, the focus ring and the
+feedback colours. Storybook ships it next to our own themes. Pick **Ocean
+light** or **Ocean dark** from the Theme menu in the toolbar to see every
+component in it, and the accessibility check runs every story in all four
+themes.
+
+### Set every token
+
+Each variant sets every token in [the theme contract](#the-theme-contract),
+and `color-scheme`, so native scrollbars, date pickers and other form controls
+match. It doesn't build on our light or dark block: a token it leaves out is
+inherited from the theme around it, so a page that nests Ocean inside our dark
+theme would pick up our dark value for it. `themeTokens` lists the same tokens
+for code, if you'd rather generate the block than write it.
+
+Copy the block below and change the values. It is the file
+`docs/themes/ocean.css` in the repository, and a test checks that it sets
+every token in the contract and nothing else.
+
+<!-- example-theme:start -->
+
+<!-- Copied from docs/themes/ocean.css by `npm run build:theme`. -->
+
+```css
+[data-theme='ocean-light'] {
+  color-scheme: light;
+  --color-foreground: #0f2a33;
+  --color-foreground-muted: #3d5a63;
+  --color-foreground-subtle: #58737c;
+  --color-foreground-inverse: #ffffff;
+  --color-background: #ffffff;
+  --color-background-alt: #e3eef1;
+  --color-background-subtle: #f2f8f9;
+  --color-background-surface: #ffffff;
+  --color-background-inverse: #0f2a33;
+  --color-accent: #0b5563;
+  --color-accent-foreground: #ffffff;
+  --color-accent-alt: #0e6f80;
+  --color-border: #58737c;
+  --color-border-hover: #0f2a33;
+  --color-border-focus: #0e6f80;
+  --color-border-subtle: #e3eef1;
+  --color-border-overlay: #d3e2e6;
+  --color-feedback-success: #0f8a5f;
+  --color-feedback-success-subtle: #effaf5;
+  --color-feedback-success-strong: #05603f;
+  --color-feedback-success-field: #effaf5;
+  --color-feedback-success-ring: #0f8a5f;
+  --color-feedback-warning: #f2b01e;
+  --color-feedback-warning-subtle: #fff9e8;
+  --color-feedback-warning-strong: #8a4b05;
+  --color-feedback-error: #b4233c;
+  --color-feedback-error-subtle: #fdf1f3;
+  --color-feedback-error-strong: #b4233c;
+  --color-feedback-error-field: #fdf1f3;
+  --color-feedback-error-ring: #e0566c;
+  --color-feedback-error-border: #b4233c;
+  --color-feedback-info: #2b7fc4;
+  --color-feedback-info-subtle: #f1f8fd;
+  --color-feedback-info-strong: #1c5f99;
+  --color-button-primary: #0b5563;
+  --color-button-primary-hover: #0e6f80;
+  --color-button-primary-focus: #0b5563;
+  --color-button-primary-disabled: #f2f8f9;
+  --color-button-secondary: #ffffff;
+  --color-button-secondary-hover: #f2f8f9;
+  --color-button-secondary-focus: #e3eef1;
+  --color-button-secondary-disabled: #f2f8f9;
+  --color-button-secondary-border: #58737c;
+  --color-button-secondary-border-hover: #0f2a33;
+  --color-button-secondary-border-disabled: #c5d6db;
+  --color-button-separator: #e3eef1;
+  --color-button-link: currentColor;
+  --color-button-tertiary-hover: #f2f8f9;
+  --color-button-tertiary-focus: #fff;
+  --color-button-success-foreground: #fff;
+  --color-button-success-disabled: #f2f8f9;
+  --color-button-warning-foreground: #0f2a33;
+  --color-button-warning-disabled: #f2f8f9;
+  --color-button-danger-foreground: #fff;
+  --color-button-danger-disabled: #f2f8f9;
+  --color-disabled-fill: #f2f8f9;
+  --color-disabled-border: #c5d6db;
+  --color-disabled-foreground: #58737c;
+  --color-card-border: #58737c;
+  --color-card-border-hover: #0f2a33;
+  --color-card-filled: #eef7f8;
+  --color-card-selected: #14a3a0;
+  --color-calendar-selected: #0b5563;
+  --color-calendar-range: #a9c3ca;
+  --color-calendar-range-edge: #0b5563;
+  --color-calendar-range-foreground: #0f2a33;
+  --color-calendar-outside: #58737c;
+  --color-checkbox-selected-row: #58737c;
+  --color-control-indicator: #fff;
+  --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-progress-ring: transparent;
+  --color-scrollbar-thumb: #d3e2e6;
+  --color-separator: #c5d6db;
+  --color-slider-thumb-disabled: #2d4750;
+  --color-steps-selected: #14a3a0;
+  --color-stepper-current: #0b5563;
+  --color-stepper-current-foreground: #ffffff;
+  --color-tabs-count: #ffffff;
+  --color-tabs-count-foreground: #0f2a33;
+  --color-tabs-count-border: #e3eef1;
+  --color-track: #58737c;
+  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-edge: #0b5563;
+}
+
+[data-theme='ocean-dark'] {
+  color-scheme: dark;
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #c3d8dd;
+  --color-foreground-subtle: #7f9ea6;
+  --color-foreground-inverse: #0f2a33;
+  --color-background: #04161b;
+  --color-background-alt: #1b3d46;
+  --color-background-subtle: #0e2a32;
+  --color-background-surface: #082027;
+  --color-background-inverse: #ffffff;
+  --color-accent: #7fe7dc;
+  --color-accent-foreground: #04161b;
+  --color-accent-alt: #1b3d46;
+  --color-border: #7f9ea6;
+  --color-border-hover: #b3cbd1;
+  --color-border-focus: #b3cbd1;
+  --color-border-subtle: #1b3d46;
+  --color-border-overlay: #1b3d46;
+  --color-feedback-success: #7ee2b8;
+  --color-feedback-success-subtle: #04161b;
+  --color-feedback-success-strong: #7ee2b8;
+  --color-feedback-success-field: #1b3d46;
+  --color-feedback-success-ring: #34c38f;
+  --color-feedback-warning: #f6c453;
+  --color-feedback-warning-subtle: #04161b;
+  --color-feedback-warning-strong: #f6c453;
+  --color-feedback-error: #f7b1bc;
+  --color-feedback-error-subtle: #04161b;
+  --color-feedback-error-strong: #f7b1bc;
+  --color-feedback-error-field: #1b3d46;
+  --color-feedback-error-ring: #f27d90;
+  --color-feedback-error-border: #f27d90;
+  --color-feedback-info: #9fcdf3;
+  --color-feedback-info-subtle: #04161b;
+  --color-feedback-info-strong: #9fcdf3;
+  --color-button-primary: #7fe7dc;
+  --color-button-primary-hover: #b5f2eb;
+  --color-button-primary-focus: #7fe7dc;
+  --color-button-primary-disabled: #0e2a32;
+  --color-button-secondary: #082027;
+  --color-button-secondary-hover: #0e2a32;
+  --color-button-secondary-focus: #1b3d46;
+  --color-button-secondary-disabled: #0e2a32;
+  --color-button-secondary-border: #7f9ea6;
+  --color-button-secondary-border-hover: #b3cbd1;
+  --color-button-secondary-border-disabled: #1b3d46;
+  --color-button-separator: #7f9ea6;
+  --color-button-link: #ffffff;
+  --color-button-tertiary-hover: #0e2a32;
+  --color-button-tertiary-focus: #04161b;
+  --color-button-success-foreground: #fff;
+  --color-button-success-disabled: #0e2a32;
+  --color-button-warning-foreground: #0f2a33;
+  --color-button-warning-disabled: #0e2a32;
+  --color-button-danger-foreground: #fff;
+  --color-button-danger-disabled: #0e2a32;
+  --color-disabled-fill: #0e2a32;
+  --color-disabled-border: #1b3d46;
+  --color-disabled-foreground: #7f9ea6;
+  --color-card-border: #1b3d46;
+  --color-card-border-hover: #b3cbd1;
+  --color-card-filled: #0b3440;
+  --color-card-selected: #5ce1d6;
+  --color-calendar-selected: #7fe7dc;
+  --color-calendar-range: #1b3d46;
+  --color-calendar-range-edge: #7fe7dc;
+  --color-calendar-range-foreground: #ffffff;
+  --color-calendar-outside: #a9c3ca;
+  --color-checkbox-selected-row: #a9c3ca;
+  --color-control-indicator: #fff;
+  --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-progress-ring: #9ca3af;
+  --color-scrollbar-thumb: #d3e2e6;
+  --color-separator: #1b3d46;
+  --color-slider-thumb-disabled: #c3d8dd;
+  --color-steps-selected: #7fe7dc;
+  --color-stepper-current: #04161b;
+  --color-stepper-current-foreground: #ffffff;
+  --color-tabs-count: #ffffff;
+  --color-tabs-count-foreground: #0f2a33;
+  --color-tabs-count-border: transparent;
+  --color-track: #7f9ea6;
+  --color-brandGreen-100: #5ce1d6;
+  --color-focus-ring-edge: #ffffff;
+}
+```
+
+<!-- example-theme:end -->
+
+Write it unlayered, after `@import '@nearform/quantum/global.css'`, so it wins
+over our layered theme. To restyle one token in our own light or dark theme
+instead, see [Overriding a token in one theme](#overriding-a-token-in-one-theme).
+
+### Select it
+
+Select a variant with `data-theme`, on `<html>` for the whole page or on any
+element for part of it:
+
+```html
+<html data-theme="ocean-dark">
+```
+
+`setTheme(name)` switches `<html>` to a theme and stores the choice. An app
+with more than two themes can build its own picker on it:
+
+```jsx
+import { setTheme } from '@nearform/quantum'
+
+<select onChange={event => setTheme(event.target.value)}>
+  <option value="ocean-light">Ocean light</option>
+  <option value="ocean-dark">Ocean dark</option>
+  <option value="light">Quantum light</option>
+  <option value="dark">Quantum dark</option>
+</select>
+```
+
+`ThemeToggle` switches between our own light and dark themes. It leaves a
+theme it finds on `<html>` alone when nothing is stored, so a custom theme
+applied by the init script or rendered on the server survives it mounting.
+Give it your theme names, `<ThemeToggle themes={['ocean-light', 'ocean-dark']} />`,
+and it also applies a stored one, including one chosen in another tab; any
+other stored value follows the operating system. Clicking it switches to our
+dark theme, then between our light and dark, so for a brand theme use your own
+picker instead.
+
+### Open in it by default
+
+`themeInitScript` opens our light or dark theme. To open in yours, build the
+script with `createThemeInitScript`, naming your variants as the defaults:
+
+```js
+import { createThemeInitScript } from '@nearform/quantum/theme-init'
+
+const script = createThemeInitScript([], {
+  light: 'ocean-light',
+  dark: 'ocean-dark'
+})
+```
+
+Before the first paint, it opens a stored theme if it knows the name, which is
+`light`, `dark`, your defaults and any names in the first argument. Otherwise
+it opens `ocean-dark` when the operating system prefers dark, and
+`ocean-light` when it doesn't. Inline it as
+[Opening in the right theme](#opening-in-the-right-theme) shows for
+`themeInitScript`.
+
+### Check its contrast
+
+A theme is only as accessible as its values, and the contract can't check
+them for you. Quantum's own themes meet WCAG 2.2 AA; to keep yours there, check
+these pairs in both variants:
+
+- text at 4.5:1: `foreground`, `foreground-muted` and `foreground-subtle` on
+  `background`, `background-surface` and `background-subtle`;
+  `accent-foreground` on `accent`; and the text on each Button fill;
+- control edges at 3:1 against the surface they sit on: `border`, `track` and
+  `feedback-error-border`;
+- the focus ring: `--color-brandGreen-100` or `--color-focus-ring-edge` at 3:1
+  against the page, so one of the two stays visible on any fill.
+
+Disabled text is exempt, but keep `disabled-foreground` readable.
+
+Then run an automated check with the page in each variant. axe, through
+[axe DevTools](https://www.deque.com/axe/devtools/) in the browser or
+`axe-core` in your tests, reports text contrast. Quantum's Storybook does the
+same for every story: it sets `data-theme` to each theme in turn and fails on
+any WCAG 2.2 AA violation, in `.storybook/a11yModes.ts`. axe can't measure
+edges, rings or text on images, so check those by eye or with a contrast
+checker.
 
 ## The theme contract
 
@@ -550,7 +795,9 @@ the first paint, it sets `data-theme` to the stored `light` or `dark`, or to
 `light` or `dark` from the operating system's preference when nothing usable
 is stored. For themes of your own, build the script with
 `createThemeInitScript(['ocean', 'forest'])`, which also applies those names
-when they are stored. Inline it at the start of the page's `<head>`, ahead of your
+when they are stored, and pass `{ light, dark }` as its second argument to
+open in your own themes when nothing is stored (see
+[Open in it by default](#open-in-it-by-default)). Inline it at the start of the page's `<head>`, ahead of your
 stylesheet.
 
 It is published on its own as `@nearform/quantum/theme-init`, which imports

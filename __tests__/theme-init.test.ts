@@ -178,6 +178,52 @@ describe('createThemeInitScript', () => {
       '</script>'
     )
   })
+
+  describe('with defaults', () => {
+    const ocean = { light: 'ocean-light', dark: 'ocean-dark' }
+    const runWithDefaults = (themes: string[] = []) =>
+      new Function(createThemeInitScript(themes, ocean))()
+
+    it('opens the light default when nothing is stored and the system prefers light', () => {
+      withSystemDark(false)
+      runWithDefaults()
+      expect(html.dataset.theme).toBe('ocean-light')
+    })
+
+    it('opens the dark default when nothing is stored and the system prefers dark', () => {
+      withSystemDark(true)
+      runWithDefaults()
+      expect(html.dataset.theme).toBe('ocean-dark')
+      expect(html.classList.contains('dark')).toBe(false)
+    })
+
+    it('opens a default that was stored, without listing it in themes', () => {
+      localStorage.setItem('theme', 'ocean-dark')
+      withSystemDark(false)
+      runWithDefaults()
+      expect(html.dataset.theme).toBe('ocean-dark')
+    })
+
+    it('still opens a stored light or dark', () => {
+      localStorage.setItem('theme', 'dark')
+      withSystemDark(false)
+      runWithDefaults()
+      expect(html.dataset.theme).toBe('dark')
+    })
+
+    it('opens the default for a stored name it does not know', () => {
+      localStorage.setItem('theme', 'system')
+      withSystemDark(true)
+      runWithDefaults(['forest'])
+      expect(html.dataset.theme).toBe('ocean-dark')
+    })
+
+    it('cannot close the inline script with a default name', () => {
+      expect(
+        createThemeInitScript([], { light: '</script><script>x()' })
+      ).not.toContain('</script>')
+    })
+  })
 })
 
 describe('setTheme', () => {
