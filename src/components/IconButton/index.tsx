@@ -166,6 +166,9 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       type = 'button',
       'aria-label': ariaLabel,
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
       onKeyDown,
       ...props
     },
@@ -225,6 +228,9 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
 
     const handlers = guardAriaDisabled(props['aria-disabled'], {
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
       onKeyDown
     })
 
@@ -240,6 +246,9 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           className
         )}
         onClick={handlers.onClick}
+        onAuxClick={handlers.onAuxClick}
+        onMouseDown={handlers.onMouseDown}
+        onPointerDown={handlers.onPointerDown}
         onKeyDown={handlers.onKeyDown}
         {...props}
       >
