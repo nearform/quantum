@@ -201,3 +201,92 @@ describe('dark: classes', () => {
     expect(found).toEqual([])
   })
 })
+
+const DISABLED_VARIANT = /(^|[-[&:])disabled\b/
+
+const COLOUR_UTILITY =
+  /^-?(bg|text|border(?:-[trblxy])?|ring|inset-ring|outline|fill|stroke|divide|decoration|accent|caret|placeholder)-/
+
+const isDisabledToken = (base: string) =>
+  /disabled/.test(base) || /-(transparent|current|inherit)$/.test(base)
+
+const offContractDisabledClasses = (tokens: string[]) =>
+  tokens.filter(token => {
+    const { variants, base } = splitVariants(token)
+    if (!variants.some(variant => DISABLED_VARIANT.test(variant))) return false
+    if (base.startsWith('opacity-')) return true
+    return (
+      COLOUR_UTILITY.test(base) &&
+      !/^(text|border)-(xs|sm|base|lg|xl|\d|none|solid|dashed)/.test(base) &&
+      !/^(border|ring|inset-ring|outline)(-[trblxy])?$/.test(base) &&
+      !isDisabledToken(base)
+    )
+  })
+
+const DIMMED_WHEN_DISABLED = /disabled\s*&&\s*(['"`])[^'"`]*\bopacity-\d+/g
+
+const disabledProblemsIn = (file: string) => {
+  const source = fs.readFileSync(path.join(REPO, file), 'utf8')
+  const literals = stringLiterals(source, file.endsWith('x'))
+  return [
+    ...offContractDisabledClasses([...new Set(literals.flatMap(classTokens))]),
+    ...[...source.matchAll(DIMMED_WHEN_DISABLED)].map(([match]) => match)
+  ]
+}
+
+describe('disabled styles', () => {
+  it('flags opacity and colours that are not disabled tokens', () => {
+    expect(
+      offContractDisabledClasses([
+        'disabled:opacity-50',
+        'peer-disabled:opacity-70',
+        'data-[disabled]:opacity-50',
+        'aria-disabled:opacity-50',
+        'disabled:bg-grey-200',
+        'data-[disabled]:bg-grey-300',
+        '[&:has(:disabled)]:border-none',
+        'disabled:text-foreground-subtle',
+        'disabled:bg-disabled-fill',
+        'disabled:border-disabled-border',
+        'peer-disabled:text-disabled-foreground',
+        'disabled:bg-button-primary-disabled',
+        'data-[disabled]:bg-slider-thumb-disabled',
+        'aria-disabled:bg-transparent',
+        'disabled:inset-ring',
+        'disabled:cursor-not-allowed',
+        'enabled:bg-border',
+        'opacity-50'
+      ])
+    ).toEqual([
+      'disabled:opacity-50',
+      'peer-disabled:opacity-70',
+      'data-[disabled]:opacity-50',
+      'aria-disabled:opacity-50',
+      'disabled:bg-grey-200',
+      'data-[disabled]:bg-grey-300',
+      'disabled:text-foreground-subtle'
+    ])
+  })
+
+  it('flags opacity applied when a disabled prop is set', () => {
+    expect(
+      [
+        ...`cn(disabled && 'opacity-70', disabled && "cursor-not-allowed opacity-50", disabled && 'text-disabled-foreground')`.matchAll(
+          DIMMED_WHEN_DISABLED
+        )
+      ].map(([match]) => match)
+    ).toEqual([
+      "disabled && 'opacity-70",
+      'disabled && "cursor-not-allowed opacity-50'
+    ])
+  })
+
+  it.each(
+    [
+      ...filesIn('src/components', /\.tsx?$/),
+      ...filesIn('src/lib', /\.tsx?$/)
+    ].map(file => ({ file, found: disabledProblemsIn(file) }))
+  )('$file draws its disabled state from the disabled tokens', ({ found }) => {
+    expect(found).toEqual([])
+  })
+})

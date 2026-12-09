@@ -363,7 +363,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
           ...(labelHintId && { hintId: labelHintId }),
           className: cn(
             horizontal && 'col-start-1 row-start-1 pe-3',
-            disabled && 'opacity-70',
+            disabled && 'text-disabled-foreground',
             own.className
           )
         } as Partial<typeof own>)

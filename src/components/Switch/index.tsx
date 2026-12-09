@@ -25,7 +25,9 @@ const switchVariants = cva([
   [
     'enabled:data-[state=checked]:bg-accent',
     'enabled:bg-foreground-subtle',
-    'disabled:bg-grey-200'
+    'disabled:bg-disabled-fill',
+    'disabled:inset-ring',
+    'disabled:inset-ring-disabled-border'
   ]
 ])
 
@@ -51,7 +53,7 @@ const Switch = React.forwardRef<
         'motion-reduce:transition-none',
         'data-[state=checked]:translate-x-[22px]',
         'data-[state=unchecked]:translate-x-[2px]',
-        'data-[disabled]:bg-grey-300'
+        'data-[disabled]:bg-disabled-foreground'
       ])}
     />
   </SwitchPrimitives.Root>

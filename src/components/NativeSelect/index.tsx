@@ -18,7 +18,7 @@ const chevronVariants = cva(
     '-translate-y-1/2',
     'h-2',
     'w-2',
-    'peer-disabled:opacity-50'
+    'peer-disabled:text-disabled-foreground'
   ],
   {
     variants: {

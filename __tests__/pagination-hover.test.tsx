@@ -79,7 +79,7 @@ describe('Pagination disabled steps', () => {
       `button[aria-label="${label}"][disabled]`
     )
 
-    expect(classNames).toContain('disabled:text-foreground-subtle')
+    expect(classNames).toContain('disabled:text-disabled-foreground')
   })
 })
 

@@ -35,8 +35,8 @@ const heroButtonVariants = cva(
           'active:shadow-none',
           'disabled:bg-button-primary-disabled',
           'aria-disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         secondary: [
           'border-2',
@@ -52,8 +52,8 @@ const heroButtonVariants = cva(
           'aria-disabled:bg-button-secondary-disabled',
           'disabled:border-button-secondary-border-disabled',
           'aria-disabled:border-button-secondary-border-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ]
       },
       size: {

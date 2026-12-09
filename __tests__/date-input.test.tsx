@@ -864,7 +864,9 @@ describe('DateInput', () => {
     mount(<DateInput value={new Date(2024, 5, 15)} readOnly />)
 
     const field = textInput().parentElement!
-    expect(field.className).toContain('[&:has(:disabled)]:border-none')
+    expect(field.className).toContain(
+      '[&:has(:disabled)]:border-disabled-border'
+    )
     expect(field.matches(':has(:disabled)')).toBe(false)
   })
 

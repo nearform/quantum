@@ -75,7 +75,7 @@ const SortAndShowControl = React.forwardRef<
             'hover:bg-background-alt',
             'data-[state=open]:bg-background-alt',
             'focus-visible:focus-ring',
-            'disabled:cursor-not-allowed disabled:opacity-50'
+            'disabled:cursor-not-allowed disabled:text-disabled-foreground'
           )}
         >
           <TruncateText>

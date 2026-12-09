@@ -5,6 +5,7 @@ import { button } from './button.ts'
 import { accent } from './accent.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
+import { disabled } from './disabled.ts'
 import {
   calendar,
   card,
@@ -28,6 +29,7 @@ export default {
   border: border,
   feedback: feedback,
   button: button,
+  disabled,
   card,
   calendar,
   checkbox,

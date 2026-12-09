@@ -28,7 +28,7 @@ const buttonGroupVariants = cva(
           '[&>*:hover]:bg-button-primary-hover',
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
-          '[&>*:disabled]:text-foreground-subtle'
+          '[&>*:disabled]:text-disabled-foreground'
         ],
         secondary: [
           '[&>*]:bg-button-secondary',
@@ -36,7 +36,7 @@ const buttonGroupVariants = cva(
           '[&>*:hover]:bg-button-secondary-hover',
           '[&>*:disabled]:bg-button-secondary-disabled',
           '[&>*:disabled]:border-button-secondary-border-disabled',
-          '[&>*:disabled]:text-foreground-subtle'
+          '[&>*:disabled]:text-disabled-foreground'
         ]
       },
       orientation: {

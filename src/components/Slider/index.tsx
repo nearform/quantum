@@ -20,11 +20,20 @@ const trackVariants = cva([
     'w-full',
     'overflow-hidden',
     'rounded-full',
-    'bg-grey-500'
+    'bg-grey-500',
+    'data-[disabled]:bg-disabled-border'
   ]
 ])
 
-const rangeVariants = cva([['absolute', 'h-full', 'rounded-full', 'bg-accent']])
+const rangeVariants = cva([
+  [
+    'absolute',
+    'h-full',
+    'rounded-full',
+    'bg-accent',
+    'data-[disabled]:bg-disabled-foreground'
+  ]
+])
 
 const thumbVariants = cva([
   [
@@ -132,8 +141,7 @@ const Slider = React.forwardRef<
       <SliderPrimitive.Root
         ref={ref}
         className={cn(
-          'relative flex w-full touch-none select-none items-center',
-          'data-[disabled]:opacity-50'
+          'relative flex w-full touch-none select-none items-center'
         )}
         {...props}
         onValueChange={handleValueChange}

@@ -194,7 +194,7 @@ const SelectableCard = React.forwardRef<
         'flex items-start gap-2 px-4 py-3',
         checkedClasses,
         'has-[:focus-visible]:focus-ring',
-        disabled && 'cursor-not-allowed opacity-50',
+        disabled && 'cursor-not-allowed text-disabled-foreground',
         className
       )}
     >
@@ -255,7 +255,7 @@ const SwitchCard = React.forwardRef<
           cardVariants(),
           'flex items-center gap-2 px-2 py-1',
           checkedClasses,
-          disabled && 'opacity-50',
+          disabled && 'text-disabled-foreground',
           className
         )}
       >

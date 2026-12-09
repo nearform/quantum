@@ -73,7 +73,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           <Label
             id={`${textareaId}-label`}
             htmlFor={textareaId}
-            className="text-foreground"
+            className={cn(
+              (props.disabled ?? variant === 'disabled')
+                ? 'text-disabled-foreground'
+                : 'text-foreground'
+            )}
           >
             {labelText}
           </Label>

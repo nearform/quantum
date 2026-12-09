@@ -196,7 +196,7 @@ const ChoiceGroupFieldset = React.forwardRef<
               className={cn(
                 'quantum-reset p-0',
                 description ? 'mb-1' : 'mb-3',
-                disabled && 'opacity-70'
+                disabled && 'text-disabled-foreground'
               )}
             >
               {legend}
@@ -272,11 +272,10 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
           // The library's disabled label treatment, applied here rather than
           // left to `Label`'s own `peer-disabled:`, which needs the control to
           // be the label's previous sibling -- here it is a sibling of this
-          // wrapper. The hint below is deliberately not dimmed with it: at 70%
-          // `foreground-muted` is 3.5:1, and on a disabled option the hint is
-          // usually the reason it is disabled, which is the one line that has
-          // to stay readable.
-          className={cn(disabled && 'opacity-70')}
+          // wrapper. The hint below deliberately keeps `foreground-muted`: on a
+          // disabled option the hint is usually the reason it is disabled,
+          // which is the one line that has to stay readable.
+          className={cn(disabled && 'text-disabled-foreground')}
         >
           {label}
         </Label>

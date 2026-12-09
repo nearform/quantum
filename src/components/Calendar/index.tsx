@@ -50,7 +50,7 @@ const calendarVariants = cva([], {
         'outline-hidden',
         'enabled:cursor-pointer',
         'focus-visible:focus-ring',
-        'aria-disabled:opacity-50'
+        'aria-disabled:text-disabled-foreground'
       ],
       weekday: [
         'quantum-reset',
@@ -110,7 +110,7 @@ const calendarVariants = cva([], {
         'text-foreground-inverse'
       ],
       outside: ['not-data-selected:text-calendar-outside'],
-      disabled: ['text-foreground-muted', 'opacity-50']
+      disabled: ['text-disabled-foreground']
     }
   }
 })

@@ -3,6 +3,7 @@ import { accent } from './accent.ts'
 import { background } from './background.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
+import { disabled } from './disabled.ts'
 
 export const button = {
   primary: {
@@ -16,10 +17,7 @@ export const button = {
       DEFAULT: accent.DEFAULT,
       dark: accent.dark
     },
-    disabled: {
-      DEFAULT: background.subtle.DEFAULT,
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
@@ -37,10 +35,7 @@ export const button = {
       DEFAULT: background.alt.DEFAULT,
       dark: background.alt.dark
     },
-    disabled: {
-      DEFAULT: background.subtle.DEFAULT,
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     border: {
       DEFAULT: border.DEFAULT,
       dark: border.dark,
@@ -53,10 +48,7 @@ export const button = {
         DEFAULT: border.DEFAULT,
         dark: border.focus.dark
       },
-      disabled: {
-        DEFAULT: border.subtle.DEFAULT,
-        dark: background.subtle.dark
-      },
+      disabled: { ...disabled.border },
       /** @deprecated Unused. Removed in 2.0. */
       selected: {
         DEFAULT: colors.grey['100'],
@@ -95,10 +87,7 @@ export const button = {
     focus: {
       DEFAULT: colors.green['800']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
@@ -113,10 +102,7 @@ export const button = {
     focus: {
       DEFAULT: colors.yellow['400']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],
@@ -132,10 +118,7 @@ export const button = {
     focus: {
       DEFAULT: colors.red['800']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     /** @deprecated Unused. Removed in 2.0. */
     selected: {
       DEFAULT: colors.grey['100'],

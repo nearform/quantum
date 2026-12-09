@@ -42,12 +42,14 @@ export const fieldControlStates: Record<FieldState, string[]> = {
 }
 
 export const fieldWrapperDisabled = [
-  '[&:has(:disabled)]:border-none',
+  '[&:has(:disabled)]:border-disabled-border',
+  '[&:has(:disabled)]:bg-disabled-fill',
   '[&:has(:disabled)]:cursor-not-allowed'
 ]
 
 export const fieldControlDisabled = [
-  'disabled:border-none',
+  'disabled:border-disabled-border',
+  'disabled:bg-disabled-fill',
   'disabled:cursor-not-allowed'
 ]
 
@@ -59,13 +61,14 @@ export const fieldTextStates: Record<FieldState, string[]> = {
 
 export const fieldTextDisabled = [
   'disabled:cursor-not-allowed',
-  'disabled:text-foreground-muted'
+  'disabled:text-disabled-foreground'
 ]
 
 export const fieldDisabled = [
-  'border-none',
+  'border-disabled-border',
+  'bg-disabled-fill',
   'cursor-not-allowed',
-  'text-foreground-muted'
+  'text-disabled-foreground'
 ]
 
-export const fieldDisabledControl = ['bg-background-alt', ...fieldDisabled]
+export const fieldDisabledControl = ['border-2', ...fieldDisabled]

@@ -26,19 +26,18 @@ const checkboxVariants = cva(
       'rounded-sm',
       'border',
       'bg-background-alt',
-      // The same dimming `Radio` has always had. Without it a disabled box was
-      // indistinguishable from a live one -- only its label dimmed, which
-      // reads as the label being disabled rather than the control.
       'cursor-pointer',
-      'disabled:opacity-50',
       'disabled:cursor-not-allowed',
+      'disabled:bg-disabled-fill',
+      'disabled:border-disabled-border',
+      'disabled:text-disabled-foreground',
       'focus-visible:focus-ring'
     ],
     [
-      'data-[state=checked]:bg-border',
-      'data-[state=checked]:text-white',
-      'data-[state=indeterminate]:bg-border',
-      'data-[state=indeterminate]:text-white'
+      'enabled:data-[state=checked]:bg-border',
+      'enabled:data-[state=checked]:text-white',
+      'enabled:data-[state=indeterminate]:bg-border',
+      'enabled:data-[state=indeterminate]:text-white'
     ]
   ],
   {
@@ -49,11 +48,11 @@ const checkboxVariants = cva(
        * it and the two cannot drift apart.
        */
       invalid: {
-        true: ['border-feedback-error-border'],
+        true: ['enabled:border-feedback-error-border'],
         false: [
           'border-border',
-          'data-[state=checked]:border-border',
-          '[tr[data-state=selected]_&]:border-checkbox-selected-row'
+          'enabled:data-[state=checked]:border-border',
+          '[tr[data-state=selected]_&]:enabled:border-checkbox-selected-row'
         ]
       }
     },

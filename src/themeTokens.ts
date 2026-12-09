@@ -35,6 +35,8 @@ const COLOR_PURPOSES = {
     'Success, warning, error and info: text, tints, field fills, rings and edges.',
   button:
     'Fill, text and edge of each Button variant at rest and in each state.',
+  disabled:
+    'Every disabled component: the fill, edge and text of a disabled control, and the text of a disabled tab, page, step, option or day.',
   card: 'Card edges and the filled Card.',
   calendar: 'Selected days, date ranges and days outside the month.',
   checkbox: 'The Checkbox edge inside a selected table row.',

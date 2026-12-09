@@ -43,8 +43,8 @@ const buttonVariants = cva(
           'active:shadow-none',
           'disabled:bg-button-primary-disabled',
           'aria-disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground',
           'disabled:border-button-primary-disabled',
           'aria-disabled:border-button-primary-disabled'
         ],
@@ -62,8 +62,8 @@ const buttonVariants = cva(
           'aria-disabled:bg-button-secondary-disabled',
           'disabled:border-button-secondary-border-disabled',
           'aria-disabled:border-button-secondary-border-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         /**
          * The dark half of this variant was a text colour standing in for the
@@ -93,8 +93,8 @@ const buttonVariants = cva(
           'focus-visible:focus-ring',
           'active:bg-button-tertiary-hover',
           'active:shadow-none',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground',
           'aria-disabled:bg-transparent'
         ],
         success: [
@@ -106,8 +106,8 @@ const buttonVariants = cva(
           'active:shadow-none',
           'disabled:bg-button-success-disabled',
           'aria-disabled:bg-button-success-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         warning: [
           'bg-button-warning',
@@ -118,8 +118,8 @@ const buttonVariants = cva(
           'active:shadow-none',
           'disabled:bg-button-warning-disabled',
           'aria-disabled:bg-button-warning-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         danger: [
           'bg-button-danger',
@@ -130,8 +130,8 @@ const buttonVariants = cva(
           'active:shadow-none',
           'disabled:bg-button-danger-disabled',
           'aria-disabled:bg-button-danger-disabled',
-          'disabled:text-foreground-subtle',
-          'aria-disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ]
       },
       size: {
