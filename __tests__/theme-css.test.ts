@@ -69,7 +69,7 @@ describe('the generated Tailwind stylesheet', () => {
     for (const variable of [
       '--color-brandGreen-100',
       '--color-primary-80',
-      '--shadow-brandGreen',
+      '--shadow-brandGreen10',
       '--animate-slideDown',
       '--animate-slideUp'
     ]) {
@@ -192,7 +192,7 @@ describe('colours inside shadow and focus-ring values', () => {
   it('finds the values to check', () => {
     expect(values.map(([name]) => name)).toEqual(
       expect.arrayContaining([
-        '--shadow-brandGreen',
+        '--shadow-focus',
         ':root --quantum-focus-ring',
         '.dark --quantum-focus-ring'
       ])

@@ -167,16 +167,12 @@ describe.each([
 describe.each([
   ['red', 'error', colors.red[500], colors.red[400]],
   ['green', 'success', colors.green[500], colors.green[400]]
-] as const)('%s state ring', (alias, state, light, dark) => {
+] as const)('%s state ring', (_hue, state, light, dark) => {
   it('reads a ring token that switches from the 500 to the 400 shade', () => {
     expect(theme.boxShadow[`focus-${state}`]).toBe(
       `0px 0px 0px 4px var(--color-feedback-${state}-ring, ${light})`
     )
     expect(feedback[state].ring).toEqual({ DEFAULT: light, dark })
-  })
-
-  it('keeps the deprecated hue-named alias identical', () => {
-    expect(theme.boxShadow[alias]).toBe(theme.boxShadow[`focus-${state}`])
   })
 
   it('clears 3:1 against the light page and container surfaces', () => {

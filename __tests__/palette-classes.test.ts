@@ -16,8 +16,8 @@ import theme from '../src/theme'
  *   `text-gray-800` for this reason, unnoticed.
  * - One of our ramps with no shade. `brandGreen`, `grey`, `red` and most others
  *   have no `DEFAULT`, so `bg-brandGreen` is nothing; it needs a shade, as in
- *   `bg-brandGreen-100`. A few names are also shadows, such as
- *   `shadow-brandGreen`, and those are fine.
+ *   `bg-brandGreen-100`. A name that is also a shadow, such as `shadow-blue`,
+ *   is fine.
  *
  * Both names are read from the palettes rather than listed here, so a hue
  * added to either side is checked without touching this file.

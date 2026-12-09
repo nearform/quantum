@@ -32,9 +32,7 @@ It draws `shadow-focus`. An invalid or valid field swaps it for
 `shadow-focus-error` or `shadow-focus-success`, a 4px ring in
 `--color-feedback-error-ring` or `--color-feedback-success-ring`.
 
-The hue-named `shadow-brandGreen`, `shadow-red` and `shadow-green` are
-deprecated aliases of those three and go in 2.0, along with
-`shadow-brandGreen10`.
+`shadow-brandGreen10` is deprecated and goes in 2.0.
 
 The variable name is the token name with its namespace in front:
 `--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-focus`,
