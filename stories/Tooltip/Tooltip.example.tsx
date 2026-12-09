@@ -21,9 +21,7 @@ export const ToolTipDemo = ({
         sideOffset={sideOffset}
         className={className}
       >
-        <Button className="dark:hover:bg-white dark:hover:text-foreground-inverse">
-          Hover over me
-        </Button>
+        <Button>Hover over me</Button>
       </Tooltip>
     </div>
   )

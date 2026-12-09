@@ -13,15 +13,13 @@ npm install --save @nearform/quantum
 ## Setup
 
 Quantum is styled with Tailwind CSS. **Tailwind 4.1.18 or newer is required.**
-Add the plugin, the package path and the class-based dark variant to your main
-stylesheet:
+Add the plugin and the package path to your main stylesheet:
 
 ```css
 /* src/index.css */
 @import 'tailwindcss';
 @plugin '@nearform/quantum/tailwind-plugin';
 @source '../node_modules/@nearform/quantum';
-@custom-variant dark (&:is(.dark, .dark *));
 ```
 
 The `@source` path is relative to the CSS file, so adjust the `../` if your
@@ -80,7 +78,7 @@ import '@nearform/quantum/preflight.css'
 ```jsx
 import { Button, ButtonGroup } from '@nearform/quantum'
 
-<ButtonGroup>
+;<ButtonGroup>
   <Button>One</Button>
   <Button>Two</Button>
   <Button>Three</Button>

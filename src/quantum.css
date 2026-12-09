@@ -7,12 +7,6 @@
    transitional path, and going through it would mean none of these tokens exist
    as CSS custom properties a consumer can read or override at runtime. */
 
-/* Our dark mode is driven by a `.dark` class, not by the operating system.
-   v4's `dark:` variant defaults to a `prefers-color-scheme` media query, so it
-   has to be pinned back — this is the CSS-first spelling of v3's
-   `darkMode: 'class'`. */
-@custom-variant dark (&:is(.dark, .dark *));
-
 @theme {
   /* colors replaces Tailwind's defaults rather than extending them. */
   --color-*: initial;

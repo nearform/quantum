@@ -37,7 +37,7 @@ const meta = {
       <AccordionItem value="item-2">
         <AccordionTrigger>Item 2</AccordionTrigger>
         <AccordionContent>
-          <div className="px-6 text-grey-900 bg-brandGreen-50 dark:bg-brandGreen-100 h-40 font-semibold items-center flex justify-center">
+          <div className="px-6 text-grey-900 bg-placeholder-strong h-40 font-semibold items-center flex justify-center">
             Replace this component with your content
           </div>
         </AccordionContent>
@@ -46,7 +46,7 @@ const meta = {
       <AccordionItem value="item-3">
         <AccordionTrigger>Item 3</AccordionTrigger>
         <AccordionContent>
-          <div className="px-6 text-grey-900 bg-brandGreen-50 dark:bg-brandGreen-100 h-40 font-semibold items-center flex justify-center">
+          <div className="px-6 text-grey-900 bg-placeholder-strong h-40 font-semibold items-center flex justify-center">
             Replace this component with your content
           </div>
         </AccordionContent>
@@ -90,7 +90,7 @@ export const HeadingLevel: Story = {
   },
   render: props => (
     <section>
-      <h1 className="mt-0 mb-4 font-sans text-xl font-semibold dark:text-white">
+      <h1 className="mt-0 mb-4 font-sans text-xl font-semibold text-foreground">
         Settings
       </h1>
       <Accordion {...props}>

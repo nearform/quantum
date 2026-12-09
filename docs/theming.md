@@ -57,8 +57,9 @@ no `dark:` classes at all. A test fails if one is added to `src/components` or
 switch.
 
 Because nothing in a component asks for dark mode by name, overriding a token
-inside `.dark { … }` restyles every component that uses it. The `dark` variant
-is still defined, so your own code can use `dark:` classes.
+inside `.dark { … }` restyles every component that uses it. The theme doesn't
+define a `dark` variant either; to use `dark:` classes in your own code, see
+[Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs#dark-mode).
 
 The same blocks set `color-scheme`: `dark` on `.dark` and `light` on `.light`.
 The browser then draws native scrollbars, date pickers, select menus and other
@@ -79,9 +80,9 @@ To give a token its own dark value, redeclare it under `.dark`:
 
 A `.light` class restores the light values inside a `.dark` page, for a light
 pane next to a dark one. It resets the tokens to our defaults, so if you
-override a token on `:root`, override it on `:root, .light`. `dark:` classes
-in your own code still match inside `.light`, because the `dark` variant only
-looks for a `.dark` ancestor.
+override a token on `:root`, override it on `:root, .light`. If your own code
+uses `dark:` classes with the variant from Tailwind setup, they still match
+inside `.light`, because that variant only looks for a `.dark` ancestor.
 
 ### The `-dark` tokens
 

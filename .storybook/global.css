@@ -13,6 +13,23 @@
 @source '../stories';
 @source './colorScheme.tsx';
 
+@theme {
+  --color-placeholder: #e5fcf5;
+  --color-placeholder-strong: #78edc4;
+}
+
+@layer base {
+  .dark {
+    --color-placeholder: #03e5a4;
+    --color-placeholder-strong: #03e5a4;
+  }
+
+  .light {
+    --color-placeholder: #e5fcf5;
+    --color-placeholder-strong: #78edc4;
+  }
+}
+
 body {
   @apply bg-background text-foreground;
 }

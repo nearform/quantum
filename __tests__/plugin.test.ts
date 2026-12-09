@@ -379,10 +379,6 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     expect(css).not.toContain('.text-gray-800')
   })
 
-  // The `@custom-variant dark` in src/quantum.css, which replaces the old
-  // config's `darkMode: 'class'`. v4 defaults `dark:` to a
-  // `prefers-color-scheme` media query, which would make the components' dark
-  // mode operating-system dependent.
   it('drives dark mode from the .dark class, not the OS', () => {
     const css = globalCss()
 
