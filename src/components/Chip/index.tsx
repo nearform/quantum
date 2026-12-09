@@ -31,37 +31,22 @@ const chipVariants = cva(
     [
       'disabled:border-none',
       'disabled:text-foreground-subtle',
-      'disabled:bg-background-subtle',
-      'dark:disabled:bg-background-subtle'
+      'disabled:bg-background-subtle'
     ],
     [
       'data-[active]:bg-foreground',
       'data-[active]:border-none',
-      'data-[active]:text-foreground-inverse',
-      'dark:data-[active]:bg-foreground'
+      'data-[active]:text-foreground-inverse'
     ]
   ],
   {
     variants: {
       variant: {
         default: ['bg-background', 'border-border-subtle'],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:bg-background'
-        ],
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:bg-background'
-        ],
-        error: ['bg-red-50', 'border-feedback-error', 'dark:bg-background'],
-        info: [
-          'bg-blue-50',
-          'border-primary-30',
-          'dark:bg-background',
-          'dark:border-primary-30'
-        ]
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info']
       },
       size: {
         default: ['h-6', 'text-xs', 'px-2.5', 'gap-1'],

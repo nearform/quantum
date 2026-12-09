@@ -112,8 +112,8 @@ describe('NativeSelect', () => {
 
   it.each([
     [undefined, 'text-foreground'],
-    ['error', 'text-red-700'],
-    ['success', 'text-green-700']
+    ['error', 'text-feedback-error-strong'],
+    ['success', 'text-feedback-success-strong']
   ] as const)(
     'colours the chevron like the %p field text',
     (variant, colour) => {

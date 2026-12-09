@@ -117,10 +117,10 @@ describe('Toast', () => {
   })
 
   it.each([
-    ['success', 'bg-green-50', 'text-feedback-success'],
-    ['error', 'bg-red-50', 'text-feedback-error'],
-    ['warning', 'bg-yellow-50', 'text-feedback-warning'],
-    ['info', 'bg-blue-50', 'text-blue-600']
+    ['success', 'bg-feedback-success-subtle', 'text-feedback-success'],
+    ['error', 'bg-feedback-error-subtle', 'text-feedback-error'],
+    ['warning', 'bg-feedback-warning-subtle', 'text-feedback-warning-strong'],
+    ['info', 'bg-feedback-info-subtle', 'text-feedback-info-strong']
   ] as const)(
     'styles the %s variant and its icon',
     (variant, fill, iconColour) => {
@@ -137,7 +137,7 @@ describe('Toast', () => {
   it('defaults to the info variant', () => {
     renderToast()
 
-    expect(toast()!.className).toContain('bg-blue-50')
+    expect(toast()!.className).toContain('bg-feedback-info-subtle')
   })
 
   it('treats variant={null} as info for the fill, icon and announcement', () => {
@@ -145,9 +145,9 @@ describe('Toast', () => {
 
     const icon = toast()!.querySelector('[aria-hidden="true"]')!
 
-    expect(toast()!.className).toContain('bg-blue-50')
-    expect(toast()!.className).toContain('border-border')
-    expect(icon.className).toContain('text-blue-600')
+    expect(toast()!.className).toContain('bg-feedback-info-subtle')
+    expect(toast()!.className).toContain('border-feedback-info')
+    expect(icon.className).toContain('text-feedback-info-strong')
     expect(
       document.body.querySelector('[aria-live]')!.getAttribute('aria-live')
     ).toBe('polite')
