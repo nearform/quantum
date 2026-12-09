@@ -87,7 +87,7 @@ new MutationObserver(records => {
 type Layout = 'centered' | 'padded' | 'fullscreen'
 
 const paneLayout: Record<Layout, string> = {
-  centered: 'flex items-start justify-center-safe px-8 pt-12 pb-10',
+  centered: 'flex items-center justify-center-safe px-8 pt-12 pb-10',
   padded: 'px-8 pt-12 pb-10',
   fullscreen: 'pt-10'
 }
