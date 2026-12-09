@@ -3,7 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { themeCss } from '../scripts/theme-css'
 import colors from '../src/colors'
-import baseStyles from '../src/tailwind-base'
+import baseStyles, { DARK_THEME } from '../src/tailwind-base'
 import theme from '../src/theme'
 
 const GENERATED = path.join(__dirname, '../src/quantum.css')
@@ -194,7 +194,7 @@ describe('colours inside shadow and focus-ring values', () => {
       expect.arrayContaining([
         '--shadow-focus',
         ':root --quantum-focus-ring',
-        '.dark --quantum-focus-ring'
+        `${DARK_THEME} --quantum-focus-ring`
       ])
     )
   })

@@ -272,7 +272,7 @@ export const DarkModeClassNameOverride: Story = {
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button')!
 
-    expect(button.closest('.dark')).not.toBeNull()
+    expect(button.closest('[data-theme="dark"]')).not.toBeNull()
     expect(getComputedStyle(button).backgroundColor).toBe(
       backgroundOfClass(canvasElement, 'bg-purple-600')
     )
@@ -291,7 +291,7 @@ export const DarkModeTertiaryInButtonGroup: Story = {
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button')!
 
-    expect(button.closest('.dark')).not.toBeNull()
+    expect(button.closest('[data-theme="dark"]')).not.toBeNull()
     expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
   }
 }

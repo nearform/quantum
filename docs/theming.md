@@ -17,15 +17,15 @@ be restyled without a Tailwind build:
 Your declaration is unlayered and ours is in the `theme` layer, so yours wins,
 and every utility that reads the token follows it — `bg-accent`,
 `[&>*:focus]:bg-accent` and the rest. A semantic token set on `:root` like this
-applies in both modes when `.dark` sits on `<html>`; see
-[Light and dark mode](#light-and-dark-mode) to give dark mode its own value. The focus and
+applies in every theme, dark included; see [Themes](#themes) to give each
+theme its own value. The focus and
 field-state rings read the colour tokens too, so redeclaring
 `--color-brandGreen-100` also recolours the focus ring. Its outer edge,
 `--quantum-focus-ring`, is resolved on `:root`, so override
 `--color-brandMidnight-100` there rather than on a nested element.
 
 The ring itself is the `focus-ring` utility: a 4px `brandGreen-100` halo with a
-2px outer edge that is navy in light mode and white under `.dark`. Apply it
+2px outer edge that is navy in the light theme and white in the dark one. Apply it
 with the state you want, such as `focus-visible:focus-ring` on a control or
 `focus-within:focus-ring` on a wrapper, to match our components in your own.
 It draws `shadow-focus`. An invalid or valid field swaps it for
@@ -51,56 +51,135 @@ and `button`) are the exception: the plugin hands them over as
 way. Change the raw palettes (`grey-*`, `brandGreen-*` …) in your own `@theme`
 block or Tailwind config instead.
 
-## Light and dark mode
+## Themes
 
-Dark mode is entirely the `.dark` token block. The semantic and component
-tokens switch value under `.dark`, so `bg-accent`, `text-foreground` and
-`border-border` are already right in both modes, and Quantum's components carry
-no `dark:` classes at all. A test fails if one is added to `src/components` or
-`src/lib`. The raw palettes (`grey-*`, `blue-*`, `brandMidnight-*` …) do not
-switch.
-
-Because nothing in a component asks for dark mode by name, overriding a token
-inside `.dark { … }` restyles every component that uses it. The theme doesn't
-define a `dark` variant either; to use `dark:` classes in your own code, see
-[Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs#dark-mode).
-
-The same blocks set `color-scheme`: `dark` on `.dark` and `light` on `.light`.
-The browser then draws native scrollbars, date pickers, select menus and other
-form controls to match. Quantum leaves `:root` alone, so a page without either
-class keeps its own `color-scheme`.
-
-To give a token its own dark value, redeclare it under `.dark`:
+A theme is a block of token values selected by a `data-theme` attribute, usually
+on `<html>`. Quantum ships two:
 
 ```css
-:root {
+[data-theme='light'] { /* our light values */ }
+[data-theme='dark']  { /* our dark values */ }
+```
+
+The semantic and component tokens take their value from whichever theme the
+nearest `data-theme` ancestor names, so `bg-accent`, `text-foreground` and
+`border-border` are already right in every theme, and Quantum's components carry
+no `dark:` classes at all. A test fails if one is added to `src/components` or
+`src/lib`. The raw palettes (`grey-*`, `blue-*`, `brandMidnight-*` …) do not
+switch. A page with no `data-theme` anywhere gets the light values from `:root`.
+
+Each block also sets `color-scheme` (`light` or `dark`), so the browser draws
+native scrollbars, date pickers, select menus and other form controls to match.
+Quantum leaves `:root` alone, so a page without a theme keeps its own
+`color-scheme`.
+
+Themes nest: `data-theme="light"` on a wrapper inside a dark page gives that
+wrapper the light values, for a light pane next to a dark one.
+
+### Overriding a token in one theme
+
+Because nothing in a component asks for a theme by name, overriding a token in a
+theme's block restyles every component that uses it. To give the light and dark
+themes their own values, scope each override to its theme:
+
+```css
+:root,
+[data-theme='light'] {
   --color-accent: #123456;
 }
 
-.dark {
+[data-theme='dark'] {
   --color-accent: #abcdef;
 }
 ```
 
-A `.light` class restores the light values inside a `.dark` page, for a light
-pane next to a dark one. It resets the tokens to our defaults, so if you
-override a token on `:root`, override it on `:root, .light`. If your own code
-uses `dark:` classes with the variant from Tailwind setup, they still match
-inside `.light`, because that variant only looks for a `.dark` ancestor.
+Include `:root` in the light selector so that a page with no theme set gets
+your value as well.
+
+### Adding your own theme
+
+A theme of your own, such as a client brand or a high-contrast mode, is one more
+block under a name of your choosing:
+
+```css
+[data-theme='ocean'] {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-foreground: #0b2530;
+  --color-accent: #0b5c7a;
+  --color-button-primary: #0b5c7a;
+  /* …the rest of the theme contract */
+}
+```
+
+It doesn't build on our light or dark block: any token it leaves out keeps the
+light value from `:root`, so set every token in
+[the theme contract](#the-theme-contract) (`themeTokens` lists them for code),
+and set `color-scheme` so native controls match. Select it with
+`data-theme="ocean"`, on `<html>` for the whole page or on any element for part
+of it.
+
+`setTheme(name)` switches `<html>` to a theme and stores the choice, and every
+`ThemeToggle` on the page follows. An app with more than two themes can build
+its own picker on it:
+
+```jsx
+import { setTheme } from '@nearform/quantum'
+
+<select onChange={event => setTheme(event.target.value)}>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+  <option value="ocean">Ocean</option>
+</select>
+```
+
+To open the next visit in a theme of your own, inline
+`createThemeInitScript(['ocean'])` instead of `themeInitScript` (see
+[Opening in the right theme](#opening-in-the-right-theme)). `themeInitScript`
+only trusts a stored `light` or `dark`, so a stale or unrelated value, such as
+a theme you've since dropped or a `system` written by other code, can't leave
+the page in a theme with no CSS. Both, and `setTheme`, are also exported from
+`@nearform/quantum/theme-init`, which imports nothing.
+
+`ThemeToggle` leaves a theme it finds on `<html>` alone when nothing is stored,
+so a custom theme applied by the init script or rendered on the server
+survives it mounting. Give it the same list, `<ThemeToggle themes={['ocean']} />`,
+and it also applies a stored `ocean`, including one chosen in another tab; any
+other stored value follows the operating system, as in the init script. Clicking it switches to dark, then between light and
+dark.
+
+### The `.dark` and `.light` classes
+
+The `.dark` and `.light` classes select the same blocks as `data-theme="dark"`
+and `data-theme="light"`. They are deprecated in 2.0 in favour of the attribute
+and still work until they are removed. `setTheme`, `ThemeToggle` and
+`themeInitScript` keep the `.dark` class on `<html>` in step with the attribute
+until then.
+
+If your own code switches themes by toggling `.dark` on `<html>`, it keeps
+working alongside `themeInitScript` and `ThemeToggle`: both watch the class and
+move `data-theme` to `dark` when it is added, and back to `light` when it is
+removed. Switching to `setTheme` is still the way forward, since the class goes
+when it is removed. If you run neither, a page that toggles `.dark` without
+`data-theme` works as before.
+
+The theme doesn't define a `dark` variant. To use `dark:` classes in your own
+code, see
+[Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs#dark-mode).
 
 ### The `-dark` tokens
 
 Each semantic token still has a `-dark` twin (`bg-accent-dark`,
 `--color-accent-dark`), which always holds the dark value. They are deprecated
 and are removed in 2.0: write `bg-accent` instead of `dark:bg-accent-dark`. Until
-then, `.dark` reads `--color-accent-dark` before falling back to our value, so a
+then, the dark theme reads `--color-accent-dark` before falling back to our value, so a
 `--color-accent-dark` override you already have keeps working.
 
 ## The theme contract
 
 A theme is a set of values for the tokens below, and nothing else. Quantum's
-components take their colours only from these tokens, so setting all of them,
-on `:root` and under `.dark`, restyles every component. A test fails if a
+components take their colours only from these tokens, so setting all of them
+in a theme's block restyles every component. A test fails if a
 component paints a colour from outside the list: a raw palette class such as
 `bg-grey-200`, `bg-white` or `text-black`, or an arbitrary value such as
 `bg-[#123456]`. System colours under `forced-colors:` are the one exception.
@@ -400,11 +479,15 @@ bundled copy:
 
 ## Opening in the right theme
 
-`ThemeToggle` stores the chosen theme and sets the `.dark` class, but it runs
-after your app renders, so on its own a dark page opens light and then
-switches. `themeInitScript` closes that gap: it applies the stored choice, or
-the operating system's, before the first paint. Inline it at the start of the
-page's `<head>`, ahead of your stylesheet.
+`ThemeToggle` and `setTheme` store the chosen theme and set `data-theme` on
+`<html>`, but `ThemeToggle` runs after your app renders, so on its own a dark
+page opens light and then switches. `themeInitScript` closes that gap: before
+the first paint, it sets `data-theme` to the stored `light` or `dark`, or to
+`light` or `dark` from the operating system's preference when nothing usable
+is stored. For themes of your own, build the script with
+`createThemeInitScript(['ocean', 'forest'])`, which also applies those names
+when they are stored. Inline it at the start of the page's `<head>`, ahead of your
+stylesheet.
 
 It is published on its own as `@nearform/quantum/theme-init`, which imports
 nothing, so a build config can load it without React or any component. With
@@ -442,4 +525,4 @@ import { themeInitScript } from '@nearform/quantum'
 ```
 
 `suppressHydrationWarning` is there because the script changes the `<html>`
-class before React hydrates it.
+attributes before React hydrates it.

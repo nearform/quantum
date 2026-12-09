@@ -6,9 +6,18 @@ import * as ThemeToggleStories from './ThemeToggle.stories'
 
 # ThemeToggle
 
-A button that toggles the `dark` class on `<html>` and stores the choice in
+A button that switches `<html>` between the light and dark themes by setting
+`data-theme` (and the deprecated `dark` class), and stores the choice in
 `localStorage`. It falls back to `prefers-color-scheme` when nothing is stored,
 and tolerates blocked storage.
+
+On a page with themes of your own, it reports whichever theme `data-theme`
+names, and a click from any theme other than dark switches to dark. Pass your
+theme names as `themes` (the list you give `createThemeInitScript`) so that a
+stored one, including one chosen in another tab, is applied; any other stored
+value follows the system. To offer
+more than two themes, build a picker on `setTheme(name)`; see
+[Themes](?path=/docs/guides-theming--docs#adding-your-own-theme).
 
 It wraps [IconButton](?path=/docs/form-iconbutton--docs) — a sun in dark mode,
 a moon in light mode — so its variants, sizes and shapes are the same.
@@ -37,13 +46,13 @@ import { themeInitScript } from '@nearform/quantum'
 </head>
 ```
 
-The snippet reads `localStorage` and `prefers-color-scheme`, then adds the
-`dark` class synchronously — no React, no hydration wait.
+The snippet reads `localStorage` and `prefers-color-scheme`, then sets
+`data-theme` synchronously — no React, no hydration wait.
 
 ## Dark mode
 
 The icon takes the page text colour, `text-foreground`, which switches to its
-dark value once `<html>` has the `dark` class, so it reads against whatever
+dark value once `<html>` has `data-theme="dark"`, so it reads against whatever
 background your page paints for each theme. That background is yours to set;
 for example `bg-background text-foreground` on `<body>` follows the theme on
 its own.
@@ -71,7 +80,12 @@ Everything `IconButton` takes except `icon`, `label` and `onClick`, plus:
     </tr>
     <tr>
       <td>onThemeChange</td>
-      <td>`(theme: 'light' | 'dark') => void`</td>
+      <td>`(theme: Theme) => void`, where `Theme` is `'light' | 'dark'` or a name of your own</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>themes</td>
+      <td>`readonly string[]`</td>
       <td>—</td>
     </tr>
     <tr>

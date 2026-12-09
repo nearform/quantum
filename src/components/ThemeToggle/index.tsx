@@ -5,26 +5,31 @@ import { BsMoon, BsSun } from 'react-icons/bs'
 
 import { IconButton, type IconButtonProps } from '../IconButton/index.tsx'
 import {
+  applyTheme as showTheme,
   DARK_SCHEME_QUERY as DARK_QUERY,
+  followDarkClass,
+  setTheme,
+  THEME_ATTRIBUTE,
   THEME_STORAGE_KEY as STORAGE_KEY
 } from '../../theme-init.ts'
 
-type Theme = 'light' | 'dark'
+/** A theme's name: `'light'`, `'dark'` or one of the app's own. */
+type Theme = 'light' | 'dark' | (string & {})
+
+const isBuiltIn = (name: string | null): name is 'light' | 'dark' =>
+  name === 'light' || name === 'dark'
+
+const appThemes = new Set<string>()
+
+const isKnown = (name: string | null): name is Theme =>
+  isBuiltIn(name) || (name !== null && appThemes.has(name))
 
 function readStored(): Theme | null {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    return stored === 'dark' || stored === 'light' ? stored : null
+    return isKnown(stored) ? stored : null
   } catch {
     return null
-  }
-}
-
-function persistTheme(theme: Theme) {
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  } catch {
-    /* storage can be blocked */
   }
 }
 
@@ -41,34 +46,45 @@ function systemQuery(): MediaQueryList | null {
     : null
 }
 
+const systemTheme = (): Theme => (systemQuery()?.matches ? 'dark' : 'light')
+
 function resolveTheme(): Theme {
-  return readStored() ?? (systemQuery()?.matches ? 'dark' : 'light')
+  return (
+    readStored() ??
+    document.documentElement.getAttribute(THEME_ATTRIBUTE) ??
+    systemTheme()
+  )
 }
 
 const listeners = new Set<() => void>()
 
+const notify = () => listeners.forEach(listener => listener())
+
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark')
-  listeners.forEach(listener => listener())
+  showTheme(theme)
+  notify()
 }
 
 function subscribe(onChange: () => void) {
   listeners.add(onChange)
 
-  const observer = new MutationObserver(onChange)
+  const observer = new MutationObserver(records => {
+    followDarkClass(records)
+    onChange()
+  })
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class']
+    attributeFilter: ['class', THEME_ATTRIBUTE],
+    attributeOldValue: true
   })
 
   const media = systemQuery()
   const onSystemChange = () => {
-    if (!readStored()) applyTheme(media?.matches ? 'dark' : 'light')
+    if (!readStored() && isBuiltIn(getSnapshot())) applyTheme(systemTheme())
   }
   const onStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
-      applyTheme(resolveTheme())
-    }
+    if (event.key !== STORAGE_KEY && event.key !== null) return
+    applyTheme(isKnown(event.newValue) ? event.newValue : systemTheme())
   }
   media?.addEventListener('change', onSystemChange)
   window.addEventListener('storage', onStorage)
@@ -81,8 +97,13 @@ function subscribe(onChange: () => void) {
   }
 }
 
-const getSnapshot = (): Theme =>
-  document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+const getSnapshot = (): Theme => {
+  const root = document.documentElement
+  return (
+    root.getAttribute(THEME_ATTRIBUTE) ||
+    (root.classList.contains('dark') ? 'dark' : 'light')
+  )
+}
 
 const getServerSnapshot = (): Theme => 'light'
 
@@ -91,6 +112,12 @@ interface ThemeToggleProps extends Omit<
   'icon' | 'label' | 'onClick' | 'aria-label' | 'children'
 > {
   onThemeChange?: (theme: Theme) => void
+  /**
+   * The names of the app's own themes, as given to `createThemeInitScript`.
+   * A stored theme is applied only if it is `'light'`, `'dark'` or one of
+   * these; any other stored value follows the system.
+   */
+  themes?: readonly string[]
   lightLabel?: string
   darkLabel?: string
 }
@@ -99,6 +126,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
   (
     {
       onThemeChange,
+      themes,
       lightLabel = 'Use light theme',
       darkLabel = 'Use dark theme',
       ...props
@@ -112,13 +140,17 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
     )
 
     React.useEffect(() => {
+      themes?.forEach(name => appThemes.add(name))
+    }, [themes])
+
+    React.useEffect(() => {
       applyTheme(resolveTheme())
     }, [])
 
     const toggle = () => {
       const next: Theme = theme === 'dark' ? 'light' : 'dark'
-      persistTheme(next)
-      applyTheme(next)
+      setTheme(next)
+      notify()
       onThemeChange?.(next)
     }
 

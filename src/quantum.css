@@ -387,7 +387,7 @@
   :root {
     --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
   }
-  .dark {
+  [data-theme="dark"], .dark {
     color-scheme: dark;
     --quantum-focus-ring: var(--color-white, #fff);
     --color-foreground: var(--color-foreground-dark, #FFF);
@@ -474,7 +474,7 @@
     --color-tabs-count-foreground: var(--color-tabs-count-foreground-dark, #111928);
     --color-tabs-count-border: var(--color-tabs-count-border-dark, transparent);
   }
-  .light {
+  [data-theme="light"], .light {
     color-scheme: light;
     --quantum-focus-ring: var(--color-brandMidnight-100, #000e38);
     --color-foreground: #111928;

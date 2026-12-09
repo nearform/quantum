@@ -8,7 +8,7 @@ import { border } from '../src/colors/border'
 import { button } from '../src/colors/button'
 import { feedback } from '../src/colors/feedback'
 import { foreground } from '../src/colors/foreground'
-import baseStyles from '../src/tailwind-base'
+import baseStyles, { DARK_THEME } from '../src/tailwind-base'
 import { severityIcons, type Severity } from '../src/lib/severity'
 import theme from '../src/theme'
 
@@ -407,7 +407,7 @@ describe('the focus indicator', () => {
     expect(baseStyles[':root']['--quantum-focus-ring']).toBe(
       `var(--color-brandMidnight-100, ${ring.light})`
     )
-    expect(baseStyles['.dark']['--quantum-focus-ring']).toBe(
+    expect(baseStyles[DARK_THEME]['--quantum-focus-ring']).toBe(
       `var(--color-white, ${ring.dark})`
     )
   })

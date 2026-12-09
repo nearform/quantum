@@ -26,6 +26,7 @@ const roots: Root[] = []
 
 beforeEach(() => {
   html.classList.remove('dark')
+  html.removeAttribute('data-theme')
   localStorage.clear()
 })
 

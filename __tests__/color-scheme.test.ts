@@ -7,6 +7,7 @@ import { schemeTokens } from '../src/colorScheme'
 import colors from '../src/colors'
 import { StepsIndicator } from '../src/components/StepsIndicator'
 import { fieldControlStates } from '../src/lib/fieldStates'
+import { DARK_THEME, LIGHT_THEME } from '../src/tailwind-base'
 import qPlugin from '../src/tailwind-plugin'
 import { classesOf } from './helpers/markup'
 
@@ -17,7 +18,8 @@ const GENERATED = fs.readFileSync(
 )
 
 const blockOf = (css: string, selector: string) => {
-  const start = css.search(new RegExp(`(^|\\n)\\s*\\${selector} \\{`))
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const start = css.search(new RegExp(`(^|\\n)\\s*${escaped} \\{`))
   if (start === -1) throw new Error(`no ${selector} block`)
   const open = css.indexOf('{', start)
   return css.slice(open + 1, css.indexOf('}', open))
@@ -51,8 +53,8 @@ const SEMANTIC = [
 ]
 
 describe('semantic colour tokens switch under .dark', () => {
-  const dark = declarations(blockOf(GENERATED, '.dark'))
-  const light = declarations(blockOf(GENERATED, '.light'))
+  const dark = declarations(blockOf(GENERATED, DARK_THEME))
+  const light = declarations(blockOf(GENERATED, LIGHT_THEME))
 
   it('finds every semantic token that has a dark half', () => {
     expect(schemeTokens.map(({ name }) => name)).toEqual(
@@ -112,11 +114,16 @@ describe('semantic colour tokens switch under .dark', () => {
     )
   })
 
+  it('selects each theme by data-theme as well as the class', () => {
+    expect(DARK_THEME).toBe('[data-theme="dark"], .dark')
+    expect(LIGHT_THEME).toBe('[data-theme="light"], .light')
+  })
+
   it('sets color-scheme on .dark and .light but leaves :root alone', () => {
     expect(
       [
-        blockOf(GENERATED, '.dark'),
-        blockOf(GENERATED, '.light'),
+        blockOf(GENERATED, DARK_THEME),
+        blockOf(GENERATED, LIGHT_THEME),
         blockOf(GENERATED.slice(GENERATED.indexOf('@layer base')), ':root')
       ].map(block => block.match(/color-scheme:\s*(\w+)/)?.[1])
     ).toEqual(['dark', 'light', undefined])
@@ -176,8 +183,8 @@ describe('the Tailwind plugin route', () => {
       `--color-accent: var(--color-accent-dark, ${colors.accent.dark})`
     )
     expect(css).toContain(`--color-accent: ${colors.accent.DEFAULT}`)
-    expect(blockOf(css, '.dark')).toContain('color-scheme: dark')
-    expect(blockOf(css, '.light')).toContain('color-scheme: light')
+    expect(blockOf(css, DARK_THEME)).toContain('color-scheme: dark')
+    expect(blockOf(css, LIGHT_THEME)).toContain('color-scheme: light')
   })
 
   it('keeps the -dark aliases and the raw palettes as plain values', async () => {
