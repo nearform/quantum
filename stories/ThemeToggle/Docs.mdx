@@ -12,7 +12,10 @@ A button that switches `<html>` between the light and dark themes by setting
 and tolerates blocked storage.
 
 On a page with themes of your own, it reports whichever theme `data-theme`
-names, and a click from any theme other than dark switches to dark. To offer
+names, and a click from any theme other than dark switches to dark. Pass your
+theme names as `themes` (the list you give `createThemeInitScript`) so that a
+stored one, including one chosen in another tab, is applied; any other stored
+value follows the system. To offer
 more than two themes, build a picker on `setTheme(name)`; see
 [Themes](?path=/docs/guides-theming--docs#adding-your-own-theme).
 
@@ -78,6 +81,11 @@ Everything `IconButton` takes except `icon`, `label` and `onClick`, plus:
     <tr>
       <td>onThemeChange</td>
       <td>`(theme: Theme) => void`, where `Theme` is `'light' | 'dark'` or a name of your own</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>themes</td>
+      <td>`readonly string[]`</td>
       <td>—</td>
     </tr>
     <tr>

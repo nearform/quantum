@@ -143,7 +143,9 @@ the page in a theme with no CSS. Both, and `setTheme`, are also exported from
 
 `ThemeToggle` leaves a theme it finds on `<html>` alone when nothing is stored,
 so a custom theme applied by the init script or rendered on the server
-survives it mounting. Clicking it switches to dark, then between light and
+survives it mounting. Give it the same list, `<ThemeToggle themes={['ocean']} />`,
+and it also applies a stored `ocean`, including one chosen in another tab; any
+other stored value follows the operating system, as in the init script. Clicking it switches to dark, then between light and
 dark.
 
 ### The `.dark` and `.light` classes

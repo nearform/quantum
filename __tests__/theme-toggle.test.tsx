@@ -148,6 +148,13 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use dark theme')
   })
 
+  it('applies a stored theme of the app’s own that it was given', () => {
+    localStorage.setItem('theme', 'coral')
+    mount(<ThemeToggle themes={['coral']} />)
+
+    expect(html.dataset.theme).toBe('coral')
+  })
+
   it('ignores a stored value that is not light or dark', () => {
     localStorage.setItem('theme', 'system')
     mount(<ThemeToggle />)
@@ -180,7 +187,9 @@ describe('ThemeToggle', () => {
       })
 
     it('follows a theme of the app’s own that setTheme stored there', () => {
-      const button = mount(<ThemeToggle />).querySelector('button')!
+      const button = mount(<ThemeToggle themes={['ocean']} />).querySelector(
+        'button'
+      )!
 
       storeInOtherTab('ocean', 'theme')
 
@@ -201,6 +210,18 @@ describe('ThemeToggle', () => {
 
       expect(html.dataset.theme).toBe('light')
     })
+
+    it.each(['system', 'forest'])(
+      'follows the system when the stored %p is not a theme it knows',
+      stored => {
+        mount(<ThemeToggle themes={['ocean']} />)
+
+        storeInOtherTab('dark', 'theme')
+        storeInOtherTab(stored, 'theme')
+
+        expect(html.dataset.theme).toBe('light')
+      }
+    )
 
     it('ignores other keys', () => {
       mount(<ThemeToggle />)

@@ -19,10 +19,15 @@ type Theme = 'light' | 'dark' | (string & {})
 const isBuiltIn = (name: string | null): name is 'light' | 'dark' =>
   name === 'light' || name === 'dark'
 
-function readStored(): 'light' | 'dark' | null {
+const appThemes = new Set<string>()
+
+const isKnown = (name: string | null): name is Theme =>
+  isBuiltIn(name) || (name !== null && appThemes.has(name))
+
+function readStored(): Theme | null {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    return isBuiltIn(stored) ? stored : null
+    return isKnown(stored) ? stored : null
   } catch {
     return null
   }
@@ -79,7 +84,7 @@ function subscribe(onChange: () => void) {
   }
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY && event.key !== null) return
-    applyTheme(event.newValue || systemTheme())
+    applyTheme(isKnown(event.newValue) ? event.newValue : systemTheme())
   }
   media?.addEventListener('change', onSystemChange)
   window.addEventListener('storage', onStorage)
@@ -107,6 +112,12 @@ interface ThemeToggleProps extends Omit<
   'icon' | 'label' | 'onClick' | 'aria-label' | 'children'
 > {
   onThemeChange?: (theme: Theme) => void
+  /**
+   * The names of the app's own themes, as given to `createThemeInitScript`.
+   * A stored theme is applied only if it is `'light'`, `'dark'` or one of
+   * these; any other stored value follows the system.
+   */
+  themes?: readonly string[]
   lightLabel?: string
   darkLabel?: string
 }
@@ -115,6 +126,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
   (
     {
       onThemeChange,
+      themes,
       lightLabel = 'Use light theme',
       darkLabel = 'Use dark theme',
       ...props
@@ -126,6 +138,10 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
       getSnapshot,
       getServerSnapshot
     )
+
+    React.useEffect(() => {
+      themes?.forEach(name => appThemes.add(name))
+    }, [themes])
 
     React.useEffect(() => {
       applyTheme(resolveTheme())
