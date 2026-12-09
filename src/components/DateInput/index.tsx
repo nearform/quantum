@@ -8,10 +8,17 @@ import type { Locale } from 'date-fns'
 import { enGB } from 'date-fns/locale/en-GB'
 import type { Matcher } from 'react-day-picker'
 
-import { assertsInvalid, cn } from '../../lib/utils.ts'
+import { cn } from '../../lib/utils.ts'
 import { overlayCollisionPadding } from '../../lib/overlay.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
-import { Label } from '../Label/index.tsx'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  hasFieldText,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
 import { BsCalendar3 } from 'react-icons/bs'
 
 import { Calendar, type CalendarProps } from '../Calendar/index.tsx'
@@ -136,10 +143,13 @@ type DateInputCalendarProps = Pick<
   'weekStartsOn' | 'showWeekNumber' | 'fixedWeeks' | 'numberOfMonths'
 >
 
-interface DateInputProps extends Omit<
-  React.ComponentPropsWithoutRef<'input'>,
-  'size' | 'type' | 'value' | 'defaultValue' | 'min' | 'max'
-> {
+interface DateInputProps
+  extends
+    Omit<
+      React.ComponentPropsWithoutRef<'input'>,
+      'size' | 'type' | 'value' | 'defaultValue' | 'min' | 'max'
+    >,
+    FieldTextProps {
   value?: Date | null
   defaultValue?: Date | null
   onValueChange?: (date: Date | null, details: DateInputValueDetails) => void
@@ -149,11 +159,9 @@ interface DateInputProps extends Omit<
   calendarProps?: DateInputCalendarProps
   min?: Date
   max?: Date
-  variant?: 'primary' | 'error' | 'success'
+  variant?: 'primary' | 'success'
   size?: 'sm' | 'default' | 'lg'
   formClassName?: string
-  labelText?: string
-  helpText?: string
   calendarLabel?: string
   invalidMessage?: string
   rangeMessage?: string
@@ -177,8 +185,10 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       calendarProps,
       min,
       max,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid: invalidProp,
+      error,
       calendarLabel = 'Choose date',
       invalidMessage = 'Enter a valid date',
       rangeMessage,
@@ -323,21 +333,24 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     }
 
     const flagged = showInvalid && invalid
-    const shownVariant = flagged ? 'error' : variant
+    const isInvalid = flagged || resolveInvalid(invalidProp, error, ariaInvalid)
+    const shownVariant = isInvalid ? 'error' : variant
 
-    const hint = formatHint ?? format.toUpperCase()
+    const formatText = formatHint ?? format.toUpperCase()
 
     const generatedId = React.useId()
-    const inputId = id ?? generatedId
-    const helpTextId = `${inputId}-helptext`
-    const formatHintId = `${inputId}-format`
-    const describedBy = [
+    const formatHintId = `${id ?? generatedId}-format`
+    const {
+      controlId: inputId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(
+      id ?? generatedId,
+      { hint, error },
       ariaDescribedby,
-      formatHintId,
-      helpText ? helpTextId : undefined
-    ]
-      .filter(Boolean)
-      .join(' ')
+      formatHintId
+    )
 
     const disabledDays: Matcher[] = []
     if (lower) {
@@ -371,17 +384,17 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
               onBlur={handleBlur}
               disabled={disabled}
               readOnly={readOnly}
-              placeholder={placeholder ?? hint}
+              placeholder={placeholder ?? formatText}
               aria-describedby={describedBy}
-              aria-invalid={
-                assertsInvalid(ariaInvalid)
-                  ? ariaInvalid
-                  : shownVariant === 'error' || undefined
-              }
+              aria-invalid={fieldAriaInvalid(
+                isInvalid,
+                ariaInvalid,
+                invalidProp
+              )}
               {...props}
             />
             <span id={formatHintId} className="sr-only">
-              {hint}
+              {formatText}
             </span>
             {readOnly ? (
               <span aria-hidden="true" className={calendarTriggerVariants()}>
@@ -435,29 +448,22 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       </PopoverPrimitive.Root>
     )
 
-    if (!labelText && !helpText) {
+    if (!hasFieldText({ label, hint, error })) {
       return field
     }
 
     return (
-      <div className="box-border flex flex-col gap-3 font-sans">
-        {labelText && (
-          <Label
-            htmlFor={inputId}
-            className={cn(
-              disabled ? 'text-disabled-foreground' : 'text-foreground'
-            )}
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={inputId}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={disabled}
+      >
         {field}
-        {helpText && (
-          <span id={helpTextId} className="text-sm text-foreground-muted">
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )

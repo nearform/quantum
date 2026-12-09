@@ -14,7 +14,7 @@ interface RadioGroupItemProps extends React.ComponentPropsWithoutRef<
 > {
   label?: React.ReactNode
   /** Hint for this option alone, announced with the radio it belongs to. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
 }
 
 /**
@@ -71,7 +71,7 @@ const RadioGroupItem = React.forwardRef<
     {
       className,
       label,
-      description,
+      hint,
       id,
       'aria-describedby': ariaDescribedBy,
       'aria-invalid': ownAriaInvalid,
@@ -82,7 +82,7 @@ const RadioGroupItem = React.forwardRef<
     const group = useChoiceGroup()
     const generatedId = React.useId()
     const controlId = id ?? generatedId
-    const descriptionId = `${controlId}-description`
+    const descriptionId = `${controlId}-hint`
     const disabled = props.disabled ?? group?.disabled
 
     // One resolved value behind both the attribute and the border, so an
@@ -92,7 +92,7 @@ const RadioGroupItem = React.forwardRef<
       Boolean(group?.invalid)
     )
     const describedBy =
-      [ariaDescribedBy, description ? descriptionId : undefined]
+      [ariaDescribedBy, hint ? descriptionId : undefined]
         .filter(Boolean)
         .join(' ') || undefined
 
@@ -101,7 +101,7 @@ const RadioGroupItem = React.forwardRef<
         controlId={controlId}
         descriptionId={descriptionId}
         label={label}
-        description={description}
+        hint={hint}
         disabled={disabled}
         labelPosition={group?.labelPosition ?? 'right'}
       >

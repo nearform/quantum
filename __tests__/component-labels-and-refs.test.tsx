@@ -59,7 +59,7 @@ describe('Pagination', () => {
     const ref = React.createRef<HTMLElement>()
     const props: PaginationProps = {
       currentPage: 1,
-      setCurrentPage: () => {},
+      onPageChange: () => {},
       numberOfItemsPerPage: 10,
       totalNumberOfFilteredItems: 30,
       'aria-describedby': 'results'

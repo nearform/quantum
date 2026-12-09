@@ -88,28 +88,35 @@ const allClassesOf = (element: React.ReactElement) => {
 
 type FieldState = 'primary' | 'error' | 'success'
 
+const stateProps = (state: FieldState) =>
+  state === 'error' ? { invalid: true } : { variant: state }
+
 const fields = [
   [
     'Input',
     'focus-within',
     'primary',
     (variant: FieldState) => (
-      <Input variant={variant} type="text" aria-label="Name" />
+      <Input {...stateProps(variant)} type="text" aria-label="Name" />
     )
   ],
   [
     'Textarea',
     'focus-visible',
     'primary',
-    (variant: FieldState) => <Textarea variant={variant} aria-label="Notes" />
+    (variant: FieldState) => (
+      <Textarea {...stateProps(variant)} aria-label="Notes" />
+    )
   ],
   [
     'NativeSelect',
     'focus-visible',
     'default',
-    (variant: FieldState | 'default') => (
+    (variant: FieldState) => (
       <NativeSelect
-        variant={variant === 'primary' ? 'default' : variant}
+        {...(variant === 'error'
+          ? { invalid: true }
+          : { variant: variant === 'primary' ? 'default' : variant })}
         aria-label="Fruit"
       >
         <option>Apple</option>

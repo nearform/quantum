@@ -99,7 +99,7 @@ describe('Input accessibility', () => {
       <Input
         type="text"
         variant="primary"
-        labelText="Full name"
+        label="Full name"
         onClear={() => {}}
       />
     )
@@ -115,15 +115,15 @@ describe('Input accessibility', () => {
         type="text"
         variant="primary"
         id="email"
-        helpText="We never share it"
+        hint="We never share it"
         onClear={() => {}}
       />
     )
 
     const input = openingTag(html, 'input')
-    expect(attribute(input, 'aria-describedby')).toBe('email-helptext')
+    expect(attribute(input, 'aria-describedby')).toBe('email-field-hint')
     expect(attribute(input, 'aria-labelledby')).toBeUndefined()
-    expect(html).toContain('id="email-helptext"')
+    expect(html).toContain('id="email-field-hint"')
   })
 
   it('keeps a caller-supplied description alongside its own', () => {
@@ -132,14 +132,14 @@ describe('Input accessibility', () => {
         type="text"
         variant="primary"
         id="email"
-        helpText="We never share it"
+        hint="We never share it"
         aria-describedby="policy"
         onClear={() => {}}
       />
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy email-helptext'
+      'policy email-field-hint'
     )
   })
 
@@ -162,7 +162,7 @@ describe('Password accessibility', () => {
   })
 
   it('associates its label with the field when no id is supplied', () => {
-    const html = renderToStaticMarkup(<Password labelText="Password" />)
+    const html = renderToStaticMarkup(<Password label="Password" />)
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
     expect(labelFor).toBeTruthy()
@@ -190,7 +190,7 @@ describe('DateInput accessibility', () => {
   })
 
   it('associates its label with the field when no id is supplied', () => {
-    const html = renderToStaticMarkup(<DateInput labelText="Start date" />)
+    const html = renderToStaticMarkup(<DateInput label="Start date" />)
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
     expect(labelFor).toBeTruthy()
@@ -199,15 +199,11 @@ describe('DateInput accessibility', () => {
 
   it('describes the field with its format, then its help text', () => {
     const html = renderToStaticMarkup(
-      <DateInput
-        id="start"
-        helpText="Your first day"
-        aria-describedby="policy"
-      />
+      <DateInput id="start" hint="Your first day" aria-describedby="policy" />
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy start-format start-helptext'
+      'policy start-format start-field-hint'
     )
     expect(openingTag(html, 'span', 'id="start-format"')).toContain('sr-only')
     expect(html).toContain('>DD/MM/YYYY</span>')
@@ -221,10 +217,10 @@ describe('DateInput accessibility', () => {
     expect(html).toContain('>For example, 15/06/2024</span>')
   })
 
-  it('marks the error variant invalid unless told otherwise', () => {
-    const invalid = renderToStaticMarkup(<DateInput variant="error" />)
+  it('marks an invalid field invalid unless told otherwise', () => {
+    const invalid = renderToStaticMarkup(<DateInput invalid />)
     const overridden = renderToStaticMarkup(
-      <DateInput variant="error" aria-invalid="spelling" />
+      <DateInput invalid aria-invalid="spelling" />
     )
     const valid = renderToStaticMarkup(<DateInput />)
 
@@ -241,7 +237,7 @@ describe('DateInput accessibility', () => {
 describe('Textarea accessibility', () => {
   it('associates its label with the field when no id is supplied', () => {
     const html = renderToStaticMarkup(
-      <Textarea variant="primary" labelText="Message" />
+      <Textarea variant="primary" label="Message" />
     )
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
@@ -254,13 +250,13 @@ describe('Textarea accessibility', () => {
       <Textarea
         variant="primary"
         id="bio"
-        labelText="Bio"
-        helpText="Up to 200 characters"
+        label="Bio"
+        hint="Up to 200 characters"
       />
     )
 
     const textarea = openingTag(html, 'textarea')
-    expect(attribute(textarea, 'aria-describedby')).toBe('bio-helptext')
+    expect(attribute(textarea, 'aria-describedby')).toBe('bio-field-hint')
     expect(attribute(textarea, 'aria-labelledby')).toBeUndefined()
   })
 })
@@ -824,7 +820,7 @@ describe('Pagination accessibility', () => {
   const html = renderToStaticMarkup(
     <Pagination
       currentPage={2}
-      setCurrentPage={() => {}}
+      onPageChange={() => {}}
       numberOfItemsPerPage={10}
       totalNumberOfFilteredItems={50}
     />
@@ -1048,7 +1044,7 @@ describe('FormGroup accessibility', () => {
 
   it('describes the control with its hint rather than naming it', () => {
     const html = renderToStaticMarkup(
-      <FormGroup controlId="email" description="We never share it">
+      <FormGroup controlId="email" hint="We never share it">
         <Label>Email</Label>
         <input type="email" />
         <FieldDescription />
@@ -1099,7 +1095,7 @@ describe('FormGroup accessibility', () => {
     const html = renderToStaticMarkup(
       <FormGroup
         controlId="email"
-        description="We never share it"
+        hint="We never share it"
         error="Enter a valid address"
       >
         <input type="email" />
@@ -1117,7 +1113,7 @@ describe('FormGroup accessibility', () => {
 
   it('shows the hint again once the error clears', () => {
     const html = renderToStaticMarkup(
-      <FormGroup controlId="email" description="We never share it">
+      <FormGroup controlId="email" hint="We never share it">
         <input type="email" />
         <FieldDescription />
         <FieldError />
@@ -1567,7 +1563,7 @@ describe('CheckboxGroup accessibility', () => {
 
   it('describes the group with its hint', () => {
     const html = renderToStaticMarkup(
-      <CheckboxGroup legend="Contact" description="Select all that apply">
+      <CheckboxGroup legend="Contact" hint="Select all that apply">
         <CheckboxGroupItem value="email" label="Email" />
       </CheckboxGroup>
     )
@@ -1617,7 +1613,7 @@ describe('CheckboxGroup accessibility', () => {
     const html = renderToStaticMarkup(
       <CheckboxGroup
         legend="Contact"
-        description="Select all that apply"
+        hint="Select all that apply"
         error="Choose at least one"
       >
         <CheckboxGroupItem value="email" label="Email" />
@@ -1671,7 +1667,7 @@ describe('CheckboxGroup accessibility', () => {
         <CheckboxGroupItem
           value="push"
           label="Push notification"
-          description="Requires the mobile app"
+          hint="Requires the mobile app"
         />
       </CheckboxGroup>
     )
@@ -1878,7 +1874,7 @@ describe('RadioGroup accessibility', () => {
   it('describes a single radio with the hint that belongs to it', () => {
     const html = renderToStaticMarkup(
       <RadioGroup legend="Delivery">
-        <Radio value="express" label="Express" description="Next working day" />
+        <Radio value="express" label="Express" hint="Next working day" />
       </RadioGroup>
     )
 

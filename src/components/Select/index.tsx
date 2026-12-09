@@ -4,10 +4,11 @@ import * as React from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
 
 import { overlay } from '../../lib/overlay.ts'
-import { cn } from '../../lib/utils.ts'
-import { VariantProps, cva } from 'class-variance-authority'
+import { assertsInvalid, cn } from '../../lib/utils.ts'
+import { fieldAriaInvalid } from '../../lib/field.tsx'
+import { cva } from 'class-variance-authority'
 import { BsChevronDown } from 'react-icons/bs'
-import { triggerVariants } from './triggerVariants.ts'
+import { triggerVariants, type TriggerVariantProps } from './triggerVariants.ts'
 import * as ScrollArea from '@radix-ui/react-scroll-area'
 
 const Select = SelectPrimitive.Root
@@ -21,23 +22,30 @@ const SelectPortal = SelectPrimitive.Portal
 export interface TriggerProps
   extends
     React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>,
-    VariantProps<typeof triggerVariants> {}
+    TriggerVariantProps {}
 
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   TriggerProps
->(({ variant, size, className, children, ...props }, ref) => (
-  <SelectPrimitive.Trigger
-    ref={ref}
-    className={cn(triggerVariants({ variant, size }), className)}
-    {...props}
-  >
-    {children}
-    <SelectPrimitive.Icon asChild className="ml-6">
-      <BsChevronDown className="h-2 w-2" />
-    </SelectPrimitive.Icon>
-  </SelectPrimitive.Trigger>
-))
+>(({ variant, size, invalid, className, children, ...props }, ref) => {
+  const isInvalid = invalid ?? assertsInvalid(props['aria-invalid'])
+  return (
+    <SelectPrimitive.Trigger
+      ref={ref}
+      className={cn(
+        triggerVariants({ variant, size, invalid: isInvalid }),
+        className
+      )}
+      {...props}
+      aria-invalid={fieldAriaInvalid(isInvalid, props['aria-invalid'], invalid)}
+    >
+      {children}
+      <SelectPrimitive.Icon asChild className="ml-6">
+        <BsChevronDown className="h-2 w-2" />
+      </SelectPrimitive.Icon>
+    </SelectPrimitive.Trigger>
+  )
+})
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
 
 const contentVariants = cva(['relative', ...overlay, 'min-w-[8rem]'])

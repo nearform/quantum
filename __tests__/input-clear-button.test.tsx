@@ -336,13 +336,13 @@ describe('Input clearable', () => {
 
   it('when auto, picks up a value set through the ref on the next render', () => {
     const ref = React.createRef<HTMLInputElement>()
-    const ui = (helpText: string) => (
+    const ui = (hint: string) => (
       <Input
         ref={ref}
         type="text"
         variant="primary"
         clearable="auto"
-        helpText={helpText}
+        hint={hint}
         onClear={jest.fn()}
       />
     )

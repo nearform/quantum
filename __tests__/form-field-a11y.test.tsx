@@ -98,11 +98,11 @@ describe('FormGroup with a Select', () => {
   })
 })
 
-describe('Label hintText', () => {
+describe('Label hint', () => {
   it('describes the FormGroup control with the hint', () => {
     render(
       <FormGroup>
-        <Label hintText="As it appears on your card">Name</Label>
+        <Label hint="As it appears on your card">Name</Label>
         <Input type="text" variant="primary" />
       </FormGroup>
     )
@@ -118,7 +118,7 @@ describe('Label hintText', () => {
   it('publishes the hint under htmlFor-hint for a control outside a FormGroup', () => {
     render(
       <>
-        <Label htmlFor="name" hintText="As it appears on your card">
+        <Label htmlFor="name" hint="As it appears on your card">
           Name
         </Label>
         <input id="name" aria-describedby="name-hint" />
@@ -164,9 +164,7 @@ describe('Slider', () => {
   })
 
   it('describes each thumb with the hint', () => {
-    render(
-      <Slider label="Price" hintText="In pounds" defaultValue={[20, 80]} />
-    )
+    render(<Slider label="Price" hint="In pounds" defaultValue={[20, 80]} />)
 
     expect(
       screen.getAllByRole('slider', { description: 'In pounds' })

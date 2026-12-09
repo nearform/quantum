@@ -5,7 +5,14 @@ import { cva } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
 import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
-import { Label } from '../Label/index.tsx'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  hasFieldText,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
 import { BsEye, BsEyeSlash } from 'react-icons/bs'
 
 import { formVariants } from '../Input/index.tsx'
@@ -61,16 +68,14 @@ const passwordVariants = cva(
  * `Input` uses so the two line up in a form. As there, it displaces the HTML
  * attribute of that name, which the `flex-grow` input was overruling anyway.
  */
-interface PasswordProps extends Omit<
-  React.HTMLProps<HTMLInputElement>,
-  'size' | 'type'
-> {
+interface PasswordProps
+  extends
+    Omit<React.HTMLProps<HTMLInputElement>, 'size' | 'type' | 'label'>,
+    FieldTextProps {
   formClassName?: string
-  variant?: 'primary' | 'error' | 'success'
+  variant?: 'primary' | 'success'
   size?: 'sm' | 'default' | 'lg'
   toggleMask?: boolean
-  labelText?: string
-  helpText?: string
   showLabel?: string
   hideLabel?: string
 }
@@ -84,11 +89,14 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       variant = 'primary',
       size,
       toggleMask = true,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid,
+      error,
       showLabel = 'Show password',
       hideLabel = 'Hide password',
       'aria-describedby': ariaDescribedby,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
@@ -100,23 +108,27 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       if (props.disabled) setIsMaskOn(true)
     }
 
-    const generatedId = React.useId()
-    const inputId = id ?? generatedId
-    const helpTextId = `${inputId}-helptext`
-    const describedBy =
-      [ariaDescribedby, helpText ? helpTextId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined
+    const {
+      controlId: inputId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(id, { hint, error }, ariaDescribedby)
+    const isInvalid = resolveInvalid(invalid, error, ariaInvalid)
+    const state = isInvalid ? 'error' : variant
 
     const onToggleMask = () => setIsMaskOn(isMaskOn => !isMaskOn)
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
+      <div
+        className={cn(formVariants({ variant: state, size }), formClassName)}
+      >
         <input
           id={inputId}
-          className={cn(passwordVariants({ variant }), className)}
+          className={cn(passwordVariants({ variant: state }), className)}
           ref={ref}
           aria-describedby={describedBy}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           {...props}
           type={isMaskOn ? 'password' : 'text'}
         />
@@ -140,29 +152,22 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       </div>
     )
 
-    if (!labelText && !helpText) {
+    if (!hasFieldText({ label, hint, error })) {
       return field
     }
 
     return (
-      <div className="box-border flex flex-col gap-3 font-sans">
-        {labelText && (
-          <Label
-            htmlFor={inputId}
-            className={cn(
-              props.disabled ? 'text-disabled-foreground' : 'text-foreground'
-            )}
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={inputId}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={props.disabled}
+      >
         {field}
-        {helpText && (
-          <span id={helpTextId} className="text-sm text-foreground-muted">
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )

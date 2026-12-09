@@ -61,12 +61,12 @@ interface CheckboxGroupProps extends Omit<
  * ```tsx
  * <CheckboxGroup
  *   legend="How should we contact you?"
- *   description="Select all that apply"
+ *   hint="Select all that apply"
  *   name="contact"
  *   defaultValue={['email']}
  * >
  *   <CheckboxGroupItem value="email" label="Email" />
- *   <CheckboxGroupItem value="phone" label="Phone" description="Weekdays only" />
+ *   <CheckboxGroupItem value="phone" label="Phone" hint="Weekdays only" />
  * </CheckboxGroup>
  * ```
  *

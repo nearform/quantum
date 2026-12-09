@@ -50,7 +50,9 @@ has no chevron.
 
 This component accepts all native HTML `<select>` attributes, plus:
 
-- `variant`: 'default' | 'error' | 'success'
+- `variant`: 'default' | 'success'
+- `invalid`: boolean -- the error state and `aria-invalid`; `true` when
+  `aria-invalid` asserts it, so a `FormGroup` with an error sets it
 - `size`: 'sm' | 'default' | 'lg' -- the field's height (36, 40 or 48px, as
   on `SelectTrigger` and `Input`), not the HTML attribute of that name.
   `default` is the default

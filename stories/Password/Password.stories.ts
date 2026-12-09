@@ -35,7 +35,7 @@ type Story = StoryObj<typeof meta>
 // More on writing stories with args: https://storybook.js.org/docs/react/writing-stories/args
 export const PasswordDefault: Story = {
   args: {
-    labelText: 'Password'
+    label: 'Password'
   }
 }
 
@@ -43,7 +43,7 @@ export const WithoutToggleMask: Story = {
   args: {
     value: 'secret',
     toggleMask: false,
-    labelText: 'Password'
+    label: 'Password'
   }
 }
 
@@ -51,27 +51,27 @@ export const Disabled: Story = {
   args: {
     value: 'secret',
     disabled: true,
-    labelText: 'Password'
+    label: 'Password'
   }
 }
 
 export const Error: Story = {
   args: {
-    variant: 'error',
-    labelText: 'Password'
+    label: 'Password',
+    error: 'Password must be at least 12 characters'
   }
 }
 
 export const Small: Story = {
   args: {
     size: 'sm',
-    labelText: 'Password'
+    label: 'Password'
   }
 }
 
 export const Large: Story = {
   args: {
     size: 'lg',
-    labelText: 'Password'
+    label: 'Password'
   }
 }

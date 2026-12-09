@@ -13,13 +13,13 @@ answers can be true at once. For a question with exactly one answer, reach for
 ```tsx
 <CheckboxGroup
   legend="How should we contact you?"
-  description="Select all that apply"
+  hint="Select all that apply"
   name="contact"
   defaultValue={['email']}
   onValueChange={setContact}
 >
   <CheckboxGroupItem value="email" label="Email" />
-  <CheckboxGroupItem value="phone" label="Phone" description="Weekdays only" />
+  <CheckboxGroupItem value="phone" label="Phone" hint="Weekdays only" />
 </CheckboxGroup>
 ```
 
@@ -29,33 +29,41 @@ state, one `onValueChange`, and — under one `name` — one field on the server
 which is what a set of checkboxes already is once it is submitted.
 
 ## Default
+
 <Canvas of={CheckboxGroupStories.Default} />
 
 ## Without a legend
+
 <Description of={CheckboxGroupStories.WithoutALegend} />
 <Canvas of={CheckboxGroupStories.WithoutALegend} />
 
 ## Hints on a single option
+
 <Description of={CheckboxGroupStories.WithOptionHints} />
 <Canvas of={CheckboxGroupStories.WithOptionHints} />
 
 ## Horizontal
+
 <Description of={CheckboxGroupStories.Horizontal} />
 <Canvas of={CheckboxGroupStories.Horizontal} />
 
 ## Labels on the left
+
 <Description of={CheckboxGroupStories.LabelsOnTheLeft} />
 <Canvas of={CheckboxGroupStories.LabelsOnTheLeft} />
 
 ## With an error
+
 <Description of={CheckboxGroupStories.WithAnError} />
 <Canvas of={CheckboxGroupStories.WithAnError} />
 
 ## Disabled
+
 <Description of={CheckboxGroupStories.Disabled} />
 <Canvas of={CheckboxGroupStories.Disabled} />
 
 ## Controlled
+
 <Description of={CheckboxGroupStories.Controlled} />
 <Canvas of={CheckboxGroupStories.Controlled} />
 
@@ -74,7 +82,7 @@ which is what a set of checkboxes already is once it is submitted.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -150,7 +158,7 @@ job.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -182,7 +190,7 @@ layout, and what a caller wants to restyle is the box.
 ## There is no `required`
 
 A checkbox group's rule is almost always "at least one", and that is not
-something HTML can say. `required` on a checkbox means *that box*, so
+something HTML can say. `required` on a checkbox means _that box_, so
 forwarding the group's to the options would demand every one of them, and
 `aria-required` on each box tells a screen reader the same thing. The rule
 belongs to the form; what it produces is an `error`.

@@ -47,11 +47,11 @@ describe('field labels', () => {
   ).filter(name => !name.startsWith('dark:text-'))
 
   it.each([
-    ['Input', <Input key="i" variant="primary" type="text" labelText="Name" />],
-    ['Password', <Password key="p" labelText="Name" />],
-    ['Textarea', <Textarea key="t" variant="primary" labelText="Name" />],
-    ['DateInput', <DateInput key="d" labelText="Name" />]
-  ])('%s labelText renders with the Label styles', (_, element) => {
+    ['Input', <Input key="i" variant="primary" type="text" label="Name" />],
+    ['Password', <Password key="p" label="Name" />],
+    ['Textarea', <Textarea key="t" variant="primary" label="Name" />],
+    ['DateInput', <DateInput key="d" label="Name" />]
+  ])('%s label renders with the Label styles', (_, element) => {
     const label = render(element).querySelector('label')
     expect(label?.textContent).toBe('Name')
     expect(classesOf(label)).toEqual(expect.arrayContaining(labelClasses))

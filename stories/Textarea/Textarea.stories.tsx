@@ -12,7 +12,7 @@ export default {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'error', 'success', 'disabled']
+      options: ['primary', 'success', 'disabled']
     },
     className: {
       control: 'text',
@@ -32,18 +32,18 @@ Primary.args = {
   variant: 'primary',
   placeholder: 'Type something...',
   rows: 6,
-  labelText: 'Your message',
-  helpText: 'Please enter your message here.'
+  label: 'Your message',
+  hint: 'Please enter your message here.'
 }
 
 export const Error = Template.bind({})
 Error.args = {
   id: 'sample',
-  variant: 'error',
   placeholder: 'Error state',
   rows: 6,
-  labelText: 'Your message',
-  helpText: 'Please enter your message here.'
+  label: 'Your message',
+  hint: 'Please enter your message here.',
+  error: 'Enter a message'
 }
 
 export const Success = Template.bind({})
@@ -52,8 +52,8 @@ Success.args = {
   variant: 'success',
   placeholder: 'Success state',
   rows: 6,
-  labelText: 'Your message',
-  helpText: 'Please enter your message here.'
+  label: 'Your message',
+  hint: 'Please enter your message here.'
 }
 
 export const Disabled = Template.bind({})
@@ -62,6 +62,6 @@ Disabled.args = {
   variant: 'disabled',
   placeholder: 'Disabled state',
   rows: 6,
-  labelText: 'Your message',
-  helpText: 'Please enter your message here.'
+  label: 'Your message',
+  hint: 'Please enter your message here.'
 }

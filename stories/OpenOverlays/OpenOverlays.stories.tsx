@@ -91,7 +91,7 @@ export const SplitButtonMenu: Story = {
 }
 
 export const DateInputCalendar: Story = {
-  render: () => <DateInputDemo labelText="Date of birth" />,
+  render: () => <DateInputDemo label="Date of birth" />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Choose date' }))
     await expect(await screen.findByRole('grid')).toBeVisible()

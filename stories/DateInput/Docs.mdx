@@ -82,7 +82,7 @@ controlled `<input>` does. Show the reason for the rejection beside the field
 yourself; only the parent knows it.
 
 The field also flags that text itself. When it loses focus holding text that
-is not a date, it takes the `error` variant's styling and `aria-invalid`, and
+is not a date, it takes the error styling and `aria-invalid`, and
 drops both as soon as the text becomes a date or is cleared. While the text is
 invalid the input also carries a custom validity message, so a form using the
 browser's own validation will not submit and will say why. Text that is not a
@@ -141,9 +141,10 @@ flagged as above.
 
 ## Variants
 
-`error` also sets `aria-invalid` on the input, unless you pass one yourself.
-The field switches to `error` on its own when it is left holding text that is
-not a date.
+`invalid` draws the error state and sets `aria-invalid` on the input, unless
+you pass one yourself. Setting `error` shows the message in place of the hint
+and implies `invalid`. The field also switches to the error state on its own
+when it is left holding text that is not a date.
 
 <Canvas of={DateInputStories.Error} />
 
@@ -241,7 +242,7 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
     </tr>
     <tr>
       <td>variant</td>
-      <td>`'primary' | 'error' | 'success'`</td>
+      <td>`'primary' | 'success'`</td>
       <td>`'primary'`</td>
     </tr>
     <tr>
@@ -265,13 +266,23 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
       <td>names `min` and `max` in `format`</td>
     </tr>
     <tr>
-      <td>labelText</td>
+      <td>label</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>helpText</td>
-      <td>`string`</td>
+      <td>hint</td>
+      <td>`ReactNode`</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>invalid</td>
+      <td>`boolean`</td>
+      <td>`true` when `error` is set or `aria-invalid` asserts it</td>
+    </tr>
+    <tr>
+      <td>error</td>
+      <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
@@ -286,7 +297,7 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
 
 The field's container is `Input`'s and the popup is `Calendar`, so their
 backgrounds, borders and the calendar's days follow whatever those components
-do in the dark theme, including the `error` variant's switch to
+do in the dark theme, including the error state's switch to
 `feedback-error`'s dark half on the border.
 
 The text is DateInput's own, and each part carries its own dark colour: the
@@ -311,7 +322,7 @@ in their light colours on the dark field.
 - Opening the calendar moves focus to the selected day, or to today, and the
   arrow keys move between days. Choosing one, or pressing Escape, closes it
   and returns focus to the button.
-- `labelText` is associated with the field and `helpText` describes it. An
+- `label` is associated with the field and `hint` describes it. An
   `aria-describedby` you pass in is kept alongside both.
 
 ## Usage
@@ -325,7 +336,7 @@ const DateOfBirth = () => {
 
   return (
     <DateInput
-      labelText="Date of birth"
+      label="Date of birth"
       name="dateOfBirth"
       max={new Date()}
       value={date}

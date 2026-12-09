@@ -40,9 +40,9 @@ interface LabelProps
   extends
     React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>,
     VariantProps<typeof labelVariants> {
-  hintText?: string
+  hint?: React.ReactNode
   /**
-   * Id of the `hintText` element, for the control's `aria-describedby`.
+   * Id of the `hint` element, for the control's `aria-describedby`.
    * Defaults to `${htmlFor}-hint`, or a generated id when there is no
    * `htmlFor`. `FormGroup` wires it to its control automatically.
    */
@@ -53,7 +53,7 @@ interface LabelProps
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   LabelProps
->(({ className, size, hintText, hintId, align, ...props }, ref) => {
+>(({ className, size, hint, hintId, align, ...props }, ref) => {
   const generatedId = React.useId()
   const resolvedHintId =
     hintId ?? (props.htmlFor ? `${props.htmlFor}-hint` : `${generatedId}-hint`)
@@ -69,7 +69,7 @@ const Label = React.forwardRef<
     />
   )
 
-  if (hintText) {
+  if (hint) {
     return (
       <div className="box-border flex flex-col font-sans">
         {label}
@@ -80,7 +80,7 @@ const Label = React.forwardRef<
             'font-semibold	text-xs text-foreground-muted'
           )}
         >
-          {hintText}
+          {hint}
         </div>
       </div>
     )

@@ -34,7 +34,7 @@ export const Default: Story = {
 export const WithHintText: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
+    hint: 'This is a hint',
     position: 'right'
   },
   render: props => (
@@ -47,7 +47,7 @@ export const WithHintText: Story = {
 export const LeftLabel: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
+    hint: 'This is a hint',
     position: 'left'
   },
   render: props => (
@@ -62,7 +62,7 @@ export const LeftLabel: Story = {
 export const VerticalAlignment: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
+    hint: 'This is a hint',
     verticalAlign: 'middle'
   },
   render: props => (

@@ -51,6 +51,14 @@ const states: FieldState[] = ['primary', 'error', 'success']
 const classList = (node: { getAttribute: (name: string) => unknown }) =>
   String(node.getAttribute('class') ?? '').split(' ')
 
+const stateProps = (state: FieldState) =>
+  state === 'error' ? { invalid: true } : { variant: state }
+
+const triggerProps = (state: FieldState) =>
+  state === 'error'
+    ? { invalid: true }
+    : { variant: state === 'primary' ? ('default' as const) : state }
+
 const otherStates = (state: FieldState) => states.filter(s => s !== state)
 
 const stateOnly = (
@@ -63,16 +71,20 @@ describe.each([
   [
     'Input',
     (variant: FieldState) => (
-      <Input variant={variant} type="text" aria-label="Name" />
+      <Input {...stateProps(variant)} type="text" aria-label="Name" />
     )
   ],
   [
     'Password',
-    (variant: FieldState) => <Password variant={variant} aria-label="Secret" />
+    (variant: FieldState) => (
+      <Password {...stateProps(variant)} aria-label="Secret" />
+    )
   ],
   [
     'DateInput',
-    (variant: FieldState) => <DateInput variant={variant} aria-label="Date" />
+    (variant: FieldState) => (
+      <DateInput {...stateProps(variant)} aria-label="Date" />
+    )
   ]
 ] as const)('%s', (_name, render) => {
   it.each(states)('draws the shared %s wrapper and value text', state => {
@@ -97,16 +109,15 @@ const controls = [
   [
     'Textarea',
     'textarea',
-    (variant: FieldState) => <Textarea variant={variant} aria-label="Notes" />
+    (variant: FieldState) => (
+      <Textarea {...stateProps(variant)} aria-label="Notes" />
+    )
   ],
   [
     'NativeSelect',
     'select',
     (variant: FieldState) => (
-      <NativeSelect
-        variant={variant === 'primary' ? 'default' : variant}
-        aria-label="Fruit"
-      >
+      <NativeSelect {...triggerProps(variant)} aria-label="Fruit">
         <option>Apple</option>
       </NativeSelect>
     )
@@ -116,10 +127,7 @@ const controls = [
     'button',
     (variant: FieldState) => (
       <Select>
-        <SelectTrigger
-          variant={variant === 'primary' ? 'default' : variant}
-          aria-label="Fruit"
-        >
+        <SelectTrigger {...triggerProps(variant)} aria-label="Fruit">
           <SelectValue placeholder="Fruit" />
         </SelectTrigger>
       </Select>

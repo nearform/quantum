@@ -55,7 +55,7 @@ export const ExtraLarge: Story = {
 export const WithHint: Story = {
   args: {
     children: 'Label',
-    hintText: 'This is a hint',
+    hint: 'This is a hint',
     size: 'sm'
   }
 }
