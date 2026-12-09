@@ -8,7 +8,6 @@ type DesignSystem = Awaited<ReturnType<typeof __unstable__loadDesignSystem>>
 
 const SRC = path.join(__dirname, '../src')
 const COMPONENTS = path.join(SRC, 'components')
-const LIB = path.join(SRC, 'lib')
 
 const loadStylesheet = async (id: string, base: string) => {
   const file =
@@ -143,22 +142,37 @@ describe('Tailwind classes in src/components', () => {
 const darkClasses = (tokens: string[]) =>
   tokens.filter(token => splitVariants(token).variants.includes('dark'))
 
-describe('dark: classes in src/components and src/lib', () => {
-  it('keeps the dark variant on the .dark class for consumers', async () => {
-    const ds = await loadQuantumDesignSystem()
-    const [css] = ds.candidatesToCss(['dark:bg-accent'])
+const REPO = path.join(__dirname, '..')
 
-    expect(css).toContain(':is(.dark, .dark *)')
-    expect(css).not.toContain('prefers-color-scheme')
+const filesIn = (dir: string, pattern: RegExp) =>
+  (fs.readdirSync(path.join(REPO, dir), { recursive: true }) as string[])
+    .filter(file => pattern.test(file))
+    .sort()
+    .map(file => path.join(dir, file))
+
+const classTokens = (text: string) => text.split(/[\s"'`{}]+/).filter(Boolean)
+
+const darkClassesIn = (file: string) => {
+  const source = fs.readFileSync(path.join(REPO, file), 'utf8')
+  const literals = file.endsWith('.mdx')
+    ? [source]
+    : stringLiterals(source, file.endsWith('x'))
+  return darkClasses([...new Set(literals.flatMap(classTokens))])
+}
+
+describe('dark: classes', () => {
+  it('leaves the dark variant out of the theme', () => {
+    const theme = fs.readFileSync(path.join(SRC, 'quantum.css'), 'utf8')
+
+    expect(theme).not.toContain('@custom-variant dark')
   })
 
   const files = [
-    ...componentFiles.map(file => ({ dir: COMPONENTS, file })),
-    ...sourceFiles(LIB).map(file => ({ dir: LIB, file }))
-  ].map(({ dir, file }) => ({
-    file: path.relative(SRC, path.join(dir, file)),
-    found: darkClasses(tokensIn(file, dir))
-  }))
+    ...filesIn('src/components', /\.tsx?$/),
+    ...filesIn('src/lib', /\.tsx?$/),
+    ...filesIn('stories', /\.(tsx?|mdx)$/),
+    ...filesIn('.storybook', /\.(tsx?|mdx)$/)
+  ].map(file => ({ file, found: darkClassesIn(file) }))
 
   it('recognises a dark: class behind other variants', () => {
     expect(
@@ -172,8 +186,15 @@ describe('dark: classes in src/components and src/lib', () => {
     ).toEqual(['dark:bg-accent', 'hover:dark:text-foreground'])
   })
 
-  it('scans the lib sources', () => {
-    expect(files.some(({ file }) => file.startsWith('lib/'))).toBe(true)
+  it('scans the lib sources and the stories, including MDX', () => {
+    expect(files.some(({ file }) => file.startsWith('src/lib/'))).toBe(true)
+    expect(files.some(({ file }) => file.endsWith('Modal/Docs.mdx'))).toBe(true)
+  })
+
+  it('finds a dark: class in MDX code samples', () => {
+    expect(
+      darkClasses(classTokens('<div className="bg-blue-50 dark:bg-blue-900">'))
+    ).toEqual(['dark:bg-blue-900'])
   })
 
   it.each(files)('$file has no dark: classes', ({ found }) => {

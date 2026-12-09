@@ -66,16 +66,23 @@ missing from the output.
 
 ## Dark mode
 
-Our dark mode must be driven by a `.dark` class rather than the operating
-system. Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media
-query, so each route below pins it back to the class — `@custom-variant` in the
-CSS-first route, `darkMode: 'class'` in the JS-config ones.
-
-Our semantic colour tokens switch value under `.dark` on every route: the
-plugin registers the `.dark` block in the `base` layer and hands those tokens
-to your build as `var(--color-…)` rather than as fixed values, so
-`bg-background` is already right in both modes. See
+Dark mode is a `.dark` class on a parent element, usually `<html>`, and needs
+no setup. Our semantic colour tokens switch value under `.dark` on every route:
+the plugin registers the `.dark` block in the `base` layer and hands those
+tokens to your build as `var(--color-…)` rather than as fixed values, so
+`bg-background` is already right in both modes. Quantum's components carry no
+`dark:` classes, so they don't depend on Tailwind's `dark` variant. See
 [Light and dark mode](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#light-and-dark-mode).
+
+If your own code uses `dark:` classes, point the variant at the same class.
+Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media query,
+which follows the operating system rather than `.dark`:
+
+```css
+@custom-variant dark (&:is(.dark, .dark *));
+```
+
+In a JS config, the equivalent is `darkMode: 'class'`.
 
 ## Paths are relative to the CSS file
 
@@ -92,7 +99,6 @@ the project matches nothing and reports no error.
 @import 'tailwindcss';
 @plugin '@nearform/quantum/tailwind-plugin';
 @source '../node_modules/@nearform/quantum';
-@custom-variant dark (&:is(.dark, .dark *));
 ```
 
 ## Tailwind v4 with a JS config
@@ -113,8 +119,7 @@ import quantumPlugin from '@nearform/quantum/tailwind-plugin'
 export default {
   //...tailwind config
   content: ['./node_modules/@nearform/quantum/dist'],
-  plugins: [quantumPlugin],
-  darkMode: 'class'
+  plugins: [quantumPlugin]
 }
 ```
 
@@ -158,8 +163,7 @@ const quantumPlugin = require('@nearform/quantum/tailwind-plugin').default
 module.exports = {
   //...tailwind config
   content: ['./node_modules/@nearform/quantum/dist'],
-  plugins: [quantumPlugin],
-  darkMode: 'class'
+  plugins: [quantumPlugin]
 }
 ```
 
