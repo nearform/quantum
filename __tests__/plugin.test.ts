@@ -379,10 +379,13 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     expect(css).not.toContain('.text-gray-800')
   })
 
-  it('drives dark mode from the .dark class, not the OS', () => {
+  it('drives the dark theme from data-theme alone, not a class or the OS', () => {
     const css = globalCss()
 
-    expect(css).toMatch(/\.dark\s*\{[^}]*color-scheme:\s*dark/)
+    expect(css).toMatch(
+      /\[data-theme=["']?dark["']?\]\s*\{[^}]*color-scheme:\s*dark/
+    )
+    expect(css).not.toMatch(/(^|[^\w-])\.(dark|light)[\s,{:]/)
     expect(css).not.toMatch(/prefers-color-scheme:\s*dark/)
   })
 

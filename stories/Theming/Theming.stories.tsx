@@ -66,7 +66,7 @@ export const DataThemeSelectsTheTheme: Story = {
     const dark = fillOf(canvasElement, 'Attribute')
 
     await expect(dark).not.toBe(light)
-    await expect(fillOf(canvasElement, 'Class')).toBe(dark)
+    await expect(fillOf(canvasElement, 'Class')).toBe(light)
     await expect(fillOf(canvasElement, 'Nested light')).toBe(light)
     await expect(
       getComputedStyle(

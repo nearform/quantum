@@ -111,7 +111,9 @@ describe('Tailwind classes in src/components', () => {
         'w-full',
         'self-stretch',
         'data-[disabled]:bg-grey-300',
-        'dark:focus-visible:shadow-brandGreen10',
+        'focus-visible:shadow-focus',
+        'shadow-brandGreen10',
+        'bg-accent-dark',
         'text-foreground-muted',
         'aria-[invalid=true]:',
         'aria-label',
@@ -125,7 +127,9 @@ describe('Tailwind classes in src/components', () => {
       'h-fill',
       'font-serif',
       'selected:text-foreground-selected',
-      'data-[side=bottom]:slide-in-from-top-2'
+      'data-[side=bottom]:slide-in-from-top-2',
+      'shadow-brandGreen10',
+      'bg-accent-dark'
     ])
   })
 

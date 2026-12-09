@@ -68,7 +68,7 @@ describe('the generated Tailwind stylesheet', () => {
     for (const variable of [
       '--color-brandGreen-100',
       '--color-primary-80',
-      '--shadow-brandGreen10',
+      '--color-brandMidnight-100',
       '--animate-slideDown',
       '--animate-slideUp'
     ]) {

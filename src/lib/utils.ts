@@ -8,8 +8,6 @@ export const THEME_SHADOWS = [
   'lg',
   'xl',
   '2xl',
-  'blue',
-  'brandGreen10',
   'focus',
   'focus-error',
   'focus-success',

@@ -51,16 +51,13 @@ describe('themeInitScript', () => {
     withSystemDark(false)
     runScript()
     expect(html.dataset.theme).toBe('dark')
-    expect(html.classList.contains('dark')).toBe(true)
   })
 
   it('opens light when light was chosen, whatever the system prefers', () => {
-    html.classList.add('dark')
     localStorage.setItem('theme', 'light')
     withSystemDark(true)
     runScript()
     expect(html.dataset.theme).toBe('light')
-    expect(html.classList.contains('dark')).toBe(false)
   })
 
   it.each(['ocean', 'system'])(
@@ -73,11 +70,13 @@ describe('themeInitScript', () => {
     }
   )
 
-  it('removes a .light class when it opens in another theme', () => {
-    html.classList.add('light')
-    localStorage.setItem('theme', 'dark')
+  it('sets data-theme only, leaving the classes on <html> alone', () => {
+    html.classList.add('dark', 'light')
+    localStorage.setItem('theme', 'ocean')
+    withSystemDark(false)
     runScript()
-    expect(html.classList.contains('light')).toBe(false)
+    expect(html.dataset.theme).toBe('light')
+    expect([...html.classList]).toEqual(['dark', 'light'])
   })
 
   it.each([true, false])(
@@ -86,63 +85,22 @@ describe('themeInitScript', () => {
       withSystemDark(systemDark)
       runScript()
       expect(html.dataset.theme).toBe(systemDark ? 'dark' : 'light')
-      expect(html.classList.contains('dark')).toBe(systemDark)
     }
   )
 
-  describe('when code of your own toggles the dark class', () => {
-    const settle = () => new Promise(resolve => setTimeout(resolve))
+  it('does not follow a dark class added later', async () => {
+    localStorage.setItem('theme', 'light')
+    runScript()
 
-    it('moves data-theme with it, both ways', async () => {
-      localStorage.setItem('theme', 'light')
-      runScript()
-
-      html.classList.add('dark')
-      await settle()
-      expect(html.dataset.theme).toBe('dark')
-
-      html.classList.remove('dark')
-      await settle()
-      expect(html.dataset.theme).toBe('light')
-    })
-
-    it('switches a theme of the app’s own to dark', async () => {
-      localStorage.setItem('theme', 'ocean')
-      runScript()
-
-      html.classList.add('dark')
-      await settle()
-      expect(html.dataset.theme).toBe('dark')
-    })
-
-    it('leaves data-theme alone when other classes change', async () => {
-      localStorage.setItem('theme', 'light')
-      runScript()
-      html.setAttribute('data-theme', 'dark')
-
-      html.classList.add('js')
-      await settle()
-      html.classList.remove('js')
-      await settle()
-      expect(html.dataset.theme).toBe('dark')
-    })
-
-    it('agrees with setTheme', async () => {
-      localStorage.setItem('theme', 'dark')
-      runScript()
-
-      setTheme('ocean')
-      await settle()
-      expect(html.dataset.theme).toBe('ocean')
-      expect(html.classList.contains('dark')).toBe(false)
-    })
+    html.classList.add('dark')
+    await new Promise(resolve => setTimeout(resolve))
+    expect(html.dataset.theme).toBe('light')
   })
 
   it('opens light rather than throwing where there is no matchMedia', () => {
     withSystemDark(null)
     expect(runScript).not.toThrow()
     expect(html.hasAttribute('data-theme')).toBe(false)
-    expect(html.classList.contains('dark')).toBe(false)
   })
 
   it('is exported from the package root', () => {
@@ -157,13 +115,10 @@ describe('createThemeInitScript', () => {
     new Function(createThemeInitScript(themes))()
 
   it('opens in a stored theme it was given', () => {
-    html.classList.add('dark', 'light')
     localStorage.setItem('theme', 'ocean')
     withSystemDark(true)
     runWith(['ocean'])
     expect(html.dataset.theme).toBe('ocean')
-    expect(html.classList.contains('dark')).toBe(false)
-    expect(html.classList.contains('light')).toBe(false)
   })
 
   it('still follows the system for a name it was not given', () => {
@@ -194,7 +149,6 @@ describe('createThemeInitScript', () => {
       withSystemDark(true)
       runWithDefaults()
       expect(html.dataset.theme).toBe('ocean-dark')
-      expect(html.classList.contains('dark')).toBe(false)
     })
 
     it('opens a default that was stored, without listing it in themes', () => {
@@ -237,18 +191,11 @@ describe('setTheme', () => {
     expect(html.dataset.theme).toBe('ocean')
   })
 
-  it('removes a .light class for any theme but light', () => {
+  it('sets data-theme only, leaving the classes on <html> alone', () => {
     html.classList.add('light')
     setTheme('dark')
-    expect(html.classList.contains('light')).toBe(false)
-  })
-
-  it('keeps the dark class in step for the dark theme only', () => {
-    setTheme('dark')
-    expect(html.classList.contains('dark')).toBe(true)
-
-    setTheme('ocean')
-    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.dataset.theme).toBe('dark')
+    expect([...html.classList]).toEqual(['light'])
   })
 
   it('still switches the page when storage is blocked', () => {

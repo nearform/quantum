@@ -57,7 +57,7 @@ const SEMANTIC = [
   'track'
 ]
 
-describe('semantic colour tokens switch under .dark', () => {
+describe('semantic colour tokens switch with data-theme', () => {
   const dark = declarations(blockOf(GENERATED, DARK_THEME))
   const light = declarations(blockOf(GENERATED, LIGHT_THEME))
 
@@ -77,33 +77,29 @@ describe('semantic colour tokens switch under .dark', () => {
   })
 
   it.each(schemeTokens)(
-    'redeclares --color-$name under .dark, reading the -dark alias first',
+    'redeclares --color-$name to its dark value in the dark theme',
     ({ name, dark: value }) => {
-      expect(dark[`--color-${name}`]).toBe(
-        `var(--color-${name}-dark, ${value})`
-      )
+      expect(dark[`--color-${name}`]).toBe(value)
     }
   )
 
   it.each(schemeTokens)(
-    'restores --color-$name to its light value under .light',
+    'restores --color-$name to its light value in the light theme',
     ({ name, light: value }) => {
       expect(light[`--color-${name}`]).toBe(value)
     }
   )
 
   it.each(schemeTokens)(
-    'gives --color-$name the same light value on :root and under .light',
+    'gives --color-$name the same light value on :root and in the light theme',
     ({ name }) => {
       const root = declarations(blockOf(GENERATED, '@theme'))
       expect(light[`--color-${name}`]).toBe(root[`--color-${name}`])
     }
   )
 
-  it('keeps the -dark tokens as aliases for this release', () => {
-    for (const { name, dark: value } of schemeTokens) {
-      expect(GENERATED).toContain(`--color-${name}-dark: ${value};`)
-    }
+  it('emits no -dark twin tokens', () => {
+    expect(GENERATED.match(/--color-[\w-]+-dark:/g)).toBeNull()
   })
 
   it('leaves the raw palettes and anything without a dark half fixed', () => {
@@ -122,21 +118,20 @@ describe('semantic colour tokens switch under .dark', () => {
 
   it('flips the focus ring edge with the rest of the scheme', () => {
     expect(light['--color-focus-ring-edge']).toBe('#000e38')
-    expect(dark['--color-focus-ring-edge']).toBe(
-      'var(--color-focus-ring-edge-dark, #fff)'
-    )
+    expect(dark['--color-focus-ring-edge']).toBe('#fff')
   })
 
   it('drops the old --quantum-focus-ring variable', () => {
     expect(GENERATED).not.toContain('--quantum-focus-ring')
   })
 
-  it('selects each theme by data-theme as well as the class', () => {
-    expect(DARK_THEME).toBe('[data-theme="dark"], .dark')
-    expect(LIGHT_THEME).toBe('[data-theme="light"], .light')
+  it('selects each theme by data-theme alone', () => {
+    expect(DARK_THEME).toBe('[data-theme="dark"]')
+    expect(LIGHT_THEME).toBe('[data-theme="light"]')
+    expect(GENERATED).not.toMatch(/(^|[\s,(])\.(dark|light)\b/m)
   })
 
-  it('sets color-scheme on .dark and .light but leaves :root alone', () => {
+  it('sets color-scheme in each theme but leaves :root alone', () => {
     expect(
       [blockOf(GENERATED, DARK_THEME), blockOf(GENERATED, LIGHT_THEME)].map(
         block => block.match(/color-scheme:\s*(\w+)/)?.[1]
@@ -162,7 +157,7 @@ describe('the Tailwind plugin route', () => {
     return compiler.build(candidates)
   }
 
-  it('reads switching tokens through var() so .dark reaches them', async () => {
+  it('reads switching tokens through var() so a theme reaches them', async () => {
     const css = await build(['bg-accent', 'text-foreground-muted'])
 
     expect(css).toContain(
@@ -192,21 +187,19 @@ describe('the Tailwind plugin route', () => {
     }
   )
 
-  it('adds the .dark and .light blocks to the base layer', async () => {
+  it('adds the dark and light theme blocks to the base layer', async () => {
     const css = await build([])
 
-    expect(css).toContain(
-      `--color-accent: var(--color-accent-dark, ${colors.accent.dark})`
-    )
+    expect(css).toContain(`--color-accent: ${colors.accent.dark}`)
     expect(css).toContain(`--color-accent: ${colors.accent.DEFAULT}`)
     expect(blockOf(css, DARK_THEME)).toContain('color-scheme: dark')
     expect(blockOf(css, LIGHT_THEME)).toContain('color-scheme: light')
   })
 
-  it('keeps the -dark aliases and the raw palettes as plain values', async () => {
+  it('generates no -dark utilities and keeps the raw palettes plain', async () => {
     const css = await build(['bg-accent-dark', 'bg-brandGreen-100'])
 
-    expect(css).toContain(`background-color: ${colors.accent.dark}`)
+    expect(css).not.toContain('.bg-accent-dark')
     expect(css).toContain(`background-color: ${colors.brandGreen['100']}`)
   })
 })
@@ -226,7 +219,7 @@ describe('components and stories', () => {
       .join('|')})-dark\\b`
   )
 
-  it('write the switching token, not its -dark alias', () => {
+  it('write the switching token, not a -dark name', () => {
     const offenders = ['src/components', 'src/lib', 'stories', '.storybook']
       .flatMap(dir => sourceFiles(path.join(repoRoot, dir)))
       .flatMap(file =>

@@ -53,9 +53,12 @@ describe('Table in dark mode', () => {
       ...colourClasses(classNames, 'text')
     ].filter(name => !name.startsWith('dark:'))
 
-    it.each(light)('paints %s from a token that switches under .dark', name => {
-      expect(switchesInDark(name)).toBe(true)
-    })
+    it.each(light)(
+      'paints %s from a token that switches with the theme',
+      name => {
+        expect(switchesInDark(name)).toBe(true)
+      }
+    )
   })
 
   it('takes every dark colour from a token rather than a raw palette step', () => {
@@ -70,8 +73,8 @@ describe('Table in dark mode', () => {
     const body = classesOf(inTable(<TableBody />), 'tbody')
     const header = classesOf(inTable(<TableHeader />), 'thead')
 
-    // #981 painted the body `background-dark` so the header would stand off
-    // it. That worked, but `background-dark` is the page, so the body stopped
+    // #981 painted the body dark `background` so the header would stand off
+    // it. That worked, but dark `background` is the page, so the body stopped
     // reading as a surface at all (1.00:1 against the page, where light mode
     // has 1.10:1). `surface` restores the step without taking the header's:
     // the header is still one `subtle` step above the body, now 1.21:1 rather

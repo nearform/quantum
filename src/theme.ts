@@ -1,6 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
 import animations from './animations/index.ts'
-import colors from './colors/index.ts'
+import { themeColors } from './colorScheme.ts'
 
 /**
  * The Quantum design tokens, in Tailwind's JS theme shape.
@@ -23,7 +23,7 @@ import colors from './colors/index.ts'
  * initial` reset for each of these four before listing the tokens.
  */
 export default {
-  colors,
+  colors: themeColors,
   boxShadow: {
     sm: '0px 1px 2px 0px rgba(0, 0, 0, 0.05)',
     DEFAULT: '0px 1px 2px -1px rgba(0, 0, 0, 0.05)',
@@ -31,10 +31,6 @@ export default {
     lg: '0px 4px 6px 0px rgba(0, 0, 0, 0.05)',
     xl: '0px 20px 25px -5px rgba(0, 0, 0, 0.05)',
     '2xl': '0px 25px 50px -12px rgba(0, 0, 0, 0.05)',
-    /** @deprecated Unused by any component. Removed in 2.0. */
-    blue: '0px 0px 0px 4px var(--color-blue-400, #76A9FA)',
-    /** @deprecated Use the `focus-ring` utility. Removed in 2.0. */
-    brandGreen10: '0px 0px 0px 4px var(--color-brandGreen-10, #e5fcf5)',
     focus:
       '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)',
     'focus-error': '0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)',

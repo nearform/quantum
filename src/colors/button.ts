@@ -17,12 +17,7 @@ export const button = {
       DEFAULT: accent.DEFAULT,
       dark: accent.dark
     },
-    disabled: { ...disabled.fill },
-    /** @deprecated Unused. Removed in 2.0. */
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   secondary: {
     DEFAULT: '#FFF',
@@ -43,17 +38,7 @@ export const button = {
         DEFAULT: border.hover.DEFAULT,
         dark: border.hover.dark
       },
-      /** @deprecated Unused. Removed in 2.0. */
-      focus: {
-        DEFAULT: border.DEFAULT,
-        dark: border.focus.dark
-      },
-      disabled: { ...disabled.border },
-      /** @deprecated Unused. Removed in 2.0. */
-      selected: {
-        DEFAULT: colors.grey['100'],
-        dark: background.subtle.dark
-      }
+      disabled: { ...disabled.border }
     }
   },
   separator: {
@@ -72,11 +57,6 @@ export const button = {
     focus: {
       DEFAULT: background.DEFAULT,
       dark: colors.blue['900']
-    },
-    /** @deprecated Unused. Removed in 2.0. */
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
     }
   },
   success: {
@@ -91,12 +71,7 @@ export const button = {
     focus: {
       DEFAULT: colors.green['800']
     },
-    disabled: { ...disabled.fill },
-    /** @deprecated Unused. Removed in 2.0. */
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   warning: {
     DEFAULT: feedback.warning.DEFAULT,
@@ -110,12 +85,7 @@ export const button = {
     focus: {
       DEFAULT: colors.yellow['400']
     },
-    disabled: { ...disabled.fill },
-    /** @deprecated Unused. Removed in 2.0. */
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   danger: {
     DEFAULT: feedback.error.DEFAULT,
@@ -126,15 +96,6 @@ export const button = {
     hover: {
       DEFAULT: colors.red['800']
     },
-    /** @deprecated Unused. Removed in 2.0. */
-    focus: {
-      DEFAULT: colors.red['800']
-    },
-    disabled: { ...disabled.fill },
-    /** @deprecated Unused. Removed in 2.0. */
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   }
 }

@@ -7,7 +7,6 @@ import { themeTokens } from '../src'
 import colors from '../src/colors'
 import { colors as palette } from '../src/colors/base'
 import { schemeTokens } from '../src/colorScheme'
-import { deprecatedColorTokens } from '../src/themeTokens'
 
 const DOCS = path.join(__dirname, '../docs/theming.md')
 
@@ -128,14 +127,9 @@ const outsideContract = (file: string) =>
     .filter(isOutsideContract)
 
 describe('the theme contract', () => {
-  it('lists every colour that switches with the theme, less the deprecated ones', () => {
+  it('lists every colour that switches with the theme', () => {
     expect([...contractColours].sort()).toEqual(
-      [
-        ...schemeTokens
-          .map(({ name }) => name)
-          .filter(name => !deprecatedColorTokens.includes(name)),
-        'brandGreen-100'
-      ].sort()
+      [...schemeTokens.map(({ name }) => name), 'brandGreen-100'].sort()
     )
   })
 

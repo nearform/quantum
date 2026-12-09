@@ -13,7 +13,7 @@ import { colors } from './base.ts'
  * `subtle` is not a body-text token. At `grey-500` it clears 4.5:1 on
  * `background` (4.83:1) and `background-subtle` (4.63:1) but not on
  * `background-alt` (4.39:1), and its dark half is 2.13:1 on
- * `background-alt-dark`. Darkening it again would land it on `grey-600` and
+ * dark `background-alt`. Darkening it again would land it on `grey-600` and
  * collapse it into `muted`, so it stays where it is and is scoped to the uses
  * 1.4.3 exempts or that only owe 3:1 under 1.4.11: disabled control text
  * (Button, ButtonGroup, Chip), Switch's track, and StepsIndicator's dots. Text

@@ -71,15 +71,15 @@ const buttonVariants = cva(
          * `focus:bg-button-tertiary-focus` carried no `dark:` counterpart, so
          * in dark mode they painted their light values -- `grey-50` and white
          * -- and the button lit up as a pale chip on a black page. The text
-         * was then darkened to `button-tertiary-hover-dark` on hover to stay
+         * was then darkened to dark `button-tertiary-hover` on hover to stay
          * legible against that, which is a background token worn as a
          * foreground one, and it only covered hover: focus left white text on
          * the white background, at 1:1.
          *
-         * The palette has held `button-tertiary-hover-dark` (`grey-800`) and
-         * `button-tertiary-focus-dark` (`blue-900`) since the states were
+         * The palette has held dark `button-tertiary-hover` (`grey-800`) and
+         * dark `button-tertiary-focus` (`blue-900`) since the states were
          * drawn -- nothing here was reaching for them. So each state takes its
-         * own dark surface and the text goes back to `foreground-dark`
+         * own dark surface and the text goes back to dark `foreground`
          * throughout, which is what Input, Textarea, Select, Badge and Chip
          * all write their dark text as: 14.54:1 on hover and active, 18.75:1
          * on focus. `__tests__/button-dark-mode.test.tsx` is

@@ -57,20 +57,18 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use dark theme')
   })
 
-  it('toggles data-theme and the dark class on <html>, stores the choice and updates the label', () => {
+  it('toggles data-theme on <html>, stores the choice and updates the label', () => {
     const button = mount(<ThemeToggle />).querySelector('button')!
 
     act(() => button.click())
 
     expect(html.dataset.theme).toBe('dark')
-    expect(html.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('theme')).toBe('dark')
     expect(labelOf(button)).toBe('Use light theme')
 
     act(() => button.click())
 
     expect(html.dataset.theme).toBe('light')
-    expect(html.classList.contains('dark')).toBe(false)
     expect(localStorage.getItem('theme')).toBe('light')
     expect(labelOf(button)).toBe('Use dark theme')
   })
@@ -90,7 +88,7 @@ describe('ThemeToggle', () => {
     localStorage.setItem('theme', 'dark')
     const button = mount(<ThemeToggle />).querySelector('button')!
 
-    expect(html.classList.contains('dark')).toBe(true)
+    expect(html.dataset.theme).toBe('dark')
     expect(labelOf(button)).toBe('Use light theme')
   })
 
@@ -105,19 +103,11 @@ describe('ThemeToggle', () => {
     expect(labelOf(button)).toBe('Use light theme')
   })
 
-  it('follows the dark class when something else changes it', async () => {
+  it('ignores a dark class added by something else', async () => {
     const button = mount(<ThemeToggle />).querySelector('button')!
 
     await act(async () => {
       html.classList.add('dark')
-      await Promise.resolve()
-    })
-
-    expect(html.dataset.theme).toBe('dark')
-    expect(labelOf(button)).toBe('Use light theme')
-
-    await act(async () => {
-      html.classList.remove('dark')
       await Promise.resolve()
     })
 
@@ -171,7 +161,6 @@ describe('ThemeToggle', () => {
     ).querySelector('button')!
 
     expect(html.dataset.theme).toBe('ocean')
-    expect(html.classList.contains('dark')).toBe(false)
     expect(labelOf(button)).toBe('Use dark theme')
 
     act(() => button.click())
@@ -255,26 +244,23 @@ describe('ThemeToggle', () => {
 describe('themeInitScript', () => {
   const run = () => new Function(themeInitScript)()
 
-  it('sets data-theme and the dark class when dark is stored', () => {
+  it('sets data-theme when dark is stored', () => {
     localStorage.setItem('theme', 'dark')
     run()
 
     expect(html.dataset.theme).toBe('dark')
-    expect(html.classList.contains('dark')).toBe(true)
   })
 
-  it('removes a server-rendered dark class when light is stored', () => {
-    html.classList.add('dark')
+  it('sets data-theme when light is stored', () => {
     localStorage.setItem('theme', 'light')
     run()
 
-    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.dataset.theme).toBe('light')
   })
 
   it('follows the system preference when nothing is stored', () => {
-    html.classList.add('dark')
     run()
 
-    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.dataset.theme).toBe('light')
   })
 })

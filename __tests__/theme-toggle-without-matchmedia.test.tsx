@@ -25,7 +25,6 @@ const html = document.documentElement
 const roots: Root[] = []
 
 beforeEach(() => {
-  html.classList.remove('dark')
   html.removeAttribute('data-theme')
   localStorage.clear()
 })
@@ -54,7 +53,7 @@ describe('ThemeToggle without matchMedia', () => {
   it('renders and falls back to the light theme', () => {
     const button = mount(<ThemeToggle />).querySelector('button')!
 
-    expect(html.classList.contains('dark')).toBe(false)
+    expect(html.dataset.theme).toBe('light')
     expect(button.getAttribute('aria-label')).toBe('Use dark theme')
   })
 
@@ -63,7 +62,7 @@ describe('ThemeToggle without matchMedia', () => {
 
     mount(<ThemeToggle />)
 
-    expect(html.classList.contains('dark')).toBe(true)
+    expect(html.dataset.theme).toBe('dark')
   })
 
   it('still toggles and stores the theme', () => {
@@ -71,7 +70,7 @@ describe('ThemeToggle without matchMedia', () => {
 
     act(() => button.click())
 
-    expect(html.classList.contains('dark')).toBe(true)
+    expect(html.dataset.theme).toBe('dark')
     expect(localStorage.getItem('theme')).toBe('dark')
   })
 })

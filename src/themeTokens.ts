@@ -13,20 +13,6 @@ export type ThemeTokenGroup = {
   tokens: ThemeToken[]
 }
 
-export const deprecatedColorTokens = [
-  'accent-hover',
-  'accent-focus',
-  'feedback-danger',
-  'button-primary-selected',
-  'button-secondary-border-focus',
-  'button-secondary-border-selected',
-  'button-tertiary-selected',
-  'button-success-selected',
-  'button-warning-selected',
-  'button-danger-focus',
-  'button-danger-selected'
-]
-
 const COLOR_PURPOSES = {
   foreground: 'Text and icons on the page and its surfaces.',
   background: 'Page, surface, subtle and inverse fills.',
@@ -58,11 +44,7 @@ export type ThemeColorGroup = keyof typeof COLOR_PURPOSES
 const colorGroup = (family: ThemeColorGroup): ThemeTokenGroup => ({
   purpose: COLOR_PURPOSES[family],
   tokens: schemeTokens
-    .filter(
-      ({ name }) =>
-        (name === family || name.startsWith(`${family}-`)) &&
-        !deprecatedColorTokens.includes(name)
-    )
+    .filter(({ name }) => name === family || name.startsWith(`${family}-`))
     .map(({ name, light, dark }) => ({
       variable: `--color-${name}`,
       light,
