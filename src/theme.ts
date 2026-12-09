@@ -33,13 +33,6 @@ export default {
     '2xl': '0px 25px 50px -12px rgba(0, 0, 0, 0.05)',
     /** @deprecated Unused by any component. Removed in 2.0. */
     blue: '0px 0px 0px 4px var(--color-blue-400, #76A9FA)',
-    /** @deprecated Use `shadow-focus-error`. Removed in 2.0. */
-    red: '0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)',
-    /** @deprecated Use `shadow-focus-success`. Removed in 2.0. */
-    green: '0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)',
-    /** @deprecated Use the `focus-ring` utility or `shadow-focus`. Removed in 2.0. */
-    brandGreen:
-      '0px 0px 0px 4px var(--color-brandGreen-100, #03e5a4), 0px 0px 0px 6px var(--quantum-focus-ring, var(--color-brandMidnight-100, #000e38))',
     /** @deprecated Use the `focus-ring` utility. Removed in 2.0. */
     brandGreen10: '0px 0px 0px 4px var(--color-brandGreen-10, #e5fcf5)',
     focus:

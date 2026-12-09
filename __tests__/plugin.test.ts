@@ -66,7 +66,7 @@ const CANDIDATES = {
     themeKey: 'colors',
     declaration: 'border-color: #b2f7e1'
   },
-  'shadow-brandGreen': {
+  'shadow-focus': {
     themeKey: 'boxShadow',
     declaration:
       '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-brandGreen-100, #03e5a4))'
@@ -144,7 +144,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
         /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, var\(--color-brandMidnight-100, #000e38\)\)/
       )
       expect(rule).toMatch(/^[^}]*outline-style: none/)
-      expect(css).not.toContain('var(--shadow-brandGreen)')
+      expect(css).not.toContain('var(--shadow-focus)')
     }
   )
 

@@ -71,7 +71,6 @@ describe('cn() with the focus ring and named shadows', () => {
   it.each([
     ['focus-visible:focus-ring', 'focus-visible:shadow-none'],
     ['focus-visible:focus-ring', 'focus-visible:shadow-focus-error'],
-    ['focus-visible:focus-ring', 'focus-visible:shadow-red'],
     ['focus-visible:focus-ring', 'focus-visible:shadow-[0_0_0_2px_red]'],
     ['shadow-raised', 'shadow-none'],
     ['focus-within:shadow-focus-error', 'focus-within:focus-ring']

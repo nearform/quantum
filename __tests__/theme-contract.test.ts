@@ -224,7 +224,6 @@ describe('colours outside the theme contract', () => {
     ['bg-[var(--color-accent)]', false],
     ['border-[2px]', false],
     ['text-xs', false],
-    ['shadow-red', false],
     ['shadow-focus-error', false],
     ['forced-colors:bg-[CanvasText]', false],
     ['forced-colors:border-[CanvasText]', false],
