@@ -70,8 +70,8 @@ jobs:
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
         run: exit 1
 
-  test-react-19:
-    name: Test on React 19
+  test-react-18:
+    name: Test on React 18
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -79,15 +79,15 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: npm
-      - name: Install dependencies with React 19
+      - name: Install dependencies with React 18
         run: |
           npm ci
-          npm i --no-save react@19 react-dom@19
+          npm i --no-save react@18.2.0 react-dom@18.2.0
           node -e "
             for (const pkg of ['react', 'react-dom']) {
               const { version } = require(pkg + '/package.json')
               console.log(pkg + '@' + version)
-              if (!version.startsWith('19.')) process.exit(1)
+              if (!version.startsWith('18.')) process.exit(1)
             }
           "
       - run: |
@@ -102,7 +102,7 @@ jobs:
 
   automerge:
     name: Merge dependabot's PRs
-    needs: [test, test-react-19]
+    needs: [test, test-react-18]
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
