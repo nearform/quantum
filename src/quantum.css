@@ -170,9 +170,9 @@
   --color-calendar-selected: #000e38;
   --color-calendar-selected-dark: #03e5a4;
   --color-calendar-range: #9CA3AF;
-  --color-calendar-range-dark: #0c3d60;
+  --color-calendar-range-dark: #374151;
   --color-calendar-range-edge: #000e38;
-  --color-calendar-range-edge-dark: #76A9FA;
+  --color-calendar-range-edge-dark: #03e5a4;
   --color-calendar-range-foreground: #111928;
   --color-calendar-range-foreground-dark: #FFF;
   --color-calendar-outside: #6B7280;
@@ -456,8 +456,8 @@
     --color-card-border-hover: var(--color-card-border-hover-dark, #9CA3AF);
     --color-card-filled: var(--color-card-filled-dark, #000e38);
     --color-calendar-selected: var(--color-calendar-selected-dark, #03e5a4);
-    --color-calendar-range: var(--color-calendar-range-dark, #0c3d60);
-    --color-calendar-range-edge: var(--color-calendar-range-edge-dark, #76A9FA);
+    --color-calendar-range: var(--color-calendar-range-dark, #374151);
+    --color-calendar-range-edge: var(--color-calendar-range-edge-dark, #03e5a4);
     --color-calendar-range-foreground: var(--color-calendar-range-foreground-dark, #FFF);
     --color-calendar-outside: var(--color-calendar-outside-dark, #9CA3AF);
     --color-checkbox-selected-row: var(--color-checkbox-selected-row-dark, #9CA3AF);
