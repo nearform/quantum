@@ -5,8 +5,8 @@ const reset = '.quantum-reset'
 
 const MONO = defaultTheme.fontFamily.mono.join(', ')
 
-export const DARK_THEME = '[data-theme="dark"], .dark'
-export const LIGHT_THEME = '[data-theme="light"], .light'
+export const DARK_THEME = '[data-theme="dark"]'
+export const LIGHT_THEME = '[data-theme="light"]'
 
 export default {
   [DARK_THEME]: {

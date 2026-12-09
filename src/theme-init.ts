@@ -24,36 +24,9 @@ export const THEME_ATTRIBUTE = 'data-theme'
 /** The media query for the operating system's dark preference. */
 export const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)'
 
-/**
- * Shows `name` on `<html>` without storing it. It sets `data-theme`, and keeps
- * the deprecated `.dark` and `.light` classes from contradicting it: `.dark`
- * is set for the dark theme only, and `.light` is removed for any other.
- */
+/** Shows `name` on `<html>` without storing it, by setting `data-theme`. */
 export function applyTheme(name: string) {
-  const root = document.documentElement
-  root.setAttribute(THEME_ATTRIBUTE, name)
-  root.classList.toggle('dark', name === 'dark')
-  if (name !== 'light') root.classList.remove('light')
-}
-
-const DARK_CLASS = /(^|\s)dark(\s|$)/
-
-/**
- * Keeps `data-theme` in step when code of your own adds or removes the
- * deprecated `.dark` class on `<html>`, so a page switched that way still
- * switches. Pass it the records of a `MutationObserver` watching `<html>`'s
- * `class` with `attributeOldValue`. Other class changes are ignored, and so is
- * `data-theme` set on its own.
- */
-export function followDarkClass(records: MutationRecord[]) {
-  const change = records.find(record => record.attributeName === 'class')
-  if (!change) return
-  const root = document.documentElement
-  const dark = root.classList.contains('dark')
-  if (dark === DARK_CLASS.test(change.oldValue ?? '')) return
-  const theme = root.getAttribute(THEME_ATTRIBUTE)
-  if (dark && theme !== 'dark') root.setAttribute(THEME_ATTRIBUTE, 'dark')
-  if (!dark && theme === 'dark') root.setAttribute(THEME_ATTRIBUTE, 'light')
+  document.documentElement.setAttribute(THEME_ATTRIBUTE, name)
 }
 
 /**
@@ -79,9 +52,7 @@ export function setTheme(name: string) {
  * operating system's preference instead. That opens `defaults.light` or
  * `defaults.dark`, which are `'light'` and `'dark'` unless you name a theme of
  * your own, such as `{ light: 'ocean-light', dark: 'ocean-dark' }` to make it
- * the page's default. The script then keeps
- * `data-theme` in step with the `.dark` class, as `followDarkClass` does. It
- * never throws: storage can be blocked and `matchMedia` can be missing, and the
+ * the page's default. It never throws: storage can be blocked and `matchMedia` can be missing, and the
  * page then opens light.
  */
 export type ThemeDefaults = {
@@ -99,7 +70,7 @@ export function createThemeInitScript(
   { light = 'light', dark = 'dark' }: ThemeDefaults = {}
 ) {
   const known = inlineJson(['light', 'dark', ...themes, light, dark])
-  return `(function(){try{var k=${known},s=localStorage.getItem('${THEME_STORAGE_KEY}'),t=k.indexOf(s)>-1?s:matchMedia('${DARK_SCHEME_QUERY}').matches?${inlineJson(dark)}:${inlineJson(light)},h=document.documentElement,A='${THEME_ATTRIBUTE}';h.setAttribute(A,t);h.classList.toggle('dark',t==='dark');if(t!=='light')h.classList.remove('light');new MutationObserver(function(r){var c=r[0],d=h.classList.contains('dark'),a=h.getAttribute(A);if(d===/(^|\\s)dark(\\s|$)/.test(c.oldValue||''))return;if(d&&a!=='dark')h.setAttribute(A,'dark');if(!d&&a==='dark')h.setAttribute(A,'light')}).observe(h,{attributes:true,attributeFilter:['class'],attributeOldValue:true})}catch(e){}})()`
+  return `(function(){try{var k=${known},s=localStorage.getItem('${THEME_STORAGE_KEY}'),t=k.indexOf(s)>-1?s:matchMedia('${DARK_SCHEME_QUERY}').matches?${inlineJson(dark)}:${inlineJson(light)};document.documentElement.setAttribute('${THEME_ATTRIBUTE}',t)}catch(e){}})()`
 }
 
 /**

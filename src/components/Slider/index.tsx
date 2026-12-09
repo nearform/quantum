@@ -9,7 +9,7 @@ import { cva } from 'class-variance-authority'
 /**
  * The track shows how far the slider runs, so WCAG 1.4.11 holds it to 3:1
  * against the surface. `grey-200` was 1.2:1 on white and `grey-600` 2.3:1 on
- * `background-surface-dark`. `grey-500` is 4.83:1 and 3.64:1, and the filled
+ * dark `background-surface`. `grey-500` is 4.83:1 and 3.64:1, and the filled
  * range stays clear of it in both modes (3.88:1 and 4.52:1).
  */
 const trackVariants = cva([

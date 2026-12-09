@@ -49,10 +49,7 @@ export const schemeTokens: SchemeToken[] = SEMANTIC.flatMap(family =>
 )
 
 export const darkScheme = Object.fromEntries(
-  schemeTokens.map(({ name, dark }) => [
-    `--color-${name}`,
-    `var(--color-${name}-dark, ${dark})`
-  ])
+  schemeTokens.map(({ name, dark }) => [`--color-${name}`, dark])
 )
 
 export const lightScheme = Object.fromEntries(
@@ -72,12 +69,25 @@ const withVariables = (node: Node, path: string[]): Node =>
     })
   )
 
-export const switchingColors = {
+const withoutDark = (node: Node): Node =>
+  Object.fromEntries(
+    Object.entries(node)
+      .filter(([key, value]) => key !== 'dark' || typeof value !== 'string')
+      .map(([key, value]) => [
+        key,
+        typeof value === 'string' ? value : withoutDark(value)
+      ])
+  )
+
+const bySemanticFamily = (build: (node: Node, family: string) => Node) => ({
   ...colors,
   ...Object.fromEntries(
-    SEMANTIC.map(family => [
-      family,
-      withVariables(colors[family] as Node, [family])
-    ])
+    SEMANTIC.map(family => [family, build(colors[family] as Node, family)])
   )
-}
+})
+
+export const themeColors = bySemanticFamily(withoutDark)
+
+export const switchingColors = bySemanticFamily((node, family) =>
+  withoutDark(withVariables(node, [family]))
+)

@@ -5,7 +5,6 @@ import path from 'path'
 import colors from '../src/colors'
 import { colors as palette } from '../src/colors/base'
 import theme from '../src/theme'
-import { deprecatedColorTokens } from '../src/themeTokens'
 
 type Node = { [key: string]: string | Node }
 
@@ -36,12 +35,6 @@ const SHADOW_SCALE = ['DEFAULT', 'sm', 'md', 'lg', 'xl', '2xl', 'none']
 const SHADOW_TOKENS = Object.keys(theme.boxShadow).filter(
   name => !SHADOW_SCALE.includes(name)
 )
-
-const DEPRECATED_COLOURS = deprecatedColorTokens
-const DEPRECATED_SHADOWS = ['blue', 'brandGreen10']
-
-const KEPT_COLOURS: string[] = []
-const KEPT_SHADOWS: string[] = []
 
 const COLOUR_UTILITIES = [
   'bg',
@@ -117,38 +110,12 @@ describe('unused theme tokens', () => {
   })
 
   it('has no colour token that nothing in src/ uses', () => {
-    const unused = COLOUR_TOKENS.filter(
-      name =>
-        !colourUsed(name) &&
-        !KEPT_COLOURS.includes(name) &&
-        !DEPRECATED_COLOURS.includes(name)
-    )
+    const unused = COLOUR_TOKENS.filter(name => !colourUsed(name))
     expect(unused).toEqual([])
   })
 
   it('has no shadow token that nothing in src/ uses', () => {
-    const unused = SHADOW_TOKENS.filter(
-      name =>
-        !shadowUsed(name) &&
-        !KEPT_SHADOWS.includes(name) &&
-        !DEPRECATED_SHADOWS.includes(name)
-    )
+    const unused = SHADOW_TOKENS.filter(name => !shadowUsed(name))
     expect(unused).toEqual([])
   })
-
-  it.each([...DEPRECATED_COLOURS, ...KEPT_COLOURS])(
-    'lists colour %s only while it exists and is unused',
-    name => {
-      expect(COLOUR_TOKENS).toContain(name)
-      expect(colourUsed(name)).toBe(false)
-    }
-  )
-
-  it.each([...DEPRECATED_SHADOWS, ...KEPT_SHADOWS])(
-    'lists shadow %s only while it exists and is unused',
-    name => {
-      expect(SHADOW_TOKENS).toContain(name)
-      expect(shadowUsed(name)).toBe(false)
-    }
-  )
 })

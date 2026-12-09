@@ -27,7 +27,6 @@ const Surface = ({ children }: { children: React.ReactNode }) => {
 
   React.useEffect(
     () => () => {
-      document.documentElement.classList.remove('dark')
       document.documentElement.removeAttribute('data-theme')
     },
     []

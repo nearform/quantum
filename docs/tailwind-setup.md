@@ -79,12 +79,11 @@ Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media query,
 which follows the operating system rather than the theme you set:
 
 ```css
-@custom-variant dark (&:is([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
+@custom-variant dark (&:is([data-theme='dark'], [data-theme='dark'] *));
 ```
 
-The `.dark` half keeps matching the deprecated class until it is removed. In a
-JS config, the equivalent is
-`darkMode: ['variant', '&:is([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *)']`.
+In a JS config, the equivalent is
+`darkMode: ['variant', '&:is([data-theme="dark"], [data-theme="dark"] *)']`.
 
 A `dark:` class matches anywhere inside a dark theme, including inside a nested
 `data-theme="light"` pane, because the variant only looks for a dark ancestor.

@@ -7,7 +7,6 @@ import { IconButton, type IconButtonProps } from '../IconButton/index.tsx'
 import {
   applyTheme as showTheme,
   DARK_SCHEME_QUERY as DARK_QUERY,
-  followDarkClass,
   setTheme,
   THEME_ATTRIBUTE,
   THEME_STORAGE_KEY as STORAGE_KEY
@@ -68,14 +67,10 @@ function applyTheme(theme: Theme) {
 function subscribe(onChange: () => void) {
   listeners.add(onChange)
 
-  const observer = new MutationObserver(records => {
-    followDarkClass(records)
-    onChange()
-  })
+  const observer = new MutationObserver(onChange)
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class', THEME_ATTRIBUTE],
-    attributeOldValue: true
+    attributeFilter: [THEME_ATTRIBUTE]
   })
 
   const media = systemQuery()
@@ -97,13 +92,8 @@ function subscribe(onChange: () => void) {
   }
 }
 
-const getSnapshot = (): Theme => {
-  const root = document.documentElement
-  return (
-    root.getAttribute(THEME_ATTRIBUTE) ||
-    (root.classList.contains('dark') ? 'dark' : 'light')
-  )
-}
+const getSnapshot = (): Theme =>
+  document.documentElement.getAttribute(THEME_ATTRIBUTE) || 'light'
 
 const getServerSnapshot = (): Theme => 'light'
 

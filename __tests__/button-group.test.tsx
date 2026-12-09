@@ -76,7 +76,7 @@ describe.each([
     }
   )
 
-  it('takes its dark surfaces from tokens that switch under .dark', () => {
+  it('takes its dark surfaces from tokens that switch with the theme', () => {
     const fixedTokensInDarkMode = group
       .filter(name => /^dark:\[&>\*[^\]]*\]:bg-button-/.test(name))
       .filter(name => !switchesInDark(name))

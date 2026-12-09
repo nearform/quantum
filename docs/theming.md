@@ -43,8 +43,6 @@ value, so its colours are looked up on the focused element. The
 property is resolved where it is declared, so it keeps the `:root` colours and
 ignores a theme or nested override.
 
-`shadow-brandGreen10` is deprecated and goes in 2.0.
-
 The variable name is the token name with its namespace in front:
 `--color-brandGreen-100`, `--color-foreground-muted`, `--shadow-focus`,
 `--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are
@@ -120,10 +118,6 @@ Don't write the light override on plain `:root` or `:root, [data-theme='light']`
 in dark mode too, and it only stays out if a dark override for the same token
 happens to come later in your CSS.
 
-If you still switch themes with the deprecated `.dark` class and no
-`data-theme`, write `:root:not([data-theme], .dark)` for light, and add `.light`
-and `.dark` to the theme selectors.
-
 ### Adding your own theme
 
 A theme of your own, such as a client brand or a high-contrast mode, is one
@@ -131,32 +125,31 @@ more block under a name of your choosing. See
 [Creating a theme](#creating-a-theme) for a complete example and how to select
 it, open in it and check it.
 
-### The `.dark` and `.light` classes
-
-The `.dark` and `.light` classes select the same blocks as `data-theme="dark"`
-and `data-theme="light"`. They are deprecated in 2.0 in favour of the attribute
-and still work until they are removed. `setTheme`, `ThemeToggle` and
-`themeInitScript` keep the `.dark` class on `<html>` in step with the attribute
-until then.
-
-If your own code switches themes by toggling `.dark` on `<html>`, it keeps
-working alongside `themeInitScript` and `ThemeToggle`: both watch the class and
-move `data-theme` to `dark` when it is added, and back to `light` when it is
-removed. Switching to `setTheme` is still the way forward, since the class goes
-when it is removed. If you run neither, a page that toggles `.dark` without
-`data-theme` works as before.
-
 The theme doesn't define a `dark` variant. To use `dark:` classes in your own
 code, see
 [Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs#dark-mode).
 
-### The `-dark` tokens
+### Moving from 1.x
 
-Each semantic token still has a `-dark` twin (`bg-accent-dark`,
-`--color-accent-dark`), which always holds the dark value. They are deprecated
-and are removed in 2.0: write `bg-accent` instead of `dark:bg-accent-dark`. Until
-then, the dark theme reads `--color-accent-dark` before falling back to our value, so a
-`--color-accent-dark` override you already have keeps working.
+2.0 removes what 1.x deprecated:
+
+- **The `.dark` and `.light` classes.** Themes are selected by `data-theme`
+  alone. The classes no longer switch anything, and `setTheme`, `ThemeToggle`
+  and `themeInitScript` no longer add, remove or watch them. Put
+  `data-theme="dark"` where you had `class="dark"`, or call `setTheme('dark')`.
+  `followDarkClass` is gone with them.
+- **The `-dark` tokens.** `bg-accent-dark`, `--color-accent-dark` and the rest
+  are gone. Write `bg-accent`, which takes the dark value in the dark theme,
+  and move a `--color-accent-dark` override into a `[data-theme='dark']` block
+  as `--color-accent`. The `colors` JS export keeps each token's `dark` value.
+- **Unused tokens.** `accent-hover`, `accent-focus`, `feedback-danger`,
+  `button-danger-focus`, `button-secondary-border-focus` and the `-selected`
+  button tokens (`button-primary-selected`, `button-secondary-border-selected`,
+  `button-tertiary-selected`, `button-success-selected`,
+  `button-warning-selected`, `button-danger-selected`) are gone. No component
+  used them.
+- **Shadows.** `shadow-blue` is gone, and so is `shadow-brandGreen10`: use the
+  `focus-ring` utility in its place.
 
 ## Creating a theme
 

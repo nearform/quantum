@@ -103,7 +103,7 @@ describe('body-text tokens against every surface', () => {
  * than a requirement, for the disabled control text 1.4.3 exempts.
  *
  * Only the two surfaces it is rendered on are checked. It is 2.13:1 on
- * `background-alt-dark` and does not belong there at all — that gap is what
+ * dark `background-alt` and does not belong there at all — that gap is what
  * scopes the token, so holding the whole of `background` to 3:1 would be
  * asserting a rule the palette does not keep. The dark pairing it does keep has
  * almost no room (3.01:1), which is the point: a nudge to either end of it is a
@@ -206,13 +206,13 @@ describe('feedback descriptors in dark mode', () => {
 /**
  * A control's edge is what WCAG 1.4.11 holds to 3:1. In dark mode Checkbox,
  * Radio, a secondary Button and the outline of Input, Textarea and Select
- * all draw `border-dark`, and a hovered secondary Button draws its hover.
+ * all draw dark `border`, and a hovered secondary Button draws its hover.
  *
- * Checked Checkbox and Radio also fill with `border-dark` under a
+ * Checked Checkbox and Radio also fill with dark `border` under a
  * `foreground-inverse` tick or dot, so the token cannot simply be lightened
  * until the edge is comfortable: the glyph drawn on it is held here too.
  *
- * `background-alt-dark` is left out of the sweep: it is the fill of an
+ * dark `background-alt` is left out of the sweep: it is the fill of an
  * unchecked box and of a field. It is also a selected table row, where a
  * Checkbox lifts its edge to `grey-400`, held below.
  */
@@ -221,7 +221,7 @@ describe('control edges in dark mode', () => {
     ([name]) => !name.startsWith('background-alt')
   )
 
-  it.each(surfaces)('keeps border-dark at 3:1 on %s', (_name, surface) => {
+  it.each(surfaces)('keeps the dark border at 3:1 on %s', (_name, surface) => {
     expect(ratioOf(border.dark, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 
@@ -410,9 +410,7 @@ describe('the focus indicator', () => {
       ]
 
     expect(block(LIGHT_THEME)['--color-focus-ring-edge']).toBe(ring.light)
-    expect(block(DARK_THEME)['--color-focus-ring-edge']).toBe(
-      `var(--color-focus-ring-edge-dark, ${ring.dark})`
-    )
+    expect(block(DARK_THEME)['--color-focus-ring-edge']).toBe(ring.dark)
   })
 
   it('keeps the brand green halo inside the contrast ring', () => {
