@@ -11,6 +11,15 @@ on:
           - patch
           - minor
           - major
+          - prepatch
+          - preminor
+          - premajor
+          - prerelease
+      prerelease-prefix:
+        description: The pre-release identifier, e.g. rc gives x.y.z-rc.0 (pre* options only)
+        required: false
+        default: rc
+        type: string
   pull_request:
     types: [closed]
 
@@ -27,6 +36,9 @@ jobs:
       - uses: nearform-actions/optic-release-automation-action@v4
         with:
           semver: ${{ github.event.inputs.semver }}
+          prerelease-prefix: ${{ github.event.inputs.prerelease-prefix }}
+          # Pre-releases go to the `next` dist-tag so `npm install` keeps getting the stable version
+          npm-tag: ${{ startsWith(github.event.inputs.semver, 'pre') && 'next' || 'latest' }}
           commit-message: 'chore: release {version}'
           publish-mode: oidc
           build-command: npm ci && npm run build
