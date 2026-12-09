@@ -173,6 +173,44 @@ describe('ThemeToggle', () => {
     expect(changes).toEqual(['dark'])
   })
 
+  describe('when another tab changes the stored theme', () => {
+    const storeInOtherTab = (newValue: string | null, key: string | null) =>
+      act(() => {
+        window.dispatchEvent(new StorageEvent('storage', { key, newValue }))
+      })
+
+    it('follows a theme of the app’s own that setTheme stored there', () => {
+      const button = mount(<ThemeToggle />).querySelector('button')!
+
+      storeInOtherTab('ocean', 'theme')
+
+      expect(html.dataset.theme).toBe('ocean')
+      expect(labelOf(button)).toBe('Use dark theme')
+
+      storeInOtherTab('dark', 'theme')
+
+      expect(html.dataset.theme).toBe('dark')
+      expect(labelOf(button)).toBe('Use light theme')
+    })
+
+    it('falls back to the system when storage is cleared', () => {
+      localStorage.setItem('theme', 'dark')
+      mount(<ThemeToggle />)
+
+      storeInOtherTab(null, null)
+
+      expect(html.dataset.theme).toBe('light')
+    })
+
+    it('ignores other keys', () => {
+      mount(<ThemeToggle />)
+
+      storeInOtherTab('ocean', 'something-else')
+
+      expect(html.dataset.theme).toBe('light')
+    })
+  })
+
   it('keeps multiple instances in sync', () => {
     const [a, b] = mount(
       <>

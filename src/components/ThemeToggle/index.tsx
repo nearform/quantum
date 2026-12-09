@@ -79,9 +79,7 @@ function subscribe(onChange: () => void) {
   }
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY && event.key !== null) return
-    const stored = readStored()
-    if (stored) applyTheme(stored)
-    else if (event.newValue === null) applyTheme(systemTheme())
+    applyTheme(event.newValue || systemTheme())
   }
   media?.addEventListener('change', onSystemChange)
   window.addEventListener('storage', onStorage)
