@@ -18,7 +18,7 @@ interface CheckboxGroupItemProps extends Omit<
   value: string
   label?: React.ReactNode
   /** Hint for this option alone, announced with the box it belongs to. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
 }
 
 /**
@@ -37,7 +37,7 @@ const CheckboxGroupItem = React.forwardRef<
     {
       value,
       label,
-      description,
+      hint,
       disabled,
       id,
       name,
@@ -52,7 +52,7 @@ const CheckboxGroupItem = React.forwardRef<
     const choiceGroup = useChoiceGroup()
     const generatedId = React.useId()
     const controlId = id ?? generatedId
-    const descriptionId = `${controlId}-description`
+    const descriptionId = `${controlId}-hint`
 
     const isDisabled = disabled ?? choiceGroup?.disabled
     // `Checkbox` derives its border from this same attribute, so resolving it
@@ -62,7 +62,7 @@ const CheckboxGroupItem = React.forwardRef<
       Boolean(choiceGroup?.invalid)
     )
     const describedBy =
-      [ariaDescribedBy, description ? descriptionId : undefined]
+      [ariaDescribedBy, hint ? descriptionId : undefined]
         .filter(Boolean)
         .join(' ') || undefined
 
@@ -71,7 +71,7 @@ const CheckboxGroupItem = React.forwardRef<
         controlId={controlId}
         descriptionId={descriptionId}
         label={label}
-        description={description}
+        hint={hint}
         disabled={isDisabled}
         labelPosition={choiceGroup?.labelPosition ?? 'right'}
       >

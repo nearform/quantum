@@ -80,7 +80,7 @@ type SliderProps = Omit<
   'orientation'
 > & {
   label?: string
-  hintText?: string
+  hint?: React.ReactNode
   minLabel?: React.ReactNode
   maxLabel?: React.ReactNode
   endLabelPosition?: 'inline' | 'below'
@@ -98,7 +98,7 @@ const Slider = React.forwardRef<
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       label,
-      hintText,
+      hint,
       minLabel,
       maxLabel,
       endLabelPosition = 'inline',
@@ -120,7 +120,7 @@ const Slider = React.forwardRef<
 
     const generatedId = React.useId()
     const labelId = label ? `${generatedId}-label` : undefined
-    const hintId = label && hintText ? `${generatedId}-hint` : undefined
+    const hintId = label && hint ? `${generatedId}-hint` : undefined
     const thumbLabelledBy = ariaLabelledBy ?? labelId
     const isRange = values.length > 1
     const thumbSuffix = (i: number) =>
@@ -238,9 +238,9 @@ const Slider = React.forwardRef<
             <span id={labelId} className={cn(labelVariants())}>
               {label}
             </span>
-            {hintText && (
+            {hint && (
               <span id={hintId} className={cn(hintVariants())}>
-                {hintText}
+                {hint}
               </span>
             )}
           </div>

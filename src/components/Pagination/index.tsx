@@ -7,7 +7,10 @@ import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
 
 interface PaginationOwnProps {
   currentPage: number
-  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
+  /** Called with the page to show when a page or step button is pressed. */
+  onPageChange?: (page: number) => void
+  /** @deprecated Use `onPageChange`. Removed in 3.0. */
+  setCurrentPage?: (page: number) => void
   numberOfItemsPerPage: number
   totalNumberOfFilteredItems: number
   label?: string
@@ -119,6 +122,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     {
       className,
       currentPage,
+      onPageChange,
       setCurrentPage,
       numberOfItemsPerPage,
       totalNumberOfFilteredItems,
@@ -148,12 +152,15 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       [activePage, totalPages]
     )
 
+    const changePage = (page: number) =>
+      (onPageChange ?? setCurrentPage)?.(page)
+
     const goToNextPage = () => {
-      if (activePage < totalPages) setCurrentPage(activePage + 1)
+      if (activePage < totalPages) changePage(activePage + 1)
     }
 
     const goToPrevPage = () => {
-      if (activePage > 1) setCurrentPage(activePage - 1)
+      if (activePage > 1) changePage(activePage - 1)
     }
     return (
       <nav
@@ -191,7 +198,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                   type="button"
                   aria-label={pageLabel(pgNumber)}
                   aria-current={activePage === pgNumber ? 'page' : undefined}
-                  onClick={() => setCurrentPage(pgNumber)}
+                  onClick={() => changePage(pgNumber)}
                   className={cn(
                     PageNumberStyles(),
                     activePage === pgNumber && PageNumberActiveStyles()

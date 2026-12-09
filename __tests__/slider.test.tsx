@@ -240,7 +240,7 @@ describe('Slider', () => {
   })
 
   it('renders label above and hint text beside it', () => {
-    mount(<Slider defaultValue={[50]} label="Brightness" hintText="Screen" />)
+    mount(<Slider defaultValue={[50]} label="Brightness" hint="Screen" />)
 
     const texts = container!.textContent
     expect(texts).toContain('Brightness')

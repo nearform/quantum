@@ -1,9 +1,13 @@
 import * as React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
 
 import { BsChevronDown } from 'react-icons/bs'
-import { cn } from '../../lib/utils.ts'
-import { triggerVariants } from '../Select/triggerVariants.ts'
+import { assertsInvalid, cn } from '../../lib/utils.ts'
+import { fieldAriaInvalid } from '../../lib/field.tsx'
+import {
+  triggerVariants,
+  type TriggerVariantProps
+} from '../Select/triggerVariants.ts'
 
 /**
  * The chevron sits beside the `<select>` rather than inside it, so it cannot
@@ -41,7 +45,7 @@ const chevronVariants = cva(
 interface NativeSelectProps
   extends
     Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'>,
-    VariantProps<typeof triggerVariants> {
+    TriggerVariantProps {
   /** Classes for the wrapper that positions the chevron, e.g. a width. */
   wrapperClassName?: string
 }
@@ -57,36 +61,48 @@ interface NativeSelectProps
  * It has no placeholder: start with an empty, disabled option instead.
  */
 const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
-  ({ variant, size, className, wrapperClassName, multiple, ...props }, ref) => (
-    <span
-      className={cn(
-        'relative box-border flex w-full font-sans',
-        wrapperClassName
-      )}
-    >
-      <select
-        ref={ref}
-        multiple={multiple}
+  (
+    { variant, size, invalid, className, wrapperClassName, multiple, ...props },
+    ref
+  ) => {
+    const isInvalid = invalid ?? assertsInvalid(props['aria-invalid'])
+    const state = isInvalid ? 'error' : (variant ?? 'default')
+    return (
+      <span
         className={cn(
-          triggerVariants({ variant, size }),
-          'peer',
-          'cursor-pointer',
-          // A list box shows its options, so it takes their height and has
-          // no chevron to make room for
-          multiple ? 'h-auto' : 'appearance-none pr-8',
-          className
+          'relative box-border flex w-full font-sans',
+          wrapperClassName
         )}
-        {...props}
-      />
-      {!multiple && (
-        <BsChevronDown
-          aria-hidden="true"
-          data-native-select-chevron=""
-          className={chevronVariants({ variant })}
+      >
+        <select
+          ref={ref}
+          multiple={multiple}
+          className={cn(
+            triggerVariants({ variant, size, invalid: isInvalid }),
+            'peer',
+            'cursor-pointer',
+            // A list box shows its options, so it takes their height and has
+            // no chevron to make room for
+            multiple ? 'h-auto' : 'appearance-none pr-8',
+            className
+          )}
+          {...props}
+          aria-invalid={fieldAriaInvalid(
+            isInvalid,
+            props['aria-invalid'],
+            invalid
+          )}
         />
-      )}
-    </span>
-  )
+        {!multiple && (
+          <BsChevronDown
+            aria-hidden="true"
+            data-native-select-chevron=""
+            className={chevronVariants({ variant: state })}
+          />
+        )}
+      </span>
+    )
+  }
 )
 NativeSelect.displayName = 'NativeSelect'
 

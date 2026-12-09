@@ -12,7 +12,7 @@ const meta = {
   },
   argTypes: {
     variant: {
-      options: ['primary', 'error', 'success'],
+      options: ['primary', 'success'],
       control: 'inline-radio'
     },
     size: {
@@ -37,28 +37,28 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    labelText: 'Date of birth'
+    label: 'Date of birth'
   }
 }
 
 export const WithValue: Story = {
   args: {
-    labelText: 'Start date',
+    label: 'Start date',
     value: new Date(2024, 5, 15)
   }
 }
 
 export const WithHelpText: Story = {
   args: {
-    labelText: 'Start date',
-    helpText: 'The first day you are available'
+    label: 'Start date',
+    hint: 'The first day you are available'
   }
 }
 
 export const MinAndMax: Story = {
   args: {
-    labelText: 'Appointment',
-    helpText: 'Any day in June 2024',
+    label: 'Appointment',
+    hint: 'Any day in June 2024',
     value: new Date(2024, 5, 10),
     min: new Date(2024, 5, 1),
     max: new Date(2024, 5, 30)
@@ -67,7 +67,7 @@ export const MinAndMax: Story = {
 
 export const CustomFormat: Story = {
   args: {
-    labelText: 'Start date',
+    label: 'Start date',
     format: 'yyyy-MM-dd',
     value: new Date(2024, 5, 15)
   }
@@ -75,7 +75,7 @@ export const CustomFormat: Story = {
 
 export const Localised: Story = {
   args: {
-    labelText: 'Startdatum',
+    label: 'Startdatum',
     format: 'd. MMMM yyyy',
     formatHint: 'Zum Beispiel 15. Juni 2024',
     calendarLabel: 'Datum auswählen',
@@ -87,7 +87,7 @@ export const Localised: Story = {
 
 export const WithCalendarProps: Story = {
   args: {
-    labelText: 'Start date',
+    label: 'Start date',
     value: new Date(2024, 5, 15),
     calendarProps: { showWeekNumber: true, fixedWeeks: true }
   }
@@ -95,15 +95,15 @@ export const WithCalendarProps: Story = {
 
 export const Error: Story = {
   args: {
-    labelText: 'Date of birth',
-    variant: 'error',
-    helpText: 'Enter a date in the past'
+    label: 'Date of birth',
+    hint: 'Enter a date in the past',
+    error: 'Date of birth must be in the past'
   }
 }
 
 export const Success: Story = {
   args: {
-    labelText: 'Date of birth',
+    label: 'Date of birth',
     variant: 'success',
     value: new Date(1990, 0, 1)
   }
@@ -111,7 +111,7 @@ export const Success: Story = {
 
 export const Disabled: Story = {
   args: {
-    labelText: 'Date of birth',
+    label: 'Date of birth',
     disabled: true,
     value: new Date(1990, 0, 1)
   }
@@ -119,14 +119,14 @@ export const Disabled: Story = {
 
 export const Small: Story = {
   args: {
-    labelText: 'Date of birth',
+    label: 'Date of birth',
     size: 'sm'
   }
 }
 
 export const Large: Story = {
   args: {
-    labelText: 'Date of birth',
+    label: 'Date of birth',
     size: 'lg'
   }
 }
@@ -139,7 +139,7 @@ const phoneLandscape = {
 
 export const ShortViewport: Story = {
   args: {
-    labelText: 'Start date',
+    label: 'Start date',
     value: new Date(2024, 5, 15),
     calendarProps: { showWeekNumber: true, fixedWeeks: true }
   },

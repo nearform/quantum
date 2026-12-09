@@ -8,7 +8,7 @@ import { classesOf } from './helpers/markup'
 const render = (currentPage: number) => (
   <Pagination
     currentPage={currentPage}
-    setCurrentPage={() => {}}
+    onPageChange={() => {}}
     numberOfItemsPerPage={10}
     totalNumberOfFilteredItems={50}
   />

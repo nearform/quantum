@@ -84,7 +84,12 @@ describe('NativeSelect', () => {
     (variant, size) => {
       const native = selectIn(
         render(
-          <NativeSelect aria-label="Fruit" variant={variant} size={size}>
+          <NativeSelect
+            aria-label="Fruit"
+            variant={variant === 'error' ? undefined : variant}
+            invalid={variant === 'error'}
+            size={size}
+          >
             {options}
           </NativeSelect>
         )
@@ -95,7 +100,12 @@ describe('NativeSelect', () => {
 
       const trigger = render(
         <Select>
-          <SelectTrigger aria-label="Fruit" variant={variant} size={size} />
+          <SelectTrigger
+            aria-label="Fruit"
+            variant={variant === 'error' ? undefined : variant}
+            invalid={variant === 'error'}
+            size={size}
+          />
         </Select>
       ).querySelector('button')!
 
@@ -118,7 +128,11 @@ describe('NativeSelect', () => {
     'colours the chevron like the %p field text',
     (variant, colour) => {
       const el = render(
-        <NativeSelect aria-label="Fruit" variant={variant}>
+        <NativeSelect
+          aria-label="Fruit"
+          variant={variant === 'error' ? undefined : variant}
+          invalid={variant === 'error'}
+        >
           {options}
         </NativeSelect>
       )

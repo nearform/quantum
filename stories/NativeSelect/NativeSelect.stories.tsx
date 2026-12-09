@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'error', 'success']
+      options: ['default', 'success']
     },
     size: {
       control: 'select',
@@ -55,7 +55,7 @@ export const Large = Template.bind({})
 Large.args = { size: 'lg' }
 
 export const Error = Template.bind({})
-Error.args = { variant: 'error', 'aria-invalid': true }
+Error.args = { invalid: true }
 
 export const Success = Template.bind({})
 Success.args = { variant: 'success' }

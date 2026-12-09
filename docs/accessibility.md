@@ -12,12 +12,13 @@ Some things depend on the surrounding page, so the components take them as
 props rather than guessing:
 
 - **Form controls need a label.** `Input`, `Password`, `DateInput` and
-  `Textarea` take `labelText` (rendered and wired up with `htmlFor`) and
-  `helpText` (exposed through `aria-describedby`). `Checkbox`, `Radio`,
+  `Textarea` take `label` (rendered and wired up with `htmlFor`) and
+  `hint` (exposed through `aria-describedby`), and `error`, which replaces the
+  hint and sets `aria-invalid`. `Checkbox`, `Radio`,
   `Switch`, `SelectTrigger` and `NativeSelect` have no text of their own -- pair them with
   `ControlLabel`, an external `<label htmlFor>`, or give them an `aria-label`.
   A placeholder is not a label. Inside a `CheckboxGroup` or a `RadioGroup`,
-  the option's `label` prop does this, and its `description` is wired up with
+  the option's `label` prop does this, and its `hint` is wired up with
   it.
 - **Form controls are drawn for a surface.** In light mode the resting fill
   of `Input`, `Password`, `DateInput`, `Textarea`, `SelectTrigger` and
