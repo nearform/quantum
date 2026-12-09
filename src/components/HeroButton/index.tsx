@@ -102,6 +102,9 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       asChild = false,
       type,
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
       onKeyDown,
       ...props
     },
@@ -117,6 +120,9 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       : guardAriaDisabledChild(props['aria-disabled'], children)
     const handlers = guardAriaDisabled(props['aria-disabled'], {
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
       onKeyDown
     })
 
@@ -131,6 +137,9 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
         disabled={asChild ? undefined : disabled}
         type={asChild ? type : (type ?? 'button')}
         onClick={inert ? undefined : handlers.onClick}
+        onAuxClick={handlers.onAuxClick}
+        onMouseDown={handlers.onMouseDown}
+        onPointerDown={handlers.onPointerDown}
         onKeyDown={handlers.onKeyDown}
         {...props}
       >

@@ -5,6 +5,7 @@ import { describe, expect, it, jest } from '@jest/globals'
 import * as React from 'react'
 import { createEvent, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 
 import { Button } from '../src/components/Button'
 import { HeroButton } from '../src/components/HeroButton'
@@ -72,7 +73,7 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
     expect(click.defaultPrevented).toBe(true)
   })
 
-  it.each(['{Enter}', ' '])(
+  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
     'does not run onClick or onKeyDown for %j',
     async key => {
       const user = userEvent.setup()
@@ -91,10 +92,81 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
     const { button, handlers } = setup()
 
     button.focus()
-    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{Escape}')
 
     expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
   })
+
+  it('does not run onPointerDown, onMouseDown or onAuxClick', () => {
+    const onPointerDown = jest.fn()
+    const onMouseDown = jest.fn()
+    const onAuxClick = jest.fn()
+    render(
+      <Component
+        aria-disabled="true"
+        {...({ onPointerDown, onMouseDown, onAuxClick } as Handlers)}
+      />
+    )
+    const button = screen.getByRole('button', { name: 'Delete' })
+
+    fireEvent.pointerDown(button)
+    fireEvent.mouseDown(button)
+    fireEvent(button, new MouseEvent('auxclick', { bubbles: true, button: 1 }))
+
+    expect(onPointerDown).not.toHaveBeenCalled()
+    expect(onMouseDown).not.toHaveBeenCalled()
+    expect(onAuxClick).not.toHaveBeenCalled()
+  })
+
+  it('does not let a click reach a clickable ancestor', async () => {
+    const user = userEvent.setup()
+    const onRowClick = jest.fn()
+    render(
+      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a clickable row is the case under test
+      <div onClick={onRowClick}>
+        <Component aria-disabled="true" />
+      </div>
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Delete' }))
+
+    expect(onRowClick).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['does not open', true],
+    ['still opens', false]
+  ] as const)(
+    '%s a DropdownMenu trigger when aria-disabled is %j',
+    async (_outcome, ariaDisabled) => {
+      const user = userEvent.setup()
+      render(
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger asChild>
+            <Component aria-disabled={ariaDisabled} />
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item>Confirm</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      )
+      const trigger = screen.getByRole('button', { name: 'Delete' })
+
+      await user.pointer({ keys: '[MouseLeft>]', target: trigger })
+      if (!ariaDisabled) {
+        expect(screen.getByRole('menu')).toBeTruthy()
+        return
+      }
+      await user.pointer({ keys: '[/MouseLeft]', target: trigger })
+      trigger.focus()
+      await user.keyboard('{ArrowDown}')
+      await user.keyboard('{ArrowUp}')
+
+      expect(screen.queryByRole('menu')).toBeNull()
+    }
+  )
 
   it('stays focusable', async () => {
     const user = userEvent.setup()
@@ -181,6 +253,59 @@ describe.each([
     expect(onChildClick).not.toHaveBeenCalled()
     expect(onChildKeyDown).not.toHaveBeenCalled()
     expect(onKeyDown).not.toHaveBeenCalled()
+  })
+
+  it('does not follow a middle-click, an href or a parent click', () => {
+    const onAuxClick = jest.fn()
+    const onRowClick = jest.fn()
+    render(
+      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a clickable row is the case under test
+      <div onClick={onRowClick} onAuxClick={onRowClick}>
+        <Component asChild aria-disabled="true">
+          <a href="/delete" onAuxClick={onAuxClick}>
+            Delete
+          </a>
+        </Component>
+      </div>
+    )
+    const link = screen.getByRole('link', { name: 'Delete' })
+
+    const auxClick = new MouseEvent('auxclick', {
+      bubbles: true,
+      cancelable: true,
+      button: 1
+    })
+    fireEvent(link, auxClick)
+    fireEvent.click(link)
+
+    expect(auxClick.defaultPrevented).toBe(true)
+    expect(onAuxClick).not.toHaveBeenCalled()
+    expect(onRowClick).not.toHaveBeenCalled()
+    expect(link.getAttribute('href')).toBeNull()
+    expect(link.tabIndex).toBe(0)
+  })
+
+  it('does not open a DropdownMenu trigger child', async () => {
+    const user = userEvent.setup()
+    render(
+      <DropdownMenu.Root>
+        <Component asChild aria-disabled="true">
+          <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+        </Component>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content>
+            <DropdownMenu.Item>Confirm</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+    )
+    const trigger = screen.getByRole('button', { name: 'Open' })
+
+    await user.click(trigger)
+    trigger.focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(screen.queryByRole('menu')).toBeNull()
   })
 
   it('does not open a ModalTrigger', async () => {

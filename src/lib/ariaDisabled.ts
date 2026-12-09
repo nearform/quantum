@@ -6,33 +6,56 @@ type Booleanish = boolean | 'true' | 'false' | undefined
 
 interface ActivationHandlers<E extends HTMLElement> {
   onClick?: React.MouseEventHandler<E> | undefined
+  onAuxClick?: React.MouseEventHandler<E> | undefined
+  onMouseDown?: React.MouseEventHandler<E> | undefined
+  onPointerDown?: React.PointerEventHandler<E> | undefined
   onKeyDown?: React.KeyboardEventHandler<E> | undefined
 }
+
+interface GuardableChildProps extends ActivationHandlers<HTMLElement> {
+  href?: string | undefined
+  tabIndex?: number | undefined
+  role?: React.AriaRole | undefined
+}
+
+const activationKeys = new Set(['Enter', ' ', 'ArrowUp', 'ArrowDown'])
 
 export const isAriaDisabled = (value: Booleanish): boolean =>
   value === true || value === 'true'
 
 const blockClick = (event: React.MouseEvent) => {
   event.preventDefault()
+  event.stopPropagation()
 }
+
+const ignore = () => {}
+
+const cancel = (event: React.SyntheticEvent) => {
+  event.preventDefault()
+}
+
+const guard = <E extends HTMLElement>(
+  onKeyDown: React.KeyboardEventHandler<E> | undefined,
+  onPointerDown: React.PointerEventHandler<E>
+): ActivationHandlers<E> => ({
+  onClick: blockClick,
+  onAuxClick: blockClick,
+  onMouseDown: ignore,
+  onPointerDown,
+  onKeyDown: event => {
+    if (activationKeys.has(event.key)) {
+      event.preventDefault()
+      return
+    }
+    onKeyDown?.(event)
+  }
+})
 
 export const guardAriaDisabled = <E extends HTMLElement>(
   ariaDisabled: Booleanish,
-  { onClick, onKeyDown }: ActivationHandlers<E>
-): ActivationHandlers<E> => {
-  if (!isAriaDisabled(ariaDisabled)) return { onClick, onKeyDown }
-
-  return {
-    onClick: blockClick,
-    onKeyDown: event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault()
-        return
-      }
-      onKeyDown?.(event)
-    }
-  }
-}
+  handlers: ActivationHandlers<E>
+): ActivationHandlers<E> =>
+  isAriaDisabled(ariaDisabled) ? guard(handlers.onKeyDown, ignore) : handlers
 
 export const guardAriaDisabledChild = (
   ariaDisabled: Booleanish,
@@ -40,15 +63,18 @@ export const guardAriaDisabledChild = (
 ): React.ReactNode => {
   if (
     !isAriaDisabled(ariaDisabled) ||
-    !React.isValidElement<ActivationHandlers<HTMLElement>>(children)
+    !React.isValidElement<GuardableChildProps>(children)
   )
     return children
 
-  return React.cloneElement(
-    children,
-    guardAriaDisabled(ariaDisabled, {
-      onClick: children.props.onClick,
-      onKeyDown: children.props.onKeyDown
+  const anchor = children.type === 'a'
+
+  return React.cloneElement(children, {
+    ...guard(children.props.onKeyDown, cancel),
+    ...(anchor && {
+      href: undefined,
+      role: children.props.role ?? 'link',
+      tabIndex: children.props.tabIndex ?? 0
     })
-  )
+  })
 }
