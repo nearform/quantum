@@ -316,10 +316,18 @@ every token in the contract that has no default, and nothing else.
   --color-button-link: currentColor;
   --color-button-tertiary-hover: #f2f8f9;
   --color-button-tertiary-focus: #fff;
+  --color-button-success: #0b7550;
+  --color-button-success-hover: #05603f;
+  --color-button-success-focus: #0b7550;
   --color-button-success-foreground: #fff;
   --color-button-success-disabled: #f2f8f9;
+  --color-button-warning: #f2b01e;
+  --color-button-warning-hover: #d99a0c;
+  --color-button-warning-focus: #f2b01e;
   --color-button-warning-foreground: #0f2a33;
   --color-button-warning-disabled: #f2f8f9;
+  --color-button-danger: #b4233c;
+  --color-button-danger-hover: #8f1a2f;
   --color-button-danger-foreground: #fff;
   --color-button-danger-disabled: #f2f8f9;
   --color-disabled-fill: #f2f8f9;
@@ -401,11 +409,19 @@ every token in the contract that has no default, and nothing else.
   --color-button-link: #ffffff;
   --color-button-tertiary-hover: #0e2a32;
   --color-button-tertiary-focus: #04161b;
-  --color-button-success-foreground: #fff;
+  --color-button-success: #7ee2b8;
+  --color-button-success-hover: #b0eed3;
+  --color-button-success-focus: #7ee2b8;
+  --color-button-success-foreground: #04161b;
   --color-button-success-disabled: #0e2a32;
+  --color-button-warning: #f6c453;
+  --color-button-warning-hover: #f9d47f;
+  --color-button-warning-focus: #f6c453;
   --color-button-warning-foreground: #0f2a33;
   --color-button-warning-disabled: #0e2a32;
-  --color-button-danger-foreground: #fff;
+  --color-button-danger: #f7b1bc;
+  --color-button-danger-hover: #fad0d7;
+  --color-button-danger-foreground: #04161b;
   --color-button-danger-disabled: #0e2a32;
   --color-disabled-fill: #0e2a32;
   --color-disabled-border: #1b3d46;
@@ -669,11 +685,19 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-link` | `currentColor` | `#FFF` |
 | `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
-| `--color-button-success-foreground` | `#fff` | `#fff` |
+| `--color-button-success` | `#03e5a4` | `#03e5a4` |
+| `--color-button-success-foreground` | `#111928` | `#111928` |
+| `--color-button-success-hover` | `#31C48D` | `#31C48D` |
+| `--color-button-success-focus` | `#03e5a4` | `#03e5a4` |
 | `--color-button-success-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-warning` | `#FACA15` | `#FACA15` |
 | `--color-button-warning-foreground` | `#111928` | `#111928` |
+| `--color-button-warning-hover` | `#E3A008` | `#E3A008` |
+| `--color-button-warning-focus` | `#FACA15` | `#FACA15` |
 | `--color-button-warning-disabled` | `#F9FAFB` | `#1F2A37` |
-| `--color-button-danger-foreground` | `#fff` | `#fff` |
+| `--color-button-danger` | `#C81E1E` | `#F8B4B4` |
+| `--color-button-danger-foreground` | `#fff` | `#111928` |
+| `--color-button-danger-hover` | `#9B1C1C` | `#F98080` |
 | `--color-button-danger-disabled` | `#F9FAFB` | `#1F2A37` |
 
 #### `disabled`

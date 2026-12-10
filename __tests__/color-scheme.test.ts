@@ -103,7 +103,7 @@ describe('semantic colour tokens switch with data-theme', () => {
     expect(GENERATED.match(/--color-[\w-]+-dark:/g)).toBeNull()
   })
 
-  it('leaves the raw palettes and anything without a dark half fixed', () => {
+  it('leaves the raw palettes fixed', () => {
     const switched = Object.keys(dark).filter(name =>
       name.startsWith('--color-')
     )
@@ -113,7 +113,6 @@ describe('semantic colour tokens switch with data-theme', () => {
         name => !SEMANTIC.some(family => name.startsWith(`--color-${family}`))
       )
     ).toEqual([])
-    expect(switched).not.toContain('--color-button-success')
     expect(dark['--color-grey-900']).toBeUndefined()
   })
 

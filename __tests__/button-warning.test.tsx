@@ -53,7 +53,7 @@ describe('warning Button', () => {
       rest: ratioOf(text, button.warning.DEFAULT),
       hover: ratioOf(text, button.warning.hover.DEFAULT),
       focus: ratioOf(text, button.warning.focus.DEFAULT)
-    }).toEqual({ rest: 11.33, hover: 7.79, focus: 7.79 })
+    }).toEqual({ rest: 11.33, hover: 7.79, focus: 11.33 })
   })
 
   it('would fail AA with white text, which is why it does not use it', () => {

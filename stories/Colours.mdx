@@ -150,12 +150,14 @@ pale grey at that size.
 </ThemeColourNotes>
 <ThemeColourNotes group="button">
 
-The success, warning and danger fills, and their hover and focus states, are
-one value in both modes rather than theme tokens: white (or `grey-900` on
-warning) on each of them clears AA on a black page as readily as on a white
-one. Their disabled state is the exception: a near-white pill on a black page,
-so it takes the same shared disabled fill as the primary and secondary
-variants.
+Every variant follows Primary: it flips in dark mode, and its hover moves one
+step away from the rest colour. Focus keeps the rest colour, because the focus
+ring is what marks it. `success` is the brand green, the same colour as
+`highlight` and the focus ring's halo, with `grey-900` text in both modes. On a
+Success button the halo blends into the fill, so the ring's outer edge is what
+shows focus there, as it already does on Warning. `warning` and `danger` take
+their feedback colour, and in dark mode its `-300` half with dark text, the
+way Primary turns pale in dark mode.
 
 </ThemeColourNotes>
 </ThemeColourGroups>

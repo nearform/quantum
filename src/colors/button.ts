@@ -60,41 +60,49 @@ export const button = {
     }
   },
   success: {
-    DEFAULT: colors.green['600'],
-    foreground: {
-      DEFAULT: '#fff',
-      dark: '#fff'
-    },
-    hover: {
-      DEFAULT: colors.green['700']
-    },
-    focus: {
-      DEFAULT: colors.green['800']
-    },
-    disabled: { ...disabled.fill }
-  },
-  warning: {
-    DEFAULT: feedback.warning.DEFAULT,
+    DEFAULT: colors.brandAlt['100'],
+    dark: colors.brandAlt['100'],
     foreground: {
       DEFAULT: colors.grey['900'],
       dark: colors.grey['900']
     },
     hover: {
-      DEFAULT: colors.yellow['400']
+      DEFAULT: colors.green['400'],
+      dark: colors.green['400']
     },
     focus: {
-      DEFAULT: colors.yellow['400']
+      DEFAULT: colors.brandAlt['100'],
+      dark: colors.brandAlt['100']
+    },
+    disabled: { ...disabled.fill }
+  },
+  warning: {
+    DEFAULT: feedback.warning.DEFAULT,
+    dark: feedback.warning.dark,
+    foreground: {
+      DEFAULT: colors.grey['900'],
+      dark: colors.grey['900']
+    },
+    hover: {
+      DEFAULT: colors.yellow['400'],
+      dark: colors.yellow['400']
+    },
+    focus: {
+      DEFAULT: feedback.warning.DEFAULT,
+      dark: feedback.warning.dark
     },
     disabled: { ...disabled.fill }
   },
   danger: {
     DEFAULT: feedback.error.DEFAULT,
+    dark: feedback.error.dark,
     foreground: {
       DEFAULT: '#fff',
-      dark: '#fff'
+      dark: colors.grey['900']
     },
     hover: {
-      DEFAULT: colors.red['800']
+      DEFAULT: colors.red['800'],
+      dark: colors.red['400']
     },
     disabled: { ...disabled.fill }
   }

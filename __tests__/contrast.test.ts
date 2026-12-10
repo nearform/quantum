@@ -503,3 +503,35 @@ describe('severity icons on the surfaces they are drawn on', () => {
     }
   )
 })
+
+describe('success, warning and danger Button fills', () => {
+  const variants = ['success', 'warning', 'danger'] as const
+  const cases = variants.flatMap(variant =>
+    (['DEFAULT', 'dark'] as const).flatMap(mode => {
+      const tokens = button[variant]
+      const text = tokens.foreground[mode]
+      return [
+        [variant, mode, 'rest', text, tokens[mode]],
+        [variant, mode, 'hover', text, tokens.hover[mode]],
+        ...('focus' in tokens
+          ? [[variant, mode, 'focus', text, tokens.focus[mode]]]
+          : [])
+      ] as [string, string, string, string, string][]
+    })
+  )
+
+  it.each(cases)(
+    'keeps %s text at AA on its %s %s fill',
+    (_variant, _mode, _state, text, fill) => {
+      expect(ratioOf(text, fill)).toBeGreaterThanOrEqual(AA_TEXT)
+    }
+  )
+
+  it.each(variants)(
+    'gives %s a hover that differs from rest in both modes',
+    variant => {
+      expect(button[variant].hover.DEFAULT).not.toBe(button[variant].DEFAULT)
+      expect(button[variant].hover.dark).not.toBe(button[variant].dark)
+    }
+  )
+})

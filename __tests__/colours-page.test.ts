@@ -58,18 +58,6 @@ describe('Colours page', () => {
     }
   })
 
-  it('keeps the button fills that are one value in both modes', () => {
-    const titles = sectionFor('button')?.swatches.map(({ title }) => title)
-    expect(titles).toEqual(
-      expect.arrayContaining([
-        'button-success',
-        'button-warning',
-        'button-warning-hover',
-        'button-danger'
-      ])
-    )
-  })
-
   it('renders the generated sections', () => {
     expect(PAGE).toContain('<ThemeColourGroups>')
   })

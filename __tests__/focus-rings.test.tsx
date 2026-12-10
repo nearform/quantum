@@ -48,11 +48,11 @@ const ring = {
 
 const retiredShadows = ['shadow-green', 'shadow-red', 'shadow-blue']
 
-describe.each([
-  ['success', button.success.focus.DEFAULT],
-  ['danger', button.danger.DEFAULT]
-] as const)('%s Button focus ring', (variant, focusFill) => {
+const statusVariants = ['success', 'warning', 'danger'] as const
+
+describe.each(statusVariants)('%s Button focus ring', variant => {
   const classes = classesOf(<Button variant={variant}>Save</Button>)
+  const fill = button[variant]
 
   it('uses the library focus ring', () => {
     expect(classes).toContain('focus-visible:focus-ring')
@@ -71,11 +71,16 @@ describe.each([
     )
   })
 
-  it('keeps the halo at 3:1 against the fill it surrounds', () => {
-    expect(ratioOf(halo, focusFill)).toBeGreaterThanOrEqual(AA_NON_TEXT)
-    expect(ratioOf(halo, button[variant].DEFAULT)).toBeGreaterThanOrEqual(
-      AA_NON_TEXT
-    )
+  it('marks the light ring off from the fill: by the halo, or by the edge where the halo merges with it', () => {
+    const haloStandsOut = ratioOf(halo, fill.DEFAULT) >= AA_NON_TEXT
+    const edgeStandsOut =
+      ratioOf(ring.light, halo) >= AA_NON_TEXT &&
+      ratioOf(ring.light, background.DEFAULT) >= AA_NON_TEXT
+    expect(haloStandsOut || edgeStandsOut).toBe(true)
+  })
+
+  it('keeps the dark halo at 3:1 against the page', () => {
+    expect(ratioOf(halo, background.dark)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 })
 
