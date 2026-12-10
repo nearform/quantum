@@ -9,9 +9,10 @@ const code = (value: string) => `\`${value}\``
 const twoModeTable = ({ tokens }: ThemeTokenGroup) => [
   '| Token | Light | Dark |',
   '| --- | --- | --- |',
-  ...tokens.map(
-    ({ variable, light = '', dark = '' }) =>
-      `| ${code(variable)} | ${code(light)} | ${code(dark)} |`
+  ...tokens.map(({ variable, light = '', dark = '', follows }) =>
+    follows
+      ? `| ${code(variable)} | ${code(`var(${follows})`)} | ${code(`var(${follows})`)} |`
+      : `| ${code(variable)} | ${code(light)} | ${code(dark)} |`
   )
 ]
 

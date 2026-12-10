@@ -15,10 +15,14 @@ if (process.env.QUANTUM_WRITE_THEME_CSS === '1') {
   fs.writeFileSync(DOCS, withExampleTheme(fs.readFileSync(DOCS, 'utf8'), css))
 }
 
-const contractVariables = [
+const contractTokens = [
   ...Object.values(themeTokens.color),
   themeTokens.focusRing
-].flatMap(group => group.tokens.map(token => token.variable))
+].flatMap(group => group.tokens)
+
+const requiredVariables = contractTokens
+  .filter(token => !token.follows)
+  .map(token => token.variable)
 
 const blocks = [...css.matchAll(/^(\S[^{]*)\{([^}]*)\}/gm)].map(
   ([, selector, body]) => ({
@@ -49,12 +53,12 @@ describe('the example theme', () => {
   })
 
   it.each(blocks.map(block => [block.selector, block] as const))(
-    '%s sets every token in the theme contract and nothing else',
+    '%s sets every token in the theme contract that has no default, and nothing else',
     (_, block) => {
       const variables = block.declarations
         .map(({ property }) => property)
         .filter(property => property.startsWith('--'))
-      expect([...variables].sort()).toEqual([...contractVariables].sort())
+      expect([...variables].sort()).toEqual([...requiredVariables].sort())
     }
   )
 

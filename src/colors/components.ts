@@ -1,9 +1,9 @@
 import { colors } from './base.ts'
-import { accent } from './accent.ts'
 import { background } from './background.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
 import { foreground } from './foreground.ts'
+import { followsHighlight } from './highlight.ts'
 
 export const card = {
   border: {
@@ -18,23 +18,15 @@ export const card = {
     DEFAULT: feedback.info.subtle.DEFAULT,
     dark: colors.brand['100']
   },
-  selected: {
-    DEFAULT: colors.brandAlt['100'],
-    dark: colors.brandAlt['100']
-  }
-}
-
-const calendarSelected = {
-  DEFAULT: accent.DEFAULT,
-  dark: colors.brandAlt['100']
+  selected: { ...followsHighlight }
 }
 
 export const calendar = {
-  selected: calendarSelected,
+  selected: { ...followsHighlight },
   range: {
     DEFAULT: colors.grey['400'],
     dark: colors.grey['700'],
-    edge: { ...calendarSelected },
+    edge: { ...followsHighlight },
     foreground: {
       DEFAULT: foreground.DEFAULT,
       dark: foreground.dark
@@ -96,10 +88,7 @@ export const slider = {
 }
 
 export const steps = {
-  selected: {
-    DEFAULT: colors.brandAlt['100'],
-    dark: accent.dark
-  }
+  selected: { ...followsHighlight }
 }
 
 export const stepper = {

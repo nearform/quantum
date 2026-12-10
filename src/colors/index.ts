@@ -3,6 +3,7 @@ import { foreground } from './foreground.ts'
 import { background } from './background.ts'
 import { button } from './button.ts'
 import { accent } from './accent.ts'
+import { highlight } from './highlight.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
 import { disabled } from './disabled.ts'
@@ -29,6 +30,7 @@ export default {
   foreground: foreground,
   background: background,
   accent: accent,
+  highlight,
   border: border,
   feedback: feedback,
   button: button,

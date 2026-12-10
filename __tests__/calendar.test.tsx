@@ -172,7 +172,7 @@ describe('Calendar rendering', () => {
     const cell = openingTag(cellFor(html, '2024-06-15'), 'td')
 
     expect(classesOf(cell)).toContain('bg-calendar-selected')
-    expect(classesOf(cell)).toContain('text-foreground-inverse')
+    expect(classesOf(cell)).toContain('text-highlight-foreground')
   })
 
   it('styles the three range states', () => {
@@ -212,7 +212,7 @@ describe('Calendar outside days', () => {
     expect(classesOf(cell)).toEqual(
       expect.arrayContaining([
         'not-data-selected:text-calendar-outside',
-        'text-foreground-inverse'
+        'text-highlight-foreground'
       ])
     )
   })

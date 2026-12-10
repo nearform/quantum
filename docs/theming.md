@@ -128,6 +128,29 @@ Don't write the light override on plain `:root` or `:root, [data-theme='light']`
 in dark mode too, and it only stays out if a dark override for the same token
 happens to come later in your CSS.
 
+### The highlight colour
+
+`--color-highlight` is the brand colour for selected and current states, and
+`--color-highlight-foreground` the text drawn on it. The selected Card edge,
+the current StepsIndicator dot and the selected Calendar days, including the
+two ends of a range, follow it, so setting it alone recolours all of them:
+
+```css
+[data-theme='light'] {
+  --color-highlight: #0e7c66;
+  --color-highlight-foreground: #ffffff;
+}
+```
+
+They follow it through `--color-card-selected`, `--color-steps-selected`,
+`--color-calendar-selected` and `--color-calendar-range-edge`, which every
+`data-theme` block declares as `var(--color-highlight)`. Set one of those as
+well only when that component should differ.
+
+The focus ring doesn't follow it. Its halo is `--color-focus-ring-halo`, so a
+theme can give focus a different colour from selection, as a high-contrast
+theme might.
+
 ### Adding your own theme
 
 A theme of your own, such as a client brand or a high-contrast mode, is one
@@ -195,7 +218,8 @@ themes.
 
 ### Set every token
 
-Each variant sets every token in [the theme contract](#the-theme-contract),
+Each variant sets every token in [the theme contract](#the-theme-contract)
+except the four that [follow the highlight colour](#the-highlight-colour),
 and `color-scheme`, so native scrollbars, date pickers and other form controls
 match. It doesn't build on our light or dark block: a token it leaves out is
 inherited from the theme around it, so a page that nests Ocean inside our dark
@@ -204,7 +228,7 @@ for code, if you'd rather generate the block than write it.
 
 Copy the block below and change the values. It is the file
 `docs/themes/ocean.css` in the repository, and a test checks that it sets
-every token in the contract and nothing else.
+every token in the contract that has no default, and nothing else.
 
 <!-- example-theme:start -->
 
@@ -225,6 +249,8 @@ every token in the contract and nothing else.
   --color-accent: #0b5563;
   --color-accent-foreground: #ffffff;
   --color-accent-alt: #0e6f80;
+  --color-highlight: #14a3a0;
+  --color-highlight-foreground: #04161b;
   --color-border: #58737c;
   --color-border-hover: #0f2a33;
   --color-border-focus: #0e6f80;
@@ -274,10 +300,7 @@ every token in the contract and nothing else.
   --color-card-border: #58737c;
   --color-card-border-hover: #0f2a33;
   --color-card-filled: #eef7f8;
-  --color-card-selected: #14a3a0;
-  --color-calendar-selected: #0b5563;
   --color-calendar-range: #a9c3ca;
-  --color-calendar-range-edge: #0b5563;
   --color-calendar-range-foreground: #0f2a33;
   --color-calendar-outside: #58737c;
   --color-checkbox-selected-row: #58737c;
@@ -287,7 +310,6 @@ every token in the contract and nothing else.
   --color-scrollbar-thumb: #d3e2e6;
   --color-separator: #c5d6db;
   --color-slider-thumb-disabled: #2d4750;
-  --color-steps-selected: #14a3a0;
   --color-stepper-current: #0b5563;
   --color-stepper-current-foreground: #ffffff;
   --color-tabs-count: #ffffff;
@@ -312,6 +334,8 @@ every token in the contract and nothing else.
   --color-accent: #7fe7dc;
   --color-accent-foreground: #04161b;
   --color-accent-alt: #1b3d46;
+  --color-highlight: #7fe7dc;
+  --color-highlight-foreground: #04161b;
   --color-border: #7f9ea6;
   --color-border-hover: #b3cbd1;
   --color-border-focus: #b3cbd1;
@@ -361,10 +385,7 @@ every token in the contract and nothing else.
   --color-card-border: #1b3d46;
   --color-card-border-hover: #b3cbd1;
   --color-card-filled: #0b3440;
-  --color-card-selected: #5ce1d6;
-  --color-calendar-selected: #7fe7dc;
   --color-calendar-range: #1b3d46;
-  --color-calendar-range-edge: #7fe7dc;
   --color-calendar-range-foreground: #ffffff;
   --color-calendar-outside: #a9c3ca;
   --color-checkbox-selected-row: #a9c3ca;
@@ -374,7 +395,6 @@ every token in the contract and nothing else.
   --color-scrollbar-thumb: #d3e2e6;
   --color-separator: #1b3d46;
   --color-slider-thumb-disabled: #c3d8dd;
-  --color-steps-selected: #7fe7dc;
   --color-stepper-current: #04161b;
   --color-stepper-current-foreground: #ffffff;
   --color-tabs-count: #ffffff;
@@ -464,9 +484,11 @@ these pairs in both variants:
 
 - text at 4.5:1: `foreground`, `foreground-muted` and `foreground-subtle` on
   `background`, `background-surface` and `background-subtle`;
-  `accent-foreground` on `accent`; and the text on each Button fill;
+  `accent-foreground` on `accent`; `highlight-foreground` on `highlight`; and
+  the text on each Button fill;
 - control edges at 3:1 against the surface they sit on: `border`, `track` and
-  `feedback-error-border`;
+  `feedback-error-border`, and `highlight`, which marks the selected Card and
+  the current step;
 - the focus ring: `--color-focus-ring-halo` or `--color-focus-ring-edge` at 3:1
   against the page, so one of the two stays visible on any fill.
 
@@ -553,6 +575,15 @@ The brand emphasis fill and the text drawn on it.
 | `--color-accent-foreground` | `#f4f8fa` | `#000e38` |
 | `--color-accent-alt` | `#0c3d60` | `#4B5563` |
 
+#### `highlight`
+
+The brand colour for selected and current states, and the text drawn on it. The selected Card edge, the current StepsIndicator dot and the selected Calendar days follow it, so setting it alone recolours them all.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-highlight` | `#03e5a4` | `#03e5a4` |
+| `--color-highlight-foreground` | `#111928` | `#111928` |
+
 #### `border`
 
 Control edges, dividers and overlay outlines.
@@ -636,7 +667,7 @@ Card edges, the selected Card edge and the filled Card.
 | `--color-card-border` | `#6B7280` | `#374151` |
 | `--color-card-border-hover` | `#1F2A37` | `#9CA3AF` |
 | `--color-card-filled` | `#F5FAFF` | `#000e38` |
-| `--color-card-selected` | `#03e5a4` | `#03e5a4` |
+| `--color-card-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
 
 #### `calendar`
 
@@ -644,9 +675,9 @@ Selected days, date ranges and days outside the month.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-calendar-selected` | `#000e38` | `#03e5a4` |
+| `--color-calendar-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
 | `--color-calendar-range` | `#9CA3AF` | `#374151` |
-| `--color-calendar-range-edge` | `#000e38` | `#03e5a4` |
+| `--color-calendar-range-edge` | `var(--color-highlight)` | `var(--color-highlight)` |
 | `--color-calendar-range-foreground` | `#111928` | `#FFF` |
 | `--color-calendar-outside` | `#6B7280` | `#9CA3AF` |
 
@@ -712,7 +743,7 @@ The current dot in StepsIndicator.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-steps-selected` | `#03e5a4` | `#f4f8fa` |
+| `--color-steps-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
 
 #### `stepper`
 
