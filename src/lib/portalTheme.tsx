@@ -77,35 +77,46 @@ export const usePortalTheme = <T extends HTMLElement>(
     sync(node, source.current)
   }, [])
 
+  const host = React.useRef<Element | null>(null)
+
+  const follow = React.useCallback(
+    (node: T | null) => {
+      content.current = node
+      if (!node) {
+        unwatch()
+        return
+      }
+      const trigger = controllerOf(node)
+      if (trigger) watch(trigger)
+      else if (host.current?.isConnected) watch(host.current)
+      else setNeedsAnchor(true)
+    },
+    [watch, unwatch]
+  )
+
   const contentRef = React.useCallback(
     (node: T | null) => {
-      const detach = () => {
-        content.current = null
-        unwatch()
-        setNeedsAnchor(false)
-      }
+      follow(node)
       if (!node) {
-        detach()
         setRef(forwardedRef, null)
         return
       }
-      content.current = node
-      const trigger = controllerOf(node)
-      if (trigger) watch(trigger)
-      else setNeedsAnchor(true)
       const cleanup: unknown = setRef(forwardedRef, node)
       return () => {
-        detach()
+        follow(null)
         if (typeof cleanup === 'function') cleanup()
         else setRef(forwardedRef, null)
       }
     },
-    [forwardedRef, watch, unwatch]
+    [forwardedRef, follow]
   )
 
   const anchorRef = React.useCallback(
     (node: HTMLSpanElement | null) => {
-      if (node) watch(node)
+      if (!node) return
+      host.current = node.parentElement ?? node
+      watch(host.current)
+      if (node.parentElement) setNeedsAnchor(false)
     },
     [watch]
   )
