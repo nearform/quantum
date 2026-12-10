@@ -174,23 +174,13 @@ describe('ControlLabel verticalAlign', () => {
     expect(el.querySelector('[verticalalign]')).toBeNull()
   })
 
-  it('still accepts the deprecated varticalAlign spelling', () => {
-    const el = render(
-      <ControlLabel label="Label" varticalAlign="bottom">
-        <input type="checkbox" />
-      </ControlLabel>
-    )
+  it('no longer accepts the misspelt varticalAlign prop', () => {
+    const props: React.ComponentProps<typeof ControlLabel> = {
+      label: 'Label',
+      // @ts-expect-error varticalAlign was removed in 2.0; use verticalAlign
+      varticalAlign: 'bottom'
+    }
 
-    expect(wrapper(el).className).toContain('items-end')
-  })
-
-  it('prefers verticalAlign over varticalAlign', () => {
-    const el = render(
-      <ControlLabel label="Label" verticalAlign="middle" varticalAlign="bottom">
-        <input type="checkbox" />
-      </ControlLabel>
-    )
-
-    expect(wrapper(el).className).toContain('items-center')
+    expect(props.label).toBe('Label')
   })
 })

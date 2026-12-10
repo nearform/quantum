@@ -33,15 +33,12 @@ type Props = Omit<LabelProps, 'children' | 'align'> &
      */
     position?: LogicalSide | PhysicalSide
     verticalAlign?: 'top' | 'middle' | 'bottom'
-    /** @deprecated Use `verticalAlign`. */
-    varticalAlign?: 'top' | 'middle' | 'bottom'
   }>
 
 const ControlLabel: React.FC<Props> = ({
   label,
   position: positionProp = 'end',
   verticalAlign,
-  varticalAlign,
   children,
   htmlFor,
   ...labelProps
@@ -67,9 +64,7 @@ const ControlLabel: React.FC<Props> = ({
   return (
     <div
       className={cn(
-        verticalAlignVariants({
-          verticalAlign: verticalAlign ?? varticalAlign
-        }),
+        verticalAlignVariants({ verticalAlign }),
         'box-border flex space-x-2 font-sans'
       )}
     >
