@@ -3,7 +3,13 @@
  */
 import { describe, expect, it, jest } from '@jest/globals'
 import * as React from 'react'
-import { createEvent, fireEvent, render, screen } from '@testing-library/react'
+import {
+  act,
+  createEvent,
+  fireEvent,
+  render,
+  screen
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import * as RadioGroup from '@radix-ui/react-radio-group'
@@ -125,24 +131,6 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
     fireEvent.keyDown(button, { key: 'ArrowDown' })
 
     expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
-  })
-
-  it('lets arrow keys move roving focus off it', async () => {
-    const user = userEvent.setup()
-    render(
-      <RadioGroup.Root aria-label="Plan" orientation="vertical">
-        <RadioGroup.Item value="free" asChild>
-          <Component aria-disabled="true" />
-        </RadioGroup.Item>
-        <RadioGroup.Item value="pro">Pro</RadioGroup.Item>
-      </RadioGroup.Root>
-    )
-    const [disabled, next] = screen.getAllByRole('radio')
-
-    disabled.focus()
-    await user.keyboard('{ArrowDown}')
-
-    expect(document.activeElement).toBe(next)
   })
 
   it('still passes other keys to onKeyDown', async () => {
@@ -404,5 +392,34 @@ describe.each([
     await user.click(screen.getByRole('button', { name: 'Open' }))
 
     expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+})
+
+describe.each([
+  ['Button', () => <Button aria-disabled="true">Free</Button>],
+  [
+    'IconButton',
+    () => <IconButton aria-disabled="true" icon={<svg />} label="Free" />
+  ],
+  ['HeroButton', () => <HeroButton aria-disabled="true">Free</HeroButton>]
+] as const)('aria-disabled %s in a roving focus group', (_name, renderItem) => {
+  it('lets ArrowDown move focus to the next item', async () => {
+    render(
+      <RadioGroup.Root aria-label="Plan" orientation="vertical">
+        <RadioGroup.Item value="free" asChild>
+          {renderItem()}
+        </RadioGroup.Item>
+        <RadioGroup.Item value="pro">Pro</RadioGroup.Item>
+      </RadioGroup.Root>
+    )
+    const [disabled, next] = screen.getAllByRole('radio')
+
+    await act(async () => {
+      disabled.focus()
+      fireEvent.keyDown(disabled, { key: 'ArrowDown' })
+      await new Promise(resolve => setTimeout(resolve))
+    })
+
+    expect(document.activeElement).toBe(next)
   })
 })
