@@ -74,6 +74,19 @@ tokens to your build as `var(--color-…)` rather than as fixed values, so
 `dark:` classes, so they don't depend on Tailwind's `dark` variant. See
 [Themes](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#themes).
 
+The theme switches tokens, not the page: Quantum doesn't style `<html>` or
+`<body>`, so apply `bg-background text-foreground` yourself, on `<body>` (or
+your app's root) and on any nested `data-theme` pane:
+
+```html
+<html data-theme="dark">
+  <body class="bg-background text-foreground">
+    …
+    <div data-theme="light" class="bg-background text-foreground">…</div>
+```
+
+See [Paint the page yourself](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#paint-the-page-yourself).
+
 If your own code uses `dark:` classes, point the variant at the same attribute.
 Tailwind v4's `dark:` variant defaults to a `prefers-color-scheme` media query,
 which follows the operating system rather than the theme you set:
