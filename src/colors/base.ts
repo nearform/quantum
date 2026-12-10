@@ -119,14 +119,14 @@ export const colors = {
     800: '#A02042',
     900: '#731837'
   },
-  brandMidnight: {
+  brand: {
     10: '#f4f8fa',
     30: '#97a1b8',
     50: '#526288',
     80: '#0c3d60',
     100: '#000e38'
   },
-  brandGreen: {
+  brandAlt: {
     10: '#e5fcf5',
     30: '#b2f7e1',
     50: '#78edc4',

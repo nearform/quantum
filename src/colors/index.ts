@@ -26,8 +26,6 @@ import {
 export default {
   transparent: 'transparent',
   current: 'currentColor',
-  primary: colors.brandMidnight,
-  secondary: colors.brandGreen,
   foreground: foreground,
   background: background,
   accent: accent,

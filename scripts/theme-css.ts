@@ -41,7 +41,7 @@ const flatten = (tree: TokenTree, path: string[] = []): [string, string][] =>
     ]
   })
 
-/** `--color-brandGreen-100`, or bare `--shadow` for a top-level `DEFAULT`. */
+/** `--color-brandAlt-100`, or bare `--shadow` for a top-level `DEFAULT`. */
 const declarations = (namespace: string, tree: TokenTree, indent: string) =>
   flatten(tree).map(
     ([name, value]) =>

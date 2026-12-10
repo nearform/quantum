@@ -10,8 +10,8 @@ export const button = {
     DEFAULT: accent.DEFAULT,
     dark: accent.dark,
     hover: {
-      DEFAULT: colors.brandMidnight['80'],
-      dark: colors.brandMidnight['30']
+      DEFAULT: colors.brand['80'],
+      dark: colors.brand['30']
     },
     focus: {
       DEFAULT: accent.DEFAULT,

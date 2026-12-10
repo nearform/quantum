@@ -105,7 +105,7 @@ describe.each([
 })
 
 describe('ButtonGroup focus', () => {
-  it('fills with the primary default rather than a brandGreen wash', () => {
+  it('fills with the primary default rather than a brandAlt wash', () => {
     expect(primary).toContain('[&>*:focus]:bg-button-primary-focus')
     expect(button.primary.focus.DEFAULT).toBe(accent.DEFAULT)
     expect(primary).not.toContain('[&>*:focus]:bg-secondary-100')
@@ -140,7 +140,7 @@ describe('ButtonGroup in dark mode', () => {
 
   it('rests on the brand light blue, not white', () => {
     expect(primary).toContain('[&>*]:bg-button-primary')
-    expect(button.primary.dark).toBe(colors.brandMidnight['10'])
+    expect(button.primary.dark).toBe(colors.brand['10'])
     expect(button.primary.dark).not.toBe('#FFF')
   })
 

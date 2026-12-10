@@ -14,9 +14,9 @@ import theme from '../src/theme'
  *   `src/theme.ts`), so `text-gray-800` is nothing: ours is spelt `grey`, and
  *   there is no `amber`, `slate`, `cyan` and so on. Accordion's chevron carried
  *   `text-gray-800` for this reason, unnoticed.
- * - One of our ramps with no shade. `brandGreen`, `grey`, `red` and most others
- *   have no `DEFAULT`, so `bg-brandGreen` is nothing; it needs a shade, as in
- *   `bg-brandGreen-100`. A name that is also a shadow, such as `shadow-blue`,
+ * - One of our ramps with no shade. `brandAlt`, `grey`, `red` and most others
+ *   have no `DEFAULT`, so `bg-brandAlt` is nothing; it needs a shade, as in
+ *   `bg-brandAlt-100`. A name that is also a shadow, such as `shadow-blue`,
  *   is fine.
  *
  * Both names are read from the palettes rather than listed here, so a hue
@@ -57,7 +57,7 @@ describe('colour classes in src/', () => {
     expect(MISSING_HUES).toEqual(expect.arrayContaining(['gray', 'amber']))
     expect(MISSING_HUES).not.toContain('grey')
     expect(UNSHADED_RAMPS).toEqual(
-      expect.arrayContaining(['brandGreen', 'grey', 'red'])
+      expect.arrayContaining(['brandAlt', 'grey', 'red'])
     )
     expect(UNSHADED_RAMPS).not.toContain('foreground')
     expect(sourceFiles.length).toBeGreaterThan(50)
@@ -82,15 +82,15 @@ describe('colour classes in src/', () => {
     ['text-gray-800', true],
     ['hover:bg-amber-50', true],
     ['text-grey-800', false],
-    ['bg-brandGreen-100', false]
+    ['bg-brandAlt-100', false]
   ])('flags %s as a missing hue: %p', (cls, flagged) => {
     expect(new RegExp(missingHueClass.source).test(cls)).toBe(flagged)
   })
 
   it.each([
-    ['bg-brandGreen', true],
+    ['bg-brandAlt', true],
     ['dark:border-grey', true],
-    ['bg-brandGreen-100', false],
+    ['bg-brandAlt-100', false],
     ['text-foreground', false]
   ])('flags %s as an unshaded ramp: %p', (cls, flagged) => {
     expect(new RegExp(unshadedRampClass.source).test(cls)).toBe(flagged)

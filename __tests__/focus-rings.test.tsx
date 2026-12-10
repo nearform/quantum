@@ -40,9 +40,9 @@ const ratioOf = (fg: string, bg: string) => {
   return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100
 }
 
-const halo = colors.brandGreen[100]
+const halo = colors.brandAlt[100]
 const ring = {
-  light: colors.brandMidnight[100],
+  light: colors.brand[100],
   dark: palette.white.DEFAULT
 } as const
 

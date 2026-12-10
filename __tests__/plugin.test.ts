@@ -57,12 +57,12 @@ const countReset = (css: string) => css.split('.quantum-reset').length - 1
  * candidate core can emit without help.
  */
 const CANDIDATES = {
-  'bg-brandGreen-100': {
+  'bg-brandAlt-100': {
     themeKey: 'colors',
     declaration: 'background-color: #03e5a4'
   },
-  'text-primary-80': { themeKey: 'colors', declaration: 'color: #0c3d60' },
-  'border-brandGreen-30': {
+  'text-brand-80': { themeKey: 'colors', declaration: 'color: #0c3d60' },
+  'border-brandAlt-30': {
     themeKey: 'colors',
     declaration: 'border-color: #b2f7e1'
   },
@@ -221,7 +221,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
       { from: path.join(repoRoot, 'fixture.test.css') }
     )
 
-    expect(result.css).toContain('.bg-brandGreen-100')
+    expect(result.css).toContain('.bg-brandAlt-100')
     expect(result.css).toContain('#03e5a4')
 
     // The base rule has to be asserted here and not only at source level: the
@@ -405,7 +405,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * The canary is a sentinel that exists nowhere else in the repo rather than a
    * real utility. Probing with a real one would be self-defeating: it only works
    * while no component happens to use it, so the day someone writes
-   * `text-primary-80` in `src/` the assertion has to be deleted and the
+   * `text-brand-80` in `src/` the assertion has to be deleted and the
    * regression it guards goes unnoticed. The arbitrary colour can never be
    * legitimately used, and the first assertion keeps the second from quietly
    * becoming vacuous if the sentinel is ever edited out.

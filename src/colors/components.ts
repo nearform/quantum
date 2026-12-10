@@ -16,17 +16,17 @@ export const card = {
   },
   filled: {
     DEFAULT: feedback.info.subtle.DEFAULT,
-    dark: colors.brandMidnight['100']
+    dark: colors.brand['100']
   },
   selected: {
-    DEFAULT: colors.brandGreen['100'],
-    dark: colors.brandGreen['100']
+    DEFAULT: colors.brandAlt['100'],
+    dark: colors.brandAlt['100']
   }
 }
 
 const calendarSelected = {
   DEFAULT: accent.DEFAULT,
-  dark: colors.brandGreen['100']
+  dark: colors.brandAlt['100']
 }
 
 export const calendar = {
@@ -97,7 +97,7 @@ export const slider = {
 
 export const steps = {
   selected: {
-    DEFAULT: colors.brandGreen['100'],
+    DEFAULT: colors.brandAlt['100'],
     dark: accent.dark
   }
 }

@@ -19,7 +19,7 @@ const files = [
 ]
 
 const HAND_WRITTEN_RING =
-  /(?<=^|[\s'"`:])shadow-(?:focus|brandGreen\w*|\[[^\]\s]*brandGreen[^\]\s]*\])(?=[\s'"`]|$)/gm
+  /(?<=^|[\s'"`:])shadow-(?:focus|brandGreen\w*|\[[^\]\s]*brandAlt[^\]\s]*\])(?=[\s'"`]|$)/gm
 
 const handWrittenRings = (file: string) =>
   [...fs.readFileSync(file, 'utf8').matchAll(HAND_WRITTEN_RING)].map(
@@ -38,7 +38,7 @@ describe('focus rings in components', () => {
     const tokens = [
       "'focus-visible:shadow-brandGreen'",
       "'dark:focus-visible:shadow-brandGreen10'",
-      "'dark:focus-visible:shadow-[0_0_0_4px_var(--color-brandGreen-10)]'",
+      "'dark:focus-visible:shadow-[0_0_0_4px_var(--color-brandAlt-10)]'",
       "'focus-visible:focus-ring'",
       "'focus-visible:shadow-focus'",
       "'focus-visible:shadow-focus-error'",
@@ -48,7 +48,7 @@ describe('focus rings in components', () => {
     expect([...tokens.matchAll(HAND_WRITTEN_RING)].map(m => m[0])).toEqual([
       'shadow-brandGreen',
       'shadow-brandGreen10',
-      'shadow-[0_0_0_4px_var(--color-brandGreen-10)]',
+      'shadow-[0_0_0_4px_var(--color-brandAlt-10)]',
       'shadow-focus'
     ])
   })
