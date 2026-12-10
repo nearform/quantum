@@ -1,7 +1,6 @@
 import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
-import aliasColors from '@/colors'
 import { colors } from '@/colors/base'
-import { ColorWrapper, nested } from './colorUtils.tsx'
+import { ThemeColourGroups, ThemeColourNotes } from './colorUtils.tsx'
 
 <Meta title="Colours" />
 
@@ -110,92 +109,56 @@ it is lighter than `blue-600`, which would both invert the ramp and drop
 
 ## Brand Theme and UI Colours
 
-### Accent
+Every colour a theme sets, generated from the theme contract
+(`themeTokens.color` and `themeTokens.focusRing` in `src/themeTokens.ts`), so a
+token added there shows up here. Each swatch is named after its CSS variable,
+with its light and dark value. A token that follows `--color-highlight` shows
+that instead of a value: setting `--color-highlight` alone recolours it. The
+[theming guide](?path=/docs/guides-theming--docs) has the same contract as a
+table.
 
-<ColorWrapper darkMode={true} colorPalette={aliasColors.accent} />
+<ThemeColourGroups>
+<ThemeColourNotes group="feedback">
 
-### Feedback
-
-The five feedback descriptors (`success`, `warning`, `danger`, `error` and
-`info`) name the role the colour plays rather than the hue it carries, so a control reaches for them by what it means (`border-feedback-success`,
-`text-feedback-error`) and not what it looks like.
+The four feedback descriptors (`success`, `warning`, `error` and `info`) name
+the role the colour plays rather than the hue it carries, so a control reaches
+for them by what it means (`border-feedback-success`, `text-feedback-error`)
+and not what it looks like.
 
 Each one is a light/dark pair like the rest of the theme, and switches in the
-dark theme on its own, so a variant writes `border-feedback-error` and is done. The dark
-half is the `-300` stop of the same ramp in every case — see [A feedback
-descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface) for why
-it is that weight and not a nearer one.
+dark theme on its own, so a variant writes `border-feedback-error` and is done.
+The dark half is the `-300` stop of the same ramp in every case — see [A
+feedback descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface)
+for why it is that weight and not a nearer one.
 
-<ColorWrapper darkMode={true} colorPalette={aliasColors.feedback} />
-
-Every status but `danger` has two companions. `-subtle` is the pale fill behind
-a status (`bg-feedback-error-subtle` on a Toast, Chip or Badge). In dark mode it
-is the page background, so the border carries the status there.
-
-<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'subtle')} />
-
-`-strong` is for text, icons and hover borders that need more contrast on a
-light fill than the base colour gives (`text-feedback-warning-strong`).
-
-<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'strong')} />
+Every status has two companions. `-subtle` is the pale fill behind a status
+(`bg-feedback-error-subtle` on a Toast, Chip or Badge). In dark mode it is the
+page background, so the border carries the status there. `-strong` is for
+text, icons and hover borders that need more contrast on a light fill than the
+base colour gives (`text-feedback-warning-strong`).
 
 `error` and `success` also carry the field states. `-field` is the fill of an
 error or success field: the `-subtle` tint in light, and the field's own
 `background-alt` in dark, where a field sits raised off the page. `-ring` is
-the 4px focus ring `shadow-focus-error` and `shadow-focus-success` draw, a lighter `-400` shade
-in dark mode.
-
-<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'field')} />
-
-<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'ring')} />
+the 4px focus ring `shadow-focus-error` and `shadow-focus-success` draw, a
+lighter `-400` shade in dark mode.
 
 `feedback-error-border` is the invalid border of a Checkbox or Radio. It is
 `red-400` in dark mode rather than `feedback-error`'s `red-300`, which reads as
 pale grey at that size.
 
-<ColorWrapper darkMode={true} colorPalette={nested(aliasColors.feedback, 'border')} />
+</ThemeColourNotes>
+<ThemeColourNotes group="button">
 
-### Background
-<ColorWrapper darkMode={true} colorPalette={aliasColors.background} />
+The success, warning and danger fills, and their hover and focus states, are
+one value in both modes rather than theme tokens: white (or `grey-900` on
+warning) on each of them clears AA on a black page as readily as on a white
+one. Their disabled state is the exception: a near-white pill on a black page,
+so it takes the same shared disabled fill as the primary and secondary
+variants.
 
-### Foreground
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.foreground} />
-### Border
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.border} />
-## Button
-
-### Primary
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.button.primary} />
-
-### Secondary
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.button.secondary} />
-### Secondary Borders
-<ColorWrapper
-  darkMode={true}
-  colorPalette={aliasColors.button.secondary.border}
-/>
-### Tertiary
-<ColorWrapper darkMode={true} colorPalette={aliasColors.button.tertiary} />
-### Success
-
-White on all three of the resting, hover and focus states clears AA on a black
-page as readily as on a white one, so the variant keeps its light colours in
-dark mode. `disabled` is the exception: at `grey-50` it is a near-white pill on
-a black page, so it takes dark `background-subtle` — the same surface the
-primary, secondary and tertiary variants disable onto.
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.button.success} />
-
-### Danger
-
-Reads in dark mode for the same reason `success` does, and disables onto the
-same surface.
-
-<ColorWrapper darkMode={true} colorPalette={aliasColors.button.danger} />
+</ThemeColourNotes>
+</ThemeColourGroups>
 
 ## Unused tokens
 

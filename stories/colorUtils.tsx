@@ -1,79 +1,34 @@
-import { ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
+import { Children, Fragment, isValidElement, type ReactNode } from 'react'
+import {
+  ColorItem,
+  ColorPalette,
+  Markdown,
+  Subheading
+} from '@storybook/addon-docs/blocks'
+import { themeColourSections } from './themeColours.ts'
 
-type DarkMode = {
-  DEFAULT?: string
-  dark?: string
-}
-type ColorPaletteType = {
-  [token: string]: string | DarkMode | undefined
-}
+type NotesProps = { group: string; children?: ReactNode }
 
-export const ColorWrapper = ({
-  colorPalette,
-  darkMode
-}: {
-  colorPalette: ColorPaletteType
-  darkMode: boolean
-}) => {
-  return (
-    <ColorPalette>
-      <ColorItem
-        key={1}
-        subtitle={``}
-        title={'Light'}
-        colors={remap({ mode: 'DEFAULT', colorPalette })}
-      />
-      {darkMode ? (
-        <ColorItem
-          key={2}
-          subtitle={``}
-          title={'Dark'}
-          colors={remap({ mode: 'dark', colorPalette })}
-        />
-      ) : null}
-    </ColorPalette>
-  )
-}
+export const ThemeColourNotes = ({ children }: NotesProps) => <>{children}</>
 
-const remap = ({
-  mode,
-  colorPalette
-}: {
-  mode: keyof DarkMode
-  colorPalette: ColorPaletteType
-}) => {
-  const r = Object.keys(colorPalette).reduce(
-    (acc: Record<string, string>, token) => {
-      const color = colorPalette[token]
-      if (color) {
-        if (typeof color === 'object') {
-          const colorMode = color[`${mode}`]
-          if (colorMode) {
-            acc[token] = colorMode
-          }
-        } else if (mode && token === mode) {
-          acc[mode] = color
-        }
-      }
-      return acc
-    },
-    {}
-  )
-  return r
-}
+export const ThemeColourGroups = ({ children }: { children?: ReactNode }) => {
+  const notes = new Map<string, ReactNode>()
+  Children.forEach(children, child => {
+    if (isValidElement<NotesProps>(child) && child.type === ThemeColourNotes) {
+      notes.set(child.props.group, child)
+    }
+  })
 
-export const nested = (
-  colorPalette: Record<string, unknown>,
-  key: string
-): ColorPaletteType =>
-  Object.fromEntries(
-    Object.entries(colorPalette).flatMap(([token, value]) => {
-      const child =
-        value && typeof value === 'object'
-          ? (value as Record<string, unknown>)[key]
-          : undefined
-      return child && typeof child === 'object'
-        ? [[token, child as DarkMode]]
-        : []
-    })
-  )
+  return themeColourSections.map(({ group, title, purpose, swatches }) => (
+    <Fragment key={group}>
+      <Subheading>{title}</Subheading>
+      <Markdown>{purpose}</Markdown>
+      {notes.get(group)}
+      <ColorPalette>
+        {swatches.map(swatch => (
+          <ColorItem key={swatch.title} {...swatch} />
+        ))}
+      </ColorPalette>
+    </Fragment>
+  ))
+}
