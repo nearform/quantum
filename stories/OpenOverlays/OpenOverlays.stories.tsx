@@ -3,6 +3,7 @@ import { expect, screen, waitFor, within } from 'storybook/test'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/Popover'
 import {
   Button,
+  ButtonGroup,
   Link,
   Modal,
   ModalContent,
@@ -250,5 +251,65 @@ export const NestedThemes: Story = {
         'dialog'
       )
     }
+  }
+}
+
+export const ButtonGroupLastChild: Story = {
+  parameters: Select.parameters,
+  render: () => (
+    <div className="flex gap-4">
+      <ButtonGroup aria-label="Popover group">
+        <Button>Save</Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button>More</Button>
+          </PopoverTrigger>
+          <PopoverContent aria-label="More options">
+            Popover body
+          </PopoverContent>
+        </Popover>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Select group" variant="secondary">
+        <Button>Save</Button>
+        <QuantumSelect>
+          <SelectTrigger aria-label="Difficulty" className="w-40">
+            <SelectValue placeholder="Pick one" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="easy">Easy</SelectItem>
+          </SelectContent>
+        </QuantumSelect>
+      </ButtonGroup>
+    </div>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const checkGroup = async (
+      group: string,
+      trigger: HTMLElement,
+      role: 'dialog' | 'listbox'
+    ) =>
+      step(`${group} keeps its trigger as the rounded last child`, async () => {
+        const element = canvas.getByRole('group', { name: group })
+        await userEvent.click(trigger)
+        await screen.findByRole(role)
+        await expect(element.lastElementChild).toBe(trigger)
+        await expect(element.children).toHaveLength(2)
+        await expect(getComputedStyle(trigger).borderEndEndRadius).not.toBe(
+          '0px'
+        )
+        await userEvent.keyboard('{Escape}')
+        await waitFor(() => expect(screen.queryByRole(role)).toBeNull())
+      })
+
+    await checkGroup(
+      'Popover group',
+      canvas.getByRole('button', { name: 'More' }),
+      'dialog'
+    )
+    await checkGroup(
+      'Select group',
+      canvas.getByRole('combobox', { name: 'Difficulty' }),
+      'listbox'
+    )
   }
 }

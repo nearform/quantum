@@ -9,30 +9,75 @@ const setRef = <T,>(ref: PossibleRef<T>, node: T | null) => {
   if (ref) (ref as { current: T | null }).current = node
 }
 
+const controllerOf = (node: HTMLElement) => {
+  if (!node.id) return null
+  const id = node.id.replace(/["\\]/g, '\\$&')
+  return node.ownerDocument.querySelector(`[aria-controls~="${id}"]`)
+}
+
+const stamp = (node: HTMLElement | null, source: Element | null) => {
+  if (!node || !source || node.hasAttribute('data-theme')) return
+  const theme = source.closest('[data-theme]')
+  if (!theme || theme === node.parentElement?.closest('[data-theme]')) return
+  node.setAttribute('data-theme', theme.getAttribute('data-theme') ?? '')
+}
+
 export const usePortalTheme = <T extends HTMLElement>(
   forwardedRef?: PossibleRef<T>
 ) => {
-  const anchorRef = React.useRef<HTMLSpanElement>(null)
+  const content = React.useRef<T | null>(null)
+  const extra = React.useRef<HTMLElement | null>(null)
+  const [needsAnchor, setNeedsAnchor] = React.useState(false)
+
+  const stampAll = React.useCallback((source: Element | null) => {
+    stamp(content.current, source)
+    stamp(extra.current, source)
+  }, [])
 
   const themeRef = React.useCallback((node: HTMLElement | null) => {
-    if (!node || node.hasAttribute('data-theme')) return
-    const source = anchorRef.current?.closest('[data-theme]')
-    if (!source || source === node.parentElement?.closest('[data-theme]')) {
-      return
-    }
-    node.setAttribute('data-theme', source.getAttribute('data-theme') ?? '')
+    extra.current = node
   }, [])
 
   const contentRef = React.useCallback(
     (node: T | null) => {
-      themeRef(node)
-      const cleanup = setRef(forwardedRef, node)
-      if (typeof cleanup === 'function') return cleanup
+      const detach = () => {
+        content.current = null
+        setNeedsAnchor(false)
+      }
+      if (!node) {
+        detach()
+        setRef(forwardedRef, null)
+        return
+      }
+      content.current = node
+      const trigger = controllerOf(node)
+      if (trigger) stampAll(trigger)
+      else setNeedsAnchor(true)
+      const cleanup: unknown = setRef(forwardedRef, node)
+      return () => {
+        detach()
+        if (typeof cleanup === 'function') cleanup()
+        else setRef(forwardedRef, null)
+      }
     },
-    [themeRef, forwardedRef]
+    [forwardedRef, stampAll]
   )
 
-  const anchor = <span ref={anchorRef} hidden data-quantum-theme-anchor="" />
+  const anchorRef = React.useCallback(
+    (node: HTMLSpanElement | null) => {
+      if (node) stampAll(node)
+    },
+    [stampAll]
+  )
+
+  const anchor = needsAnchor ? (
+    <span
+      ref={anchorRef}
+      hidden
+      style={{ display: 'none' }}
+      data-quantum-theme-anchor=""
+    />
+  ) : null
 
   return { anchor, themeRef, contentRef }
 }

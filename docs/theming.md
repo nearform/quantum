@@ -115,8 +115,10 @@ your app's own page colours.
 
 That includes overlays. Popover, Select, SortAndShow, the SplitButton menu, the
 DateInput calendar and Modal render at the end of `<body>`, outside the pane
-they were opened from, so each one copies the nearest `data-theme` around it
-onto its portalled element when it opens. A Select in
+they were opened from, so each one copies the nearest `data-theme` around its
+trigger onto its portalled element when it opens. An overlay with no trigger,
+such as a Modal opened through `open` or `defaultOpen`, takes the theme from
+where its content is declared instead. A Select in
 `<aside data-theme="dark">` on a light page opens a dark listbox, and a Popover
 inside `data-theme="ocean-light"` opens in Ocean light. The copy is skipped when
 the overlay would get the same theme from `<body>` anyway, so a page-wide theme

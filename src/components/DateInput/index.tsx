@@ -361,7 +361,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       disabledDays.push({ after: startOfDay(upper) })
     }
 
-    const { anchor, themeRef } = usePortalTheme()
+    const { anchor, contentRef } = usePortalTheme()
 
     const field = (
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
@@ -418,7 +418,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         </PopoverPrimitive.Anchor>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
-            ref={themeRef}
+            ref={contentRef}
             align="start"
             sideOffset={4}
             collisionPadding={overlayCollisionPadding}
