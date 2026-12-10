@@ -40,6 +40,12 @@ The subject is lowercase and has no full stop. Mark a breaking change with `!`
 after the type, as in `fix(button)!: default type to "button"`, and describe the
 migration in the commit body and the pull request.
 
+A pull request whose title or commits carry `!` or a `BREAKING CHANGE:` footer
+gets the `breaking-change` label automatically, and the release notes list it
+under "Breaking changes". If a change breaks consumers without being marked,
+for example a prop that becomes required in a `fix:`, add the label by hand.
+The workflow only adds the label, so a hand-added one stays.
+
 ## Tests
 
 Before you push, run what CI runs:
