@@ -100,6 +100,7 @@ Components that use state, context or event handlers are marked `'use client'`, 
 ## Documentation
 
 - [Components](https://nearform.github.io/quantum/): every component, with live examples, in Storybook
+- [Upgrading to 2.0](https://nearform.github.io/quantum/?path=/docs/guides-upgrading-to-2-0--docs): every breaking change since 1.15.0 and what to change
 - [Tailwind setup](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs): version floor, JS configs and silent build failures
 - [Theming](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs): overriding tokens, loading Inter, and opening in the right theme
 - [Creating a theme](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#creating-a-theme): a complete example theme with light and dark variants, how to select it, open in it and check its contrast
