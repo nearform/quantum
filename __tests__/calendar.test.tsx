@@ -82,9 +82,19 @@ afterAll(() => {
   console.error = consoleError
 })
 
+const calendarElement = (props: CalendarProps) => {
+  let element: React.ReactElement<CalendarProps> | undefined
+  const Probe = () => {
+    element = Calendar(props) as React.ReactElement<CalendarProps>
+    return null
+  }
+  renderToStaticMarkup(<Probe />)
+  return element!
+}
+
 describe('Calendar classNames', () => {
   it('only passes keys react-day-picker v9 reads', () => {
-    const element = Calendar({}) as React.ReactElement<CalendarProps>
+    const element = calendarElement({})
     const keys = Object.keys(element.props.classNames ?? {})
 
     expect(keys).not.toHaveLength(0)
@@ -92,9 +102,9 @@ describe('Calendar classNames', () => {
   })
 
   it('forwards caller classNames over its own', () => {
-    const element = Calendar({
+    const element = calendarElement({
       classNames: { day_button: 'caller-supplied' }
-    }) as React.ReactElement<CalendarProps>
+    })
 
     expect(element.props.classNames?.day_button).toBe('caller-supplied')
   })
@@ -185,10 +195,10 @@ describe('Calendar rendering', () => {
     const classesForDay = (day: string) =>
       classesOf(openingTag(cellFor(html, day), 'td'))
 
-    expect(classesForDay('2024-06-10')).toContain('rounded-l-full!')
+    expect(classesForDay('2024-06-10')).toContain('rounded-s-full!')
     expect(classesForDay('2024-06-11')).toContain('bg-calendar-range!')
     expect(classesForDay('2024-06-10')).toContain('bg-calendar-range-edge!')
-    expect(classesForDay('2024-06-12')).toContain('rounded-r-full!')
+    expect(classesForDay('2024-06-12')).toContain('rounded-e-full!')
   })
 
   it('styles outside and disabled days', () => {

@@ -147,7 +147,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
             'items-start',
             'justify-start',
             'px-4',
-            onDismiss && 'pr-10'
+            onDismiss && 'pe-10'
           ],
           className
         )}
@@ -179,7 +179,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
             className={cn(
               'quantum-reset',
               'absolute',
-              'right-3',
+              'inset-e-3',
               titled ? 'top-2' : ['top-1/2', '-translate-y-1/2'],
               'flex',
               'h-6',

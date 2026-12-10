@@ -55,7 +55,10 @@ const BackLink = React.forwardRef<HTMLAnchorElement, BackLinkProps>(
   ) => {
     const renderContent = (label: React.ReactNode) => (
       <>
-        <BsArrowLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
+        <BsArrowLeft
+          className="h-3 w-3 shrink-0 rtl:-scale-x-100"
+          aria-hidden="true"
+        />
         {size === 'sm' ? (
           <span className="sr-only">{label}</span>
         ) : (

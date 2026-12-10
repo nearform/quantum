@@ -13,7 +13,7 @@ import {
 
 const linkClasses = [
   'quantum-reset w-full rounded-sm px-3 py-1.5',
-  'text-sm leading-normal text-left',
+  'text-sm leading-normal text-start',
   'cursor-pointer',
   'hover:bg-background-alt',
   'focus-visible:focus-ring'
@@ -199,7 +199,7 @@ const DocsListGroupContent = React.forwardRef<
       id={contentId}
       hidden={!open}
       className={cn(
-        'quantum-reset ml-3 flex flex-col gap-0.5 border-l pl-2',
+        'quantum-reset ms-3 flex flex-col gap-0.5 border-s ps-2',
         'border-border-subtle',
         className
       )}

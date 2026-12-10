@@ -61,7 +61,7 @@ const headerVariants = cva(
     'justify-between',
     'p-6',
     'text-center',
-    'sm:text-left',
+    'sm:text-start',
     'border-border-subtle'
   ],
   {

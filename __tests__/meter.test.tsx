@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from '@jest/globals'
 import * as React from 'react'
 import { createRoot, Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 import { Meter } from '../src/components/Meter'
 
@@ -22,6 +23,12 @@ afterEach(() => {
   })
   container?.remove()
 })
+
+const markerOffset = (element: React.ReactElement, label: string) => {
+  const html = renderToStaticMarkup(element)
+  const tag = html.match(new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`))
+  return tag?.[0].match(/style="inset-inline-start:([^;"]+)/)?.[1]
+}
 
 const render = (element: React.ReactElement) => {
   container = document.createElement('div')
@@ -131,20 +138,19 @@ describe('Meter', () => {
   })
 
   it('renders a marker at the given fraction', () => {
-    const el = render(
+    const offset = markerOffset(
       <Meter
         max={100}
         segments={[{ value: 50, label: 'used' }]}
         marker={{ at: 0.4, label: 'Today' }}
-      />
+      />,
+      'Today'
     )
-    const marker = el.querySelector('button[aria-label="Today"]')
-    expect(marker).not.toBeNull()
-    expect((marker as HTMLElement).style.left).toBe('40%')
+    expect(offset).toBe('40%')
   })
 
   it('rescales marker position when segments overflow', () => {
-    const el = render(
+    const offset = markerOffset(
       <Meter
         max={1250}
         segments={[
@@ -153,23 +159,23 @@ describe('Meter', () => {
           { value: 300, label: 'c' }
         ]}
         marker={{ at: 0.4, label: 'Today' }}
-      />
+      />,
+      'Today'
     )
-    const marker = el.querySelector('button[aria-label="Today"]') as HTMLElement
-    const pct = parseFloat(marker.style.left)
+    const pct = parseFloat(offset ?? '')
     expect(pct).toBeCloseTo(((0.4 * 1250) / 1500) * 100, 1)
   })
 
   it('clamps marker at to 0-1 range', () => {
-    const el = render(
+    const offset = markerOffset(
       <Meter
         max={100}
         segments={[{ value: 50, label: 'used' }]}
         marker={{ at: 1.5, label: 'End' }}
-      />
+      />,
+      'End'
     )
-    const marker = el.querySelector('button[aria-label="End"]') as HTMLElement
-    expect(marker.style.left).toBe('100%')
+    expect(offset).toBe('100%')
   })
 
   it('skips zero-value segments', () => {

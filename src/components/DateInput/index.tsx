@@ -31,7 +31,7 @@ const calendarTriggerVariants = cva([
   'h-6',
   'w-6',
   'shrink-0',
-  '-mr-1',
+  '-me-1',
   'items-center',
   'justify-center',
   'self-center text-inherit',

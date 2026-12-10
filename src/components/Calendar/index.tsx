@@ -7,6 +7,7 @@ import { overlaySurface } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
 import { BsArrowLeft, BsArrowRight } from 'react-icons/bs'
 import { cva } from 'class-variance-authority'
+import { useDirection } from '@radix-ui/react-direction'
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
 /**
@@ -35,7 +36,8 @@ const calendarVariants = cva([], {
         'items-center',
         'justify-between',
         'bg-transparent',
-        'text-foreground-muted'
+        'text-foreground-muted',
+        'rtl:[&_svg]:-scale-x-100'
       ],
       nav_button: [
         'quantum-reset',
@@ -139,10 +141,13 @@ function Calendar({
   components,
   showOutsideDays = true,
   locale = enGB,
+  dir,
   ...props
 }: CalendarProps) {
+  const contextDir = useDirection()
   return (
     <DayPicker
+      dir={dir ?? (contextDir === 'rtl' ? 'rtl' : undefined)}
       showOutsideDays={showOutsideDays}
       locale={locale}
       className={cn(overlaySurface, 'p-4 flex w-fit', className)}
@@ -164,8 +169,8 @@ function Calendar({
         day_button: calendarVariants({ component: 'day_button' }),
         today: calendarVariants({ component: 'today' }),
         selected: calendarVariants({ component: 'selected' }),
-        range_start: cn(rangeEdge, 'rounded-l-full! rounded-r-none!'),
-        range_end: cn(rangeEdge, 'rounded-r-full! rounded-l-none!'),
+        range_start: cn(rangeEdge, 'rounded-s-full! rounded-e-none!'),
+        range_end: cn(rangeEdge, 'rounded-e-full! rounded-s-none!'),
         range_middle:
           'rounded-none! bg-calendar-range! text-calendar-range-foreground!',
         outside: calendarVariants({ component: 'outside' }),

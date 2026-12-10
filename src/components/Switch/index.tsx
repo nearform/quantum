@@ -53,6 +53,8 @@ const Switch = React.forwardRef<
         'motion-reduce:transition-none',
         'data-[state=checked]:translate-x-[22px]',
         'data-[state=unchecked]:translate-x-[2px]',
+        'rtl:data-[state=checked]:-translate-x-[22px]',
+        'rtl:data-[state=unchecked]:-translate-x-[2px]',
         'data-[disabled]:bg-disabled-foreground'
       ])}
     />

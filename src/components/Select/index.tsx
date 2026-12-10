@@ -41,7 +41,7 @@ const SelectTrigger = React.forwardRef<
       aria-invalid={fieldAriaInvalid(isInvalid, props['aria-invalid'], invalid)}
     >
       {children}
-      <SelectPrimitive.Icon asChild className="ml-6">
+      <SelectPrimitive.Icon asChild className="ms-6">
         <BsChevronDown className="h-2 w-2" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
@@ -75,7 +75,7 @@ const SelectContent = React.forwardRef<
               asChild
               className={cn(
                 'box-border p-1',
-                'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pr-4',
+                'group-has-[>[data-orientation=vertical][data-state=visible]]/scroll:pe-4',
                 position === 'popper' &&
                   'max-h-[var(--radix-select-content-available-height)] w-full min-w-[var(--radix-select-trigger-width)]'
               )}
@@ -89,7 +89,7 @@ const SelectContent = React.forwardRef<
             </SelectPrimitive.Viewport>
             <ScrollArea.Scrollbar
               orientation="vertical"
-              className="box-border w-3 pr-1 py-2"
+              className="box-border w-3 pe-1 py-2"
             >
               <ScrollArea.Thumb className="bg-scrollbar-thumb w-2 rounded-lg" />
             </ScrollArea.Scrollbar>

@@ -53,17 +53,17 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
           <span
             aria-hidden="true"
             className={cn(
-              'absolute inset-y-0 left-0 w-2/5 rounded-full',
+              'absolute inset-y-0 inset-s-0 w-2/5 rounded-full',
               'bg-accent forced-colors:bg-[CanvasText]',
-              'animate-progressIndeterminate',
-              'motion-reduce:left-[30%] motion-reduce:animate-none'
+              'animate-progressIndeterminate rtl:[--quantum-progress-direction:-1]',
+              'motion-reduce:inset-s-[30%] motion-reduce:animate-none'
             )}
           />
         ) : (
           <span
             aria-hidden="true"
             className={cn(
-              'absolute inset-y-0 left-0 rounded-full',
+              'absolute inset-y-0 inset-s-0 rounded-full',
               'bg-accent forced-colors:bg-[CanvasText]',
               'transition-[width] duration-300 motion-reduce:transition-none'
             )}

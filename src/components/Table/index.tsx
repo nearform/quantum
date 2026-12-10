@@ -17,9 +17,9 @@ const tableBodyVariants = cva('bg-background-surface', {
 const alignVariants = cva('', {
   variants: {
     align: {
-      left: 'text-left',
+      left: 'text-start',
       center: 'text-center',
-      right: 'text-right'
+      right: 'text-end'
     }
   }
 })
@@ -86,7 +86,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn('bg-background-subtle text-left', className)}
+    className={cn('bg-background-subtle text-start', className)}
     {...props}
   />
 ))
@@ -165,7 +165,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       ref={ref}
       data-state={selected ? 'selected' : undefined}
       className={cn(
-        'h-12 self-stretch items-center gap-2 font-normal text-left',
+        'h-12 self-stretch items-center gap-2 font-normal text-start',
         'data-[state=selected]:bg-background-alt',
         '[[data-divided]_tbody>&:not(:first-child)]:border-t',
         '[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle',

@@ -220,7 +220,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {leftSideChild ? (
-          <span className={cn(sideChildClassed, 'mr-3', leftSideClassName)}>
+          <span className={cn(sideChildClassed, 'me-3', leftSideClassName)}>
             {leftSideChild}
           </span>
         ) : (
@@ -236,7 +236,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           )}
         </Slottable>
         {rightSideChild ? (
-          <span className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
+          <span className={cn(sideChildClassed, 'ms-3', rightSideClassName)}>
             {rightSideChild}
           </span>
         ) : (

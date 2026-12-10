@@ -312,7 +312,10 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
           disabled={total === 0 || step <= 0}
           onClick={() => onStepChange?.(step - 1)}
         >
-          <BsChevronLeft className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <BsChevronLeft
+            className="h-3 w-3 shrink-0 rtl:-scale-x-100"
+            aria-hidden="true"
+          />
           {backLabel}
         </button>
         {total === 0 ? null : indicator === 'dots' ? (
@@ -340,7 +343,10 @@ const StepperNav = React.forwardRef<HTMLDivElement, StepperNavProps>(
           onClick={() => onStepChange?.(step + 1)}
         >
           {nextLabel}
-          <BsChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <BsChevronRight
+            className="h-3 w-3 shrink-0 rtl:-scale-x-100"
+            aria-hidden="true"
+          />
         </button>
       </div>
     )

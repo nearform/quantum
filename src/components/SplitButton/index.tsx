@@ -84,7 +84,7 @@ const splitButtonSegmentVariants = cva(
         action: [],
         trigger: [
           'before:absolute',
-          'before:left-0',
+          'before:inset-s-0',
           'before:inset-y-2',
           'before:w-px',
           'before:bg-current',

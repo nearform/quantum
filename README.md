@@ -105,6 +105,7 @@ Components that use state, context or event handlers are marked `'use client'`, 
 - [Creating a theme](https://nearform.github.io/quantum/?path=/docs/guides-theming--docs#creating-a-theme): a complete example theme with light and dark variants, how to select it, open in it and check its contrast
 - [Accessibility](https://nearform.github.io/quantum/?path=/docs/guides-accessibility--docs): what the components handle and what is left to you
 - [Long content](https://nearform.github.io/quantum/?path=/docs/guides-long-content--docs): which text wraps, which truncates, and how to give it room
+- [Right-to-left](https://nearform.github.io/quantum/?path=/docs/guides-right-to-left--docs): setting the direction, what follows it, and the props still named after a side
 
 ## Contributing
 

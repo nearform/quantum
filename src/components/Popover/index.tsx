@@ -17,7 +17,7 @@ const popoverVariants = cva([
   'min-w-72',
   'max-h-[var(--radix-popover-content-available-height)]',
   'overflow-x-hidden overflow-y-auto',
-  'pl-2 pr-5 py-3'
+  'ps-2 pe-5 py-3'
 ])
 
 const Popover = PopoverPrimitive.Root
@@ -83,7 +83,7 @@ const PopoverScrollArea: React.FC<PopoverScrollAreaProps> = ({
       </ScrollArea.Viewport>
       <ScrollArea.Scrollbar
         orientation="vertical"
-        className="box-border w-3 pr-1 py-2 -mr-5"
+        className="box-border w-3 pe-1 py-2 -me-5"
       >
         <ScrollArea.Thumb className="bg-scrollbar-thumb w-2 rounded-lg" />
       </ScrollArea.Scrollbar>
@@ -115,7 +115,7 @@ const PopoverSeparator = React.forwardRef<
         className={cn(
           'shrink-0 bg-border-overlay',
           orientation === 'horizontal' ? 'h-px' : 'w-px self-stretch',
-          fullLength && orientation === 'horizontal' ? '-ml-2 -mr-5' : '',
+          fullLength && orientation === 'horizontal' ? '-ms-2 -me-5' : '',
           className
         )}
         {...props}

@@ -178,7 +178,10 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               onClick={goToPrevPage}
               disabled={activePage <= 1}
             >
-              <BsChevronLeft aria-hidden="true" className={'w-3'} />
+              <BsChevronLeft
+                aria-hidden="true"
+                className={'w-3 rtl:-scale-x-100'}
+              />
             </button>
           </li>
 
@@ -227,7 +230,10 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               onClick={goToNextPage}
               disabled={activePage >= totalPages}
             >
-              <BsChevronRight aria-hidden="true" className={'w-3'} />
+              <BsChevronRight
+                aria-hidden="true"
+                className={'w-3 rtl:-scale-x-100'}
+              />
             </button>
           </li>
         </ul>

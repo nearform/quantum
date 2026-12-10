@@ -56,7 +56,7 @@ const fieldClasses = (el: Element) =>
         'peer',
         'cursor-pointer',
         'appearance-none',
-        'pr-8',
+        'pe-8',
         'dark:[color-scheme:dark]'
       ].includes(cls)
   )

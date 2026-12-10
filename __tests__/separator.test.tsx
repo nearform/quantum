@@ -47,14 +47,14 @@ describe('Separator', () => {
     expect(el.dataset.orientation).toBe('horizontal')
     expect(el.classList).toContain('w-full')
     expect(el.classList).toContain('border-t')
-    expect(el.classList).not.toContain('border-l')
+    expect(el.classList).not.toContain('border-s')
   })
 
   it('renders a vertical line that stretches to its container', () => {
     const el = render(<Separator orientation="vertical" />)
     expect(el.dataset.orientation).toBe('vertical')
     expect(el.classList).toContain('self-stretch')
-    expect(el.classList).toContain('border-l')
+    expect(el.classList).toContain('border-s')
     expect(el.classList).not.toContain('border-t')
   })
 
@@ -103,7 +103,7 @@ describe('Separator', () => {
     const el = render(<Separator orientation="vertical" label="or" />)
     expect(el.classList).toContain('flex-col')
     linesOf(el).forEach(line => {
-      expect(line.classList).toContain('border-l')
+      expect(line.classList).toContain('border-s')
       expect(line.classList).toContain('flex-1')
       expect(line.classList).toContain('min-h-4')
       expect(line.classList).not.toContain('min-h-0')

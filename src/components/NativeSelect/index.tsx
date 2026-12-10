@@ -17,7 +17,7 @@ const chevronVariants = cva(
   [
     'pointer-events-none',
     'absolute',
-    'right-3',
+    'inset-e-3',
     'top-1/2',
     '-translate-y-1/2',
     'h-2',
@@ -83,7 +83,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             'cursor-pointer',
             // A list box shows its options, so it takes their height and has
             // no chevron to make room for
-            multiple ? 'h-auto' : 'appearance-none pr-8',
+            multiple ? 'h-auto' : 'appearance-none pe-8',
             className
           )}
           {...props}

@@ -49,7 +49,7 @@ const rightSideVariants = cva([
   'h-6',
   'w-6',
   'shrink-0',
-  '-mr-1.5',
+  '-me-1.5',
   'items-center',
   'justify-center',
   'self-center text-inherit',
