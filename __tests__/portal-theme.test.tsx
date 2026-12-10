@@ -377,6 +377,46 @@ describe('an open overlay whose pane theme changes', () => {
   })
 })
 
+describe('a triggerless overlay rendered straight into a shadow root', () => {
+  const Controlled = ({
+    open,
+    count = 0
+  }: {
+    open: boolean
+    count?: number
+  }) => (
+    <Modal open={open}>
+      <ModalContent aria-describedby={undefined} ref={() => {}}>
+        <ModalTitle>Title {count}</ModalTitle>
+      </ModalContent>
+    </Modal>
+  )
+
+  const renderInShadow = (ui: React.ReactElement) => {
+    const shadowHost = document.createElement('div')
+    document.body.append(shadowHost)
+    const shadow = shadowHost.attachShadow({ mode: 'open' })
+    const view = render(ui, {
+      container: shadow as unknown as HTMLElement,
+      baseElement: document.body
+    })
+    return { shadow, ...view }
+  }
+
+  it('keeps the anchor across re-renders while open and removes it on close', () => {
+    const { shadow, rerender } = renderInShadow(<Controlled open />)
+    const anchor = () => shadow.querySelector('[data-quantum-theme-anchor]')
+    expect(anchor()).not.toBeNull()
+    rerender(<Controlled open count={1} />)
+    expect(anchor()).not.toBeNull()
+    rerender(<Controlled open={false} />)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(anchor()).toBeNull()
+    rerender(<Controlled open />)
+    expect(anchor()).not.toBeNull()
+  })
+})
+
 describe('overlays as the last child of a ButtonGroup', () => {
   it('leave the Popover trigger as the last child', () => {
     document.documentElement.dataset.theme = 'light'

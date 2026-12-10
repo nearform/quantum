@@ -15,6 +15,8 @@ const controllerOf = (node: HTMLElement) => {
   return node.ownerDocument.querySelector(`[aria-controls~="${id}"]`)
 }
 
+const anchorAttribute = 'data-quantum-theme-anchor'
+
 const stamped = new WeakMap<HTMLElement, string>()
 
 const sync = (node: HTMLElement | null, source: Element | null) => {
@@ -82,14 +84,18 @@ export const usePortalTheme = <T extends HTMLElement>(
   const follow = React.useCallback(
     (node: T | null) => {
       content.current = node
+      const anchored = host.current?.hasAttribute(anchorAttribute) ?? false
       if (!node) {
         unwatch()
+        if (anchored) setNeedsAnchor(false)
         return
       }
       const trigger = controllerOf(node)
       if (trigger) watch(trigger)
-      else if (host.current?.isConnected) watch(host.current)
-      else setNeedsAnchor(true)
+      else if (host.current?.isConnected) {
+        watch(host.current)
+        if (anchored) setNeedsAnchor(true)
+      } else setNeedsAnchor(true)
     },
     [watch, unwatch]
   )
