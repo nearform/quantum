@@ -43,7 +43,7 @@ jobs:
           # pull_request (merge): the inputs are empty, so read the version from the release branch
           # name instead; only pre-release versions contain a hyphen (release/v1.16.0-rc.0).
           npm-tag: ${{ (startsWith(github.event.inputs.semver, 'pre') || (startsWith(github.head_ref, 'release/') && contains(github.head_ref, '-'))) && 'next' || 'latest' }}
-          notify-linked-issues: ${{ !(startsWith(github.head_ref, 'release/') && contains(github.head_ref, '-')) }}
+          notify-linked-issues: ${{ !(startsWith(github.event.inputs.semver, 'pre') || (startsWith(github.head_ref, 'release/') && contains(github.head_ref, '-'))) }}
           commit-message: 'chore: release {version}'
           publish-mode: oidc
           build-command: npm ci && npm run build
