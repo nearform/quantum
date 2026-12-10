@@ -37,6 +37,22 @@ export function App({ children }) {
 `useDirection()` returns the provider's direction if you need it in your own
 components.
 
+### If you use Radix primitives directly
+
+`DirectionProvider` is Radix's own (`@radix-ui/react-direction`), and it only
+reaches components that read the same copy of that package. Quantum asks for a
+`^` range so npm can share one copy with the primitives, but if your app also
+depends on Radix primitives, an older or newer pin can leave two copies, and
+the primitives on the other copy behave as left-to-right. Check with:
+
+```sh
+npm ls @radix-ui/react-direction
+```
+
+If it lists more than one version, run `npm dedupe`, update your Radix
+packages so they agree, or add an `overrides` entry for
+`@radix-ui/react-direction` in your `package.json`.
+
 ## What changes
 
 - Spacing, borders, rounded corners, text alignment and absolutely positioned
