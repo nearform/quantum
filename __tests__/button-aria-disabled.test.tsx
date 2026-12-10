@@ -472,3 +472,70 @@ describe.each([
     expect(document.activeElement).toBe(next)
   })
 })
+
+describe.each([
+  ['Button', () => <Button aria-disabled="true">More</Button>],
+  [
+    'IconButton',
+    () => <IconButton aria-disabled="true" icon={<svg />} label="More" />
+  ],
+  ['HeroButton', () => <HeroButton aria-disabled="true">More</HeroButton>]
+] as const)('aria-disabled %s as a submenu trigger', (_name, renderItem) => {
+  it('lets ArrowDown move focus to the next menu item', async () => {
+    render(
+      <DropdownMenu.Root open>
+        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content>
+            <DropdownMenu.Sub>
+              <DropdownMenu.SubTrigger asChild>
+                {renderItem()}
+              </DropdownMenu.SubTrigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.SubContent>
+                  <DropdownMenu.Item>Nested</DropdownMenu.Item>
+                </DropdownMenu.SubContent>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Sub>
+            <DropdownMenu.Item>Rename</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+    )
+    const [disabled, next] = screen.getAllByRole('menuitem')
+
+    await act(async () => {
+      disabled.focus()
+      fireEvent.keyDown(disabled, { key: 'ArrowDown' })
+      await new Promise(resolve => setTimeout(resolve))
+    })
+
+    expect(disabled.getAttribute('aria-haspopup')).toBe('menu')
+    expect(document.activeElement).toBe(next)
+  })
+
+  it('still does not open a root trigger placed inside a menu', async () => {
+    render(
+      <div role="menu" aria-label="Toolbar">
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger asChild>{renderItem()}</DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item>Rename</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      </div>
+    )
+    const trigger = screen.getByRole('button')
+
+    await act(async () => {
+      trigger.focus()
+      fireEvent.keyDown(trigger, { key: 'ArrowDown' })
+      await new Promise(resolve => setTimeout(resolve))
+    })
+
+    expect(screen.queryByRole('menuitem')).toBeNull()
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  })
+})

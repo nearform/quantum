@@ -154,7 +154,7 @@ export const columns: ColumnDef<typeof features, Payment>[] = [
         {currency.format(row.original.amount)}
       </span>
     ),
-    meta: { align: 'right' }
+    meta: { align: 'end' }
   },
   {
     id: 'actions',

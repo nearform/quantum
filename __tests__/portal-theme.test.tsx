@@ -218,7 +218,7 @@ describe('overlays opened inside a nested data-theme', () => {
     expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
   })
 
-  it('fall back to a hidden anchor only while a triggerless overlay is open', async () => {
+  it('leave no anchor in the markup while a triggerless overlay is open', async () => {
     document.documentElement.dataset.theme = 'light'
     render(
       <InPane theme="dark">
@@ -229,10 +229,9 @@ describe('overlays opened inside a nested data-theme', () => {
         </Modal>
       </InPane>
     )
-    const anchor = document.querySelector<HTMLElement>(
-      '[data-quantum-theme-anchor]'
-    )
-    expect(anchor?.style.display).toBe('none')
+    expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+    expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
+    expect(document.querySelector('aside')?.children).toHaveLength(0)
     await userEvent.setup().keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
@@ -329,6 +328,92 @@ describe('an open overlay whose pane theme changes', () => {
     await waitFor(() =>
       expect(themeOf(screen.getByRole('dialog'))).toBe('ocean-dark')
     )
+  })
+  it('keeps following the pane when an inline callback ref re-renders a triggerless overlay', async () => {
+    document.documentElement.dataset.theme = 'light'
+    const nodes: (HTMLDivElement | null)[] = []
+    const Controlled = ({ count }: { count: number }) => (
+      <InPane theme="dark">
+        <Modal open>
+          <ModalContent
+            aria-describedby={undefined}
+            ref={node => {
+              nodes.push(node)
+            }}
+          >
+            <ModalTitle>Title {count}</ModalTitle>
+          </ModalContent>
+        </Modal>
+      </InPane>
+    )
+    const { rerender } = render(<Controlled count={1} />)
+    rerender(<Controlled count={2} />)
+    const dialog = screen.getByRole('dialog')
+    expect(nodes[nodes.length - 1]).toBe(dialog)
+    pane().dataset.theme = 'ocean-dark'
+    await waitFor(() => expect(themeOf(dialog)).toBe('ocean-dark'))
+    expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
+  })
+
+  it('follows the pane after a triggerless overlay is closed and reopened', async () => {
+    document.documentElement.dataset.theme = 'light'
+    const Controlled = ({ open }: { open: boolean }) => (
+      <InPane theme="dark">
+        <Modal open={open}>
+          <ModalContent aria-describedby={undefined}>
+            <ModalTitle>Title</ModalTitle>
+          </ModalContent>
+        </Modal>
+      </InPane>
+    )
+    const { rerender } = render(<Controlled open />)
+    rerender(<Controlled open={false} />)
+    rerender(<Controlled open />)
+    expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+    pane().dataset.theme = 'ocean-dark'
+    await waitFor(() =>
+      expect(themeOf(screen.getByRole('dialog'))).toBe('ocean-dark')
+    )
+  })
+})
+
+describe('a triggerless overlay rendered straight into a shadow root', () => {
+  const Controlled = ({
+    open,
+    count = 0
+  }: {
+    open: boolean
+    count?: number
+  }) => (
+    <Modal open={open}>
+      <ModalContent aria-describedby={undefined} ref={() => {}}>
+        <ModalTitle>Title {count}</ModalTitle>
+      </ModalContent>
+    </Modal>
+  )
+
+  const renderInShadow = (ui: React.ReactElement) => {
+    const shadowHost = document.createElement('div')
+    document.body.append(shadowHost)
+    const shadow = shadowHost.attachShadow({ mode: 'open' })
+    const view = render(ui, {
+      container: shadow as unknown as HTMLElement,
+      baseElement: document.body
+    })
+    return { shadow, ...view }
+  }
+
+  it('keeps the anchor across re-renders while open and removes it on close', () => {
+    const { shadow, rerender } = renderInShadow(<Controlled open />)
+    const anchor = () => shadow.querySelector('[data-quantum-theme-anchor]')
+    expect(anchor()).not.toBeNull()
+    rerender(<Controlled open count={1} />)
+    expect(anchor()).not.toBeNull()
+    rerender(<Controlled open={false} />)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(anchor()).toBeNull()
+    rerender(<Controlled open />)
+    expect(anchor()).not.toBeNull()
   })
 })
 
