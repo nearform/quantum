@@ -201,7 +201,10 @@ code, see
 
 ### Moving from 1.x
 
-2.0 removes what 1.x deprecated:
+The
+[upgrade guide](https://nearform.github.io/quantum/?path=/docs/guides-upgrading-to-2-0--docs)
+covers everything that changes in 2.0. For theming, 2.0 removes what 1.x
+deprecated:
 
 - **The `.dark` and `.light` classes.** Themes are selected by `data-theme`
   alone. The classes no longer switch anything, and `setTheme`, `ThemeToggle`
