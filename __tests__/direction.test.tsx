@@ -86,11 +86,17 @@ const directionProblems = () => {
         )}); DirectionProvider and the primitives would read different contexts. ${fix}`
     )
   }
-  const hoisted = lockPackages[`node_modules/${DIRECTION_PACKAGE}`]
-  if (hoisted && hoisted.version !== pin) {
+  if (!lockPackages[`node_modules/${DIRECTION_PACKAGE}`]) {
     problems.push(
-      `package-lock.json has ${DIRECTION_PACKAGE}@${hoisted.version} but package.json pins ${pin}. ${fix}`
+      `package-lock.json has no top-level node_modules/${DIRECTION_PACKAGE}, so the package's DirectionProvider is not the copy the primitives share. ${fix}`
     )
+  }
+  for (const [key, pkg] of copies) {
+    if (pkg.version !== pin) {
+      problems.push(
+        `package-lock.json has ${key}@${pkg.version} but package.json pins ${pin}. ${fix}`
+      )
+    }
   }
   return problems
 }
