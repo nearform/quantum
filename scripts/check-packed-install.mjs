@@ -6,11 +6,13 @@ import path from 'node:path'
 const SINGLE_COPY = ['@radix-ui/react-direction']
 
 const root = path.resolve(import.meta.dirname, '..')
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+const windows = process.platform === 'win32'
+const npm = windows ? 'npm.cmd' : 'npm'
 const run = (args, cwd) =>
-  execFileSync(npm, args, {
+  execFileSync(npm, windows ? args.map(arg => `"${arg}"`) : args, {
     cwd,
     encoding: 'utf8',
+    shell: windows,
     stdio: ['ignore', 'pipe', 'inherit']
   })
 
@@ -48,7 +50,7 @@ try {
 
   const problems = []
   for (const name of SINGLE_COPY) {
-    const copies = JSON.parse(run(['query', `[name="${name}"]`], app))
+    const copies = JSON.parse(run(['query', `[name='${name}']`], app))
     const listed = copies.map(copy => `${copy.location}@${copy.version}`)
     console.log(`${name}: ${listed.join(', ') || 'not installed'}`)
     if (copies.length !== 1) {
