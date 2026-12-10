@@ -6,6 +6,7 @@ import * as React from 'react'
 import { createEvent, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
+import * as RadioGroup from '@radix-ui/react-radio-group'
 
 import { Button } from '../src/components/Button'
 import { HeroButton } from '../src/components/HeroButton'
@@ -73,7 +74,7 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
     expect(click.defaultPrevented).toBe(true)
   })
 
-  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
+  it.each(['{Enter}', ' '])(
     'does not run onClick or onKeyDown for %j',
     async key => {
       const user = userEvent.setup()
@@ -86,6 +87,63 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
       expect(handlers.onKeyDown).not.toHaveBeenCalled()
     }
   )
+
+  it.each(['ArrowDown', 'ArrowUp'])(
+    'passes %s to onKeyDown and keeps its default action',
+    key => {
+      const { button, handlers } = setup()
+
+      const keyDown = createEvent.keyDown(button, { key })
+      fireEvent(button, keyDown)
+
+      expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+      expect(keyDown.defaultPrevented).toBe(false)
+    }
+  )
+
+  it.each([
+    ['aria-haspopup', 'menu'],
+    ['aria-expanded', 'false']
+  ] as const)(
+    'swallows ArrowDown on a popup trigger with %s',
+    (attribute, value) => {
+      const { button, handlers } = setup({ [attribute]: value } as Handlers)
+
+      const keyDown = createEvent.keyDown(button, { key: 'ArrowDown' })
+      fireEvent(button, keyDown)
+
+      expect(handlers.onKeyDown).not.toHaveBeenCalled()
+      expect(keyDown.defaultPrevented).toBe(true)
+    }
+  )
+
+  it('passes ArrowDown on when aria-haspopup is "false"', () => {
+    const { button, handlers } = setup({
+      'aria-haspopup': 'false'
+    } as Handlers)
+
+    fireEvent.keyDown(button, { key: 'ArrowDown' })
+
+    expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets arrow keys move roving focus off it', async () => {
+    const user = userEvent.setup()
+    render(
+      <RadioGroup.Root aria-label="Plan" orientation="vertical">
+        <RadioGroup.Item value="free" asChild>
+          <Component aria-disabled="true" />
+        </RadioGroup.Item>
+        <RadioGroup.Item value="pro">Pro</RadioGroup.Item>
+      </RadioGroup.Root>
+    )
+    const [disabled, next] = screen.getAllByRole('radio')
+
+    disabled.focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(document.activeElement).toBe(next)
+  })
 
   it('still passes other keys to onKeyDown', async () => {
     const user = userEvent.setup()
