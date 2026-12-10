@@ -103,7 +103,7 @@ const RadioGroupItem = React.forwardRef<
         label={label}
         hint={hint}
         disabled={disabled}
-        labelPosition={group?.labelPosition ?? 'right'}
+        labelPosition={group?.labelPosition ?? 'end'}
       >
         <RadioGroupPrimitive.Item
           ref={ref}

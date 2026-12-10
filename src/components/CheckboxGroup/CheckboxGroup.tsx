@@ -2,6 +2,11 @@
 
 import * as React from 'react'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import {
   ChoiceGroupContext,
@@ -45,8 +50,11 @@ interface CheckboxGroupProps extends Omit<
   name?: string
   /** Lays the options out in a column or in a wrapping row. */
   orientation?: 'vertical' | 'horizontal'
-  /** Which side of its control each label sits on. */
-  labelPosition?: 'left' | 'right'
+  /**
+   * Which side of its control each label sits on. `'left'` and `'right'` are
+   * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+   */
+  labelPosition?: LogicalSide | PhysicalSide
   /**
    * Marks the options invalid independently of `error`, and wins over it in
    * both directions -- the same split `FormGroup` draws, for the same reason:
@@ -89,7 +97,7 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
       onValueChange,
       name,
       orientation = 'vertical',
-      labelPosition = 'right',
+      labelPosition: labelPositionProp = 'end',
       invalid,
       error,
       disabled,
@@ -131,6 +139,9 @@ const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
       [selection, toggle, name]
     )
 
+    const labelPosition =
+      toLogicalSide('CheckboxGroup', 'labelPosition', labelPositionProp) ??
+      'end'
     const isInvalid = invalid ?? Boolean(error)
     const groupContext = React.useMemo(
       () => ({ invalid: isInvalid, labelPosition, disabled }),

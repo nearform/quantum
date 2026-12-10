@@ -30,7 +30,7 @@ export const TextControl = ({
     type="text"
     variant={variant}
     placeholder="Text"
-    leftSideChild={<BsPersonFill aria-hidden="true" />}
+    startSideChild={<BsPersonFill aria-hidden="true" />}
     onClear={() => {}}
     {...props}
   />

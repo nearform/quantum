@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import { cva } from 'class-variance-authority'
 import { BsX, BsSearch } from 'react-icons/bs'
@@ -26,7 +27,7 @@ import {
  * icon and a caller's own icon then come out at different sizes in the same
  * form, and both move when the surrounding text does.
  */
-const leftSideVariants = cva([
+const startSideVariants = cva([
   'flex',
   'shrink-0',
   'items-center',
@@ -43,7 +44,7 @@ const leftSideVariants = cva([
  * around the cross rather than pushing it inwards, and the cross stays exactly
  * where the design puts it.
  */
-const rightSideVariants = cva([
+const endSideVariants = cva([
   'quantum-reset',
   'flex',
   'h-6',
@@ -149,15 +150,23 @@ interface InputProps
   size?: 'sm' | 'default' | 'lg'
   type?: InputType
   formClassName?: string
+  startSideClassName?: string
+  /** Content before the text. Defaults to a magnifier on `type="search"`; `null` removes it. */
+  startSideChild?: React.ReactNode
+  /** Content after the text, inside the clear button when there is one. */
+  endSideChild?: React.ReactNode
+  /** @deprecated Use `startSideClassName`. Removed in 3.0. */
   leftSideClassName?: string
+  /** @deprecated Use `startSideChild`. Removed in 3.0. */
   leftSideChild?: React.ReactNode
+  /** @deprecated Use `endSideChild`. Removed in 3.0. */
   rightSideChild?: React.ReactNode
   clearLabel?: string
   clearable?: boolean | 'auto'
   onClear?: () => void
 }
 
-const convertTypeToLeftComponent = (type: InputType | undefined) => {
+const convertTypeToStartComponent = (type: InputType | undefined) => {
   const mapping: Partial<Record<InputType, React.ReactNode>> = {
     search: <BsSearch aria-hidden="true" />
   }
@@ -171,9 +180,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       id,
       className,
       formClassName,
+      startSideClassName: startSideClassNameProp,
       leftSideClassName,
       variant,
       size,
+      startSideChild: startSideChildProp,
+      endSideChild: endSideChildProp,
       leftSideChild,
       rightSideChild,
       label,
@@ -257,11 +269,30 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     }
 
-    const leftSideComponent =
-      leftSideChild === undefined
-        ? convertTypeToLeftComponent(type)
-        : leftSideChild
-    const rightSideComponent = rightSideChild ?? (
+    const startSideChild = resolveRenamedProp(
+      'Input',
+      { current: 'startSideChild', deprecated: 'leftSideChild' },
+      startSideChildProp,
+      leftSideChild
+    )
+    const endSideChild = resolveRenamedProp(
+      'Input',
+      { current: 'endSideChild', deprecated: 'rightSideChild' },
+      endSideChildProp,
+      rightSideChild
+    )
+    const startSideClassName = resolveRenamedProp(
+      'Input',
+      { current: 'startSideClassName', deprecated: 'leftSideClassName' },
+      startSideClassNameProp,
+      leftSideClassName
+    )
+
+    const startSideComponent =
+      startSideChild === undefined
+        ? convertTypeToStartComponent(type)
+        : startSideChild
+    const endSideComponent = endSideChild ?? (
       <BsX strokeWidth={0.6} aria-hidden="true" />
     )
 
@@ -269,9 +300,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div
         className={cn(formVariants({ variant: state, size }), formClassName)}
       >
-        {leftSideComponent && (
-          <div className={cn(leftSideVariants(), leftSideClassName)}>
-            {leftSideComponent}
+        {startSideComponent && (
+          <div className={cn(startSideVariants(), startSideClassName)}>
+            {startSideComponent}
           </div>
         )}
         <input
@@ -300,11 +331,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
          * along with the input. A read-only field gets no button at all --
          * disabling it there would also trip `[&:has(:disabled)]` on the field
          * and give a read-only field the disabled look.
-         * A `rightSideChild` is still shown there, just not as a button.
+         * An `endSideChild` is still shown there, just not as a button.
          */}
         {props.readOnly || !showClearButton ? (
-          rightSideChild && (
-            <div className={rightSideVariants()}>{rightSideChild}</div>
+          endSideChild && (
+            <div className={endSideVariants()}>{endSideChild}</div>
           )
         ) : (
           <button
@@ -312,9 +343,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             onClick={handleClear}
             aria-label={clearLabel}
             disabled={props.disabled}
-            className={rightSideVariants()}
+            className={endSideVariants()}
           >
-            {rightSideComponent}
+            {endSideComponent}
           </button>
         )}
       </div>

@@ -123,8 +123,8 @@ which is what a set of checkboxes already is once it is submitted.
     </tr>
     <tr>
       <td>labelPosition</td>
-      <td>`"left" | "right"`</td>
-      <td>`"right"`</td>
+      <td>`"start" | "end"`</td>
+      <td>`"end"`</td>
     </tr>
     <tr>
       <td>disabled</td>
@@ -133,6 +133,9 @@ which is what a set of checkboxes already is once it is submitted.
     </tr>
   </tbody>
 </table>
+
+`"left"` and `"right"` are the old values of `labelPosition`. They still work, as
+`"start"` and `"end"`, but are deprecated and will be removed in 3.0.
 
 `className` lands on the `<fieldset>`, which is the group's outermost element
 and the one to size or space. The gaps between the options are `orientation`'s

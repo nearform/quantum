@@ -73,7 +73,7 @@ const CheckboxGroupItem = React.forwardRef<
         label={label}
         hint={hint}
         disabled={isDisabled}
-        labelPosition={choiceGroup?.labelPosition ?? 'right'}
+        labelPosition={choiceGroup?.labelPosition ?? 'end'}
       >
         <Checkbox
           ref={ref}

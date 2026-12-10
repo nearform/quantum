@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
 
+import type { LogicalSide } from '../lib/deprecated.ts'
 import { assertsInvalid, cn, type AriaInvalid } from '../lib/utils.ts'
 import { FieldError } from './FormGroup/index.tsx'
 import { Label } from './Label/index.tsx'
@@ -53,23 +54,23 @@ const choiceGroupItemsVariants = cva('flex', {
       horizontal: ['flex-row', 'flex-wrap', 'gap-x-6', 'gap-y-3']
     },
     labelPosition: {
-      left: '',
-      right: ''
+      start: '',
+      end: ''
     }
   },
   compoundVariants: [
-    { orientation: 'vertical', labelPosition: 'left', class: 'items-end' }
+    { orientation: 'vertical', labelPosition: 'start', class: 'items-end' }
   ],
   defaultVariants: {
     orientation: 'vertical',
-    labelPosition: 'right'
+    labelPosition: 'end'
   }
 })
 
 interface ChoiceGroupContextValue {
   /** Whether the group's controls should be marked `aria-invalid`. */
   invalid: boolean
-  labelPosition: 'left' | 'right'
+  labelPosition: LogicalSide
   /**
    * Whether the group as a whole is disabled. Published because an option's
    * label has to dim with its control, and a radio disabled by its group is
@@ -228,7 +229,7 @@ interface ChoiceItemProps {
   label?: React.ReactNode
   hint?: React.ReactNode
   disabled?: boolean
-  labelPosition: 'left' | 'right'
+  labelPosition: LogicalSide
   /** The checkbox or radio itself. */
   children: React.ReactNode
 }
@@ -262,13 +263,13 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
     <div
       className={cn(
         'grid gap-0.5',
-        labelPosition === 'left' && 'justify-items-end'
+        labelPosition === 'start' && 'justify-items-end'
       )}
     >
       {label && (
         <Label
           htmlFor={controlId}
-          align={labelPosition === 'left' ? 'right' : 'left'}
+          align={labelPosition === 'start' ? 'end' : 'start'}
           // The library's disabled label treatment, applied here rather than
           // left to `Label`'s own `peer-disabled:`, which needs the control to
           // be the label's previous sibling -- here it is a sibling of this
@@ -285,7 +286,7 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
           id={descriptionId}
           className={cn(
             choiceHintVariants(),
-            labelPosition === 'left' && 'text-end'
+            labelPosition === 'start' && 'text-end'
           )}
         >
           {hint}
@@ -296,9 +297,9 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
 
   return (
     <div className="flex items-start gap-2">
-      {labelPosition === 'left' && text}
+      {labelPosition === 'start' && text}
       {children}
-      {labelPosition === 'right' && text}
+      {labelPosition === 'end' && text}
     </div>
   )
 }

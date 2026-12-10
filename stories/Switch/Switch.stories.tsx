@@ -48,7 +48,7 @@ export const WithLabelOnTheLeft: Story = {
       htmlFor="withLabelOnTheLeftId"
       label="Label"
       hint="This is a hint"
-      position="left"
+      position="start"
     >
       <Switch id="withLabelOnTheLeftId" {...props} />
     </ControlLabel>
