@@ -19,6 +19,14 @@ import {
   CheckboxGroup,
   CheckboxGroupItem
 } from '../src/components/CheckboxGroup'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '../src/components/Table'
 import { resetDeprecationWarnings } from '../src/lib/deprecated'
 
 let warn: jest.SpiedFunction<typeof console.warn>
@@ -243,6 +251,56 @@ describe('side values', () => {
       'Label: `align="right"` is deprecated and will be removed in 3.0. ' +
         'Use `align="end"` instead.'
     )
+  })
+})
+
+describe('Table align', () => {
+  const table = (align: React.ComponentProps<typeof TableCell>['align']) =>
+    html(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead align={align} onSort={() => {}}>
+              Amount
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell align={align}>12</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+
+  it('aligns end cells and puts the sort icon first for end', () => {
+    const markup = table('end')
+    expect(markup.match(/text-end/g)).toHaveLength(2)
+    expect(markup).toContain('flex-row-reverse')
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['left', 'start'],
+    ['right', 'end']
+  ] as const)('renders align="%s" as "%s"', (physical, logical) => {
+    expect(table(physical)).toBe(table(logical))
+  })
+
+  it('warns once per component for a deprecated value', () => {
+    table('right')
+    table('right')
+    expect(warn.mock.calls.map(([message]) => message)).toEqual([
+      'TableHead: `align="right"` is deprecated and will be removed in 3.0. ' +
+        'Use `align="end"` instead.',
+      'TableCell: `align="right"` is deprecated and will be removed in 3.0. ' +
+        'Use `align="end"` instead.'
+    ])
+  })
+
+  it('does not warn for center', () => {
+    table('center')
+    expect(warn).not.toHaveBeenCalled()
   })
 })
 

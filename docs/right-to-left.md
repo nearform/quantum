@@ -78,6 +78,7 @@ label, which is the right-hand side in RTL.
 | CheckboxGroup, RadioGroup (and so their items) | `labelPosition: 'start' \| 'end'`                        |
 | ControlLabel                                   | `position: 'start' \| 'end'`                             |
 | Label                                          | `align: 'start' \| 'end'`                                |
+| TableHead, TableCell                           | `align: 'start' \| 'center' \| 'end'`                    |
 
 The old physical names (`leftSideChild`, `rightSideChild`, `leftSideClassName`,
 `rightSideClassName`, and the values `'left'` and `'right'`) still work and mean
