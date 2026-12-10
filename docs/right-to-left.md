@@ -31,8 +31,8 @@ export function App({ children }) {
   arrow keys in Tabs, Radio groups, Slider, menus and Calendar, which end of a
   Slider is the minimum, and which way Calendar's previous and next buttons
   point. Without it they behave as left-to-right. Toasts are the exception:
-  they are swiped off towards the edge they sit on, so they also follow
-  `dir="rtl"` on `<html>` without the provider.
+  they are swiped off towards the edge they sit on, so their swipe follows
+  the direction set on `<html>`, not the provider.
 
 `useDirection()` returns the provider's direction if you need it in your own
 components.

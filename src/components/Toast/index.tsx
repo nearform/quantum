@@ -35,7 +35,7 @@ function ToastProvider({
     documentDirection,
     noDocumentDirection
   )
-  const rtl = contextDir === 'rtl' || documentDir === 'rtl'
+  const rtl = (documentDir ?? contextDir) === 'rtl'
   return (
     <ToastPrimitive.Provider
       swipeDirection={swipeDirection ?? (rtl ? 'left' : 'right')}

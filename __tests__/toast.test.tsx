@@ -261,9 +261,12 @@ describe('Toast', () => {
 })
 
 describe('ToastProvider swipe direction', () => {
-  afterEach(() => {
-    document.documentElement.removeAttribute('dir')
-    document.documentElement.style.direction = ''
+  afterEach(async () => {
+    await act(async () => {
+      document.documentElement.removeAttribute('dir')
+      document.documentElement.style.direction = ''
+      await Promise.resolve()
+    })
   })
 
   const swipeDirection = (element: React.ReactElement) => {
@@ -290,7 +293,17 @@ describe('ToastProvider swipe direction', () => {
     expect(swipeDirection(toastIn())).toBe('left')
   })
 
-  it('swipes left inside a right-to-left DirectionProvider', () => {
+  it('follows the document over DirectionProvider, since the document places the viewport', () => {
+    expect(
+      swipeDirection(
+        <DirectionProvider dir="rtl">{toastIn()}</DirectionProvider>
+      )
+    ).toBe('right')
+  })
+
+  it('swipes left when DirectionProvider and the document are both right-to-left', () => {
+    document.documentElement.dir = 'rtl'
+    document.documentElement.style.direction = 'rtl'
     expect(
       swipeDirection(
         <DirectionProvider dir="rtl">{toastIn()}</DirectionProvider>
