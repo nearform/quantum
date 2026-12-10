@@ -4,6 +4,7 @@ const SEMANTIC = [
   'foreground',
   'background',
   'accent',
+  'highlight',
   'border',
   'feedback',
   'button',
@@ -54,6 +55,17 @@ export const darkScheme = Object.fromEntries(
 
 export const lightScheme = Object.fromEntries(
   schemeTokens.map(({ name, light }) => [`--color-${name}`, light])
+)
+
+export const highlightFollowers = schemeTokens.filter(({ light, dark }) =>
+  [light, dark].every(value => value.startsWith('var(--color-highlight,'))
+)
+
+export const followerScheme = Object.fromEntries(
+  highlightFollowers.map(({ name }) => [
+    `--color-${name}`,
+    'var(--color-highlight)'
+  ])
 )
 
 const withVariables = (node: Node, path: string[]): Node =>

@@ -1,10 +1,12 @@
 import { focusRing } from './colors/focus.ts'
-import { schemeTokens } from './colorScheme.ts'
+import { highlightFollowers, schemeTokens } from './colorScheme.ts'
 
 export type ThemeToken = {
   variable: string
   light?: string
   dark?: string
+  /** The token this one defaults to, so a theme may leave it out. */
+  follows?: string
 }
 
 export type ThemeTokenGroup = {
@@ -16,6 +18,8 @@ const COLOR_PURPOSES = {
   foreground: 'Text and icons on the page and its surfaces.',
   background: 'Page, surface, subtle and inverse fills.',
   accent: 'The brand emphasis fill and the text drawn on it.',
+  highlight:
+    'The brand colour for selected and current states, and the text drawn on it. The selected Card edge, the current StepsIndicator dot and the selected Calendar days follow it, so setting it alone recolours them all.',
   border: 'Control edges, dividers and overlay outlines.',
   feedback:
     'Success, warning, error and info: text, tints, field fills, rings and edges.',
@@ -40,6 +44,8 @@ const COLOR_PURPOSES = {
 
 export type ThemeColorGroup = keyof typeof COLOR_PURPOSES
 
+const followers = new Set(highlightFollowers.map(({ name }) => name))
+
 const colorGroup = (family: ThemeColorGroup): ThemeTokenGroup => ({
   purpose: COLOR_PURPOSES[family],
   tokens: schemeTokens
@@ -47,7 +53,8 @@ const colorGroup = (family: ThemeColorGroup): ThemeTokenGroup => ({
     .map(({ name, light, dark }) => ({
       variable: `--color-${name}`,
       light,
-      dark
+      dark,
+      ...(followers.has(name) && { follows: '--color-highlight' })
     }))
 })
 

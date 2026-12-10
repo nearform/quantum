@@ -24,6 +24,8 @@
   --color-accent: #000e38;
   --color-accent-foreground: #f4f8fa;
   --color-accent-alt: #0c3d60;
+  --color-highlight: #03e5a4;
+  --color-highlight-foreground: #111928;
   --color-border: #6B7280;
   --color-border-hover: #1F2A37;
   --color-border-focus: #0c3d60;
@@ -83,10 +85,10 @@
   --color-card-border: #6B7280;
   --color-card-border-hover: #1F2A37;
   --color-card-filled: #F5FAFF;
-  --color-card-selected: #03e5a4;
-  --color-calendar-selected: #000e38;
+  --color-card-selected: var(--color-highlight, #03e5a4);
+  --color-calendar-selected: var(--color-highlight, #03e5a4);
   --color-calendar-range: #9CA3AF;
-  --color-calendar-range-edge: #000e38;
+  --color-calendar-range-edge: var(--color-highlight, #03e5a4);
   --color-calendar-range-foreground: #111928;
   --color-calendar-outside: #6B7280;
   --color-checkbox-selected-row: #6B7280;
@@ -96,7 +98,7 @@
   --color-scrollbar-thumb: #9CA3AF;
   --color-separator: #D1D5DB;
   --color-slider-thumb-disabled: #374151;
-  --color-steps-selected: #03e5a4;
+  --color-steps-selected: var(--color-highlight, #03e5a4);
   --color-stepper-current: #111928;
   --color-stepper-current-foreground: #FFF;
   --color-tabs-count: #FFF;
@@ -288,6 +290,12 @@
    registers the same rules through `addBase` for consumers who never import
    this stylesheet. */
 @layer base {
+  [data-theme] {
+    --color-card-selected: var(--color-highlight);
+    --color-calendar-selected: var(--color-highlight);
+    --color-calendar-range-edge: var(--color-highlight);
+    --color-steps-selected: var(--color-highlight);
+  }
   [data-theme="dark"] {
     color-scheme: dark;
     --color-foreground: #FFF;
@@ -302,6 +310,8 @@
     --color-accent: #f4f8fa;
     --color-accent-foreground: #000e38;
     --color-accent-alt: #4B5563;
+    --color-highlight: #03e5a4;
+    --color-highlight-foreground: #111928;
     --color-border: #6B7280;
     --color-border-hover: #97a1b8;
     --color-border-focus: #9CA3AF;
@@ -353,10 +363,10 @@
     --color-card-border: #374151;
     --color-card-border-hover: #9CA3AF;
     --color-card-filled: #000e38;
-    --color-card-selected: #03e5a4;
-    --color-calendar-selected: #03e5a4;
+    --color-card-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-selected: var(--color-highlight, #03e5a4);
     --color-calendar-range: #374151;
-    --color-calendar-range-edge: #03e5a4;
+    --color-calendar-range-edge: var(--color-highlight, #03e5a4);
     --color-calendar-range-foreground: #FFF;
     --color-calendar-outside: #9CA3AF;
     --color-checkbox-selected-row: #9CA3AF;
@@ -366,7 +376,7 @@
     --color-scrollbar-thumb: #E5E7EB;
     --color-separator: #374151;
     --color-slider-thumb-disabled: #D1D5DB;
-    --color-steps-selected: #f4f8fa;
+    --color-steps-selected: var(--color-highlight, #03e5a4);
     --color-stepper-current: #000;
     --color-stepper-current-foreground: #FFF;
     --color-tabs-count: #FFF;
@@ -388,6 +398,8 @@
     --color-accent: #000e38;
     --color-accent-foreground: #f4f8fa;
     --color-accent-alt: #0c3d60;
+    --color-highlight: #03e5a4;
+    --color-highlight-foreground: #111928;
     --color-border: #6B7280;
     --color-border-hover: #1F2A37;
     --color-border-focus: #0c3d60;
@@ -439,10 +451,10 @@
     --color-card-border: #6B7280;
     --color-card-border-hover: #1F2A37;
     --color-card-filled: #F5FAFF;
-    --color-card-selected: #03e5a4;
-    --color-calendar-selected: #000e38;
+    --color-card-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-selected: var(--color-highlight, #03e5a4);
     --color-calendar-range: #9CA3AF;
-    --color-calendar-range-edge: #000e38;
+    --color-calendar-range-edge: var(--color-highlight, #03e5a4);
     --color-calendar-range-foreground: #111928;
     --color-calendar-outside: #6B7280;
     --color-checkbox-selected-row: #6B7280;
@@ -452,7 +464,7 @@
     --color-scrollbar-thumb: #9CA3AF;
     --color-separator: #D1D5DB;
     --color-slider-thumb-disabled: #374151;
-    --color-steps-selected: #03e5a4;
+    --color-steps-selected: var(--color-highlight, #03e5a4);
     --color-stepper-current: #111928;
     --color-stepper-current-foreground: #FFF;
     --color-tabs-count: #FFF;

@@ -1,5 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
-import { darkScheme, lightScheme } from './colorScheme.ts'
+import { darkScheme, followerScheme, lightScheme } from './colorScheme.ts'
 
 const reset = '.quantum-reset'
 
@@ -7,8 +7,10 @@ const MONO = defaultTheme.fontFamily.mono.join(', ')
 
 export const DARK_THEME = '[data-theme="dark"]'
 export const LIGHT_THEME = '[data-theme="light"]'
+export const ANY_THEME = '[data-theme]'
 
 export default {
+  [ANY_THEME]: followerScheme,
   [DARK_THEME]: {
     colorScheme: 'dark',
     ...darkScheme

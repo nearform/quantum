@@ -107,7 +107,7 @@ const calendarVariants = cva([], {
       selected: [
         'font-semibold',
         'bg-calendar-selected',
-        'text-foreground-inverse'
+        'text-highlight-foreground'
       ],
       outside: ['not-data-selected:text-calendar-outside'],
       disabled: ['text-disabled-foreground']
@@ -120,7 +120,7 @@ const calendarVariants = cva([], {
  * `<td>`. `!` pins the range surface above `selected`'s rather than leaving the
  * winner to the order Tailwind happens to emit the two backgrounds in.
  */
-const rangeEdge = ['bg-calendar-range-edge!', 'text-foreground-inverse!']
+const rangeEdge = ['bg-calendar-range-edge!', 'text-highlight-foreground!']
 
 function CalendarChevron(props: React.ComponentProps<typeof Chevron>) {
   switch (props.orientation) {

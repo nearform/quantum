@@ -37,6 +37,7 @@ const SEMANTIC = [
   'foreground',
   'background',
   'accent',
+  'highlight',
   'border',
   'feedback',
   'button',
