@@ -85,6 +85,34 @@ Quantum leaves `:root` alone, so a page without a theme keeps its own
 Themes nest: `data-theme="light"` on a wrapper inside a dark page gives that
 wrapper the light values, for a light pane next to a dark one.
 
+### Paint the page yourself
+
+A theme switches tokens, not the page. The theme blocks set colour variables
+and `color-scheme` only, and Quantum doesn't style `<html>` or `<body>`, so the
+page keeps the browser's default background and text colour, never the theme's
+`background` and `foreground`. Components that colour their text but paint no
+background of their own, such as Label, Breadcrumb and Stats, then sit on
+whatever the browser drew: on a white page, the dark theme's light text is
+barely readable.
+
+Apply the theme's colours to `<body>` (or your app's root element):
+
+```html
+<html data-theme="dark">
+  <body class="bg-background text-foreground">
+```
+
+Do the same on each nested pane. Without it, the pane gets the new tokens but
+keeps the text colour it inherits from the page and has no background of its
+own:
+
+```html
+<div data-theme="light" class="bg-background text-foreground">
+```
+
+Quantum leaves this to you rather than adding a `body` rule, so it doesn't fight
+your app's own page colours.
+
 That includes overlays. Popover, Select, SortAndShow, the SplitButton menu, the
 DateInput calendar and Modal render at the end of `<body>`, outside the pane
 they were opened from, so each one copies the nearest `data-theme` around it
