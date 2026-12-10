@@ -15,6 +15,7 @@ import {
   ToastTitle,
   ToastViewport
 } from '../src/components/Toast'
+import { DirectionProvider } from '../src/direction'
 import type { ToastProps } from '../src/components/Toast'
 
 const actEnvironment = globalThis as typeof globalThis & {
@@ -256,5 +257,58 @@ describe('Toast', () => {
     expect(
       document.body.querySelector('[aria-live]')!.getAttribute('aria-live')
     ).toBe('polite')
+  })
+})
+
+describe('ToastProvider swipe direction', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('dir')
+    document.documentElement.style.direction = ''
+  })
+
+  const swipeDirection = (element: React.ReactElement) => {
+    mount(element)
+    return toast()!.getAttribute('data-swipe-direction')
+  }
+
+  const toastIn = (providerProps = {}) => (
+    <ToastProvider {...providerProps}>
+      <Toast open>
+        <ToastTitle>Saved</ToastTitle>
+      </Toast>
+      <ToastViewport />
+    </ToastProvider>
+  )
+
+  it('swipes right by default', () => {
+    expect(swipeDirection(toastIn())).toBe('right')
+  })
+
+  it('swipes left when the document is right-to-left', () => {
+    document.documentElement.dir = 'rtl'
+    document.documentElement.style.direction = 'rtl'
+    expect(swipeDirection(toastIn())).toBe('left')
+  })
+
+  it('swipes left inside a right-to-left DirectionProvider', () => {
+    expect(
+      swipeDirection(
+        <DirectionProvider dir="rtl">{toastIn()}</DirectionProvider>
+      )
+    ).toBe('left')
+  })
+
+  it('follows the document direction when it changes later', async () => {
+    expect(swipeDirection(toastIn())).toBe('right')
+    await act(async () => {
+      document.documentElement.style.direction = 'rtl'
+      await Promise.resolve()
+    })
+    expect(toast()!.getAttribute('data-swipe-direction')).toBe('left')
+  })
+
+  it('keeps an explicit swipeDirection', () => {
+    document.documentElement.style.direction = 'rtl'
+    expect(swipeDirection(toastIn({ swipeDirection: 'up' }))).toBe('up')
   })
 })

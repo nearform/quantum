@@ -29,9 +29,10 @@ export function App({ children }) {
   page with no overlays.
 - **`DirectionProvider`** tells the interactive components which way is which:
   arrow keys in Tabs, Radio groups, Slider, menus and Calendar, which end of a
-  Slider is the minimum, which way Calendar's previous and next buttons point,
-  and which way a Toast is swiped away. Without it they behave as
-  left-to-right.
+  Slider is the minimum, and which way Calendar's previous and next buttons
+  point. Without it they behave as left-to-right. Toasts are the exception:
+  they are swiped off towards the edge they sit on, so they also follow
+  `dir="rtl"` on `<html>` without the provider.
 
 `useDirection()` returns the provider's direction if you need it in your own
 components.

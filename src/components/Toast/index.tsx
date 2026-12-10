@@ -11,14 +11,34 @@ import { cn } from '../../lib/utils.ts'
 
 const focusClasses = ['outline-hidden', 'focus-visible:focus-ring']
 
+const subscribeToDocumentDirection = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['dir', 'style', 'class']
+  })
+  return () => observer.disconnect()
+}
+
+const documentDirection = () =>
+  getComputedStyle(document.documentElement).direction
+
+const noDocumentDirection = () => undefined
+
 function ToastProvider({
   swipeDirection,
   ...props
 }: React.ComponentProps<typeof ToastPrimitive.Provider>) {
-  const dir = useDirection()
+  const contextDir = useDirection()
+  const documentDir = React.useSyncExternalStore(
+    subscribeToDocumentDirection,
+    documentDirection,
+    noDocumentDirection
+  )
+  const rtl = contextDir === 'rtl' || documentDir === 'rtl'
   return (
     <ToastPrimitive.Provider
-      swipeDirection={swipeDirection ?? (dir === 'rtl' ? 'left' : 'right')}
+      swipeDirection={swipeDirection ?? (rtl ? 'left' : 'right')}
       {...props}
     />
   )
