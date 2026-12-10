@@ -3,9 +3,17 @@
  */
 import { describe, expect, it, jest } from '@jest/globals'
 import * as React from 'react'
-import { createEvent, fireEvent, render, screen } from '@testing-library/react'
+import {
+  act,
+  createEvent,
+  fireEvent,
+  render,
+  screen
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
+import * as RadioGroup from '@radix-ui/react-radio-group'
+import * as Select from '@radix-ui/react-select'
 
 import { Button } from '../src/components/Button'
 import { HeroButton } from '../src/components/HeroButton'
@@ -18,6 +26,7 @@ import {
 } from '../src/components/Modal'
 
 type Handlers = {
+  role?: React.AriaRole
   onClick?: React.MouseEventHandler<HTMLButtonElement>
   onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>
   onPointerEnter?: React.PointerEventHandler<HTMLButtonElement>
@@ -50,7 +59,10 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
         <Component aria-disabled="true" {...handlers} {...props} />
       </form>
     )
-    return { button: screen.getByRole('button', { name: 'Delete' }), handlers }
+    const button = props.role
+      ? screen.getByRole(props.role)
+      : screen.getByRole('button', { name: 'Delete' })
+    return { button, handlers }
   }
 
   it('does not run onClick when hovered and clicked', async () => {
@@ -73,7 +85,7 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
     expect(click.defaultPrevented).toBe(true)
   })
 
-  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
+  it.each(['{Enter}', ' '])(
     'does not run onClick or onKeyDown for %j',
     async key => {
       const user = userEvent.setup()
@@ -86,6 +98,60 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
       expect(handlers.onKeyDown).not.toHaveBeenCalled()
     }
   )
+
+  it.each(['ArrowDown', 'ArrowUp'])(
+    'passes %s to onKeyDown and keeps its default action',
+    key => {
+      const { button, handlers } = setup()
+
+      const keyDown = createEvent.keyDown(button, { key })
+      fireEvent(button, keyDown)
+
+      expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+      expect(keyDown.defaultPrevented).toBe(false)
+    }
+  )
+
+  it.each([
+    ['aria-haspopup', 'menu'],
+    ['role', 'combobox']
+  ] as const)(
+    'swallows ArrowDown on a popup trigger with %s',
+    (attribute, value) => {
+      const { button, handlers } = setup({ [attribute]: value } as Handlers)
+
+      const keyDown = createEvent.keyDown(button, { key: 'ArrowDown' })
+      fireEvent(button, keyDown)
+
+      expect(handlers.onKeyDown).not.toHaveBeenCalled()
+      expect(keyDown.defaultPrevented).toBe(true)
+    }
+  )
+
+  it.each(['true', 'false'] as const)(
+    'passes ArrowDown on for a disclosure with aria-expanded %s',
+    expanded => {
+      const { button, handlers } = setup({
+        'aria-expanded': expanded
+      } as Handlers)
+
+      const keyDown = createEvent.keyDown(button, { key: 'ArrowDown' })
+      fireEvent(button, keyDown)
+
+      expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+      expect(keyDown.defaultPrevented).toBe(false)
+    }
+  )
+
+  it('passes ArrowDown on when aria-haspopup is "false"', () => {
+    const { button, handlers } = setup({
+      'aria-haspopup': 'false'
+    } as Handlers)
+
+    fireEvent.keyDown(button, { key: 'ArrowDown' })
+
+    expect(handlers.onKeyDown).toHaveBeenCalledTimes(1)
+  })
 
   it('still passes other keys to onKeyDown', async () => {
     const user = userEvent.setup()
@@ -167,6 +233,35 @@ describe.each(components)('aria-disabled %s', (_name, Component) => {
       expect(screen.queryByRole('menu')).toBeNull()
     }
   )
+
+  it('does not open a Select trigger from the keyboard', async () => {
+    Element.prototype.scrollIntoView ??= () => {}
+    Element.prototype.hasPointerCapture ??= () => false
+    const user = userEvent.setup()
+    render(
+      <Select.Root>
+        <Select.Trigger asChild>
+          <Component aria-disabled="true" />
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Content>
+            <Select.Viewport>
+              <Select.Item value="one">
+                <Select.ItemText>One</Select.ItemText>
+              </Select.Item>
+            </Select.Viewport>
+          </Select.Content>
+        </Select.Portal>
+      </Select.Root>
+    )
+    const trigger = screen.getByRole('combobox')
+
+    trigger.focus()
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowUp}')
+
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
 
   it('stays focusable', async () => {
     const user = userEvent.setup()
@@ -346,5 +441,34 @@ describe.each([
     await user.click(screen.getByRole('button', { name: 'Open' }))
 
     expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+})
+
+describe.each([
+  ['Button', () => <Button aria-disabled="true">Free</Button>],
+  [
+    'IconButton',
+    () => <IconButton aria-disabled="true" icon={<svg />} label="Free" />
+  ],
+  ['HeroButton', () => <HeroButton aria-disabled="true">Free</HeroButton>]
+] as const)('aria-disabled %s in a roving focus group', (_name, renderItem) => {
+  it('lets ArrowDown move focus to the next item', async () => {
+    render(
+      <RadioGroup.Root aria-label="Plan" orientation="vertical">
+        <RadioGroup.Item value="free" asChild>
+          {renderItem()}
+        </RadioGroup.Item>
+        <RadioGroup.Item value="pro">Pro</RadioGroup.Item>
+      </RadioGroup.Root>
+    )
+    const [disabled, next] = screen.getAllByRole('radio')
+
+    await act(async () => {
+      disabled.focus()
+      fireEvent.keyDown(disabled, { key: 'ArrowDown' })
+      await new Promise(resolve => setTimeout(resolve))
+    })
+
+    expect(document.activeElement).toBe(next)
   })
 })

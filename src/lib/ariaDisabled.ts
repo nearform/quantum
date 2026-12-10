@@ -18,7 +18,21 @@ interface GuardableChildProps extends ActivationHandlers<HTMLElement> {
   role?: React.AriaRole | undefined
 }
 
-const activationKeys = new Set(['Enter', ' ', 'ArrowUp', 'ArrowDown'])
+const activationKeys = new Set(['Enter', ' '])
+
+const popupOpenKeys = new Set(['ArrowUp', 'ArrowDown'])
+
+const isPopupTrigger = (element: HTMLElement) => {
+  const hasPopup = element.getAttribute('aria-haspopup')
+  return (
+    (hasPopup !== null && hasPopup !== 'false') ||
+    element.getAttribute('role') === 'combobox'
+  )
+}
+
+const blocksKey = (event: React.KeyboardEvent<HTMLElement>) =>
+  activationKeys.has(event.key) ||
+  (popupOpenKeys.has(event.key) && isPopupTrigger(event.currentTarget))
 
 export const isAriaDisabled = (value: Booleanish): boolean =>
   value === true || value === 'true'
@@ -43,7 +57,7 @@ const guard = <E extends HTMLElement>(
   onMouseDown: ignore,
   onPointerDown,
   onKeyDown: event => {
-    if (activationKeys.has(event.key)) {
+    if (blocksKey(event)) {
       event.preventDefault()
       return
     }
