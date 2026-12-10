@@ -26,6 +26,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - name: Check a fresh install of the packed package
+        run: npm run check:packed
       - name: Build Storybook
         run: npm run build-storybook --quiet
 
