@@ -176,3 +176,36 @@ export const CalendarRange: Story = {
     await expect(rect(day(10)).left).toBeGreaterThan(rect(day(12)).right)
   }
 }
+
+const pointsRight = (svg: SVGElement) =>
+  svg.querySelector('path')!.getAttribute('d')!.startsWith('M1 8') !==
+  isMirrored(svg)
+
+export const CalendarNavLayouts: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-6">
+      {([undefined, 'around', 'after'] as const).map(navLayout => (
+        <section
+          key={navLayout ?? 'default'}
+          aria-label={navLayout ?? 'default'}
+        >
+          <Calendar defaultMonth={new Date(2024, 5, 1)} navLayout={navLayout} />
+        </section>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const layout of ['default', 'around', 'after']) {
+      const calendar = within(
+        within(canvasElement).getByRole('region', { name: layout })
+      )
+      const previous = calendar.getByRole('button', { name: /previous month/i })
+      const next = calendar.getByRole('button', { name: /next month/i })
+      await expect({
+        layout,
+        previous: pointsRight(previous.querySelector('svg')!),
+        next: pointsRight(next.querySelector('svg')!)
+      }).toEqual({ layout, previous: true, next: false })
+    }
+  }
+}
