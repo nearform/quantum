@@ -20,11 +20,8 @@ const isBuiltIn = (name: string | null): name is 'light' | 'dark' =>
 
 const appThemes = new Set<string>()
 
-/**
- * The pair the toggle switches between and the system picks from. Every
- * mounted toggle writes its own, so with the defaults it is Quantum's own.
- */
-const pair = { light: 'light', dark: 'dark' }
+/** The pair a toggle switches between and the system picks from. */
+type ThemePair = { light: string; dark: string }
 
 const isKnown = (name: string | null): name is Theme =>
   isBuiltIn(name) || (name !== null && appThemes.has(name))
@@ -51,17 +48,17 @@ function systemQuery(): MediaQueryList | null {
     : null
 }
 
-const systemTheme = (): Theme =>
+const systemTheme = (pair: ThemePair): Theme =>
   systemQuery()?.matches ? pair.dark : pair.light
 
-const followsSystem = (name: string) =>
+const followsSystem = (name: string, pair: ThemePair) =>
   isBuiltIn(name) || name === pair.light || name === pair.dark
 
-function resolveTheme(): Theme {
+function resolveTheme(pair: ThemePair): Theme {
   return (
     readStored() ??
     document.documentElement.getAttribute(THEME_ATTRIBUTE) ??
-    systemTheme()
+    systemTheme(pair)
   )
 }
 
@@ -74,7 +71,7 @@ function applyTheme(theme: Theme) {
   notify()
 }
 
-function subscribe(onChange: () => void) {
+function subscribe(onChange: () => void, getPair: () => ThemePair) {
   listeners.add(onChange)
 
   const observer = new MutationObserver(onChange)
@@ -85,11 +82,16 @@ function subscribe(onChange: () => void) {
 
   const media = systemQuery()
   const onSystemChange = () => {
-    if (!readStored() && followsSystem(getSnapshot())) applyTheme(systemTheme())
+    const pair = getPair()
+    if (!readStored() && followsSystem(getSnapshot(), pair)) {
+      applyTheme(systemTheme(pair))
+    }
   }
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY && event.key !== null) return
-    applyTheme(isKnown(event.newValue) ? event.newValue : systemTheme())
+    applyTheme(
+      isKnown(event.newValue) ? event.newValue : systemTheme(getPair())
+    )
   }
   media?.addEventListener('change', onSystemChange)
   window.addEventListener('storage', onStorage)
@@ -127,6 +129,9 @@ interface ThemeToggleProps extends Omit<
   /**
    * The theme a click switches to from any other, and the one followed when
    * the system prefers dark and nothing is stored. Counts as a known theme.
+   *
+   * Each toggle keeps its own `light` and `dark`, but a page has only one
+   * system preference to follow: give every toggle on a page the same pair.
    */
   dark?: string
   lightLabel?: string
@@ -146,8 +151,15 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
     },
     ref
   ) => {
+    const pair = React.useRef<ThemePair>({ light, dark })
+
+    const subscribeWithPair = React.useCallback(
+      (onChange: () => void) => subscribe(onChange, () => pair.current),
+      []
+    )
+
     const theme = React.useSyncExternalStore(
-      subscribe,
+      subscribeWithPair,
       getSnapshot,
       getServerSnapshot
     )
@@ -156,12 +168,11 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
       themes?.forEach(name => appThemes.add(name))
       appThemes.add(light)
       appThemes.add(dark)
-      pair.light = light
-      pair.dark = dark
+      pair.current = { light, dark }
     }, [themes, light, dark])
 
     React.useEffect(() => {
-      applyTheme(resolveTheme())
+      applyTheme(resolveTheme(pair.current))
     }, [])
 
     const toggle = () => {

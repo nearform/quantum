@@ -288,6 +288,17 @@ describe('ThemeToggle', () => {
       expect(html.dataset.theme).toBe('ocean-light')
     })
 
+    it('keeps its own pair when a toggle with another pair mounts later', () => {
+      mount(<OceanToggle />)
+      const other = roots.length
+      mount(<ThemeToggle />)
+      act(() => roots.splice(other, 1)[0].unmount())
+
+      setSystemDark(true)
+
+      expect(html.dataset.theme).toBe('ocean-dark')
+    })
+
     it('keeps a stored choice when the system changes', () => {
       localStorage.setItem('theme', 'ocean-light')
       mount(<OceanToggle />)
