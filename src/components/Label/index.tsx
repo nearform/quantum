@@ -4,6 +4,11 @@ import * as React from 'react'
 import * as LabelPrimitive from '@radix-ui/react-label'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 
 const labelVariants = cva(
@@ -27,12 +32,12 @@ const labelVariants = cva(
 const alignVariants = cva('', {
   variants: {
     align: {
-      left: 'text-start',
-      right: 'text-end'
+      start: 'text-start',
+      end: 'text-end'
     }
   },
   defaultVariants: {
-    align: 'left'
+    align: 'start'
   }
 })
 
@@ -47,13 +52,18 @@ interface LabelProps
    * `htmlFor`. `FormGroup` wires it to its control automatically.
    */
   hintId?: string
-  align?: 'left' | 'right'
+  /**
+   * Which edge the text lines up with. `'left'` and `'right'` are deprecated
+   * aliases for `'start'` and `'end'`, removed in 3.0.
+   */
+  align?: LogicalSide | PhysicalSide
 }
 
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   LabelProps
->(({ className, size, hint, hintId, align, ...props }, ref) => {
+>(({ className, size, hint, hintId, align: alignProp, ...props }, ref) => {
+  const align = toLogicalSide('Label', 'align', alignProp)
   const generatedId = React.useId()
   const resolvedHintId =
     hintId ?? (props.htmlFor ? `${props.htmlFor}-hint` : `${generatedId}-hint`)

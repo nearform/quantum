@@ -35,7 +35,7 @@ const isMirrored = (el: Element) => getComputedStyle(el).scale.startsWith('-1')
 export const Controls: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-6">
-      <Button leftSideChild={<BsPlus data-testid="button-icon" />}>
+      <Button startSideChild={<BsPlus data-testid="button-icon" />}>
         Add item
       </Button>
       <ControlLabel htmlFor="rtl-switch-off" label="Notifications">

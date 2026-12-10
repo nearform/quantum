@@ -50,19 +50,30 @@ components.
 
 ## Props named after a side
 
-Some props still have physical names: `leftSideChild` and `rightSideChild`
-(Button, HeroButton, Input), `labelPosition: 'left' | 'right'`
-(choice groups), `position: 'left' | 'right'` (ControlLabel) and
-`align: 'left' | 'right'` (Label). They already behave as **start** and
-**end**: `leftSideChild` is drawn at the start of the button, which is the
-right-hand side in RTL. Start and end names will be added alongside them.
+Props that place something on one side are named **start** and **end**, so
+they read correctly in either direction. `startSideChild` is drawn before the
+label, which is the right-hand side in RTL.
+
+| Component                                      | Prop                                                     |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| Button, HeroButton                             | `startSideChild` / `endSideChild`                        |
+| Button, HeroButton                             | `startSideClassName` / `endSideClassName`                |
+| Input                                          | `startSideChild` / `endSideChild` / `startSideClassName` |
+| CheckboxGroup, RadioGroup (and so their items) | `labelPosition: 'start' \| 'end'`                        |
+| ControlLabel                                   | `position: 'start' \| 'end'`                             |
+| Label                                          | `align: 'start' \| 'end'`                                |
+
+The old physical names (`leftSideChild`, `rightSideChild`, `leftSideClassName`,
+`rightSideClassName`, and the values `'left'` and `'right'`) still work and mean
+start and end. They are deprecated, warn once in development, and will be
+removed in 3.0. If you pass both an old and a new name, the new one wins.
 
 ## Your own content
 
 Quantum only lays out its own components. Text you pass in should carry its
 own direction where it differs from the page, for example
 `<span dir="ltr">` around a code, a URL or a phone number in Arabic text.
-Icons you pass in, such as a `leftSideChild` arrow, are not mirrored for you;
+Icons you pass in, such as a `startSideChild` arrow, are not mirrored for you;
 add `rtl:-scale-x-100` if one points along the reading direction.
 
 ## Checking a component

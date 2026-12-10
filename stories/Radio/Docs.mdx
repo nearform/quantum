@@ -97,8 +97,8 @@ takes, plus the group's own text and layout.
     </tr>
     <tr>
       <td>labelPosition</td>
-      <td>`"left" | "right"`</td>
-      <td>`"right"`</td>
+      <td>`"start" | "end"`</td>
+      <td>`"end"`</td>
     </tr>
     <tr>
       <td>value</td>
@@ -143,6 +143,9 @@ takes, plus the group's own text and layout.
   </tbody>
 </table>
 
+`"left"` and `"right"` are the old values of `labelPosition`. They still work, as
+`"start"` and `"end"`, but are deprecated and will be removed in 3.0.
+
 `orientation` lays the options out **and** sets which arrow keys move between
 them. It used to do only the second, so a horizontal group was a column you
 navigated with the left and right arrows; the two were never independent in
@@ -150,7 +153,7 @@ practice, because a reader arrows in the direction the options are drawn.
 
 `className` lands on the `<fieldset>`, which is the group's outermost element
 and the one to size or space. The gaps between the options are `orientation`'s
-job, and `labelPosition` is what right-aligns a column of left-hand labels —
+job, and `labelPosition` is what lines up a column of labels at the start —
 neither needs a class of its own any more.
 
 ## Radio

@@ -26,7 +26,7 @@ const meta = {
       control: 'inline-radio'
     },
     labelPosition: {
-      options: ['left', 'right'],
+      options: ['start', 'end'],
       control: 'inline-radio'
     },
     hint: { control: 'text' },
@@ -112,12 +112,12 @@ export const Horizontal: Story = {
 }
 
 /**
- * `labelPosition="left"` moves every label to the other side of its control
+ * `labelPosition="start"` moves every label to the other side of its control (the left in LTR)
  * and right-aligns the column, so the controls still line up.
  */
 export const LabelsOnTheLeft: Story = {
   args: {
-    labelPosition: 'left',
+    labelPosition: 'start',
     defaultValue: ['phone']
   }
 }

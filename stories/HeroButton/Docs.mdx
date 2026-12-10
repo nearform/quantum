@@ -34,7 +34,7 @@ Three sizes are available: `xl`, `lg` (default), and `md`.
 
 ## With icons
 
-Pass `leftSideChild` or `rightSideChild` to add an icon beside the label.
+Pass `startSideChild` or `endSideChild` to add an icon beside the label.
 
 <Canvas of={HeroButtonStories.LeftIcon} />
 
@@ -96,17 +96,22 @@ submit it. Pass `type="submit"` to a button that should submit the form.
       <td>`false`</td>
     </tr>
     <tr>
-      <td>leftSideChild</td>
+      <td>startSideChild</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>rightSideChild</td>
+      <td>endSideChild</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
   </tbody>
 </table>
+
+`leftSideChild`, `rightSideChild`, `leftSideClassName` and `rightSideClassName`
+are the old names for the `start` and `end` props. They still work, but are
+deprecated and will be removed in 3.0. If both names are passed, the new one
+wins.
 
 ## Example
 

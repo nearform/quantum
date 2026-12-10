@@ -406,7 +406,7 @@ describe('single-line items truncate', () => {
   })
 
   it('leaves Button side text out of the title', () => {
-    render(<Button rightSideChild="Ctrl+S">{LONG}</Button>)
+    render(<Button endSideChild="Ctrl+S">{LONG}</Button>)
     const button = screen.getByRole('button')
     setWidths(button.querySelector('[data-truncate]')!, 400)
 

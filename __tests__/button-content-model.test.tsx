@@ -15,13 +15,13 @@ describe('buttons contain only phrasing content', () => {
   it.each<[string, React.ReactElement]>([
     [
       'Button',
-      <Button key="b" leftSideChild={<i />} rightSideChild={<i />}>
+      <Button key="b" startSideChild={<i />} endSideChild={<i />}>
         Save
       </Button>
     ],
     [
       'HeroButton',
-      <HeroButton key="h" leftSideChild={<i />} rightSideChild={<i />}>
+      <HeroButton key="h" startSideChild={<i />} endSideChild={<i />}>
         Get started
       </HeroButton>
     ],

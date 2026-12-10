@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     label: 'Label',
-    position: 'right'
+    position: 'end'
   },
   render: props => (
     <ControlLabel htmlFor="defaultId" {...props}>
@@ -35,7 +35,7 @@ export const WithHintText: Story = {
   args: {
     label: 'Label',
     hint: 'This is a hint',
-    position: 'right'
+    position: 'end'
   },
   render: props => (
     <ControlLabel htmlFor="hintId" {...props}>
@@ -48,7 +48,7 @@ export const LeftLabel: Story = {
   args: {
     label: 'Label',
     hint: 'This is a hint',
-    position: 'left'
+    position: 'start'
   },
   render: props => (
     <RadioGroup>

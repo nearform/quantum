@@ -68,10 +68,7 @@ describe('HeroButton', () => {
 
   it('renders side children around the label', () => {
     render(
-      <HeroButton
-        leftSideChild={<span>L</span>}
-        rightSideChild={<span>R</span>}
-      >
+      <HeroButton startSideChild={<span>L</span>} endSideChild={<span>R</span>}>
         Label
       </HeroButton>
     )
@@ -82,7 +79,7 @@ describe('HeroButton', () => {
     const user = userEvent.setup()
     const onClick = jest.fn((event: React.MouseEvent) => event.preventDefault())
     render(
-      <HeroButton asChild rightSideChild={<span>→</span>} onClick={onClick}>
+      <HeroButton asChild endSideChild={<span>→</span>} onClick={onClick}>
         <a href="/start">Get started</a>
       </HeroButton>
     )

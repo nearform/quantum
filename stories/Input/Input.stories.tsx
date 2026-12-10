@@ -13,7 +13,7 @@ const meta = {
   },
   // // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/react/writing-docs/autodocs
   argTypes: {
-    leftSideChild: {
+    startSideChild: {
       control: false
     },
     clearable: {
@@ -82,7 +82,7 @@ export const LeftIcon: Story = {
     variant: 'primary',
     type: 'text',
     label: 'Full name',
-    leftSideChild: <BsPersonFill aria-hidden="true" />
+    startSideChild: <BsPersonFill aria-hidden="true" />
   }
 }
 

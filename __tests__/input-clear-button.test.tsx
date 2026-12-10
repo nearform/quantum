@@ -96,18 +96,18 @@ describe('Input clear button', () => {
     expect(clearButtonOf(container)).toBeNull()
   })
 
-  it('still shows a rightSideChild on a read-only field, outside any button', () => {
+  it('still shows an endSideChild on a read-only field, outside any button', () => {
     const container = mount(
       <Input
         type="text"
         variant="primary"
         defaultValue="x"
         readOnly
-        rightSideChild={<span data-testid="right-icon" />}
+        endSideChild={<span data-testid="end-icon" />}
         onClear={jest.fn()}
       />
     )
-    const icon = container.querySelector('[data-testid="right-icon"]')
+    const icon = container.querySelector('[data-testid="end-icon"]')
 
     expect(icon).not.toBeNull()
     expect(icon!.closest('button')).toBeNull()
@@ -137,15 +137,15 @@ describe('Input without onClear', () => {
     expect(container.querySelector('button')).toBeNull()
   })
 
-  it('shows a rightSideChild outside any button', () => {
+  it('shows an endSideChild outside any button', () => {
     const container = mount(
       <Input
         type="text"
         variant="primary"
-        rightSideChild={<span data-testid="right-icon" />}
+        endSideChild={<span data-testid="end-icon" />}
       />
     )
-    const icon = container.querySelector('[data-testid="right-icon"]')
+    const icon = container.querySelector('[data-testid="end-icon"]')
 
     expect(icon!.closest('button')).toBeNull()
   })

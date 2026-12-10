@@ -74,7 +74,7 @@ export const WithLabelOnTheLeft: Story = {
       htmlFor="withLabelOnTheLeftId"
       label="Label"
       hint="This is a hint"
-      position="left"
+      position="start"
     >
       <Checkbox id="withLabelOnTheLeftId" {...props} />
     </ControlLabel>

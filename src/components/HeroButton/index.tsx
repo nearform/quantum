@@ -4,6 +4,7 @@ import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import { inertChild } from '../../lib/inertChild.ts'
 import {
@@ -78,9 +79,19 @@ export interface HeroButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof heroButtonVariants> {
+  /** Content drawn before the label: on the left in LTR, on the right in RTL. */
+  startSideChild?: React.ReactNode
+  /** Content drawn after the label: on the right in LTR, on the left in RTL. */
+  endSideChild?: React.ReactNode
+  startSideClassName?: string
+  endSideClassName?: string
+  /** @deprecated Use `startSideChild`. Removed in 3.0. */
   leftSideChild?: React.ReactNode
+  /** @deprecated Use `endSideChild`. Removed in 3.0. */
   rightSideChild?: React.ReactNode
+  /** @deprecated Use `startSideClassName`. Removed in 3.0. */
   leftSideClassName?: string
+  /** @deprecated Use `endSideClassName`. Removed in 3.0. */
   rightSideClassName?: string
   children: React.ReactNode
   asChild?: boolean
@@ -94,6 +105,10 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       variant,
       children,
       size,
+      startSideChild: startSideChildProp,
+      endSideChild: endSideChildProp,
+      startSideClassName: startSideClassNameProp,
+      endSideClassName: endSideClassNameProp,
       leftSideChild,
       rightSideChild,
       leftSideClassName,
@@ -112,6 +127,31 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
   ) => {
     const sideChildClassed =
       'inline-flex items-center justify-center text-inherit text-justify'
+
+    const startSideChild = resolveRenamedProp(
+      'HeroButton',
+      { current: 'startSideChild', deprecated: 'leftSideChild' },
+      startSideChildProp,
+      leftSideChild
+    )
+    const endSideChild = resolveRenamedProp(
+      'HeroButton',
+      { current: 'endSideChild', deprecated: 'rightSideChild' },
+      endSideChildProp,
+      rightSideChild
+    )
+    const startSideClassName = resolveRenamedProp(
+      'HeroButton',
+      { current: 'startSideClassName', deprecated: 'leftSideClassName' },
+      startSideClassNameProp,
+      leftSideClassName
+    )
+    const endSideClassName = resolveRenamedProp(
+      'HeroButton',
+      { current: 'endSideClassName', deprecated: 'rightSideClassName' },
+      endSideClassNameProp,
+      rightSideClassName
+    )
 
     const Comp = asChild ? Slot : 'button'
     const inert = asChild && disabled
@@ -143,17 +183,17 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
         onKeyDown={handlers.onKeyDown}
         {...props}
       >
-        {leftSideChild ? (
-          <span className={cn(sideChildClassed, 'me-3', leftSideClassName)}>
-            {leftSideChild}
+        {startSideChild ? (
+          <span className={cn(sideChildClassed, 'me-3', startSideClassName)}>
+            {startSideChild}
           </span>
         ) : (
           <></>
         )}
         <Slottable>{asChild ? slotted : <span>{children}</span>}</Slottable>
-        {rightSideChild ? (
-          <span className={cn(sideChildClassed, 'ms-3', rightSideClassName)}>
-            {rightSideChild}
+        {endSideChild ? (
+          <span className={cn(sideChildClassed, 'ms-3', endSideClassName)}>
+            {endSideChild}
           </span>
         ) : (
           <></>

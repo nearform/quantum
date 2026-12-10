@@ -100,7 +100,7 @@ describe('Password native controls', () => {
   })
 })
 
-describe('Input leftSideChild', () => {
+describe('Input startSideChild', () => {
   it('shows the magnifier on a search field by default', () => {
     expect(
       svgCount(<Input type="search" variant="primary" aria-label="Search" />)
@@ -110,14 +110,14 @@ describe('Input leftSideChild', () => {
   it.each([
     ['null', null],
     ['false', false]
-  ])('removes the magnifier when leftSideChild is %s', (_, leftSideChild) => {
+  ])('removes the magnifier when startSideChild is %s', (_, startSideChild) => {
     expect(
       svgCount(
         <Input
           type="search"
           variant="primary"
           aria-label="Search"
-          leftSideChild={leftSideChild}
+          startSideChild={startSideChild}
         />
       )
     ).toBe(0)
@@ -129,7 +129,9 @@ describe('Input leftSideChild', () => {
         type="search"
         variant="primary"
         aria-label="Search"
-        leftSideChild={<BsPersonFill data-testid="person" aria-hidden="true" />}
+        startSideChild={
+          <BsPersonFill data-testid="person" aria-hidden="true" />
+        }
       />
     )
     expect(html.match(/<svg\b/g)).toHaveLength(1)

@@ -101,7 +101,7 @@ describe('Input dimensions', () => {
       <Input
         type="text"
         variant="primary"
-        leftSideChild={<BsPersonFill aria-hidden="true" />}
+        startSideChild={<BsPersonFill aria-hidden="true" />}
         onClear={() => {}}
       />
     )

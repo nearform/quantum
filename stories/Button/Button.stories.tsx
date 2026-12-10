@@ -125,20 +125,20 @@ export const Danger: Story = {
 export const LeftIcon: Story = {
   args: {
     variant: 'primary',
-    leftSideChild: <BsChevronLeft />
+    startSideChild: <BsChevronLeft />
   }
 }
 export const RightIcon: Story = {
   args: {
     variant: 'success',
-    rightSideChild: <BsChevronRight />
+    endSideChild: <BsChevronRight />
   }
 }
 export const BothIcon: Story = {
   args: {
     variant: 'tertiary',
-    leftSideChild: <BsChevronLeft />,
-    rightSideChild: <BsChevronRight />
+    startSideChild: <BsChevronLeft />,
+    endSideChild: <BsChevronRight />
   }
 }
 
@@ -244,7 +244,7 @@ export const LongContent: Story = {
   render: () => (
     <LongContentFrame>
       <Button>{longTitle}</Button>
-      <Button variant="secondary" rightSideChild={<BsChevronRight />}>
+      <Button variant="secondary" endSideChild={<BsChevronRight />}>
         Download {longWord}.pdf
       </Button>
     </LongContentFrame>

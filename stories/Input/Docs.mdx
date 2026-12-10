@@ -30,8 +30,8 @@ field when it is given an `onClear`. Giving it `type="search"` also puts a magni
 
 <Canvas of={InputStories.Search} />
 
-The magnifier can be swapped for another icon with `leftSideChild`, or removed
-with `leftSideChild={null}`. When the field has its own clear button (an
+The magnifier can be swapped for another icon with `startSideChild`, or removed
+with `startSideChild={null}`. When the field has its own clear button (an
 `onClear`, `clearable` not `false`, and not `readOnly`), the browser's search
 clear button is hidden, so ours is the only one and it always calls `onClear`.
 Otherwise the browser's button is left to its default behaviour.
@@ -43,7 +43,7 @@ Otherwise the browser's button is left to its default behaviour.
 ## Clear button
 
 The clear button is rendered when the field is given an `onClear`. Leave
-`onClear` out and there is no button; a `rightSideChild` is still shown, as
+`onClear` out and there is no button; an `endSideChild` is still shown, as
 decoration rather than a control.
 
 `clearable` decides when the button is shown:
@@ -125,7 +125,7 @@ A form that leaves `size` off every control is aligned: fields default to
 ## Icons
 
 The leading icon is drawn at 16×16 and the clear icon at 12×12, and the field
-sizes both of them, so an icon passed as `leftSideChild` or `rightSideChild`
+sizes both of them, so an icon passed as `startSideChild` or `endSideChild`
 comes out at the size the design specifies rather than at the `1em` that
 `react-icons` defaults to.
 
@@ -199,12 +199,12 @@ overruling it anyway.
       <td>-</td>
     </tr>
     <tr>
-      <td>leftSideChild</td>
+      <td>startSideChild</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>rightSideChild</td>
+      <td>endSideChild</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -214,12 +214,17 @@ overruling it anyway.
       <td>-</td>
     </tr>
     <tr>
-      <td>leftSideClassName</td>
+      <td>startSideClassName</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
   </tbody>
 </table>
+
+`leftSideChild`, `rightSideChild` and `leftSideClassName` are the old names for
+`startSideChild`, `endSideChild` and `startSideClassName`. They still work, but
+are deprecated and will be removed in 3.0. If both names are passed, the new one
+wins.
 
 ## Dark mode
 
@@ -239,7 +244,7 @@ be the one you could not read.
   than naming it. An `aria-describedby` you pass in is kept alongside the help
   text rather than replaced by it.
 - Both icons are hidden from assistive technology. An icon passed in as
-  `leftSideChild` or `rightSideChild` should be too — it repeats what the label
+  `startSideChild` or `endSideChild` should be too — it repeats what the label
   already says.
 
 ## Usage

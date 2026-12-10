@@ -1,6 +1,11 @@
 import * as React from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import {
   ChoiceGroupContext,
@@ -22,8 +27,11 @@ interface RadioGroupProps extends React.ComponentPropsWithoutRef<
    * both directions -- the same split `FormGroup` and `CheckboxGroup` draw.
    */
   invalid?: boolean
-  /** Which side of its control each label sits on. */
-  labelPosition?: 'left' | 'right'
+  /**
+   * Which side of its control each label sits on. `'left'` and `'right'` are
+   * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+   */
+  labelPosition?: LogicalSide | PhysicalSide
   /** Classes for the `<fieldset>` the group renders. */
   className?: string
 }
@@ -59,7 +67,7 @@ const RadioGroup = React.forwardRef<
       hint,
       error,
       invalid,
-      labelPosition = 'right',
+      labelPosition: labelPositionProp = 'end',
       orientation = 'vertical',
       disabled,
       className,
@@ -67,6 +75,8 @@ const RadioGroup = React.forwardRef<
     },
     ref
   ) => {
+    const labelPosition =
+      toLogicalSide('RadioGroup', 'labelPosition', labelPositionProp) ?? 'end'
     const isInvalid = invalid ?? Boolean(error)
     const groupContext = React.useMemo(
       () => ({ invalid: isInvalid, labelPosition, disabled }),
