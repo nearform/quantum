@@ -288,6 +288,32 @@ describe('an open overlay whose pane theme changes', () => {
     expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe('light')
   })
 
+  it('keeps a data-theme the consumer sets after it was stamped', async () => {
+    document.documentElement.dataset.theme = 'light'
+    const { rerender } = openPopover('dark')
+    expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe('dark')
+    rerender(
+      <InPane theme="dark">
+        <Popover defaultOpen>
+          <PopoverTrigger>Filters</PopoverTrigger>
+          <PopoverContent
+            aria-label="Filter options"
+            {...({ 'data-theme': 'ocean-light' } as React.ComponentProps<
+              typeof PopoverContent
+            >)}
+          >
+            Body
+          </PopoverContent>
+        </Popover>
+      </InPane>
+    )
+    pane().dataset.theme = 'ocean-dark'
+    await new Promise(resolve => setTimeout(resolve, 0))
+    expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe(
+      'ocean-light'
+    )
+  })
+
   it('follows the pane through the hidden anchor', async () => {
     document.documentElement.dataset.theme = 'light'
     render(

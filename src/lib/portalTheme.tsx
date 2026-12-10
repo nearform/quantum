@@ -15,11 +15,15 @@ const controllerOf = (node: HTMLElement) => {
   return node.ownerDocument.querySelector(`[aria-controls~="${id}"]`)
 }
 
-const stamped = new WeakSet<HTMLElement>()
+const stamped = new WeakMap<HTMLElement, string>()
 
 const sync = (node: HTMLElement | null, source: Element | null) => {
   if (!node || !source) return
-  if (node.hasAttribute('data-theme') && !stamped.has(node)) return
+  const current = node.getAttribute('data-theme')
+  if (current !== null && current !== stamped.get(node)) {
+    stamped.delete(node)
+    return
+  }
   const theme = source.closest('[data-theme]')
   const inherited = node.parentElement?.closest('[data-theme]')
   if (!theme || theme === inherited) {
@@ -27,10 +31,8 @@ const sync = (node: HTMLElement | null, source: Element | null) => {
     return
   }
   const name = theme.getAttribute('data-theme') ?? ''
-  stamped.add(node)
-  if (node.getAttribute('data-theme') !== name) {
-    node.setAttribute('data-theme', name)
-  }
+  stamped.set(node, name)
+  if (current !== name) node.setAttribute('data-theme', name)
 }
 
 export const usePortalTheme = <T extends HTMLElement>(
