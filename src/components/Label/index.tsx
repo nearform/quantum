@@ -27,8 +27,8 @@ const labelVariants = cva(
 const alignVariants = cva('', {
   variants: {
     align: {
-      left: 'text-left',
-      right: 'text-right'
+      left: 'text-start',
+      right: 'text-end'
     }
   },
   defaultVariants: {

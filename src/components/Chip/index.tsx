@@ -50,7 +50,7 @@ const chipVariants = cva(
       },
       size: {
         default: ['h-6', 'text-xs', 'px-2.5', 'gap-1'],
-        lg: ['h-8', 'text-sm', 'pl-4', 'pr-3', 'gap-1.5']
+        lg: ['h-8', 'text-sm', 'ps-4', 'pe-3', 'gap-1.5']
       }
     },
     defaultVariants: {

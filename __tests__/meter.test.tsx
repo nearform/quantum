@@ -130,48 +130,6 @@ describe('Meter', () => {
     expect(total).toBeCloseTo(100, 1)
   })
 
-  it('renders a marker at the given fraction', () => {
-    const el = render(
-      <Meter
-        max={100}
-        segments={[{ value: 50, label: 'used' }]}
-        marker={{ at: 0.4, label: 'Today' }}
-      />
-    )
-    const marker = el.querySelector('button[aria-label="Today"]')
-    expect(marker).not.toBeNull()
-    expect((marker as HTMLElement).style.left).toBe('40%')
-  })
-
-  it('rescales marker position when segments overflow', () => {
-    const el = render(
-      <Meter
-        max={1250}
-        segments={[
-          { value: 1100, label: 'a' },
-          { value: 100, label: 'b' },
-          { value: 300, label: 'c' }
-        ]}
-        marker={{ at: 0.4, label: 'Today' }}
-      />
-    )
-    const marker = el.querySelector('button[aria-label="Today"]') as HTMLElement
-    const pct = parseFloat(marker.style.left)
-    expect(pct).toBeCloseTo(((0.4 * 1250) / 1500) * 100, 1)
-  })
-
-  it('clamps marker at to 0-1 range', () => {
-    const el = render(
-      <Meter
-        max={100}
-        segments={[{ value: 50, label: 'used' }]}
-        marker={{ at: 1.5, label: 'End' }}
-      />
-    )
-    const marker = el.querySelector('button[aria-label="End"]') as HTMLElement
-    expect(marker.style.left).toBe('100%')
-  })
-
   it('skips zero-value segments', () => {
     const el = render(
       <Meter

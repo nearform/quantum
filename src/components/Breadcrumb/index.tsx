@@ -105,7 +105,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
       >
         <BsArrowLeft
           data-breadcrumb-back=""
-          className="hidden h-3 w-3 shrink-0 text-foreground"
+          className="hidden h-3 w-3 shrink-0 text-foreground rtl:-scale-x-100"
           aria-hidden="true"
         />
         {Icon ? (
@@ -153,7 +153,7 @@ const BreadcrumbSeparator = React.forwardRef<
     )}
     {...props}
   >
-    {children ?? <BsChevronRight />}
+    {children ?? <BsChevronRight className="rtl:-scale-x-100" />}
   </li>
 ))
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'

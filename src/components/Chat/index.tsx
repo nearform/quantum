@@ -21,8 +21,8 @@ const bubbleVariants = cva(
   {
     variants: {
       variant: {
-        received: ['rounded-tl-sm', 'bg-background-alt', 'text-foreground'],
-        sent: ['rounded-tr-sm', 'bg-accent', 'text-foreground-inverse']
+        received: ['rounded-ss-sm', 'bg-background-alt', 'text-foreground'],
+        sent: ['rounded-se-sm', 'bg-accent', 'text-foreground-inverse']
       }
     },
     defaultVariants: {

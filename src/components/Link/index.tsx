@@ -94,7 +94,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
       >
         {Icon ? (
           <Icon
-            className={inline ? 'mr-1 inline-block align-[-0.125em]' : 'mr-1'}
+            className={inline ? 'me-1 inline-block align-[-0.125em]' : 'me-1'}
             aria-hidden="true"
           />
         ) : null}

@@ -57,7 +57,7 @@ describe('Tooltip', () => {
     )
     expect(content.classList).toContain('max-w-xs')
     expect(content.classList).toContain('break-words')
-    expect(content.classList).toContain('text-left')
+    expect(content.classList).toContain('text-start')
     expect(content.classList).not.toContain('text-center')
   })
 

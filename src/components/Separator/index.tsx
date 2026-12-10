@@ -11,7 +11,7 @@ const separatorLineVariants = cva(
     variants: {
       orientation: {
         horizontal: 'h-0 w-full border-t',
-        vertical: 'w-0 min-h-4 self-stretch border-l'
+        vertical: 'w-0 min-h-4 self-stretch border-s'
       }
     },
     defaultVariants: {

@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import * as ToastPrimitive from '@radix-ui/react-toast'
+import { useDirection } from '@radix-ui/react-direction'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { BsXLg } from 'react-icons/bs'
@@ -10,7 +11,38 @@ import { cn } from '../../lib/utils.ts'
 
 const focusClasses = ['outline-hidden', 'focus-visible:focus-ring']
 
-const ToastProvider = ToastPrimitive.Provider
+const subscribeToDocumentDirection = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['dir', 'style', 'class']
+  })
+  return () => observer.disconnect()
+}
+
+const documentDirection = () =>
+  getComputedStyle(document.documentElement).direction
+
+const noDocumentDirection = () => undefined
+
+function ToastProvider({
+  swipeDirection,
+  ...props
+}: React.ComponentProps<typeof ToastPrimitive.Provider>) {
+  const contextDir = useDirection()
+  const documentDir = React.useSyncExternalStore(
+    subscribeToDocumentDirection,
+    documentDirection,
+    noDocumentDirection
+  )
+  const rtl = (documentDir ?? contextDir) === 'rtl'
+  return (
+    <ToastPrimitive.Provider
+      swipeDirection={swipeDirection ?? (rtl ? 'left' : 'right')}
+      {...props}
+    />
+  )
+}
 
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitive.Viewport>,
@@ -23,7 +55,7 @@ const ToastViewport = React.forwardRef<
       'pointer-events-none',
       'fixed',
       'bottom-0',
-      'right-0',
+      'inset-e-0',
       'z-toast',
       'flex',
       'max-h-screen',
@@ -110,7 +142,7 @@ const Toast = React.forwardRef<
           className={cn(
             'col-start-1',
             'row-start-1',
-            'mr-2',
+            'me-2',
             'flex',
             'shrink-0',
             'items-center',
@@ -174,7 +206,7 @@ const ToastAction = React.forwardRef<
       'quantum-reset',
       'col-start-3',
       'row-start-1',
-      'ml-4',
+      'ms-4',
       'shrink-0',
       'cursor-pointer',
       'rounded-sm',
@@ -208,7 +240,7 @@ const ToastClose = React.forwardRef<
       'quantum-reset',
       'col-start-4',
       'row-start-1',
-      'ml-1',
+      'ms-1',
       'flex',
       'h-5',
       'w-5',

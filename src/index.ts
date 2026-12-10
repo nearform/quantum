@@ -12,3 +12,5 @@ export {
   themeInitScript
 } from './theme-init.ts'
 export type { ThemeDefaults } from './theme-init.ts'
+export { DirectionProvider, useDirection } from './direction.ts'
+export type { Direction } from './direction.ts'

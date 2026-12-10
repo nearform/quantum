@@ -285,7 +285,7 @@ const ChoiceItem: React.FC<ChoiceItemProps> = ({
           id={descriptionId}
           className={cn(
             choiceHintVariants(),
-            labelPosition === 'left' && 'text-right'
+            labelPosition === 'left' && 'text-end'
           )}
         >
           {hint}

@@ -15,7 +15,7 @@ const tooltipVariants = cva([
     'p-2',
     'font-sans',
     'text-xs',
-    'text-left',
+    'text-start',
     'break-words',
     'text-foreground-inverse',
     'font-semibold'

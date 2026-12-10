@@ -99,7 +99,7 @@ describe('Notice', () => {
     const root = classOf(html, 'div')
     const button = classOf(html, 'button')
 
-    expect(root).toContain('pr-10')
+    expect(root).toContain('pe-10')
     expect(button).toContain('top-2')
     expect(button).not.toContain('top-1/2')
   })

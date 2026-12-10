@@ -278,10 +278,10 @@
 
   @keyframes progressIndeterminate {
     from {
-      transform: translateX(-100%);
+      transform: translateX(calc(-100% * var(--quantum-progress-direction, 1)));
     }
     to {
-      transform: translateX(250%);
+      transform: translateX(calc(250% * var(--quantum-progress-direction, 1)));
     }
   }
 }

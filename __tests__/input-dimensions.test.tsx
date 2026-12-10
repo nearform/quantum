@@ -128,7 +128,7 @@ describe('Input dimensions', () => {
       expect.arrayContaining([
         'h-6',
         'w-6',
-        '-mr-1.5',
+        '-me-1.5',
         '[&>svg]:h-3',
         '[&>svg]:w-3'
       ])

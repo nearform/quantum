@@ -172,11 +172,11 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
               type="button"
               aria-label={marker.label}
               className={cn(
-                'quantum-reset absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
+                'quantum-reset absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2',
                 'flex h-5 w-3 items-center justify-center',
                 'cursor-default'
               )}
-              style={{ left: `${markerAt}%` }}
+              style={{ insetInlineStart: `${markerAt}%` }}
             >
               <span
                 aria-hidden="true"

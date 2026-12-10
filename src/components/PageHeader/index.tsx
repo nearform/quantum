@@ -86,7 +86,7 @@ const PageHeaderActions = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'ml-auto flex flex-wrap items-center gap-x-6 gap-y-2',
+      'ms-auto flex flex-wrap items-center gap-x-6 gap-y-2',
       className
     )}
     {...props}
