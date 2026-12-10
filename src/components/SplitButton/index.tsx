@@ -170,7 +170,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
     },
     ref
   ) => {
-    const { anchor, themeRef } = usePortalTheme()
+    const { anchor, contentRef } = usePortalTheme()
     return (
       <DropdownMenuPrimitive.Root
         open={open}
@@ -208,7 +208,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
         </div>
         <DropdownMenuPrimitive.Portal>
           <DropdownMenuPrimitive.Content
-            ref={themeRef}
+            ref={contentRef}
             align={align}
             sideOffset={4}
             collisionPadding={overlayCollisionPadding}

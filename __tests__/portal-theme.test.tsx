@@ -6,8 +6,15 @@ import * as React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+import { Button } from '../src/components/Button'
+import { ButtonGroup } from '../src/components/ButtonGroup'
 import { DateInput } from '../src/components/DateInput'
-import { Modal, ModalContent, ModalTitle } from '../src/components/Modal'
+import {
+  Modal,
+  ModalContent,
+  ModalTitle,
+  ModalTrigger
+} from '../src/components/Modal'
 import {
   Popover,
   PopoverContent,
@@ -188,5 +195,102 @@ describe('overlays opened inside a nested data-theme', () => {
     expect(themeOf(dialog)).toBe('dark')
     const overlay = dialog.previousElementSibling
     expect(overlay?.getAttribute('data-theme')).toBe('dark')
+  })
+
+  it('find the pane theme through a Modal trigger', async () => {
+    document.documentElement.dataset.theme = 'light'
+    render(
+      <InPane theme="dark">
+        <Modal>
+          <ModalTrigger>Open</ModalTrigger>
+          <ModalContent aria-describedby={undefined}>
+            <ModalTitle>Title</ModalTitle>
+          </ModalContent>
+        </Modal>
+      </InPane>
+    )
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Open' }))
+    const dialog = await screen.findByRole('dialog')
+    expect(themeOf(dialog)).toBe('dark')
+    expect(dialog.previousElementSibling?.getAttribute('data-theme')).toBe(
+      'dark'
+    )
+    expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
+  })
+
+  it('fall back to a hidden anchor only while a triggerless overlay is open', async () => {
+    document.documentElement.dataset.theme = 'light'
+    render(
+      <InPane theme="dark">
+        <Modal defaultOpen>
+          <ModalContent aria-describedby={undefined}>
+            <ModalTitle>Title</ModalTitle>
+          </ModalContent>
+        </Modal>
+      </InPane>
+    )
+    const anchor = document.querySelector<HTMLElement>(
+      '[data-quantum-theme-anchor]'
+    )
+    expect(anchor?.style.display).toBe('none')
+    await userEvent.setup().keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.querySelector('[data-quantum-theme-anchor]')).toBeNull()
+  })
+
+  it('fall back to the anchor when a consumer id unlinks the trigger', () => {
+    document.documentElement.dataset.theme = 'light'
+    openPopover('dark', { id: 'filters' })
+    expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+  })
+})
+
+describe('overlays as the last child of a ButtonGroup', () => {
+  it('leave the Popover trigger as the last child', () => {
+    document.documentElement.dataset.theme = 'light'
+    render(
+      <InPane theme="dark">
+        <ButtonGroup data-testid="group">
+          <Button>Save</Button>
+          <Popover defaultOpen>
+            <PopoverTrigger asChild>
+              <Button>More</Button>
+            </PopoverTrigger>
+            <PopoverContent aria-label="More options">Body</PopoverContent>
+          </Popover>
+        </ButtonGroup>
+      </InPane>
+    )
+    const group = screen.getByTestId('group')
+    expect(group.lastElementChild).toBe(
+      screen.getByRole('button', { name: 'More' })
+    )
+    expect(group.children).toHaveLength(2)
+    expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+  })
+
+  it('leave the Select trigger as the last child', () => {
+    document.documentElement.dataset.theme = 'dark'
+    render(
+      <InPane theme="light">
+        <ButtonGroup data-testid="group">
+          <Button>Save</Button>
+          <Select defaultOpen>
+            <SelectTrigger aria-label="Difficulty">
+              <SelectValue placeholder="Pick one" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="easy">Easy</SelectItem>
+            </SelectContent>
+          </Select>
+        </ButtonGroup>
+      </InPane>
+    )
+    const group = screen.getByTestId('group')
+    expect(group.lastElementChild).toBe(
+      screen.getByRole('combobox', { name: 'Difficulty', hidden: true })
+    )
+    expect(group.children).toHaveLength(2)
+    expect(themeOf(screen.getByRole('listbox'))).toBe('light')
   })
 })
