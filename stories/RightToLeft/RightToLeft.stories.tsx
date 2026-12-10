@@ -102,6 +102,7 @@ export const Navigation: Story = {
         currentPage={2}
         numberOfItemsPerPage={10}
         totalNumberOfFilteredItems={50}
+        onPageChange={() => {}}
       />
     </div>
   ),

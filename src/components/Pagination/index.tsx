@@ -2,15 +2,26 @@
 
 import React from 'react'
 import { cva } from 'class-variance-authority'
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn, toCount } from '../../lib/utils.ts'
 import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
 
+type PaginationChangeProps =
+  | {
+      /** Called with the page to show when a page or step button is pressed. */
+      onPageChange: (page: number) => void
+      /** @deprecated Use `onPageChange`. Removed in 3.0. */
+      setCurrentPage?: (page: number) => void
+    }
+  | {
+      /** Called with the page to show when a page or step button is pressed. */
+      onPageChange?: (page: number) => void
+      /** @deprecated Use `onPageChange`. Removed in 3.0. */
+      setCurrentPage: (page: number) => void
+    }
+
 interface PaginationOwnProps {
   currentPage: number
-  /** Called with the page to show when a page or step button is pressed. */
-  onPageChange?: (page: number) => void
-  /** @deprecated Use `onPageChange`. Removed in 3.0. */
-  setCurrentPage?: (page: number) => void
   numberOfItemsPerPage: number
   totalNumberOfFilteredItems: number
   label?: string
@@ -115,7 +126,11 @@ const pageWindow = (currentPage: number, totalPages: number) => {
 }
 
 export type PaginationProps = PaginationOwnProps &
-  Omit<React.ComponentPropsWithoutRef<'nav'>, keyof PaginationOwnProps>
+  PaginationChangeProps &
+  Omit<
+    React.ComponentPropsWithoutRef<'nav'>,
+    keyof PaginationOwnProps | keyof PaginationChangeProps
+  >
 
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
@@ -152,8 +167,14 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       [activePage, totalPages]
     )
 
-    const changePage = (page: number) =>
-      (onPageChange ?? setCurrentPage)?.(page)
+    const onChange = resolveRenamedProp(
+      'Pagination',
+      { current: 'onPageChange', deprecated: 'setCurrentPage' },
+      onPageChange,
+      setCurrentPage
+    )
+
+    const changePage = (page: number) => onChange?.(page)
 
     const goToNextPage = () => {
       if (activePage < totalPages) changePage(activePage + 1)
