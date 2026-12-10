@@ -30,14 +30,26 @@ const isPopupTrigger = (element: HTMLElement) => {
   )
 }
 
-const inVerticalList = (element: HTMLElement) =>
-  element.parentElement?.closest('[role="menu"], [role="listbox"]') != null
+const listItemRoles = new Set([
+  'menuitem',
+  'menuitemcheckbox',
+  'menuitemradio',
+  'option'
+])
+
+const isVerticalListItem = (element: HTMLElement) => {
+  if (!listItemRoles.has(element.getAttribute('role') ?? '')) return false
+  const list = element.parentElement?.closest(
+    '[role="menu"], [role="menubar"], [role="listbox"]'
+  )
+  return list != null && list.getAttribute('role') !== 'menubar'
+}
 
 const blocksKey = (event: React.KeyboardEvent<HTMLElement>) =>
   activationKeys.has(event.key) ||
   (popupOpenKeys.has(event.key) &&
     isPopupTrigger(event.currentTarget) &&
-    !inVerticalList(event.currentTarget))
+    !isVerticalListItem(event.currentTarget))
 
 export const isAriaDisabled = (value: Booleanish): boolean =>
   value === true || value === 'true'

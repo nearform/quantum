@@ -513,4 +513,29 @@ describe.each([
     expect(disabled.getAttribute('aria-haspopup')).toBe('menu')
     expect(document.activeElement).toBe(next)
   })
+
+  it('still does not open a root trigger placed inside a menu', async () => {
+    render(
+      <div role="menu" aria-label="Toolbar">
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger asChild>{renderItem()}</DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item>Rename</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      </div>
+    )
+    const trigger = screen.getByRole('button')
+
+    await act(async () => {
+      trigger.focus()
+      fireEvent.keyDown(trigger, { key: 'ArrowDown' })
+      await new Promise(resolve => setTimeout(resolve))
+    })
+
+    expect(screen.queryByRole('menuitem')).toBeNull()
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  })
 })
