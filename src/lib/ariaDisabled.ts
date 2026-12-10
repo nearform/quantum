@@ -26,7 +26,7 @@ const isPopupTrigger = (element: HTMLElement) => {
   const hasPopup = element.getAttribute('aria-haspopup')
   return (
     (hasPopup !== null && hasPopup !== 'false') ||
-    element.hasAttribute('aria-expanded')
+    element.getAttribute('role') === 'combobox'
   )
 }
 
