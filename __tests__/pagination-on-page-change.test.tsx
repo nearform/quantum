@@ -1,11 +1,30 @@
 /**
  * @jest-environment jsdom
  */
-import { describe, expect, it, jest } from '@jest/globals'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest
+} from '@jest/globals'
 import * as React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 
 import { Pagination } from '../src/components/Pagination'
+import { resetDeprecationWarnings } from '../src/lib/deprecated'
+
+let warn: jest.SpiedFunction<typeof console.warn>
+
+beforeEach(() => {
+  resetDeprecationWarnings()
+  warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  warn.mockRestore()
+})
 
 const props = {
   currentPage: 2,
@@ -60,5 +79,33 @@ describe('Pagination page change', () => {
 
     expect(onPageChange).toHaveBeenCalledWith(1)
     expect(setCurrentPage).not.toHaveBeenCalled()
+  })
+
+  it('warns once that setCurrentPage is deprecated', () => {
+    const setCurrentPage = jest.fn<(page: number) => void>()
+    const { rerender } = render(
+      <Pagination {...props} setCurrentPage={setCurrentPage} />
+    )
+    rerender(
+      <Pagination {...props} currentPage={3} setCurrentPage={setCurrentPage} />
+    )
+
+    expect(warn.mock.calls).toEqual([
+      [
+        'Pagination: `setCurrentPage` is deprecated and will be removed in 3.0. ' +
+          'Use `onPageChange` instead.'
+      ]
+    ])
+  })
+
+  it('does not warn for onPageChange', () => {
+    render(<Pagination {...props} onPageChange={() => {}} />)
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('needs onPageChange or setCurrentPage', () => {
+    // @ts-expect-error one of onPageChange or setCurrentPage is required
+    const element = <Pagination {...props} />
+    expect(element).toBeTruthy()
   })
 })

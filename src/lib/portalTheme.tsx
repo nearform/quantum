@@ -15,11 +15,24 @@ const controllerOf = (node: HTMLElement) => {
   return node.ownerDocument.querySelector(`[aria-controls~="${id}"]`)
 }
 
-const stamp = (node: HTMLElement | null, source: Element | null) => {
-  if (!node || !source || node.hasAttribute('data-theme')) return
+const stamped = new WeakMap<HTMLElement, string>()
+
+const sync = (node: HTMLElement | null, source: Element | null) => {
+  if (!node || !source) return
+  const current = node.getAttribute('data-theme')
+  if (current !== null && current !== stamped.get(node)) {
+    stamped.delete(node)
+    return
+  }
   const theme = source.closest('[data-theme]')
-  if (!theme || theme === node.parentElement?.closest('[data-theme]')) return
-  node.setAttribute('data-theme', theme.getAttribute('data-theme') ?? '')
+  const inherited = node.parentElement?.closest('[data-theme]')
+  if (!theme || theme === inherited) {
+    if (stamped.delete(node)) node.removeAttribute('data-theme')
+    return
+  }
+  const name = theme.getAttribute('data-theme') ?? ''
+  stamped.set(node, name)
+  if (current !== name) node.setAttribute('data-theme', name)
 }
 
 export const usePortalTheme = <T extends HTMLElement>(
@@ -29,19 +42,46 @@ export const usePortalTheme = <T extends HTMLElement>(
   const extra = React.useRef<HTMLElement | null>(null)
   const [needsAnchor, setNeedsAnchor] = React.useState(false)
 
-  const stampAll = React.useCallback((source: Element | null) => {
-    stamp(content.current, source)
-    stamp(extra.current, source)
+  const source = React.useRef<Element | null>(null)
+  const observer = React.useRef<MutationObserver | null>(null)
+
+  const syncAll = React.useCallback(() => {
+    sync(content.current, source.current)
+    sync(extra.current, source.current)
   }, [])
+
+  const unwatch = React.useCallback(() => {
+    observer.current?.disconnect()
+    observer.current = null
+    source.current = null
+  }, [])
+
+  const watch = React.useCallback(
+    (node: Element) => {
+      unwatch()
+      source.current = node
+      syncAll()
+      if (typeof MutationObserver === 'undefined') return
+      observer.current = new MutationObserver(syncAll)
+      observer.current.observe(node.ownerDocument.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+        subtree: true
+      })
+    },
+    [syncAll, unwatch]
+  )
 
   const themeRef = React.useCallback((node: HTMLElement | null) => {
     extra.current = node
+    sync(node, source.current)
   }, [])
 
   const contentRef = React.useCallback(
     (node: T | null) => {
       const detach = () => {
         content.current = null
+        unwatch()
         setNeedsAnchor(false)
       }
       if (!node) {
@@ -51,7 +91,7 @@ export const usePortalTheme = <T extends HTMLElement>(
       }
       content.current = node
       const trigger = controllerOf(node)
-      if (trigger) stampAll(trigger)
+      if (trigger) watch(trigger)
       else setNeedsAnchor(true)
       const cleanup: unknown = setRef(forwardedRef, node)
       return () => {
@@ -60,14 +100,14 @@ export const usePortalTheme = <T extends HTMLElement>(
         else setRef(forwardedRef, null)
       }
     },
-    [forwardedRef, stampAll]
+    [forwardedRef, watch, unwatch]
   )
 
   const anchorRef = React.useCallback(
     (node: HTMLSpanElement | null) => {
-      if (node) stampAll(node)
+      if (node) watch(node)
     },
-    [stampAll]
+    [watch]
   )
 
   const anchor = needsAnchor ? (

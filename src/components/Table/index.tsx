@@ -2,6 +2,11 @@ import * as React from 'react'
 
 import { BsArrowDown, BsArrowDownUp, BsArrowUp } from 'react-icons/bs'
 import { Avatar, type AvatarProps } from '../Avatar/index.tsx'
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
@@ -17,14 +22,21 @@ const tableBodyVariants = cva('bg-background-surface', {
 const alignVariants = cva('', {
   variants: {
     align: {
-      left: 'text-start',
+      start: 'text-start',
       center: 'text-center',
-      right: 'text-end'
+      end: 'text-end'
     }
   }
 })
 
-type TableAlign = 'left' | 'center' | 'right'
+/**
+ * Which edge a column's text lines up with. `'left'` and `'right'` are
+ * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+ */
+type TableAlign = LogicalSide | 'center' | PhysicalSide
+
+const toLogicalAlign = (component: string, align: TableAlign | undefined) =>
+  align === 'center' ? align : toLogicalSide(component, 'align', align)
 
 type TableBreakpoint = 'sm' | 'md' | 'lg'
 
@@ -104,39 +116,50 @@ interface TableHeadProps extends Omit<
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   (
-    { className, align, hideBelow, sortDirection, onSort, children, ...props },
+    {
+      className,
+      align: alignProp,
+      hideBelow,
+      sortDirection,
+      onSort,
+      children,
+      ...props
+    },
     ref
-  ) => (
-    <th
-      ref={ref}
-      aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
-      className={cn(
-        'quantum-reset px-4 py-3 leading-[21px] font-semibold',
-        alignVariants({ align }),
-        hideBelow && hideBelowClasses[hideBelow],
-        className
-      )}
-      {...props}
-    >
-      {onSort ? (
-        <button
-          type="button"
-          onClick={onSort}
-          className={cn(
-            'quantum-reset inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold enabled:cursor-pointer',
-            'focus-visible:focus-ring',
-            '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
-            align === 'right' && 'flex-row-reverse'
-          )}
-        >
-          {children}
-          <SortIcon direction={sortDirection} />
-        </button>
-      ) : (
-        children
-      )}
-    </th>
-  )
+  ) => {
+    const align = toLogicalAlign('TableHead', alignProp)
+    return (
+      <th
+        ref={ref}
+        aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
+        className={cn(
+          'quantum-reset px-4 py-3 leading-[21px] font-semibold',
+          alignVariants({ align }),
+          hideBelow && hideBelowClasses[hideBelow],
+          className
+        )}
+        {...props}
+      >
+        {onSort ? (
+          <button
+            type="button"
+            onClick={onSort}
+            className={cn(
+              'quantum-reset inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold enabled:cursor-pointer',
+              'focus-visible:focus-ring',
+              '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
+              align === 'end' && 'flex-row-reverse'
+            )}
+          >
+            {children}
+            <SortIcon direction={sortDirection} />
+          </button>
+        ) : (
+          children
+        )}
+      </th>
+    )
+  }
 )
 TableHead.displayName = 'TableHead'
 interface TableBodyProps
@@ -191,7 +214,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       ref={ref}
       className={cn(
         'quantum-reset p-4',
-        alignVariants({ align }),
+        alignVariants({ align: toLogicalAlign('TableCell', align) }),
         hideBelow && hideBelowClasses[hideBelow],
         className
       )}

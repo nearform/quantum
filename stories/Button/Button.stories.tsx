@@ -263,7 +263,8 @@ const backgroundOfClass = (container: HTMLElement, className: string) => {
   return color
 }
 
-export const DarkModeClassNameOverride: Story = {
+export const DarkThemeClassNameOverride: Story = {
+  tags: ['!dev', '!autodocs'],
   globals: { scheme: 'dark', theme: 'single' },
   parameters: {
     a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } }
@@ -279,7 +280,8 @@ export const DarkModeClassNameOverride: Story = {
   }
 }
 
-export const DarkModeTertiaryInButtonGroup: Story = {
+export const DarkThemeTertiaryInButtonGroup: Story = {
+  tags: ['!dev', '!autodocs'],
   globals: { scheme: 'dark', theme: 'single' },
   render: () => (
     <ButtonGroup variant="secondary">

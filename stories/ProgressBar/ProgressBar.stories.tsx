@@ -82,7 +82,8 @@ const backgroundOfClass = (container: HTMLElement, className: string) => {
   return color
 }
 
-export const DarkModeClassNameOverride: Story = {
+export const DarkThemeClassNameOverride: Story = {
+  tags: ['!dev', '!autodocs'],
   globals: { scheme: 'dark', theme: 'single' },
   args: {
     value: 40,

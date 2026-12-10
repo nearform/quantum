@@ -44,17 +44,7 @@ export function setTheme(name: string) {
   applyTheme(name)
 }
 
-/**
- * Builds the script to inline, as a string, for an app with themes of its own.
- * A stored theme wins if it is `'light'`, `'dark'`, one of `themes` or one of
- * `defaults`; any other stored value, such as a theme the app has since dropped
- * or a `'system'` written by other code, is ignored, and the page follows the
- * operating system's preference instead. That opens `defaults.light` or
- * `defaults.dark`, which are `'light'` and `'dark'` unless you name a theme of
- * your own, such as `{ light: 'ocean-light', dark: 'ocean-dark' }` to make it
- * the page's default. It never throws: storage can be blocked and `matchMedia` can be missing, and the
- * page then opens light.
- */
+/** The themes `createThemeInitScript` follows when nothing is stored. */
 export type ThemeDefaults = {
   /** The theme to open when the system prefers light. Defaults to `'light'`. */
   light?: string
@@ -65,6 +55,17 @@ export type ThemeDefaults = {
 const inlineJson = (value: unknown) =>
   JSON.stringify(value).replace(/</g, '\\u003c')
 
+/**
+ * Builds the script to inline, as a string, for an app with themes of its own.
+ * A stored theme wins if it is `'light'`, `'dark'`, one of `themes` or one of
+ * `defaults`; any other stored value, such as a theme the app has since dropped
+ * or a `'system'` written by other code, is ignored, and the page follows the
+ * operating system's preference instead. That opens `defaults.light` or
+ * `defaults.dark`, which are `'light'` and `'dark'` unless you name a theme of
+ * your own, such as `{ light: 'ocean-light', dark: 'ocean-dark' }` to make it
+ * the page's default. It never throws: storage can be blocked and
+ * `matchMedia` can be missing, and the page then opens light.
+ */
 export function createThemeInitScript(
   themes: readonly string[] = [],
   { light = 'light', dark = 'dark' }: ThemeDefaults = {}

@@ -3,7 +3,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it } from '@jest/globals'
 import * as React from 'react'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { Button } from '../src/components/Button'
@@ -242,6 +242,93 @@ describe('overlays opened inside a nested data-theme', () => {
     document.documentElement.dataset.theme = 'light'
     openPopover('dark', { id: 'filters' })
     expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+  })
+})
+
+describe('an open overlay whose pane theme changes', () => {
+  const pane = () => document.querySelector('aside')!
+
+  it('follows the new pane theme', async () => {
+    document.documentElement.dataset.theme = 'light'
+    openPopover('dark')
+    pane().dataset.theme = 'ocean-dark'
+    await waitFor(() =>
+      expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe(
+        'ocean-dark'
+      )
+    )
+  })
+
+  it('drops its own theme once the pane matches the page', async () => {
+    document.documentElement.dataset.theme = 'light'
+    openPopover('dark')
+    pane().removeAttribute('data-theme')
+    await waitFor(() =>
+      expect(screen.getByRole('dialog').hasAttribute('data-theme')).toBe(false)
+    )
+    expect(themeOf(screen.getByRole('dialog'))).toBe('light')
+  })
+
+  it('picks up a pane theme set after it opened', async () => {
+    document.documentElement.dataset.theme = 'light'
+    openPopover('light')
+    pane().dataset.theme = 'dark'
+    await waitFor(() =>
+      expect(themeOf(screen.getByRole('dialog'))).toBe('dark')
+    )
+  })
+
+  it('still keeps a data-theme the consumer sets on the content', async () => {
+    document.documentElement.dataset.theme = 'light'
+    openPopover('dark', { 'data-theme': 'light' } as React.ComponentProps<
+      typeof PopoverContent
+    >)
+    pane().dataset.theme = 'ocean-dark'
+    await new Promise(resolve => setTimeout(resolve, 0))
+    expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe('light')
+  })
+
+  it('keeps a data-theme the consumer sets after it was stamped', async () => {
+    document.documentElement.dataset.theme = 'light'
+    const { rerender } = openPopover('dark')
+    expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe('dark')
+    rerender(
+      <InPane theme="dark">
+        <Popover defaultOpen>
+          <PopoverTrigger>Filters</PopoverTrigger>
+          <PopoverContent
+            aria-label="Filter options"
+            {...({ 'data-theme': 'ocean-light' } as React.ComponentProps<
+              typeof PopoverContent
+            >)}
+          >
+            Body
+          </PopoverContent>
+        </Popover>
+      </InPane>
+    )
+    pane().dataset.theme = 'ocean-dark'
+    await new Promise(resolve => setTimeout(resolve, 0))
+    expect(screen.getByRole('dialog').getAttribute('data-theme')).toBe(
+      'ocean-light'
+    )
+  })
+
+  it('follows the pane through the hidden anchor', async () => {
+    document.documentElement.dataset.theme = 'light'
+    render(
+      <InPane theme="dark">
+        <Modal defaultOpen>
+          <ModalContent aria-describedby={undefined}>
+            <ModalTitle>Title</ModalTitle>
+          </ModalContent>
+        </Modal>
+      </InPane>
+    )
+    pane().dataset.theme = 'ocean-dark'
+    await waitFor(() =>
+      expect(themeOf(screen.getByRole('dialog'))).toBe('ocean-dark')
+    )
   })
 })
 
