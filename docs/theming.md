@@ -604,8 +604,8 @@ Page, surface, subtle and inverse fills.
 | --- | --- | --- |
 | `--color-background` | `#FFF` | `#070a14` |
 | `--color-background-alt` | `#F3F4F6` | `#222941` |
-| `--color-background-subtle` | `#F9FAFB` | `#151b2c` |
-| `--color-background-surface` | `#FFF` | `#0d1220` |
+| `--color-background-subtle` | `#F9FAFB` | `#1c2337` |
+| `--color-background-surface` | `#FFF` | `#151b2c` |
 | `--color-background-inverse` | `#111928` | `#FFF` |
 
 #### `accent`
@@ -673,24 +673,24 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-primary-foreground` | `#000e38` | `#000e38` |
 | `--color-button-primary-hover` | `#f3edff` | `#f3edff` |
 | `--color-button-primary-focus` | `#00e5a4` | `#00e5a4` |
-| `--color-button-primary-disabled` | `#F9FAFB` | `#151b2c` |
+| `--color-button-primary-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-secondary` | `#FFF` | `#111928` |
-| `--color-button-secondary-hover` | `#f4f8fa` | `#151b2c` |
+| `--color-button-secondary-hover` | `#f4f8fa` | `#1c2337` |
 | `--color-button-secondary-focus` | `#F3F4F6` | `#222941` |
-| `--color-button-secondary-disabled` | `#F9FAFB` | `#151b2c` |
+| `--color-button-secondary-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-secondary-border` | `#000e38` | `#FFF` |
 | `--color-button-secondary-border-hover` | `#000e38` | `#FFF` |
 | `--color-button-secondary-border-disabled` | `#D1D5DB` | `#374151` |
 | `--color-button-separator` | `#D1D5DB` | `#6B7280` |
 | `--color-button-link` | `currentColor` | `#FFF` |
-| `--color-button-tertiary-hover` | `#F9FAFB` | `#151b2c` |
+| `--color-button-tertiary-hover` | `#F9FAFB` | `#1c2337` |
 | `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
 | `--color-button-success-foreground` | `#fff` | `#fff` |
-| `--color-button-success-disabled` | `#F9FAFB` | `#151b2c` |
+| `--color-button-success-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-warning-foreground` | `#111928` | `#111928` |
-| `--color-button-warning-disabled` | `#F9FAFB` | `#151b2c` |
+| `--color-button-warning-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-danger-foreground` | `#fff` | `#fff` |
-| `--color-button-danger-disabled` | `#F9FAFB` | `#151b2c` |
+| `--color-button-danger-disabled` | `#F9FAFB` | `#1c2337` |
 
 #### `disabled`
 
@@ -698,7 +698,7 @@ Every disabled component: the fill, edge and text of a disabled control, and the
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-disabled-fill` | `#F9FAFB` | `#151b2c` |
+| `--color-disabled-fill` | `#F9FAFB` | `#1c2337` |
 | `--color-disabled-border` | `#D1D5DB` | `#374151` |
 | `--color-disabled-foreground` | `#6B7280` | `#6B7280` |
 
@@ -763,7 +763,7 @@ The PageHeader fill.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-page-header` | `#F3F4F6` | `#0d1220` |
+| `--color-page-header` | `#F3F4F6` | `#151b2c` |
 
 #### `progress`
 

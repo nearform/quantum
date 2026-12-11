@@ -387,6 +387,12 @@ describe('a surface is distinguishable from the page it sits on', () => {
     }
   )
 
+  it('raises a dark surface at least as far as a light one', () => {
+    expect(ratioOf(SURFACE.dark, PAGE.dark)).toBeGreaterThanOrEqual(
+      ratioOf(SURFACE.light, PAGE.light)
+    )
+  })
+
   it('leaves the selected row clear of the subtle step in dark mode', () => {
     // `alt` is the selected row; `subtle` is the header and the zebra stripe.
     // Widening the header step to `alt` instead of raising the surface would

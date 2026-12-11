@@ -9,7 +9,7 @@ export const background = {
   },
   subtle: {
     DEFAULT: colors.grey['50'],
-    dark: colors.brandDark.raised
+    dark: '#1c2337'
   },
   /**
    * The resting fill of a container that sits on the page: a card, a popover,
@@ -24,12 +24,12 @@ export const background = {
    *
    * So the light value is `background`'s, unchanged, and the dark value is one
    * step up from the page. That keeps the step `subtle` adds for a header or a
-   * zebra stripe (1.09:1 above this, against light's 1.05:1) and leaves `alt`
+   * zebra stripe (1.10:1 above this, against light's 1.05:1) and leaves `alt`
    * free for the selected row, which would otherwise collide with the stripes.
    */
   surface: {
     DEFAULT: '#FFF',
-    dark: colors.brandDark.surface
+    dark: colors.brandDark.raised
   },
   inverse: {
     DEFAULT: colors.grey['900'],
