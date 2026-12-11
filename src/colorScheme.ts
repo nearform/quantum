@@ -21,6 +21,7 @@ const SEMANTIC = [
   'slider',
   'steps',
   'stepper',
+  'table',
   'tabs',
   'track'
 ] as const
