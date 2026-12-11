@@ -1,6 +1,5 @@
 import { colors } from './base.ts'
 import { background } from './background.ts'
-import { border } from './border.ts'
 import { foreground } from './foreground.ts'
 
 /**
@@ -18,7 +17,7 @@ export const disabled = {
   },
   border: {
     DEFAULT: colors.grey['300'],
-    dark: border.subtle.dark
+    dark: colors.grey['700']
   },
   foreground: {
     DEFAULT: foreground.subtle.DEFAULT,

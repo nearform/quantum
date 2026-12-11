@@ -29,7 +29,7 @@
   --color-border: #6B7280;
   --color-border-hover: #1F2A37;
   --color-border-focus: #0c3d60;
-  --color-border-subtle: #f4f8fa;
+  --color-border-subtle: #D1D5DB;
   --color-border-overlay: #E5E7EB;
   --color-feedback-success: #0E9F6E;
   --color-feedback-success-subtle: #F3FAF7;
@@ -59,7 +59,7 @@
   --color-button-secondary-border: #6B7280;
   --color-button-secondary-border-hover: #1F2A37;
   --color-button-secondary-border-disabled: #D1D5DB;
-  --color-button-separator: #f4f8fa;
+  --color-button-separator: #D1D5DB;
   --color-button-link: currentColor;
   --color-button-tertiary-hover: #F9FAFB;
   --color-button-tertiary-focus: #FFF;
@@ -104,7 +104,7 @@
   --color-table-border: #D1D5DB;
   --color-tabs-count: #FFF;
   --color-tabs-count-foreground: #111928;
-  --color-tabs-count-border: #f4f8fa;
+  --color-tabs-count-border: #D1D5DB;
   --color-track: #6B7280;
   --color-white: #fff;
   --color-black: #000;
@@ -316,7 +316,7 @@
     --color-border: #6B7280;
     --color-border-hover: #97a1b8;
     --color-border-focus: #9CA3AF;
-    --color-border-subtle: #374151;
+    --color-border-subtle: #4B5563;
     --color-border-overlay: #374151;
     --color-feedback-success: #84E1BC;
     --color-feedback-success-subtle: #000;
@@ -361,7 +361,7 @@
     --color-disabled-foreground: #6B7280;
     --color-focus-ring-halo: #03e5a4;
     --color-focus-ring-edge: #fff;
-    --color-card-border: #374151;
+    --color-card-border: #4B5563;
     --color-card-border-hover: #9CA3AF;
     --color-card-filled: #000e38;
     --color-card-selected: var(--color-highlight, #03e5a4);
@@ -375,7 +375,7 @@
     --color-meter-stripe: rgba(255, 255, 255, 0.4);
     --color-progress-ring: #9CA3AF;
     --color-scrollbar-thumb: #E5E7EB;
-    --color-separator: #374151;
+    --color-separator: #4B5563;
     --color-slider-thumb-disabled: #D1D5DB;
     --color-steps-selected: var(--color-highlight, #03e5a4);
     --color-stepper-current: #000;
@@ -405,7 +405,7 @@
     --color-border: #6B7280;
     --color-border-hover: #1F2A37;
     --color-border-focus: #0c3d60;
-    --color-border-subtle: #f4f8fa;
+    --color-border-subtle: #D1D5DB;
     --color-border-overlay: #E5E7EB;
     --color-feedback-success: #0E9F6E;
     --color-feedback-success-subtle: #F3FAF7;
@@ -435,7 +435,7 @@
     --color-button-secondary-border: #6B7280;
     --color-button-secondary-border-hover: #1F2A37;
     --color-button-secondary-border-disabled: #D1D5DB;
-    --color-button-separator: #f4f8fa;
+    --color-button-separator: #D1D5DB;
     --color-button-link: currentColor;
     --color-button-tertiary-hover: #F9FAFB;
     --color-button-tertiary-focus: #FFF;
@@ -472,7 +472,7 @@
     --color-table-border: #D1D5DB;
     --color-tabs-count: #FFF;
     --color-tabs-count-foreground: #111928;
-    --color-tabs-count-border: #f4f8fa;
+    --color-tabs-count-border: #D1D5DB;
     --color-track: #6B7280;
   }
   .quantum-reset, .quantum-reset::before, .quantum-reset::after, .quantum-reset::backdrop {
