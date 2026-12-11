@@ -15,8 +15,32 @@ interface StepperItemContextValue {
   step: number
   status: StepStatus
   last: boolean
+  count: number
   orientation: StepperOrientation
 }
+
+const compactBelow: Record<number, { item: string; text: string }> = {
+  2: { item: '@max-[20rem]:shrink-0', text: '@max-[20rem]:sr-only' },
+  3: { item: '@max-[30rem]:shrink-0', text: '@max-[30rem]:sr-only' },
+  4: { item: '@max-[40rem]:shrink-0', text: '@max-[40rem]:sr-only' },
+  5: { item: '@max-[50rem]:shrink-0', text: '@max-[50rem]:sr-only' },
+  6: { item: '@max-[60rem]:shrink-0', text: '@max-[60rem]:sr-only' },
+  7: { item: '@max-[70rem]:shrink-0', text: '@max-[70rem]:sr-only' },
+  8: { item: '@max-[80rem]:shrink-0', text: '@max-[80rem]:sr-only' },
+  9: { item: '@max-[90rem]:shrink-0', text: '@max-[90rem]:sr-only' },
+  10: { item: '@max-[100rem]:shrink-0', text: '@max-[100rem]:sr-only' },
+  11: { item: '@max-[110rem]:shrink-0', text: '@max-[110rem]:sr-only' },
+  12: { item: '@max-[120rem]:shrink-0', text: '@max-[120rem]:sr-only' },
+  13: { item: '@max-[130rem]:shrink-0', text: '@max-[130rem]:sr-only' },
+  14: { item: '@max-[140rem]:shrink-0', text: '@max-[140rem]:sr-only' },
+  15: { item: '@max-[150rem]:shrink-0', text: '@max-[150rem]:sr-only' },
+  16: { item: '@max-[160rem]:shrink-0', text: '@max-[160rem]:sr-only' }
+}
+
+const alwaysCompact = { item: 'shrink-0', text: 'sr-only' }
+
+const compactClasses = (count: number) =>
+  count < 2 ? undefined : (compactBelow[count] ?? alwaysCompact)
 
 const StepperItemContext = React.createContext<StepperItemContextValue | null>(
   null
@@ -67,7 +91,9 @@ const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
         data-orientation={orientation}
         className={cn(
           'quantum-reset flex min-w-0 font-sans',
-          orientation === 'vertical' ? 'flex-col' : 'items-center gap-2',
+          orientation === 'vertical'
+            ? 'flex-col'
+            : '@container w-full items-center gap-2',
           className
         )}
         {...props}
@@ -84,6 +110,7 @@ const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
                     ? 'current'
                     : 'upcoming',
               last: index === items.length - 1,
+              count: items.length,
               orientation
             }}
           >
@@ -158,7 +185,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
     if (!context) {
       throw new Error('StepperItem must be rendered inside a Stepper')
     }
-    const { step, last, orientation } = context
+    const { step, last, count, orientation } = context
     const status = statusProp ?? context.status
     const hasDescription = description != null && description !== false
 
@@ -221,6 +248,7 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
         className={cn(
           'flex min-w-0 items-center gap-2',
           last ? 'flex-initial' : 'flex-auto',
+          status !== 'current' && compactClasses(count)?.item,
           className
         )}
         {...props}
@@ -228,7 +256,12 @@ const StepperItem = React.forwardRef<HTMLLIElement, StepperItemProps>(
         <span aria-hidden="true" className={stepperNumberVariants({ status })}>
           {step}
         </span>
-        <span className="flex min-w-0 flex-col break-words">
+        <span
+          className={cn(
+            'flex min-w-0 flex-col break-words',
+            status !== 'current' && compactClasses(count)?.text
+          )}
+        >
           <span className={stepperTitleVariants({ orientation, status })}>
             {title}
             {statusLabel != null && statusLabel !== false ? (

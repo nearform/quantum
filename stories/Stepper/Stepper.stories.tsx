@@ -1,7 +1,9 @@
 import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 
 import { Stepper, StepperItem, StepperNav } from '@/index'
+import { LongContentFrame, overflowingElements } from '../longContent'
 
 const steps = [
   { id: 'one', title: 'This is step one' },
@@ -41,7 +43,49 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+const visibleTitles = (canvasElement: HTMLElement) =>
+  Array.from(canvasElement.querySelectorAll('ol > li')).flatMap(item => {
+    const text = item.children[1]
+    return text && getComputedStyle(text).position !== 'absolute'
+      ? [text.firstElementChild?.textContent]
+      : []
+  })
+
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(visibleTitles(canvasElement)).toEqual(
+      steps.map(step => step.title)
+    )
+  }
+}
+
+export const Narrow: Story = {
+  args: {
+    currentStep: 1
+  },
+  render: args => (
+    <LongContentFrame className="">
+      <Stepper {...args}>
+        {steps.map(step => (
+          <StepperItem
+            key={step.id}
+            title={step.title}
+            description="Short description"
+          />
+        ))}
+      </Stepper>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(visibleTitles(canvasElement)).toEqual(['This is step two'])
+    await expect(
+      canvasElement.querySelectorAll(
+        'ol > li > [aria-hidden="true"]:first-child'
+      )
+    ).toHaveLength(steps.length)
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
+}
 
 export const Completed: Story = {
   args: {
