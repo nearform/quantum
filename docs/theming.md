@@ -337,16 +337,18 @@ every token in the contract that has no default, and nothing else.
   --color-calendar-range: #a9c3ca;
   --color-calendar-range-foreground: #0f2a33;
   --color-calendar-outside: #58737c;
+  --color-chat-received: #d3e2e6;
   --color-checkbox-selected-row: #58737c;
   --color-control-indicator: #fff;
   --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-page-header: #e3eef1;
   --color-progress-ring: transparent;
   --color-scrollbar-thumb: #d3e2e6;
   --color-separator: #c5d6db;
   --color-slider-thumb-disabled: #2d4750;
+  --color-sort-and-show-hover: #d3e2e6;
   --color-stepper-current: #0b5563;
   --color-stepper-current-foreground: #ffffff;
-  --color-table-border: #c5d6db;
   --color-tabs-count: #ffffff;
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: #c5d6db;
@@ -423,16 +425,18 @@ every token in the contract that has no default, and nothing else.
   --color-calendar-range: #1b3d46;
   --color-calendar-range-foreground: #ffffff;
   --color-calendar-outside: #a9c3ca;
+  --color-chat-received: #1b3d46;
   --color-checkbox-selected-row: #a9c3ca;
   --color-control-indicator: #fff;
   --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-page-header: #082027;
   --color-progress-ring: #9ca3af;
   --color-scrollbar-thumb: #d3e2e6;
   --color-separator: #2d5560;
   --color-slider-thumb-disabled: #c3d8dd;
+  --color-sort-and-show-hover: #1b3d46;
   --color-stepper-current: #04161b;
   --color-stepper-current-foreground: #ffffff;
-  --color-table-border: #2d5560;
   --color-tabs-count: #ffffff;
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: transparent;
@@ -717,6 +721,14 @@ Selected days, date ranges and days outside the month.
 | `--color-calendar-range-foreground` | `#111928` | `#FFF` |
 | `--color-calendar-outside` | `#6B7280` | `#9CA3AF` |
 
+#### `chat`
+
+The fill of a received ChatBubble.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-chat-received` | `#E5E7EB` | `#374151` |
+
 #### `checkbox`
 
 The Checkbox edge inside a selected table row.
@@ -740,6 +752,14 @@ The stripes on a striped Meter segment.
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--color-meter-stripe` | `rgba(255, 255, 255, 0.4)` | `rgba(255, 255, 255, 0.4)` |
+
+#### `page-header`
+
+The PageHeader fill.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-page-header` | `#F3F4F6` | `#111928` |
 
 #### `progress`
 
@@ -773,6 +793,14 @@ The disabled Slider thumb.
 | --- | --- | --- |
 | `--color-slider-thumb-disabled` | `#374151` | `#D1D5DB` |
 
+#### `sort-and-show`
+
+The SortAndShow trigger fill when hovered or open, a step darker than the PageHeader it sits in.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--color-sort-and-show-hover` | `#E5E7EB` | `#374151` |
+
 #### `steps`
 
 The current dot in StepsIndicator.
@@ -789,14 +817,6 @@ The current step in Stepper.
 | --- | --- | --- |
 | `--color-stepper-current` | `#111928` | `#000` |
 | `--color-stepper-current-foreground` | `#FFF` | `#FFF` |
-
-#### `table`
-
-The edge of a bordered Table and the lines between divided rows.
-
-| Token | Light | Dark |
-| --- | --- | --- |
-| `--color-table-border` | `#D1D5DB` | `#4B5563` |
 
 #### `tabs`
 

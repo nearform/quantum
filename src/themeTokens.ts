@@ -29,16 +29,19 @@ const COLOR_PURPOSES = {
     'Every disabled component: the fill, edge and text of a disabled control, and the text of a disabled tab, page, step, option or day.',
   card: 'Card edges, the selected Card edge and the filled Card.',
   calendar: 'Selected days, date ranges and days outside the month.',
+  chat: 'The fill of a received ChatBubble.',
   checkbox: 'The Checkbox edge inside a selected table row.',
   control: 'The tick and dash on a Checkbox and the dot on a selected Radio.',
   meter: 'The stripes on a striped Meter segment.',
+  'page-header': 'The PageHeader fill.',
   progress: 'The ring around the ProgressBar track.',
   scrollbar: 'The scrollbar thumb in Popover and Select.',
   separator: 'The Separator line.',
   slider: 'The disabled Slider thumb.',
+  'sort-and-show':
+    'The SortAndShow trigger fill when hovered or open, a step darker than the PageHeader it sits in.',
   steps: 'The current dot in StepsIndicator.',
   stepper: 'The current step in Stepper.',
-  table: 'The edge of a bordered Table and the lines between divided rows.',
   tabs: 'The count badge on a tab.',
   track: 'The ProgressBar and Slider track.'
 } as const

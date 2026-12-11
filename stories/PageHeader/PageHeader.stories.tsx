@@ -71,13 +71,6 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['md', 'sm'] }
   },
-  decorators: [
-    Story => (
-      <div className="rounded-lg bg-background-alt p-6">
-        <Story />
-      </div>
-    )
-  ],
   render: args => (
     <PageHeader {...args}>
       <PageHeaderTitle count="216 Results">Projects</PageHeaderTitle>
