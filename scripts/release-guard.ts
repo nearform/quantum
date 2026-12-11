@@ -177,14 +177,19 @@ export async function collectBreakingPrs(
   }
 ): Promise<BreakingPr[]> {
   const shas: string[] = []
+  let total = 0
   for (let page = 1; ; page++) {
     const compare = (await get(
       `/repos/${repo}/compare/${encodeURIComponent(base)}...${encodeURIComponent(head)}?per_page=100&page=${page}`
     )) as CompareResponse
+    total = compare.total_commits
     shas.push(...compare.commits.map(commit => commit.sha))
-    if (compare.commits.length === 0 || shas.length >= compare.total_commits) {
-      break
-    }
+    if (compare.commits.length === 0 || shas.length >= total) break
+  }
+  if (shas.length < total) {
+    throw new Error(
+      `GitHub returned ${shas.length} of the ${total} commits in ${base}...${head}, so unreleased breaking changes cannot be ruled out.`
+    )
   }
 
   const found = new Map<number, BreakingPr>()

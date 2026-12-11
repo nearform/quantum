@@ -174,6 +174,24 @@ describe('collectBreakingPrs', () => {
     expect(prs.map(pr => pr.number)).toEqual([3, 9])
   })
 
+  it('rejects when GitHub returns fewer commits than the comparison holds', async () => {
+    const pageOne = Array.from({ length: 100 }, (_, i) => ({ sha: `a${i}` }))
+    const routes: Record<string, unknown> = {
+      [compare(1)]: { total_commits: 300, commits: pageOne },
+      [compare(2)]: { total_commits: 300, commits: [] }
+    }
+    for (const { sha } of pageOne)
+      routes[`/repos/o/r/commits/${sha}/pulls`] = []
+
+    await expect(
+      collectBreakingPrs(fakeGitHub(routes), {
+        repo: 'o/r',
+        base: 'v2.0.1',
+        head: 'abc'
+      })
+    ).rejects.toThrow('GitHub returned 100 of the 300 commits')
+  })
+
   it('ignores unlabelled, unmerged and other-branch PRs', async () => {
     const routes = {
       [compare(1)]: { total_commits: 1, commits: [{ sha: 'x' }] },
