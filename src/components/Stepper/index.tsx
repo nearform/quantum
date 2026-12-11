@@ -28,11 +28,19 @@ const compactBelow: Record<number, { item: string; text: string }> = {
   7: { item: '@max-[70rem]:shrink-0', text: '@max-[70rem]:sr-only' },
   8: { item: '@max-[80rem]:shrink-0', text: '@max-[80rem]:sr-only' },
   9: { item: '@max-[90rem]:shrink-0', text: '@max-[90rem]:sr-only' },
-  10: { item: '@max-[100rem]:shrink-0', text: '@max-[100rem]:sr-only' }
+  10: { item: '@max-[100rem]:shrink-0', text: '@max-[100rem]:sr-only' },
+  11: { item: '@max-[110rem]:shrink-0', text: '@max-[110rem]:sr-only' },
+  12: { item: '@max-[120rem]:shrink-0', text: '@max-[120rem]:sr-only' },
+  13: { item: '@max-[130rem]:shrink-0', text: '@max-[130rem]:sr-only' },
+  14: { item: '@max-[140rem]:shrink-0', text: '@max-[140rem]:sr-only' },
+  15: { item: '@max-[150rem]:shrink-0', text: '@max-[150rem]:sr-only' },
+  16: { item: '@max-[160rem]:shrink-0', text: '@max-[160rem]:sr-only' }
 }
 
+const alwaysCompact = { item: 'shrink-0', text: 'sr-only' }
+
 const compactClasses = (count: number) =>
-  count < 2 ? undefined : compactBelow[Math.min(count, 10)]
+  count < 2 ? undefined : (compactBelow[count] ?? alwaysCompact)
 
 const StepperItemContext = React.createContext<StepperItemContextValue | null>(
   null

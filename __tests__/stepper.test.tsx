@@ -290,10 +290,23 @@ describe('Stepper when narrow', () => {
   it.each([
     [3, '@max-[30rem]:sr-only'],
     [10, '@max-[100rem]:sr-only'],
-    [12, '@max-[100rem]:sr-only']
+    [11, '@max-[110rem]:sr-only'],
+    [16, '@max-[160rem]:sr-only']
   ])('scales the threshold with %i steps', (count, expected) => {
     const first = renderSteps(count).querySelector('li')!
     expect(textOf(first).className).toContain(expected)
+  })
+
+  it('hides the text of every step but the current one at any width with more than 16 steps', () => {
+    const items = Array.from(renderSteps(17).querySelectorAll('li'))
+    const compact = items.map(
+      item =>
+        textOf(item).className.split(' ').includes('sr-only') &&
+        item.className.split(' ').includes('shrink-0')
+    )
+
+    expect(compact.filter(Boolean)).toHaveLength(16)
+    expect(compact[1]).toBe(false)
   })
 
   it('never hides the text of a single step', () => {
