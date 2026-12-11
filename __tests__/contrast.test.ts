@@ -387,6 +387,12 @@ describe('a surface is distinguishable from the page it sits on', () => {
     }
   )
 
+  it('raises a dark surface at least as far as a light one', () => {
+    expect(ratioOf(SURFACE.dark, PAGE.dark)).toBeGreaterThanOrEqual(
+      ratioOf(SURFACE.light, PAGE.light)
+    )
+  })
+
   it('leaves the selected row clear of the subtle step in dark mode', () => {
     // `alt` is the selected row; `subtle` is the header and the zebra stripe.
     // Widening the header step to `alt` instead of raising the surface would
@@ -399,11 +405,11 @@ describe('a surface is distinguishable from the page it sits on', () => {
 
 describe('the focus indicator', () => {
   const ring = {
-    light: colors.brand[100],
+    light: colors.brandBlue[100],
     dark: palette.white.DEFAULT
   } as const
 
-  it('draws the contrast ring from brand-100 and white', () => {
+  it('draws the contrast ring from brandBlue-100 and white', () => {
     const block = (selector: string) =>
       (baseStyles as unknown as Record<string, Record<string, string>>)[
         selector
@@ -413,9 +419,9 @@ describe('the focus indicator', () => {
     expect(block(DARK_THEME)['--color-focus-ring-edge']).toBe(ring.dark)
   })
 
-  it('keeps the brand green halo inside the contrast ring', () => {
+  it('keeps the halo inside the contrast ring', () => {
     expect(theme.boxShadow.focus).toBe(
-      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandAlt[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
+      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandBlue[10]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
     )
   })
 

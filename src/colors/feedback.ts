@@ -1,29 +1,39 @@
 import { colors } from './base.ts'
 import { background } from './background.ts'
 
+const brandStatus = {
+  success: '#2b7d63',
+  warning: '#b45309',
+  warningSubtle: '#fdf6ec',
+  warningDark: '#f0b429',
+  errorSubtle: '#fef1f0',
+  errorDark: '#ff8177'
+}
+
 /**
  * Feedback colours named for the role they play rather than the hue they wear,
  * so a control reaches for them by what it means, not what it looks like.
  *
- * `success`, `warning`, `danger`, `error` and `info` map to the green, yellow,
- * orange, red and blue ramps respectively. Renaming them spells the utility the
- * variant asks for (`border-feedback-success`, `text-feedback-error`) instead
- * of one that only describes the swatch under it.
+ * They take the brand's status colours where those clear contrast, and the
+ * green, yellow, red and blue ramps where they do not. Naming them by role
+ * spells the utility the variant asks for (`border-feedback-success`,
+ * `text-feedback-error`) instead of one that only describes the swatch under
+ * it.
  */
 export const feedback = {
   success: {
-    DEFAULT: colors.green['500'],
-    dark: colors.green['300'],
+    DEFAULT: brandStatus.success,
+    dark: colors.brandAlt['80'],
     subtle: {
-      DEFAULT: colors.green['50'],
+      DEFAULT: colors.brandAlt['10'],
       dark: background.dark
     },
     strong: {
       DEFAULT: colors.green['700'],
-      dark: colors.green['300']
+      dark: colors.brandAlt['80']
     },
     field: {
-      DEFAULT: colors.green['50'],
+      DEFAULT: colors.brandAlt['10'],
       dark: background.alt.dark
     },
     ring: {
@@ -33,29 +43,29 @@ export const feedback = {
   },
   warning: {
     DEFAULT: colors.yellow['300'],
-    dark: colors.yellow['300'],
+    dark: brandStatus.warningDark,
     subtle: {
-      DEFAULT: colors.yellow['50'],
+      DEFAULT: brandStatus.warningSubtle,
       dark: background.dark
     },
     strong: {
-      DEFAULT: colors.yellow['600'],
-      dark: colors.yellow['300']
+      DEFAULT: brandStatus.warning,
+      dark: brandStatus.warningDark
     }
   },
   error: {
     DEFAULT: colors.red['700'],
-    dark: colors.red['300'],
+    dark: brandStatus.errorDark,
     subtle: {
-      DEFAULT: colors.red['50'],
+      DEFAULT: brandStatus.errorSubtle,
       dark: background.dark
     },
     strong: {
       DEFAULT: colors.red['700'],
-      dark: colors.red['300']
+      dark: brandStatus.errorDark
     },
     field: {
-      DEFAULT: colors.red['50'],
+      DEFAULT: brandStatus.errorSubtle,
       dark: background.alt.dark
     },
     ring: {
@@ -66,11 +76,8 @@ export const feedback = {
      * The invalid border of a Checkbox or Radio.
      *
      * `red-400` in dark mode: a border owes 3:1 under 1.4.11 on every surface
-     * a group can sit on. Not `feedback-error`'s dark `red-300`, which text
-     * takes because it owes 4.5:1 -- at 20px across, that weight reads as
-     * pale grey rather than as red, and the border's whole job is to say
-     * "this one". `red-400` is 4.14:1 at its worst, which is the dark surface
-     * a card puts under it.
+     * a group can sit on, and `red-400` is 5.77:1 at its worst, on dark
+     * `background-alt`.
      */
     border: {
       DEFAULT: colors.red['700'],

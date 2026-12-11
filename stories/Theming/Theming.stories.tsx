@@ -12,7 +12,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const BRAND_GREEN = 'rgb(3, 229, 164)'
+const LIGHT_HALO = 'rgb(232, 240, 255)'
+const LIGHT_EDGE = 'rgb(22, 107, 255)'
 const OVERRIDE = 'rgb(255, 0, 0)'
 
 export const OverriddenColourReachesFocusRing: Story = {
@@ -22,7 +23,7 @@ export const OverriddenColourReachesFocusRing: Story = {
       <div style={{ '--color-focus-ring-halo': OVERRIDE } as CSSProperties}>
         <Button>Overridden</Button>
       </div>
-      <div style={{ '--color-brandAlt-100': OVERRIDE } as CSSProperties}>
+      <div style={{ '--color-brandBlue-10': OVERRIDE } as CSSProperties}>
         <Button>Palette</Button>
       </div>
     </div>
@@ -39,10 +40,10 @@ export const OverriddenColourReachesFocusRing: Story = {
     const overriddenRing = await ringOf('Overridden')
     const paletteRing = await ringOf('Palette')
 
-    await expect(defaultRing).toContain(BRAND_GREEN)
+    await expect(defaultRing).toContain(LIGHT_HALO)
     await expect(overriddenRing).toContain(OVERRIDE)
-    await expect(overriddenRing).not.toContain(BRAND_GREEN)
-    await expect(paletteRing).toContain(BRAND_GREEN)
+    await expect(overriddenRing).not.toContain(LIGHT_HALO)
+    await expect(paletteRing).toContain(LIGHT_HALO)
     await expect(paletteRing).not.toContain(OVERRIDE)
     ;(document.activeElement as HTMLElement).blur()
   }
@@ -56,15 +57,15 @@ export const DataThemeSelectsTheTheme: Story = {
   globals: { scheme: 'light', theme: 'single' },
   render: () => (
     <div className="flex gap-4 p-4">
-      <Button>Default</Button>
+      <Button variant="secondary">Default</Button>
       <div data-theme="dark" className="bg-background p-2">
-        <Button>Attribute</Button>
+        <Button variant="secondary">Attribute</Button>
         <div data-theme="light" className="bg-background p-2">
-          <Button>Nested light</Button>
+          <Button variant="secondary">Nested light</Button>
         </div>
       </div>
       <div className="dark bg-background p-2">
-        <Button>Class</Button>
+        <Button variant="secondary">Class</Button>
       </div>
     </div>
   ),
@@ -93,7 +94,7 @@ export const CustomThemeBlock: Story = {
         color-scheme: light;
         --color-background: #ffffff;
         --color-foreground: #0b2530;
-        --color-foreground-inverse: #ffffff;
+        --color-button-primary-foreground: #ffffff;
         --color-button-primary: #0b5c7a;
       }`}</style>
       <div data-theme="ocean" className="bg-background p-4 text-foreground">
@@ -133,6 +134,7 @@ export const OverridesScopedToEachTheme: Story = {
     <>
       <style>{`:root:not([data-theme]), [data-theme='light'] {
         --color-button-primary: ${MAROON};
+        --color-button-primary-foreground: ${WHITE};
         --color-foreground: ${MAROON};
         --color-focus-ring-edge: ${LIME};
       }
@@ -175,7 +177,7 @@ export const FocusRingEdgeFollowsItsScope: Story = {
       <style>{`[data-theme='ocean'] {
         color-scheme: light;
         --color-background: #ffffff;
-        --color-foreground-inverse: #ffffff;
+        --color-button-primary-foreground: #ffffff;
         --color-button-primary: #0b5c7a;
         --color-focus-ring-edge: ${BLUE};
       }`}</style>
@@ -195,9 +197,9 @@ export const FocusRingEdgeFollowsItsScope: Story = {
     const oceanRing = await focusRingOf(canvasElement, 'Ocean')
     const inlineRing = await focusRingOf(canvasElement, 'Inline')
 
-    await expect(defaultRing).toContain('rgb(0, 14, 56)')
+    await expect(defaultRing).toContain(LIGHT_EDGE)
     await expect(oceanRing).toContain(BLUE)
-    await expect(oceanRing).toContain(BRAND_GREEN)
+    await expect(oceanRing).toContain(LIGHT_HALO)
     await expect(inlineRing).toContain(RED)
     await expect(inlineRing).not.toContain(BLUE)
     ;(document.activeElement as HTMLElement).blur()
@@ -211,7 +213,7 @@ export const FocusRingHaloFollowsItsScope: Story = {
       <style>{`[data-theme='ocean'] {
         color-scheme: light;
         --color-background: #ffffff;
-        --color-foreground-inverse: #ffffff;
+        --color-button-primary-foreground: #ffffff;
         --color-button-primary: #0b5c7a;
         --color-focus-ring-halo: ${BLUE};
       }`}</style>
@@ -231,10 +233,10 @@ export const FocusRingHaloFollowsItsScope: Story = {
     const oceanRing = await focusRingOf(canvasElement, 'Ocean')
     const inlineRing = await focusRingOf(canvasElement, 'Inline')
 
-    await expect(defaultRing).toContain(BRAND_GREEN)
+    await expect(defaultRing).toContain(LIGHT_HALO)
     await expect(oceanRing).toContain(BLUE)
-    await expect(oceanRing).not.toContain(BRAND_GREEN)
-    await expect(oceanRing).toContain('rgb(0, 14, 56)')
+    await expect(oceanRing).not.toContain(LIGHT_HALO)
+    await expect(oceanRing).toContain(LIGHT_EDGE)
     await expect(inlineRing).toContain(RED)
     await expect(inlineRing).not.toContain(BLUE)
     ;(document.activeElement as HTMLElement).blur()

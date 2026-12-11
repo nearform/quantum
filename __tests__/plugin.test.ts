@@ -59,7 +59,7 @@ const countReset = (css: string) => css.split('.quantum-reset').length - 1
 const CANDIDATES = {
   'bg-brandAlt-100': {
     themeKey: 'colors',
-    declaration: 'background-color: #03e5a4'
+    declaration: 'background-color: #00e5a4'
   },
   'text-brand-80': { themeKey: 'colors', declaration: 'color: #0c3d60' },
   'border-brandAlt-30': {
@@ -69,7 +69,7 @@ const CANDIDATES = {
   'shadow-focus': {
     themeKey: 'boxShadow',
     declaration:
-      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-focus-ring-halo, #03e5a4))'
+      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-focus-ring-halo, #e8f0ff))'
   },
   'font-sans': { themeKey: 'fontFamily', declaration: "font-family: 'Inter'," },
   'font-mono': {
@@ -141,10 +141,10 @@ describe('tailwind plugin supplies the Quantum theme', () => {
 
       expect(rule).toMatch(/^[^{]*:focus-visible \{/)
       expect(rule).toMatch(
-        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-halo, #03e5a4\)/
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-halo, #e8f0ff\)/
       )
       expect(rule).toMatch(
-        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-edge, #000e38\)/
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-edge, #166bff\)/
       )
       expect(rule).toMatch(/^[^}]*outline-style: none/)
       expect(css).not.toContain('var(--shadow-focus)')
@@ -222,7 +222,7 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
     )
 
     expect(result.css).toContain('.bg-brandAlt-100')
-    expect(result.css).toContain('#03e5a4')
+    expect(result.css).toContain('#00e5a4')
 
     // The base rule has to be asserted here and not only at source level: the
     // source-level suite loads `src/tailwind-plugin.ts` directly, so a plugin
@@ -300,8 +300,8 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * Separate from `CANDIDATES` above on purpose, and not interchangeable with
    * it: the plugin hands consumers a JS theme and Tailwind inlines those values
    * into the utilities, while `@theme` emits them as custom properties the
-   * utilities then reference. So the same colour is `background-color: #03e5a4`
-   * on the plugin route and `--color-focus-ring-halo:#03e5a4` here, minified.
+   * utilities then reference. So the same colour is `background-color: #e8f0ff`
+   * on the plugin route and `--color-focus-ring-halo:#e8f0ff` here, minified.
    * Only colours something references are emitted, so this is a token the
    * focus ring reads rather than a palette colour.
    *
@@ -313,9 +313,9 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
-    colors: '--color-focus-ring-halo:#03e5a4',
+    colors: '--color-focus-ring-halo:#e8f0ff',
     boxShadow:
-      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-focus-ring-halo,#03e5a4))',
+      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-focus-ring-halo,#e8f0ff))',
     fontFamily: '--font-sans:"Inter",',
     strokeWidth: '--stroke-width-1:1px',
     animation: '--animate-slideDown:slideDown .3s cubic-bezier(.87, 0, .13, 1)'
