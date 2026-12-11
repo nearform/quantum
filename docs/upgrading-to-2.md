@@ -117,7 +117,7 @@ lists the tokens to use for each role.
 | `shadow-brandGreen10`                      | the `focus-ring` utility                    |
 | `shadow-red`, `--shadow-red`               | `shadow-focus-error`                        |
 | `shadow-green`, `--shadow-green`           | `shadow-focus-success`                      |
-| `shadow-blue`, `--shadow-blue`             | `shadow-[0_0_0_4px_var(--color-blue-400)]`  |
+| `shadow-blue`, `--shadow-blue`             | `shadow-[0_0_0_4px_#76A9FA]`                |
 
 `theme.boxShadow.brandGreen`, `.red`, `.green` and `.blue` are removed from the
 plugin's JS theme too.
@@ -128,7 +128,7 @@ plugin's JS theme too.
   in a theme block such as `[data-theme='dark']` or on any element. Unlike the
   old variable, it also takes effect on nested elements.
 - The ring's halo reads `--color-focus-ring-halo`. Redeclaring
-  `--color-brandGreen-100` (now `--color-brandAlt-100`) no longer recolours it.
+  `--color-brandGreen-100` no longer recolours it.
 
 ### The brand palettes are renamed
 
@@ -139,14 +139,30 @@ plugin's JS theme too.
 | `brandGreen-N`                       | `brandAlt-N` |
 | `secondary-N` (alias of brandGreen)  | `brandAlt-N` |
 
-This covers the utilities (`bg-brandMidnight-100` → `bg-brand-100`), the
-variables (`--color-brandGreen-100` → `--color-brandAlt-100`) and the `colors`
-JS export. The values are unchanged.
+This covers the utilities (`bg-brandMidnight-100` → `bg-brand-100`) and the
+`colors` JS export (`colors.brandGreen` → `colors.brandAlt`). The values are
+unchanged.
 
 Where you can, use the semantic token for the role instead (`accent`,
 `accent-alt`, `focus-ring-halo` …). A semantic token follows the theme; a raw
 palette doesn't. `button-primary`, `button-secondary` and the `variant` props
 are not affected.
+
+### Palette colours are not CSS variables
+
+`global.css` in 1.15.0 happened to define some raw palette variables, such as
+`--color-grey-500`, `--color-white` and `--color-brandGreen-100`, because our
+components used them. Our components now read the semantic tokens instead, so
+2.0 defines no palette variables on either route. If your own CSS reads one,
+it silently loses the colour.
+
+- Use the semantic token for the role, such as `var(--color-border)` or
+  `var(--color-foreground-muted)`, so it also follows the theme.
+- Or use the value itself. `import { colors } from '@nearform/quantum'` has
+  every palette colour, for example `colors.grey[500]`.
+
+On the Tailwind route the palette utilities (`bg-grey-500`, `bg-brandAlt-100`)
+are unchanged apart from the renames above.
 
 ## Icons
 
@@ -176,11 +192,10 @@ it invalid without a message, for example when a `FormGroup` shows the error.
 
 ### Other props
 
-| Component    | Change                                                                 | What to do                                                                                    |
-| ------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| ControlLabel | `varticalAlign` is removed                                             | Use `verticalAlign`                                                                           |
-| Password     | `type` is no longer accepted                                           | Remove it. Password sets the input's type itself, so show/hide always works                   |
-| Pagination   | One of `onPageChange` or `setCurrentPage` is now required by the types | Pass `onPageChange`. A Pagination that only displays the page needs `onPageChange={() => {}}` |
+| Component    | Change                       | What to do                                                                  |
+| ------------ | ---------------------------- | --------------------------------------------------------------------------- |
+| ControlLabel | `varticalAlign` is removed   | Use `verticalAlign`                                                         |
+| Password     | `type` is no longer accepted | Remove it. Password sets the input's type itself, so show/hide always works |
 
 ## Behaviour changes that need action
 
@@ -194,7 +209,9 @@ Button or HeroButton that should submit its form.
 
 `Calendar` and `DateInput`'s calendar default to the `enGB` locale, to match
 DateInput's `dd/MM/yyyy` format. Weeks start on Monday and day labels read
-"Saturday, 15 June 2024". For the previous Sunday-first calendar, pass a locale:
+"Saturday, 15 June 2024". For the previous Sunday-first calendar, pass a locale
+from `date-fns`, which Quantum depends on. With pnpm or Yarn Plug'n'Play, add
+`date-fns` (v4) to your own dependencies first:
 
 ```tsx
 import { enUS } from 'date-fns/locale/en-US'
