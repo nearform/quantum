@@ -20,7 +20,7 @@ const avatarVariants = cva(
       'font-semibold',
       'uppercase'
     ],
-    ['bg-background-alt', 'text-foreground']
+    ['border', 'border-border-subtle', 'bg-background-alt', 'text-foreground']
   ],
   {
     variants: {

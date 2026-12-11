@@ -20,7 +20,6 @@ import {
   slider,
   stepper,
   steps,
-  table,
   tabs,
   track
 } from './components.ts'
@@ -48,7 +47,6 @@ export default {
   slider,
   steps,
   stepper,
-  table,
   tabs,
   track,
   white: {
