@@ -247,6 +247,61 @@ describe('Stepper status', () => {
   })
 })
 
+describe('Stepper when narrow', () => {
+  const renderSteps = (count: number, currentStep = 1) =>
+    render(
+      <Stepper currentStep={currentStep}>
+        {Array.from({ length: count }, (_, index) => (
+          <StepperItem
+            key={index}
+            title={`Step ${index + 1}`}
+            description="Short description"
+          />
+        ))}
+      </Stepper>
+    )
+
+  const textOf = (item: Element) => item.children[1] as HTMLElement
+
+  it('makes a horizontal list a size container', () => {
+    const list = renderSteps(5).querySelector('ol')!
+    expect(list.classList).toContain('@container')
+    expect(list.classList).toContain('w-full')
+  })
+
+  it('hides the text of every step but the current one below 10rem a step', () => {
+    const items = Array.from(renderSteps(5).querySelectorAll('li'))
+
+    expect(
+      items.map(item => textOf(item).className.includes('@max-[50rem]:sr-only'))
+    ).toEqual([true, false, true, true, true])
+    expect(
+      items.map(item => item.className.includes('@max-[50rem]:shrink-0'))
+    ).toEqual([true, false, true, true, true])
+  })
+
+  it('keeps every title in the accessibility tree', () => {
+    const items = Array.from(renderSteps(5).querySelectorAll('li'))
+    expect(
+      items.map(item => textOf(item).firstElementChild?.textContent)
+    ).toEqual(['Step 1', 'Step 2', 'Step 3', 'Step 4', 'Step 5'])
+  })
+
+  it.each([
+    [3, '@max-[30rem]:sr-only'],
+    [10, '@max-[100rem]:sr-only'],
+    [12, '@max-[100rem]:sr-only']
+  ])('scales the threshold with %i steps', (count, expected) => {
+    const first = renderSteps(count).querySelector('li')!
+    expect(textOf(first).className).toContain(expected)
+  })
+
+  it('never hides the text of a single step', () => {
+    const only = renderSteps(1, 0).querySelector('li')!
+    expect(textOf(only).className).not.toMatch(/sr-only/)
+  })
+})
+
 describe('Stepper vertical', () => {
   const renderVertical = (currentStep?: number | null) =>
     render(
