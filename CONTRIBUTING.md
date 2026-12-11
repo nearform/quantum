@@ -44,7 +44,10 @@ A pull request whose title or commits carry `!` or a `BREAKING CHANGE:` footer
 gets the `breaking-change` label automatically, and the release notes list it
 under "Breaking changes". If a change breaks consumers without being marked,
 for example a prop that becomes required in a `fix:`, add the label by hand.
-The workflow only adds the label, so a hand-added one stays.
+The workflow only adds the label, so a hand-added one stays. The label is also
+what stops the change shipping in a minor or patch release (see
+[Releasing](#releasing)), so a breaking change without `!`, a footer or the
+label is released as non-breaking.
 
 ## Tests
 
@@ -161,6 +164,32 @@ A pull request that changes how anything looks includes before and after
 screenshots, in light and dark mode. Take them from Storybook at the same
 size, and include a 375px-wide capture when the change affects layout. Say
 which story each one comes from.
+
+## Releasing
+
+The `release` workflow is run by hand with a `semver` choice. It opens a release
+pull request, and merging that pull request publishes to npm.
+
+Both steps first run a guard (`scripts/check-release.ts`) that lists the pull
+requests merged into `main` since the latest stable release that carry the
+`breaking-change` label. If there are any, the release has to be a new major:
+
+- `major` and `premajor` pass.
+- `prerelease` passes only when `package.json` is already a pre-release of the
+  next major, for example `3.0.0-rc.0` to `3.0.0-rc.1`.
+- `patch`, `minor`, `prepatch` and `preminor` fail and name the pull requests.
+- Merging a release pull request whose version is not a new major fails before
+  anything is published.
+
+If a pull request is labelled by mistake, remove its label and run the workflow
+again. To try the guard locally against GitHub (Node 24):
+
+```
+GITHUB_TOKEN=$(gh auth token) SEMVER=minor node scripts/check-release.ts
+```
+
+or without network access, with `--fixture` pointing at a JSON file such as
+`{ "latestStable": "v2.0.1", "breakingPrs": [{ "number": 1, "title": "feat!: x", "url": "https://example.com" }] }`.
 
 ## Reporting security issues
 
