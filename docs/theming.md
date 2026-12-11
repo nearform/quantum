@@ -288,7 +288,7 @@ every token in the contract that has no default, and nothing else.
   --color-border: #58737c;
   --color-border-hover: #0f2a33;
   --color-border-focus: #0e6f80;
-  --color-border-subtle: #e3eef1;
+  --color-border-subtle: #c5d6db;
   --color-border-overlay: #d3e2e6;
   --color-feedback-success: #0f8a5f;
   --color-feedback-success-subtle: #effaf5;
@@ -318,7 +318,7 @@ every token in the contract that has no default, and nothing else.
   --color-button-secondary-border: #58737c;
   --color-button-secondary-border-hover: #0f2a33;
   --color-button-secondary-border-disabled: #c5d6db;
-  --color-button-separator: #e3eef1;
+  --color-button-separator: #c5d6db;
   --color-button-link: currentColor;
   --color-button-tertiary-hover: #f2f8f9;
   --color-button-tertiary-focus: #fff;
@@ -349,7 +349,7 @@ every token in the contract that has no default, and nothing else.
   --color-table-border: #c5d6db;
   --color-tabs-count: #ffffff;
   --color-tabs-count-foreground: #0f2a33;
-  --color-tabs-count-border: #e3eef1;
+  --color-tabs-count-border: #c5d6db;
   --color-track: #58737c;
   --color-focus-ring-halo: #5ce1d6;
   --color-focus-ring-edge: #0b5563;
@@ -374,7 +374,7 @@ every token in the contract that has no default, and nothing else.
   --color-border: #7f9ea6;
   --color-border-hover: #b3cbd1;
   --color-border-focus: #b3cbd1;
-  --color-border-subtle: #1b3d46;
+  --color-border-subtle: #2d5560;
   --color-border-overlay: #1b3d46;
   --color-feedback-success: #7ee2b8;
   --color-feedback-success-subtle: #04161b;
@@ -417,7 +417,7 @@ every token in the contract that has no default, and nothing else.
   --color-disabled-fill: #0e2a32;
   --color-disabled-border: #1b3d46;
   --color-disabled-foreground: #7f9ea6;
-  --color-card-border: #1b3d46;
+  --color-card-border: #2d5560;
   --color-card-border-hover: #b3cbd1;
   --color-card-filled: #0b3440;
   --color-calendar-range: #1b3d46;
@@ -428,7 +428,7 @@ every token in the contract that has no default, and nothing else.
   --color-meter-stripe: rgba(255, 255, 255, 0.4);
   --color-progress-ring: #9ca3af;
   --color-scrollbar-thumb: #d3e2e6;
-  --color-separator: #1b3d46;
+  --color-separator: #2d5560;
   --color-slider-thumb-disabled: #c3d8dd;
   --color-stepper-current: #04161b;
   --color-stepper-current-foreground: #ffffff;
@@ -629,7 +629,7 @@ Control edges, dividers and overlay outlines.
 | `--color-border` | `#6B7280` | `#6B7280` |
 | `--color-border-hover` | `#1F2A37` | `#97a1b8` |
 | `--color-border-focus` | `#0c3d60` | `#9CA3AF` |
-| `--color-border-subtle` | `#f4f8fa` | `#374151` |
+| `--color-border-subtle` | `#D1D5DB` | `#4B5563` |
 | `--color-border-overlay` | `#E5E7EB` | `#374151` |
 
 #### `feedback`
@@ -673,7 +673,7 @@ Fill, text and edge of each Button variant at rest and in each state.
 | `--color-button-secondary-border` | `#6B7280` | `#6B7280` |
 | `--color-button-secondary-border-hover` | `#1F2A37` | `#97a1b8` |
 | `--color-button-secondary-border-disabled` | `#D1D5DB` | `#374151` |
-| `--color-button-separator` | `#f4f8fa` | `#6B7280` |
+| `--color-button-separator` | `#D1D5DB` | `#6B7280` |
 | `--color-button-link` | `currentColor` | `#FFF` |
 | `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
 | `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
@@ -700,7 +700,7 @@ Card edges, the selected Card edge and the filled Card.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-card-border` | `#6B7280` | `#374151` |
+| `--color-card-border` | `#6B7280` | `#4B5563` |
 | `--color-card-border-hover` | `#1F2A37` | `#9CA3AF` |
 | `--color-card-filled` | `#F5FAFF` | `#000e38` |
 | `--color-card-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
@@ -763,7 +763,7 @@ The Separator line.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-separator` | `#D1D5DB` | `#374151` |
+| `--color-separator` | `#D1D5DB` | `#4B5563` |
 
 #### `slider`
 
@@ -806,7 +806,7 @@ The count badge on a tab.
 | --- | --- | --- |
 | `--color-tabs-count` | `#FFF` | `#FFF` |
 | `--color-tabs-count-foreground` | `#111928` | `#111928` |
-| `--color-tabs-count-border` | `#f4f8fa` | `transparent` |
+| `--color-tabs-count-border` | `#D1D5DB` | `transparent` |
 
 #### `track`
 

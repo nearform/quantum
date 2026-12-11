@@ -74,7 +74,7 @@ export const scrollbar = {
 }
 
 export const separator = {
-  DEFAULT: colors.grey['300'],
+  DEFAULT: border.subtle.DEFAULT,
   dark: border.subtle.dark
 }
 

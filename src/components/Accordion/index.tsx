@@ -49,7 +49,7 @@ const AccordionItem = React.forwardRef<
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Item
     className={cn(
-      'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-border-overlay last:border-0',
+      'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-border-subtle last:border-0',
       className
     )}
     {...props}
