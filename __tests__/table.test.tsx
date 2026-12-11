@@ -59,7 +59,7 @@ describe('Table', () => {
       </Table>
     )
     const wrapper = el.querySelector('div')!
-    expect(wrapper.className).not.toContain('border-border-subtle')
+    expect(wrapper.className).not.toContain('border-table-border')
     expect(wrapper.dataset.divided).toBeUndefined()
   })
 
@@ -74,7 +74,7 @@ describe('Table', () => {
       </Table>
     )
     const wrapper = el.querySelector('div')!
-    expect(wrapper.className).toContain('border-border-subtle')
+    expect(wrapper.className).toContain('border-table-border')
     expect(wrapper.className).toContain('rounded-lg')
   })
 

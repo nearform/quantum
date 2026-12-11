@@ -75,7 +75,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
       className={cn(
         'relative box-border w-full overflow-auto rounded-lg font-sans',
         'focus-visible:focus-ring',
-        bordered && 'border border-border-subtle',
+        bordered && 'border border-table-border',
         containerClassName
       )}
     >
@@ -191,7 +191,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
         'h-12 self-stretch items-center gap-2 font-normal text-start',
         'data-[state=selected]:bg-background-alt',
         '[[data-divided]_tbody>&:not(:first-child)]:border-t',
-        '[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle',
+        '[[data-divided]_tbody>&:not(:first-child)]:border-table-border',
         className
       )}
       {...props}

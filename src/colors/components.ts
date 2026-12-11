@@ -102,6 +102,13 @@ export const stepper = {
   }
 }
 
+export const table = {
+  border: {
+    DEFAULT: colors.grey['300'],
+    dark: colors.grey['600']
+  }
+}
+
 export const tabs = {
   count: {
     DEFAULT: background.DEFAULT,
