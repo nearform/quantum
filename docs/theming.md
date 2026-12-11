@@ -346,7 +346,6 @@ every token in the contract that has no default, and nothing else.
   --color-slider-thumb-disabled: #2d4750;
   --color-stepper-current: #0b5563;
   --color-stepper-current-foreground: #ffffff;
-  --color-table-border: #c5d6db;
   --color-tabs-count: #ffffff;
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: #c5d6db;
@@ -432,7 +431,6 @@ every token in the contract that has no default, and nothing else.
   --color-slider-thumb-disabled: #c3d8dd;
   --color-stepper-current: #04161b;
   --color-stepper-current-foreground: #ffffff;
-  --color-table-border: #2d5560;
   --color-tabs-count: #ffffff;
   --color-tabs-count-foreground: #0f2a33;
   --color-tabs-count-border: transparent;
@@ -789,14 +787,6 @@ The current step in Stepper.
 | --- | --- | --- |
 | `--color-stepper-current` | `#111928` | `#000` |
 | `--color-stepper-current-foreground` | `#FFF` | `#FFF` |
-
-#### `table`
-
-The edge of a bordered Table and the lines between divided rows.
-
-| Token | Light | Dark |
-| --- | --- | --- |
-| `--color-table-border` | `#D1D5DB` | `#4B5563` |
 
 #### `tabs`
 

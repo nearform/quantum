@@ -101,7 +101,6 @@
   --color-steps-selected: var(--color-highlight, #03e5a4);
   --color-stepper-current: #111928;
   --color-stepper-current-foreground: #FFF;
-  --color-table-border: #D1D5DB;
   --color-tabs-count: #FFF;
   --color-tabs-count-foreground: #111928;
   --color-tabs-count-border: #D1D5DB;
@@ -380,7 +379,6 @@
     --color-steps-selected: var(--color-highlight, #03e5a4);
     --color-stepper-current: #000;
     --color-stepper-current-foreground: #FFF;
-    --color-table-border: #4B5563;
     --color-tabs-count: #FFF;
     --color-tabs-count-foreground: #111928;
     --color-tabs-count-border: transparent;
@@ -469,7 +467,6 @@
     --color-steps-selected: var(--color-highlight, #03e5a4);
     --color-stepper-current: #111928;
     --color-stepper-current-foreground: #FFF;
-    --color-table-border: #D1D5DB;
     --color-tabs-count: #FFF;
     --color-tabs-count-foreground: #111928;
     --color-tabs-count-border: #D1D5DB;
