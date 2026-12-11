@@ -44,7 +44,7 @@ property is resolved where it is declared, so it keeps the `:root` colours and
 ignores a theme or nested override.
 
 The variable name is the token name with its namespace in front:
-`--color-brandAlt-100`, `--color-foreground-muted`, `--shadow-focus`,
+`--color-accent`, `--color-foreground-muted`, `--shadow-focus`,
 `--font-sans`, `--font-mono`, `--stroke-width-2`, `--animate-slideDown`. The same names are
 available as JS objects — `import { colors } from '@nearform/quantum'`.
 
@@ -53,12 +53,13 @@ not reference has no effect; there is no utility reading it either way.
 
 On the
 [Tailwind routes](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs)
-the plugin hands your build a JS theme and your build inlines most values. The
-semantic tokens (`foreground`, `background`, `accent`, `border`, `feedback`
-and `button`) are the exception: the plugin hands them over as
-`var(--color-accent, #000e38)`, so they can be overridden at runtime the same
-way. Change the raw palettes (`grey-*`, `brandAlt-*` …) in your own `@theme`
-block or Tailwind config instead.
+the plugin hands your build a JS theme. Every colour token in
+[the theme contract](#the-theme-contract) reaches your build as a variable with
+its default, such as `var(--color-accent, #000e38)`, so it can be overridden at
+runtime the same way. Fonts and shadows are inlined, as the contract notes. The
+raw palettes (`grey-*`, `brandAlt-*` …) are inlined
+as plain values and are not CSS variables on either route: change them in your
+own `@theme` block or Tailwind config instead.
 
 ## Themes
 
@@ -228,7 +229,7 @@ deprecated:
   no longer moves the halo; set `--color-focus-ring-halo` instead.
 - **The brand palettes.** `brandMidnight` is now `brand` and `brandGreen` is
   now `brandAlt`, so `bg-brandMidnight-100` becomes `bg-brand-100` and
-  `--color-brandGreen-100` becomes `--color-brandAlt-100`. The `primary` and
+  `colors.brandGreen` becomes `colors.brandAlt`. The `primary` and
   `secondary` aliases of those palettes are gone: replace `primary-N` with
   `brand-N` and `secondary-N` with `brandAlt-N`. Better still, use the
   semantic token for the role (`accent`, `accent-alt`, `focus-ring-halo` …),
