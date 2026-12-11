@@ -72,8 +72,8 @@ const SortAndShowControl = React.forwardRef<
             'quantum-reset inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-sm px-1 -ms-1',
             'text-foreground',
             'cursor-pointer outline-hidden',
-            'hover:bg-background-alt',
-            'data-[state=open]:bg-background-alt',
+            'hover:bg-sort-and-show-hover',
+            'data-[state=open]:bg-sort-and-show-hover',
             'focus-visible:focus-ring',
             'disabled:cursor-not-allowed disabled:text-disabled-foreground'
           )}

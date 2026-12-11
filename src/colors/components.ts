@@ -38,6 +38,13 @@ export const calendar = {
   }
 }
 
+export const chat = {
+  received: {
+    DEFAULT: colors.grey['200'],
+    dark: background.alt.dark
+  }
+}
+
 export const checkbox = {
   'selected-row': {
     DEFAULT: border.DEFAULT,
@@ -57,6 +64,11 @@ export const meter = {
     DEFAULT: 'rgba(255, 255, 255, 0.4)',
     dark: 'rgba(255, 255, 255, 0.4)'
   }
+}
+
+export const pageHeader = {
+  DEFAULT: colors.grey['100'],
+  dark: background.surface.dark
 }
 
 export const progress = {
@@ -84,6 +96,13 @@ export const slider = {
       DEFAULT: colors.grey['700'],
       dark: colors.grey['300']
     }
+  }
+}
+
+export const sortAndShow = {
+  hover: {
+    DEFAULT: colors.grey['200'],
+    dark: background.alt.dark
   }
 }
 

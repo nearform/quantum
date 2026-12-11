@@ -14,7 +14,7 @@ const pageHeaderVariants = cva(
   [
     'box-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2',
     'font-sans leading-normal',
-    'rounded-lg bg-background-surface',
+    'rounded-lg bg-page-header',
     'text-foreground'
   ],
   {
