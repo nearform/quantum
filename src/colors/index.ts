@@ -23,7 +23,6 @@ import {
   sortAndShow,
   stepper,
   steps,
-  table,
   tabs,
   track
 } from './components.ts'
@@ -54,7 +53,6 @@ export default {
   'sort-and-show': sortAndShow,
   steps,
   stepper,
-  table,
   tabs,
   track,
   white: {

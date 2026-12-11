@@ -42,7 +42,6 @@ const COLOR_PURPOSES = {
     'The SortAndShow trigger fill when hovered or open, a step darker than the PageHeader it sits in.',
   steps: 'The current dot in StepsIndicator.',
   stepper: 'The current step in Stepper.',
-  table: 'The edge of a bordered Table and the lines between divided rows.',
   tabs: 'The count badge on a tab.',
   track: 'The ProgressBar and Slider track.'
 } as const

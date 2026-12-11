@@ -57,7 +57,6 @@ const SEMANTIC = [
   'sort-and-show',
   'steps',
   'stepper',
-  'table',
   'tabs',
   'track'
 ]
