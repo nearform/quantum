@@ -37,6 +37,7 @@
   --color-feedback-info-subtle: #f1f8fd;
   --color-feedback-info-strong: #1c5f99;
   --color-button-primary: #0b5563;
+  --color-button-primary-foreground: #ffffff;
   --color-button-primary-hover: #0e6f80;
   --color-button-primary-focus: #0b5563;
   --color-button-primary-disabled: #f2f8f9;
@@ -125,6 +126,7 @@
   --color-feedback-info-subtle: #04161b;
   --color-feedback-info-strong: #9fcdf3;
   --color-button-primary: #7fe7dc;
+  --color-button-primary-foreground: #04161b;
   --color-button-primary-hover: #b5f2eb;
   --color-button-primary-focus: #7fe7dc;
   --color-button-primary-disabled: #0e2a32;

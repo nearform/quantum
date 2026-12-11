@@ -145,6 +145,6 @@ describe('tertiary Button text against its dark surfaces', () => {
     expect({
       hover: ratioOf(foreground.dark, button.tertiary.hover.dark),
       focus: ratioOf(foreground.dark, button.tertiary.focus.dark)
-    }).toEqual({ hover: 14.54, focus: 18.75 })
+    }).toEqual({ hover: 17.14, focus: 18.75 })
   })
 })

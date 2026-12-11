@@ -2,14 +2,14 @@ import { colors } from './base.ts'
 
 export const background = {
   DEFAULT: '#FFF',
-  dark: '#000',
+  dark: colors.brandDark.bg,
   alt: {
     DEFAULT: colors.grey['100'],
-    dark: colors.grey['700']
+    dark: colors.brandDark.border
   },
   subtle: {
     DEFAULT: colors.grey['50'],
-    dark: colors.grey['800']
+    dark: colors.brandDark.raised
   },
   /**
    * The resting fill of a container that sits on the page: a card, a popover,
@@ -24,12 +24,12 @@ export const background = {
    *
    * So the light value is `background`'s, unchanged, and the dark value is one
    * step up from the page. That keeps the step `subtle` adds for a header or a
-   * zebra stripe (1.21:1 above this, against light's 1.05:1) and leaves `alt`
+   * zebra stripe (1.09:1 above this, against light's 1.05:1) and leaves `alt`
    * free for the selected row, which would otherwise collide with the stripes.
    */
   surface: {
     DEFAULT: '#FFF',
-    dark: colors.grey['900']
+    dark: colors.brandDark.surface
   },
   inverse: {
     DEFAULT: colors.grey['900'],

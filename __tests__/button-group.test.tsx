@@ -4,10 +4,8 @@ import * as React from 'react'
 import { Button } from '../src/components/Button'
 import { ButtonGroup } from '../src/components/ButtonGroup'
 import palette from '../src/colors'
-import { accent } from '../src/colors/accent'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
-import { foreground } from '../src/colors/foreground'
 import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
@@ -105,10 +103,10 @@ describe.each([
 })
 
 describe('ButtonGroup focus', () => {
-  it('fills with the primary default rather than a brandAlt wash', () => {
+  it('keeps the primary fill on focus and leaves the ring to show it', () => {
     expect(primary).toContain('[&>*:focus]:bg-button-primary-focus')
-    expect(button.primary.focus.DEFAULT).toBe(accent.DEFAULT)
-    expect(primary).not.toContain('[&>*:focus]:bg-secondary-100')
+    expect(button.primary.focus.DEFAULT).toBe(button.primary.DEFAULT)
+    expect(button.primary.focus.dark).toBe(button.primary.dark)
   })
 
   it.each([
@@ -138,14 +136,14 @@ describe('ButtonGroup in dark mode', () => {
     ).toEqual([])
   })
 
-  it('rests on the brand light blue, not white', () => {
+  it('rests on brand green in both themes', () => {
     expect(primary).toContain('[&>*]:bg-button-primary')
-    expect(button.primary.dark).toBe(colors.brand['10'])
-    expect(button.primary.dark).not.toBe('#FFF')
+    expect(button.primary.DEFAULT).toBe(colors.brandAlt['100'])
+    expect(button.primary.dark).toBe(colors.brandAlt['100'])
   })
 
   it('keeps one text colour across surfaces that are all light', () => {
-    expect(primary).toContain('[&>*]:text-foreground-inverse')
+    expect(primary).toContain('[&>*]:text-button-primary-foreground')
     expect(
       primary.filter(name => /^\[&>\*:[a-z-]+\]:text-/.test(name))
     ).toEqual(['[&>*:disabled]:text-disabled-foreground'])
@@ -178,18 +176,26 @@ const ratioOf = (fg: string, bg: string) => {
 
 describe('primary ButtonGroup text against its surfaces', () => {
   it.each([
-    ['resting', foreground.inverse.dark, button.primary.dark],
-    ['hover', foreground.inverse.dark, button.primary.hover.dark],
-    ['light-mode resting', '#FFF', button.primary.DEFAULT],
-    ['light-mode hover', '#FFF', button.primary.hover.DEFAULT]
+    ['resting', button.primary.foreground.dark, button.primary.dark],
+    ['hover', button.primary.foreground.dark, button.primary.hover.dark],
+    [
+      'light-mode resting',
+      button.primary.foreground.DEFAULT,
+      button.primary.DEFAULT
+    ],
+    [
+      'light-mode hover',
+      button.primary.foreground.DEFAULT,
+      button.primary.hover.DEFAULT
+    ]
   ])('clears AA on %s', (_state, text, surface) => {
     expect(ratioOf(text, surface)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 
   it('records the ratios its dark surfaces were chosen for', () => {
     expect({
-      resting: ratioOf(foreground.inverse.dark, button.primary.dark),
-      hover: ratioOf(foreground.inverse.dark, button.primary.hover.dark)
-    }).toEqual({ resting: 16.47, hover: 6.79 })
+      resting: ratioOf(button.primary.foreground.dark, button.primary.dark),
+      hover: ratioOf(button.primary.foreground.dark, button.primary.hover.dark)
+    }).toEqual({ resting: 11.38, hover: 16.4 })
   })
 })

@@ -6,7 +6,7 @@ export const border = {
    * The dark-mode edge of a control: Checkbox, Radio, and Input, Textarea and
    * Select's outline. WCAG 1.4.11 wants 3:1 for it, and `brand-50`
    * managed 2.90:1 on dark `background-surface`. `grey-500` clears every
-   * surface a control sits on (3.01:1 on dark `background-subtle` is the
+   * surface a control sits on (3.55:1 on dark `background-subtle` is the
    * floor), and keeps the white tick that checked Checkbox and Radio draw on
    * this same token at 4.83:1.
    */
@@ -21,8 +21,8 @@ export const border = {
     dark: colors.brand['30']
   },
   focus: {
-    DEFAULT: colors.brand['80'],
-    dark: colors.grey['400']
+    DEFAULT: colors.brandBlue['100'],
+    dark: colors.brandBlue['80']
   },
   /**
    * Dividers and decorative outlines, which 1.4.11 does not cover. Controls
@@ -34,6 +34,6 @@ export const border = {
   },
   overlay: {
     DEFAULT: colors.grey['200'],
-    dark: colors.grey['700']
+    dark: colors.brandDark.borderStrong
   }
 }

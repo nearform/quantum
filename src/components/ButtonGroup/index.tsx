@@ -24,7 +24,7 @@ const buttonGroupVariants = cva(
       variant: {
         primary: [
           '[&>*]:bg-button-primary',
-          '[&>*]:text-foreground-inverse',
+          '[&>*]:text-button-primary-foreground',
           '[&>*:hover]:bg-button-primary-hover',
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
