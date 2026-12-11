@@ -14,7 +14,11 @@ const run = (bin, args, env = process.env) =>
 run(tsc, ['-p', 'tsconfig.build.json'])
 run(tsc, ['-p', 'tsconfig.build.plugin-cjs.json'])
 run(tsc, ['-p', 'tsconfig.build.esm.json'])
-writeFileSync('dist/esm/package.json', '{ "type": "module" }\n')
+const { sideEffects } = JSON.parse(readFileSync('package.json', 'utf8'))
+writeFileSync(
+  'dist/esm/package.json',
+  `${JSON.stringify({ type: 'module', sideEffects }, null, 2)}\n`
+)
 for (const css of ['global.css', 'preflight.css']) {
   run(postcss, [`src/${css}`, '-o', `dist/${css}`], {
     ...process.env,

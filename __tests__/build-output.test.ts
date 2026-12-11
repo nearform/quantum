@@ -23,6 +23,17 @@ describe('package exports', () => {
       })
     }
   )
+
+  it('maps every subpath in typesVersions to its require types', () => {
+    const expected = Object.fromEntries(
+      Object.entries(pkg.exports).flatMap(([key, target]) =>
+        key === '.' || typeof target === 'string'
+          ? []
+          : [[key.slice(2), [target.require.types.slice(2)]]]
+      )
+    )
+    expect(pkg.typesVersions).toEqual({ '*': expected })
+  })
 })
 
 describeIfBuilt(dist)('built package', () => {
@@ -39,6 +50,13 @@ describeIfBuilt(dist)('built package', () => {
     )
   )('%s ships %s', (_, file) => {
     expect(fs.existsSync(path.join(__dirname, '..', file))).toBe(true)
+  })
+
+  it('marks the ESM build with the package sideEffects', () => {
+    const esm = JSON.parse(
+      fs.readFileSync(path.join(dist, 'esm/package.json'), 'utf8')
+    )
+    expect(esm).toEqual({ type: 'module', sideEffects: pkg.sideEffects })
   })
 
   it('embeds the source in every source map', () => {
