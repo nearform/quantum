@@ -53,10 +53,11 @@ not reference has no effect; there is no utility reading it either way.
 
 On the
 [Tailwind routes](https://nearform.github.io/quantum/?path=/docs/guides-tailwind-setup--docs)
-the plugin hands your build a JS theme. Every token in
+the plugin hands your build a JS theme. Every colour token in
 [the theme contract](#the-theme-contract) reaches your build as a variable with
 its default, such as `var(--color-accent, #000e38)`, so it can be overridden at
-runtime the same way. The raw palettes (`grey-*`, `brandAlt-*` …) are inlined
+runtime the same way. Fonts and shadows are inlined, as the contract notes. The
+raw palettes (`grey-*`, `brandAlt-*` …) are inlined
 as plain values and are not CSS variables on either route: change them in your
 own `@theme` block or Tailwind config instead.
 
