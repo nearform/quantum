@@ -747,7 +747,7 @@ describe('single-line items truncate', () => {
 })
 
 describe('Stat value', () => {
-  it('wraps a long value', () => {
+  it('truncates a long label and value on one line', () => {
     const value = 'Unlimited (enterprise plan, billed annually)'
     render(
       <Stats>
@@ -756,10 +756,45 @@ describe('Stat value', () => {
     )
 
     const dd = screen.getByText(value)
+    const label = screen.getByText('Plan')
 
-    expect(dd.className).toMatch(/\bwrap-break-word\b/)
-    expect(dd.className).toMatch(/\bshrink-1000\b/)
-    expect(dd.className).not.toMatch(/\bshrink-0\b/)
+    for (const part of [dd, label]) {
+      expect(part.className).toMatch(/\btruncate\b/)
+      expect(part.className).toMatch(/\bmin-w-0\b/)
+      expect(part.hasAttribute('data-truncate')).toBe(true)
+    }
+  })
+
+  it('shares the row between label and value without a cap on either', () => {
+    render(
+      <Stats>
+        <Stat label="Stat" value={20} />
+      </Stats>
+    )
+
+    const row = screen.getByText('20').parentElement!
+
+    expect(row.className).toMatch(/\binline-grid\b/)
+    expect(row.className).toContain(
+      'grid-cols-[minmax(0,max-content)_minmax(0,max-content)]'
+    )
+    expect(row.className).not.toMatch(/flex-wrap|calc\(/)
+  })
+
+  it('titles a truncated value with its full text on hover', () => {
+    const value = 'Unlimited (enterprise plan, billed annually)'
+    render(
+      <Stats>
+        <Stat label="Plan" value={value} />
+      </Stats>
+    )
+
+    const dd = screen.getByText(value)
+    setWidths(dd, 400)
+
+    fireEvent.pointerEnter(dd)
+
+    expect(dd.getAttribute('title')).toBe(value)
   })
 })
 
@@ -772,12 +807,6 @@ describe('prose slots wrap long words', () => {
       <PageHeader key="p">
         <PageHeaderTitle>{LONG}</PageHeaderTitle>
       </PageHeader>
-    ],
-    [
-      'Stat label',
-      <Stats key="s">
-        <Stat label={LONG} value="3" />
-      </Stats>
     ]
   ])('%s breaks an unbroken string', (_, ui) => {
     render(<Card>{ui}</Card>)
