@@ -36,7 +36,22 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+const wrappedValues = (canvasElement: HTMLElement) =>
+  Array.from(canvasElement.querySelectorAll('dd'))
+    .filter(
+      dd =>
+        dd.getBoundingClientRect().height >
+        parseFloat(getComputedStyle(dd).lineHeight) * 1.5
+    )
+    .map(dd => dd.textContent)
+
+const valuesStayOnOneLine: Story['play'] = async ({ canvasElement }) => {
+  await expect(wrappedValues(canvasElement)).toEqual([])
+}
+
+export const Default: Story = {
+  play: valuesStayOnOneLine
+}
 
 export const Group: Story = {
   render: () => (
@@ -46,7 +61,8 @@ export const Group: Story = {
       <Stat icon={BsStar} label="Stars" value={7} />
       <Stat icon={BsDiagram2} label="Fork" value={3} />
     </Stats>
-  )
+  ),
+  play: valuesStayOnOneLine
 }
 
 export const WithoutIcon: Story = {
@@ -54,7 +70,8 @@ export const WithoutIcon: Story = {
     icon: undefined,
     label: 'Downloads',
     value: '1.2k'
-  }
+  },
+  play: valuesStayOnOneLine
 }
 
 export const LongContent: Story = {
@@ -74,5 +91,7 @@ export const LongContent: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
+    await expect(wrappedValues(canvasElement)).not.toContain('20')
+    await expect(wrappedValues(canvasElement)).not.toContain('1,234')
   }
 }

@@ -758,8 +758,21 @@ describe('Stat value', () => {
     const dd = screen.getByText(value)
 
     expect(dd.className).toMatch(/\bwrap-break-word\b/)
-    expect(dd.className).toMatch(/\bshrink-1000\b/)
+    expect(dd.className).toMatch(/\bmin-w-0\b/)
     expect(dd.className).not.toMatch(/\bshrink-0\b/)
+  })
+
+  it('moves a value that does not fit beside its label onto the next line', () => {
+    render(
+      <Stats>
+        <Stat label="Stat" value={20} />
+      </Stats>
+    )
+
+    const dd = screen.getByText('20')
+
+    expect(dd.parentElement!.className).toMatch(/\bflex-wrap\b/)
+    expect(dd.className).not.toMatch(/calc\(/)
   })
 })
 

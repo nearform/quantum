@@ -33,7 +33,7 @@ const Stat = React.forwardRef<HTMLDivElement, StatProps>(
     <div
       ref={ref}
       className={cn(
-        'box-border inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 py-1',
+        'box-border inline-flex min-h-6 min-w-0 max-w-full flex-wrap items-center gap-x-1.5 py-1',
         'text-xs leading-normal',
         className
       )}
@@ -43,7 +43,12 @@ const Stat = React.forwardRef<HTMLDivElement, StatProps>(
         {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
         <span className={cn(wrapText)}>{label}</span>
       </dt>
-      <dd className="quantum-reset max-w-[calc(100%-4rem)] shrink-1000 wrap-break-word font-semibold text-foreground">
+      <dd
+        className={cn(
+          'quantum-reset max-w-full font-semibold text-foreground',
+          wrapText
+        )}
+      >
         {value}
       </dd>
     </div>
