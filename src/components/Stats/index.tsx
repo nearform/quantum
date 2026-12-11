@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 
 import type { IconType } from 'react-icons'
 import { cn } from '../../lib/utils.ts'
-import { wrapText } from '../../lib/textOverflow.tsx'
+import { truncateText, withTruncatedTitle } from '../../lib/textOverflow.tsx'
 
 const Stats = React.forwardRef<
   HTMLDListElement,
@@ -33,20 +35,28 @@ const Stat = React.forwardRef<HTMLDivElement, StatProps>(
     <div
       ref={ref}
       className={cn(
-        'box-border inline-flex min-h-6 min-w-0 max-w-full flex-wrap items-center gap-x-1.5 py-1',
+        'box-border inline-grid min-h-6 min-w-0 max-w-full items-center gap-x-1.5 py-1',
+        'grid-cols-[minmax(0,max-content)_minmax(0,max-content)]',
         'text-xs leading-normal',
         className
       )}
       {...props}
     >
-      <dt className="inline-flex min-w-0 items-center gap-1 text-foreground-muted">
+      <dt
+        onPointerEnter={withTruncatedTitle()}
+        className="flex min-w-0 items-center gap-1 text-foreground-muted"
+      >
         {Icon ? <Icon className="h-3 w-3 shrink-0" aria-hidden="true" /> : null}
-        <span className={cn(wrapText)}>{label}</span>
+        <span data-truncate="" className={cn(truncateText)}>
+          {label}
+        </span>
       </dt>
       <dd
+        data-truncate=""
+        onPointerEnter={withTruncatedTitle()}
         className={cn(
-          'quantum-reset max-w-full font-semibold text-foreground',
-          wrapText
+          'quantum-reset font-semibold text-foreground',
+          truncateText
         )}
       >
         {value}

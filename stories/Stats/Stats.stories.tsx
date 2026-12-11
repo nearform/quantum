@@ -37,13 +37,18 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const wrappedValues = (canvasElement: HTMLElement) =>
-  Array.from(canvasElement.querySelectorAll('dd'))
+  Array.from(canvasElement.querySelectorAll('dt, dd'))
     .filter(
-      dd =>
-        dd.getBoundingClientRect().height >
-        parseFloat(getComputedStyle(dd).lineHeight) * 1.5
+      part =>
+        part.getBoundingClientRect().height >
+        parseFloat(getComputedStyle(part).lineHeight) * 1.5
     )
-    .map(dd => dd.textContent)
+    .map(part => part.textContent)
+
+const truncatedParts = (canvasElement: HTMLElement) =>
+  Array.from(canvasElement.querySelectorAll('[data-truncate]'))
+    .filter(part => part.scrollWidth > part.clientWidth)
+    .map(part => part.textContent)
 
 const valuesStayOnOneLine: Story['play'] = async ({ canvasElement }) => {
   await expect(wrappedValues(canvasElement)).toEqual([])
@@ -91,7 +96,11 @@ export const LongContent: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(overflowingElements(canvasElement)).toEqual([])
-    await expect(wrappedValues(canvasElement)).not.toContain('20')
-    await expect(wrappedValues(canvasElement)).not.toContain('1,234')
+    await expect(wrappedValues(canvasElement)).toEqual([])
+    await expect(truncatedParts(canvasElement)).toEqual([
+      longUrl,
+      'Unlimited seats (enterprise plan, billed annually in advance)',
+      longUrl
+    ])
   }
 }
