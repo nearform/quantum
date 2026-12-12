@@ -1,6 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
 import animations from './animations/index.ts'
-import colors from './colors/index.ts'
+import { themeColors } from './colorScheme.ts'
 
 /**
  * The Quantum design tokens, in Tailwind's JS theme shape.
@@ -23,7 +23,7 @@ import colors from './colors/index.ts'
  * initial` reset for each of these four before listing the tokens.
  */
 export default {
-  colors,
+  colors: themeColors,
   boxShadow: {
     sm: '0px 1px 2px 0px rgba(0, 0, 0, 0.05)',
     DEFAULT: '0px 1px 2px -1px rgba(0, 0, 0, 0.05)',
@@ -31,12 +31,14 @@ export default {
     lg: '0px 4px 6px 0px rgba(0, 0, 0, 0.05)',
     xl: '0px 20px 25px -5px rgba(0, 0, 0, 0.05)',
     '2xl': '0px 25px 50px -12px rgba(0, 0, 0, 0.05)',
-    blue: '0px 0px 0px 4px rgb(118,169,250)',
-    red: '0px 0px 0px 4px rgb(249,128,128)',
-    green: '0px 0px 0px 4px rgb(49,196,141,1)',
-    brandGreen:
-      '0px 0px 0px 4px #03e5a4, 0px 0px 0px 6px var(--quantum-focus-ring, #000e38)',
-    brandGreen10: '0px 0px 0px 4px #e5fcf5',
+    focus:
+      '0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)',
+    'focus-error': '0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)',
+    'focus-success':
+      '0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)',
+    raised: '0px 2px 10px 0px rgba(0, 0, 0, 0.05)',
+    overlay:
+      '0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08)',
     none: '0px 0px'
   },
   fontFamily: {
@@ -45,14 +47,15 @@ export default {
      * register `'Inter'`, `@fontsource-variable/inter` registers
      * `'Inter Variable'`. `'Quantum Inter'` is the copy bundled in
      * `src/fonts.css`, which browsers only download when neither exists. See
-     * "Loading the typeface" in the README.
+     * "Loading the typeface" in docs/theming.md.
      */
     sans: [
       "'Inter'",
       "'Inter Variable'",
       "'Quantum Inter'",
       ...defaultTheme.fontFamily.sans
-    ]
+    ],
+    mono: defaultTheme.fontFamily.mono
   },
   strokeWidth: {
     0: '0px',
@@ -62,6 +65,10 @@ export default {
     4: '6px'
   },
   extend: {
+    zIndex: {
+      overlay: '50',
+      toast: '100'
+    },
     keyframes: animations.keyframes,
     animation: animations.animation
   }

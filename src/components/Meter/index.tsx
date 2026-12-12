@@ -44,17 +44,18 @@ const buildAriaLabel = (
   } else if (total > max) {
     parts.push(`${formatValue(total - max)} over limit`)
   }
-  return parts.join(', ').replace(/, ([^,]*)$/, '. $1.')
+  const last = parts.pop()
+  return parts.length ? `${parts.join(', ')}. ${last}.` : `${last}.`
 }
 
 const segmentColors: Record<string, { bg: string; overflow: string }> = {
   primary: {
-    bg: 'bg-accent dark:bg-accent-dark',
-    overflow: 'bg-feedback-error dark:bg-feedback-error-dark'
+    bg: 'bg-accent',
+    overflow: 'bg-feedback-error'
   },
   error: {
-    bg: 'bg-feedback-error dark:bg-feedback-error-dark',
-    overflow: 'bg-feedback-error dark:bg-feedback-error-dark'
+    bg: 'bg-feedback-error',
+    overflow: 'bg-feedback-error'
   }
 }
 
@@ -127,13 +128,17 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
       : undefined
 
     return (
-      <div ref={ref} className={cn('relative', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('relative box-border', className)}
+        {...props}
+      >
         <div
           role="img"
           aria-label={ariaLabel}
           className={cn(
             'flex h-3 w-full overflow-hidden rounded-full',
-            'bg-border dark:bg-border-dark',
+            'bg-border',
             'forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-transparent'
           )}
         >
@@ -151,7 +156,7 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
                   isOverflow ? colors.overflow : colors.bg,
                   segment.pattern === 'striped' && [
                     'bg-[length:8px_8px]',
-                    'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,rgba(255,255,255,0.4)_2px,rgba(255,255,255,0.4)_4px)]',
+                    'bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,var(--color-meter-stripe)_2px,var(--color-meter-stripe)_4px)]',
                     'forced-colors:bg-[repeating-linear-gradient(45deg,CanvasText,CanvasText_2px,Canvas_2px,Canvas_4px)]'
                   ],
                   !segment.pattern && 'forced-colors:bg-[CanvasText]'
@@ -167,17 +172,17 @@ const Meter = React.forwardRef<HTMLDivElement, MeterProps>(
               type="button"
               aria-label={marker.label}
               className={cn(
-                'absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
+                'quantum-reset absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2',
                 'flex h-5 w-3 items-center justify-center',
                 'cursor-default'
               )}
-              style={{ left: `${markerAt}%` }}
+              style={{ insetInlineStart: `${markerAt}%` }}
             >
               <span
                 aria-hidden="true"
                 className={cn(
                   'block h-5 w-0.5 rounded-full',
-                  'bg-foreground dark:bg-foreground-dark',
+                  'bg-foreground',
                   'forced-colors:bg-[Highlight]'
                 )}
               />

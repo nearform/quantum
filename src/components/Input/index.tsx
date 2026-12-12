@@ -1,8 +1,24 @@
+'use client'
+
 import React from 'react'
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
-import { Label } from '../Label/index.tsx'
 import { cva } from 'class-variance-authority'
-import { BsX, BsSearch } from '../../assets/index.ts'
+import { BsX, BsSearch } from 'react-icons/bs'
+import {
+  fieldTextDisabled,
+  fieldTextStates,
+  fieldWrapperDisabled,
+  fieldWrapperStates
+} from '../../lib/fieldStates.ts'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  hasFieldText,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
 
 /**
  * The design draws the leading icon at 16x16, so the size is set here rather
@@ -11,7 +27,7 @@ import { BsX, BsSearch } from '../../assets/index.ts'
  * icon and a caller's own icon then come out at different sizes in the same
  * form, and both move when the surrounding text does.
  */
-const leftSideVariants = cva([
+const startSideVariants = cva([
   'flex',
   'shrink-0',
   'items-center',
@@ -28,16 +44,18 @@ const leftSideVariants = cva([
  * around the cross rather than pushing it inwards, and the cross stays exactly
  * where the design puts it.
  */
-const rightSideVariants = cva([
+const endSideVariants = cva([
+  'quantum-reset',
   'flex',
   'h-6',
   'w-6',
   'shrink-0',
-  '-mr-1.5',
+  '-me-1.5',
   'items-center',
   'justify-center',
   'self-center text-inherit',
   'rounded-sm',
+  'enabled:cursor-pointer',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -47,96 +65,53 @@ const rightSideVariants = cva([
 
 const formVariants = cva(
   [
+    'box-border',
     'flex',
-    'border',
-    'border-2',
     'rounded-md',
     'overflow-hidden',
     'px-3',
+    'font-sans',
+    'leading-normal',
     'items-center',
     'gap-1.5',
-    '[&:has(:disabled)]:border-none'
+    ...fieldWrapperDisabled
   ],
   {
     variants: {
       variant: {
-        primary: [
-          'border-border',
-          'dark:border-border-dark',
-          'bg-background-alt',
-          'dark:bg-background-alt-dark',
-          'hover:border-border-hover',
-          'dark:hover:border-border-hover-dark',
-          'hover:focus-within:border-border-focus',
-          'dark:hover:focus-within:border-border-focus-dark',
-          'focus-within:shadow-brandGreen',
-          'text-foreground-muted',
-          'dark:text-foreground-muted-dark',
-          'dark:focus-within:shadow-brandGreen10'
-        ],
-        error: [
-          'border-feedback-error',
-          'text-feedback-error',
-          'bg-red-50',
-          'hover:border-red-700',
-          'focus-within:shadow-red',
-          'dark:border-feedback-error-dark',
-          'dark:text-feedback-error-dark',
-          'dark:bg-background-alt-dark'
-        ],
-        success: [
-          'border-feedback-success',
-          'text-feedback-success',
-          'bg-green-50',
-          'hover:border-green-700',
-          'focus-within:shadow-green',
-          'dark:border-feedback-success-dark',
-          'dark:text-feedback-success-dark',
-          'dark:bg-background-alt-dark'
-        ]
+        primary: [...fieldWrapperStates.primary, 'text-foreground-muted'],
+        error: [...fieldWrapperStates.error, 'text-feedback-error'],
+        success: [...fieldWrapperStates.success, 'text-feedback-success']
       },
-      /**
-       * `sm` and `default` are the two heights the design file specifies, and
-       * the field had neither: its height was a 12px padding plus whatever
-       * line box the inherited font produced, which was 40px when #264 was
-       * filed and is 52px today. The design has no size that follows the text
-       * like that.
-       *
-       * So they are heights rather than a padding that adds up to one. That
-       * also fixes the disabled field, which drops its 2px border and was 4px
-       * shorter than every other field because of it.
-       *
-       * The two of them match `Select`'s `sm` and `lg` to the pixel, which is
-       * what lets a select and an input sit next to each other in a row. The
-       * names do not match, and cannot: 42px is the size the design calls
-       * regular, so it is the default here, and `Select` had already spent
-       * `lg` on it.
-       *
-       * `lg` is not in the design file. It is 48px because that is the height
-       * of a large `Button` -- both of its variants, which is what the
-       * compound variants in `Button` are there to line up -- so a large field
-       * and the button that submits it are the same height.
-       */
       size: {
-        sm: ['h-[37px]'],
-        default: ['h-[42px]'],
-        lg: ['h-[48px]']
+        sm: ['h-9'],
+        default: ['h-10'],
+        lg: ['h-12']
       }
     },
     defaultVariants: {
+      variant: 'primary',
       size: 'default'
     }
   }
 )
 
 const inputVariants = cva(
-  ['flex', 'flex-grow', 'items-center', 'outline-hidden', 'bg-transparent'],
+  [
+    'quantum-reset',
+    'flex',
+    'flex-grow',
+    'items-center',
+    'outline-hidden',
+    'bg-transparent',
+    ...fieldTextDisabled
+  ],
   {
     variants: {
-      variant: {
-        primary: ['text-foreground', 'dark:text-foreground-dark'],
-        error: ['text-feedback-error', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
+      variant: fieldTextStates,
+      hideNativeClear: {
+        true: ['[&::-webkit-search-cancel-button]:appearance-none'],
+        false: []
       }
     },
     defaultVariants: {
@@ -167,26 +142,35 @@ type InputType =
  * `<input>` here is `flex-grow` inside the field, so it was already being
  * overruled by the layout before it could mean anything.
  */
-interface InputProps extends Omit<React.HTMLProps<HTMLInputElement>, 'size'> {
-  variant: 'primary' | 'error' | 'success'
+interface InputProps
+  extends
+    Omit<React.HTMLProps<HTMLInputElement>, 'size' | 'label'>,
+    FieldTextProps {
+  variant?: 'primary' | 'success'
   size?: 'sm' | 'default' | 'lg'
-  type: InputType
+  type?: InputType
   formClassName?: string
+  startSideClassName?: string
+  /** Content before the text. Defaults to a magnifier on `type="search"`; `null` removes it. */
+  startSideChild?: React.ReactNode
+  /** Content after the text, inside the clear button when there is one. */
+  endSideChild?: React.ReactNode
+  /** @deprecated Use `startSideClassName`. Removed in 3.0. */
   leftSideClassName?: string
+  /** @deprecated Use `startSideChild`. Removed in 3.0. */
   leftSideChild?: React.ReactNode
+  /** @deprecated Use `endSideChild`. Removed in 3.0. */
   rightSideChild?: React.ReactNode
-  labelText?: string
-  helpText?: string
   clearLabel?: string
   clearable?: boolean | 'auto'
   onClear?: () => void
 }
 
-const convertTypeToLeftComponent = (type: InputType) => {
+const convertTypeToStartComponent = (type: InputType | undefined) => {
   const mapping: Partial<Record<InputType, React.ReactNode>> = {
     search: <BsSearch aria-hidden="true" />
   }
-  return mapping[type] ?? null
+  return (type && mapping[type]) ?? null
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -196,29 +180,36 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       id,
       className,
       formClassName,
+      startSideClassName: startSideClassNameProp,
       leftSideClassName,
       variant,
       size,
+      startSideChild: startSideChildProp,
+      endSideChild: endSideChildProp,
       leftSideChild,
       rightSideChild,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid,
+      error,
       clearLabel = 'Clear input',
       clearable = 'auto',
       onClear,
       onChange,
       'aria-describedby': ariaDescribedby,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
   ) => {
-    const generatedId = React.useId()
-    const inputId = id ?? generatedId
-    const helpTextId = `${inputId}-helptext`
-    const describedBy =
-      [ariaDescribedby, helpText ? helpTextId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined
+    const {
+      controlId: inputId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(id, { hint, error }, ariaDescribedby)
+    const isInvalid = resolveInvalid(invalid, error, ariaInvalid)
+    const state = isInvalid ? 'error' : (variant ?? 'primary')
 
     const inputRef = React.useRef<HTMLInputElement | null>(null)
     const setRefs = React.useCallback(
@@ -278,24 +269,56 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     }
 
-    const leftSideComponent = leftSideChild ?? convertTypeToLeftComponent(type)
-    const rightSideComponent = rightSideChild ?? (
+    const startSideChild = resolveRenamedProp(
+      'Input',
+      { current: 'startSideChild', deprecated: 'leftSideChild' },
+      startSideChildProp,
+      leftSideChild
+    )
+    const endSideChild = resolveRenamedProp(
+      'Input',
+      { current: 'endSideChild', deprecated: 'rightSideChild' },
+      endSideChildProp,
+      rightSideChild
+    )
+    const startSideClassName = resolveRenamedProp(
+      'Input',
+      { current: 'startSideClassName', deprecated: 'leftSideClassName' },
+      startSideClassNameProp,
+      leftSideClassName
+    )
+
+    const startSideComponent =
+      startSideChild === undefined
+        ? convertTypeToStartComponent(type)
+        : startSideChild
+    const endSideComponent = endSideChild ?? (
       <BsX strokeWidth={0.6} aria-hidden="true" />
     )
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
-        {leftSideComponent && (
-          <div className={cn(leftSideVariants(), leftSideClassName)}>
-            {leftSideComponent}
+      <div
+        className={cn(formVariants({ variant: state, size }), formClassName)}
+      >
+        {startSideComponent && (
+          <div className={cn(startSideVariants(), startSideClassName)}>
+            {startSideComponent}
           </div>
         )}
         <input
           id={inputId}
           type={type}
-          className={cn(inputVariants({ variant }), className)}
+          className={cn(
+            inputVariants({
+              variant: state,
+              hideNativeClear:
+                onClear !== undefined && clearable !== false && !props.readOnly
+            }),
+            className
+          )}
           ref={setRefs}
           aria-describedby={describedBy}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           onChange={handleChange}
           {...props}
         />
@@ -306,13 +329,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
          * A disabled field gets a disabled button: it keeps the field's
          * drawing, and it leaves the tab order and stops calling `onClear`
          * along with the input. A read-only field gets no button at all --
-         * disabling it there would also trip `[&:has(:disabled)]:border-none`
-         * on the field and take away the border a read-only field keeps.
-         * A `rightSideChild` is still shown there, just not as a button.
+         * disabling it there would also trip `[&:has(:disabled)]` on the field
+         * and give a read-only field the disabled look.
+         * An `endSideChild` is still shown there, just not as a button.
          */}
         {props.readOnly || !showClearButton ? (
-          rightSideChild && (
-            <div className={rightSideVariants()}>{rightSideChild}</div>
+          endSideChild && (
+            <div className={endSideVariants()}>{endSideChild}</div>
           )
         ) : (
           <button
@@ -320,38 +343,30 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             onClick={handleClear}
             aria-label={clearLabel}
             disabled={props.disabled}
-            className={rightSideVariants()}
+            className={endSideVariants()}
           >
-            {rightSideComponent}
+            {endSideComponent}
           </button>
         )}
       </div>
     )
 
-    if (!labelText && !helpText) {
+    if (!hasFieldText({ label, hint, error })) {
       return field
     }
 
     return (
-      <div className="flex flex-col gap-3">
-        {labelText && (
-          <Label
-            htmlFor={inputId}
-            className="text-foreground dark:text-foreground-dark"
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={inputId}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={props.disabled}
+      >
         {field}
-        {helpText && (
-          <span
-            id={helpTextId}
-            className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
-          >
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )

@@ -1,8 +1,12 @@
+'use client'
+
 import * as React from 'react'
+import * as SelectPrimitive from '@radix-ui/react-select'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
 import { Label } from '../Label/index.tsx'
+import { SelectTrigger } from '../Select/index.tsx'
 
 /**
  * A field is three things that have to agree with each other: a label, a
@@ -14,11 +18,13 @@ import { Label } from '../Label/index.tsx'
  *
  * The plumbing is done by cloning the children rather than by having the
  * children read a context, so the group works with anything that takes the
- * props every form control already takes -- our `Input` and `Select`, a bare
- * `<input>`, a control from somewhere else. The only requirement is that they
- * are direct children, which is the arrangement the design file draws.
+ * props every form control already takes -- our `Input`, a bare `<input>`, a
+ * control from somewhere else. The only requirement is that they are direct
+ * children, which is the arrangement the design file draws. A `Select` is the
+ * one exception: its root renders no element, so the id, description and
+ * invalid state go to the `SelectTrigger` among its direct children.
  */
-const formGroupVariants = cva('grid', {
+const formGroupVariants = cva('box-border grid font-sans leading-normal', {
   variants: {
     orientation: {
       // One column, so the children simply stack in source order.
@@ -38,7 +44,7 @@ const formGroupVariants = cva('grid', {
 
 interface FormGroupContextValue {
   /** Shown by `FieldDescription` unless it is given children of its own. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /** Shown by `FieldError` unless it is given children of its own. */
   error?: React.ReactNode
   descriptionId: string
@@ -60,15 +66,11 @@ const FormGroupContext = React.createContext<FormGroupContextValue | null>(null)
  */
 const useFormGroup = () => React.useContext(FormGroupContext)
 
-const messageVariants = cva(['text-xs'], {
+const messageVariants = cva(['quantum-reset', 'font-sans', 'text-xs'], {
   variants: {
     tone: {
-      description: ['text-foreground-muted', 'dark:text-foreground-muted-dark'],
-      error: [
-        'font-medium',
-        'text-feedback-error',
-        'dark:text-feedback-error-dark'
-      ]
+      description: ['text-foreground-muted'],
+      error: ['font-medium', 'text-feedback-error']
     }
   },
   defaultVariants: {
@@ -79,7 +81,7 @@ const messageVariants = cva(['text-xs'], {
 type FieldMessageProps = React.ComponentPropsWithoutRef<'p'>
 
 /**
- * The hint under the control. Takes its text from the group's `description`,
+ * The hint under the control. Takes its text from the group's `hint`,
  * or from its own children when you would rather write it inline.
  *
  * Stands down while the group's `FieldError` has something to say, so the two
@@ -94,9 +96,7 @@ const FieldDescription = React.forwardRef<
   FieldMessageProps
 >(({ className, children, ...props }, ref) => {
   const group = useFormGroup()
-  const content = group?.errorShown
-    ? undefined
-    : (children ?? group?.description)
+  const content = group?.errorShown ? undefined : (children ?? group?.hint)
 
   if (!content) return null
 
@@ -153,7 +153,7 @@ interface FormGroupProps
   /** Given to the control and to the label's `htmlFor`. Generated when omitted. */
   controlId?: string
   /** Hint text, rendered wherever `<FieldDescription />` is placed. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /**
    * Validation message, rendered wherever `<FieldError />` is placed. Setting
    * it marks the control invalid.
@@ -196,6 +196,20 @@ const takesFormAttributes = (element: React.ReactElement) =>
 
 type Slot = 'label' | 'description' | 'error' | 'control'
 
+const SELECT_TRIGGERS = new Set<unknown>([
+  SelectTrigger,
+  SelectPrimitive.Trigger
+])
+
+const isSelectTrigger = (node: React.ReactNode): node is React.ReactElement =>
+  React.isValidElement(node) && SELECT_TRIGGERS.has(node.type)
+
+const selectTriggerOf = (element: React.ReactElement) => {
+  if (element.type !== SelectPrimitive.Root) return undefined
+  const { children } = element.props as React.PropsWithChildren
+  return React.Children.toArray(children).find(isSelectTrigger)
+}
+
 const slotOf = (node: React.ReactNode): Slot | null => {
   if (!React.isValidElement(node)) return null
   if (node.type === Label || node.type === 'label') return 'label'
@@ -211,7 +225,7 @@ const slotOf = (node: React.ReactNode): Slot | null => {
  * ```tsx
  * <FormGroup orientation="vertical" error="Pick a date in the future">
  *   <Label>Start date</Label>
- *   <Input type="date" variant="error" onClear={clear} />
+ *   <Input type="date" onClear={clear} />
  *   <FieldError />
  * </FormGroup>
  * ```
@@ -240,7 +254,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
       className,
       orientation = 'vertical',
       controlId,
-      description,
+      hint,
       error,
       invalid,
       disabled,
@@ -264,14 +278,25 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
      * Overwriting it would break whatever put it there -- a form library's
      * `register`, or an `aria-controls` elsewhere on the page.
      */
-    const ownControlId =
+    const controlElement =
       controlIndex === -1
         ? undefined
-        : (items[controlIndex] as React.ReactElement<{ id?: string }>).props.id
+        : (items[controlIndex] as React.ReactElement)
+    const selectTrigger = controlElement && selectTriggerOf(controlElement)
+    const ownControlId = (
+      (selectTrigger ?? controlElement)?.props as { id?: string } | undefined
+    )?.id
 
     const fieldId = controlId ?? ownControlId ?? generatedId
     const descriptionId = `${fieldId}-description`
     const errorId = `${fieldId}-error`
+
+    const labelElement = items[slots.indexOf('label')] as
+      | React.ReactElement<{ hint?: React.ReactNode; hintId?: string }>
+      | undefined
+    const labelHintId = labelElement?.props.hint
+      ? (labelElement.props.hintId ?? `${fieldId}-hint`)
+      : undefined
 
     /**
      * A message element with children of its own renders them instead of the
@@ -293,7 +318,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
     // The error replaces the hint rather than joining it, so on an invalid
     // field there is no hint left to describe the control with.
     const descriptionShown =
-      !errorShown && Boolean(contentOf('description', description))
+      !errorShown && Boolean(contentOf('description', hint))
     const isInvalid = invalid ?? Boolean(error || shownError)
 
     /**
@@ -310,7 +335,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
      * A dangling idref announces nothing at all, which is the failure this
      * component exists to prevent.
      */
-    const managedIds = new Set([descriptionId, errorId])
+    const managedIds = new Set([labelHintId, descriptionId, errorId])
 
     const describedBy = (existing?: string) =>
       [
@@ -319,15 +344,14 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
             ...(existing?.split(/\s+/) ?? []).filter(
               token => token && !managedIds.has(token)
             ),
+            labelHintId,
             descriptionShown ? descriptionId : undefined,
             errorShown ? errorId : undefined
           ].filter(Boolean)
         )
       ].join(' ') || undefined
 
-    let controlWired = false
-
-    const wire = (element: React.ReactElement, slot: Slot) => {
+    const wire = (element: React.ReactElement, slot: Slot, index: number) => {
       const own = element.props as Record<string, unknown> & {
         className?: string
       }
@@ -335,9 +359,10 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
       if (slot === 'label') {
         return React.cloneElement(element, {
           htmlFor: own.htmlFor ?? fieldId,
+          ...(labelHintId && { hintId: labelHintId }),
           className: cn(
             horizontal && 'col-start-1 row-start-1 pe-3',
-            disabled && 'opacity-70',
+            disabled && 'text-disabled-foreground',
             own.className
           )
         } as Partial<typeof own>)
@@ -349,12 +374,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
         } as Partial<typeof own>)
       }
 
-      // Read before the flag is set, not inside `place` -- `place` runs after
-      // the assignment below, so a closure over `controlWired` would see
-      // `true` for the first control as well and never anchor it to the
-      // label's row.
-      const isFirstControl = !controlWired
-      controlWired = true
+      const isFirstControl = index === controlIndex
 
       // Every control is wrapped in horizontal mode rather than given the
       // placement classes directly: a control's `className` does not
@@ -385,10 +405,11 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
 
       if (!isFirstControl) return place(element)
 
+      const target = (selectTrigger?.props ?? own) as Record<string, unknown>
       const wiring: Record<string, unknown> = {
         // Already the control's own id unless `controlId` overrode it.
         id: fieldId,
-        'aria-describedby': describedBy(own['aria-describedby'] as string)
+        'aria-describedby': describedBy(target['aria-describedby'] as string)
       }
 
       /**
@@ -404,7 +425,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
        * Every other value is an assertion and is kept, including `grammar`
        * and `spelling`, which say more than the group's `true` would.
        */
-      const ownInvalid = own['aria-invalid']
+      const ownInvalid = target['aria-invalid']
       const assertsValidity =
         ownInvalid !== undefined &&
         ownInvalid !== false &&
@@ -414,21 +435,45 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
         wiring['aria-invalid'] = true
       }
 
+      const formAttributes: Record<string, unknown> = {}
       if (takesFormAttributes(element)) {
         if (disabled !== undefined && own.disabled === undefined) {
-          wiring.disabled = disabled
+          formAttributes.disabled = disabled
         }
         if (required !== undefined && own.required === undefined) {
-          wiring.required = required
+          formAttributes.required = required
         }
       }
 
-      return place(React.cloneElement(element, wiring as Partial<typeof own>))
+      if (element.type === SelectPrimitive.Root) {
+        let wired = false
+        const selectChildren = React.Children.toArray(
+          (own as React.PropsWithChildren).children
+        ).map(child => {
+          if (wired || !isSelectTrigger(child)) return child
+          wired = true
+          return React.cloneElement(child, wiring)
+        })
+        return place(
+          React.cloneElement(
+            element,
+            formAttributes as Partial<typeof own>,
+            selectChildren
+          )
+        )
+      }
+
+      return place(
+        React.cloneElement(element, {
+          ...wiring,
+          ...formAttributes
+        } as Partial<typeof own>)
+      )
     }
 
     const context = React.useMemo(
-      () => ({ description, error, descriptionId, errorId, errorShown }),
-      [description, error, descriptionId, errorId, errorShown]
+      () => ({ hint, error, descriptionId, errorId, errorShown }),
+      [hint, error, descriptionId, errorId, errorShown]
     )
 
     return (
@@ -442,7 +487,7 @@ const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(
             const slot = slots[index]
             return slot === null
               ? child
-              : wire(child as React.ReactElement, slot)
+              : wire(child as React.ReactElement, slot, index)
           })}
         </div>
       </FormGroupContext.Provider>

@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { overflowingElements } from '../longContent'
 
 import {
   ToastDemo,
   ToastDescriptionDemo,
+  ToastLongContentDemo,
   ToastTriggerDemo,
   ToastVariants
 } from './Toast.example'
@@ -48,4 +51,11 @@ export const WithDescription: Story = {
 
 export const Triggered: Story = {
   render: () => <ToastTriggerDemo />
+}
+
+export const LongContent: Story = {
+  render: () => <ToastLongContentDemo />,
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

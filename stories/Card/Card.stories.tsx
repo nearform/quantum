@@ -1,4 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { Card, CardDescription, CardTitle, SelectableCard } from '@/index'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longUrl,
+  longWord
+} from '../longContent'
 
 import {
   CardDemo,
@@ -52,4 +61,25 @@ export const Selectable: Story = {
 
 export const WithSwitch: Story = {
   render: () => <SwitchCardDemo />
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <Card className="w-full">
+        <CardTitle>{longTitle}</CardTitle>
+        <CardDescription>
+          Attached: {longWord}.pdf, shared from {longUrl}
+        </CardDescription>
+      </Card>
+      <SelectableCard
+        className="w-full"
+        title={longTitle}
+        description={longUrl}
+      />
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

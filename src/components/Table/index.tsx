@@ -1,36 +1,42 @@
 import * as React from 'react'
 
-import { BsArrowDown, BsArrowDownUp, BsArrowUp } from '../../assets/index.ts'
+import { BsArrowDown, BsArrowDownUp, BsArrowUp } from 'react-icons/bs'
 import { Avatar, type AvatarProps } from '../Avatar/index.tsx'
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
-const tableBodyVariants = cva(
-  'bg-background-surface dark:bg-background-surface-dark',
-  {
-    variants: {
-      variant: {
-        zebra: [
-          '[:where(&>*:nth-child(even))]:bg-background-subtle',
-          'dark:[:where(&>*:nth-child(even))]:bg-background-subtle-dark'
-        ]
-      }
-    }
-  }
-)
-
-const alignVariants = cva('', {
+const tableBodyVariants = cva('bg-background-surface', {
   variants: {
-    align: {
-      left: 'text-left',
-      center: 'text-center',
-      right: 'text-right'
+    variant: {
+      zebra: ['[:where(&>*:nth-child(even))]:bg-background-subtle']
     }
   }
 })
 
-type TableAlign = 'left' | 'center' | 'right'
+const alignVariants = cva('', {
+  variants: {
+    align: {
+      start: 'text-start',
+      center: 'text-center',
+      end: 'text-end'
+    }
+  }
+})
+
+/**
+ * Which edge a column's text lines up with. `'left'` and `'right'` are
+ * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+ */
+type TableAlign = LogicalSide | 'center' | PhysicalSide
+
+const toLogicalAlign = (component: string, align: TableAlign | undefined) =>
+  align === 'center' ? align : toLogicalSide(component, 'align', align)
 
 type TableBreakpoint = 'sm' | 'md' | 'lg'
 
@@ -63,20 +69,20 @@ interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
   ({ className, containerClassName, bordered, divided, ...props }, ref) => (
     <div
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard-focusable
       tabIndex={0}
       data-divided={divided ? '' : undefined}
       className={cn(
-        'relative w-full overflow-auto rounded-lg',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
-        bordered &&
-          'border border-border-subtle dark:border-border-subtle-dark',
+        'relative box-border w-full overflow-auto rounded-lg font-sans',
+        'focus-visible:focus-ring',
+        bordered && 'border border-border-subtle',
         containerClassName
       )}
     >
       <table
         ref={ref}
         className={cn(
-          'w-full caption-bottom text-sm text-foreground dark:text-foreground-dark',
+          'quantum-reset w-full caption-bottom text-sm text-foreground',
           className
         )}
         {...props}
@@ -92,10 +98,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn(
-      'bg-background-subtle dark:bg-background-subtle-dark text-left',
-      className
-    )}
+    className={cn('bg-background-subtle text-start', className)}
     {...props}
   />
 ))
@@ -113,39 +116,50 @@ interface TableHeadProps extends Omit<
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   (
-    { className, align, hideBelow, sortDirection, onSort, children, ...props },
+    {
+      className,
+      align: alignProp,
+      hideBelow,
+      sortDirection,
+      onSort,
+      children,
+      ...props
+    },
     ref
-  ) => (
-    <th
-      ref={ref}
-      aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
-      className={cn(
-        'px-4 py-5 leading-[21px] font-bold',
-        alignVariants({ align }),
-        hideBelow && hideBelowClasses[hideBelow],
-        className
-      )}
-      {...props}
-    >
-      {onSort ? (
-        <button
-          type="button"
-          onClick={onSort}
-          className={cn(
-            'inline-flex min-h-6 items-center gap-2 rounded-sm font-bold',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
-            '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
-            align === 'right' && 'flex-row-reverse'
-          )}
-        >
-          {children}
-          <SortIcon direction={sortDirection} />
-        </button>
-      ) : (
-        children
-      )}
-    </th>
-  )
+  ) => {
+    const align = toLogicalAlign('TableHead', alignProp)
+    return (
+      <th
+        ref={ref}
+        aria-sort={onSort ? ariaSortFor(sortDirection) : undefined}
+        className={cn(
+          'quantum-reset px-4 py-3 leading-[21px] font-semibold',
+          alignVariants({ align }),
+          hideBelow && hideBelowClasses[hideBelow],
+          className
+        )}
+        {...props}
+      >
+        {onSort ? (
+          <button
+            type="button"
+            onClick={onSort}
+            className={cn(
+              'quantum-reset inline-flex min-h-6 items-center gap-2 rounded-sm font-semibold enabled:cursor-pointer',
+              'focus-visible:focus-ring',
+              '[&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0',
+              align === 'end' && 'flex-row-reverse'
+            )}
+          >
+            {children}
+            <SortIcon direction={sortDirection} />
+          </button>
+        ) : (
+          children
+        )}
+      </th>
+    )
+  }
 )
 TableHead.displayName = 'TableHead'
 interface TableBodyProps
@@ -174,12 +188,10 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
       ref={ref}
       data-state={selected ? 'selected' : undefined}
       className={cn(
-        'h-[50px] self-stretch items-center gap-2 font-normal text-left',
+        'h-12 self-stretch items-center gap-2 font-normal text-start',
         'data-[state=selected]:bg-background-alt',
-        'dark:data-[state=selected]:bg-background-alt-dark',
         '[[data-divided]_tbody>&:not(:first-child)]:border-t',
         '[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle',
-        'dark:[[data-divided]_tbody>&:not(:first-child)]:border-border-subtle-dark',
         className
       )}
       {...props}
@@ -201,8 +213,8 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
     <td
       ref={ref}
       className={cn(
-        'p-4',
-        alignVariants({ align }),
+        'quantum-reset p-4',
+        alignVariants({ align: toLogicalAlign('TableCell', align) }),
         hideBelow && hideBelowClasses[hideBelow],
         className
       )}
@@ -240,15 +252,13 @@ const TableCellAvatar = React.forwardRef<HTMLSpanElement, TableCellAvatarProps>(
         alt={alt}
         icon={icon}
         shape={shape}
-        aria-hidden="true"
+        {...(name && { 'aria-hidden': true })}
       />
       {name && (
         <span className="flex flex-col">
           <span className="font-semibold">{name}</span>
           {subtext && (
-            <span className="text-xs text-foreground-muted dark:text-foreground-muted-dark">
-              {subtext}
-            </span>
+            <span className="text-xs text-foreground-muted">{subtext}</span>
           )}
         </span>
       )}
@@ -267,10 +277,7 @@ const TableEmpty = React.forwardRef<HTMLTableCellElement, TableEmptyProps>(
       <TableCell
         ref={ref}
         align="center"
-        className={cn(
-          'h-24 text-foreground-muted dark:text-foreground-muted-dark',
-          className
-        )}
+        className={cn('h-24 text-foreground-muted', className)}
         {...props}
       >
         {children}
@@ -294,10 +301,7 @@ const TableFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tfoot
     ref={ref}
-    className={cn(
-      'bg-background-subtle dark:bg-background-subtle-dark font-bold',
-      className
-    )}
+    className={cn('bg-background-subtle font-semibold', className)}
     {...props}
   />
 ))

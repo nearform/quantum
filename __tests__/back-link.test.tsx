@@ -101,7 +101,7 @@ describe('BackLink', () => {
     const RouterLink = React.forwardRef<
       HTMLAnchorElement,
       React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
-    >(({ to, onClick, ...props }, ref) => (
+    >(({ to, onClick, children, ...props }, ref) => (
       <a
         ref={ref}
         href={to}
@@ -111,7 +111,9 @@ describe('BackLink', () => {
           onClick?.(e)
         }}
         {...props}
-      />
+      >
+        {children}
+      </a>
     ))
     RouterLink.displayName = 'RouterLink'
 
@@ -214,6 +216,22 @@ describe('BackLink', () => {
         link.click()
       })
       expect(onClick).toHaveBeenCalledTimes(1)
+    })
+
+    it('keeps a ref set on the child link alongside its own', () => {
+      const ref = React.createRef<HTMLAnchorElement>()
+      const childRef = React.createRef<HTMLAnchorElement>()
+      const container = render(
+        <BackLink asChild ref={ref}>
+          <RouterLink ref={childRef} to="/">
+            Back
+          </RouterLink>
+        </BackLink>
+      )
+
+      const link = container.querySelector('a')!
+      expect(ref.current).toBe(link)
+      expect(childRef.current).toBe(link)
     })
   })
 })

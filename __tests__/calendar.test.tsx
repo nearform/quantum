@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from '@jest/globals'
 import * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DayFlag, SelectionState, UI } from 'react-day-picker'
+import { enUS } from 'date-fns/locale'
 import { Calendar, CalendarProps } from '../src/components/Calendar'
 
 /**
@@ -81,9 +82,19 @@ afterAll(() => {
   console.error = consoleError
 })
 
+const calendarElement = (props: CalendarProps) => {
+  let element: React.ReactElement<CalendarProps> | undefined
+  const Probe = () => {
+    element = Calendar(props) as React.ReactElement<CalendarProps>
+    return null
+  }
+  renderToStaticMarkup(<Probe />)
+  return element!
+}
+
 describe('Calendar classNames', () => {
   it('only passes keys react-day-picker v9 reads', () => {
-    const element = Calendar({}) as React.ReactElement<CalendarProps>
+    const element = calendarElement({})
     const keys = Object.keys(element.props.classNames ?? {})
 
     expect(keys).not.toHaveLength(0)
@@ -91,9 +102,9 @@ describe('Calendar classNames', () => {
   })
 
   it('forwards caller classNames over its own', () => {
-    const element = Calendar({
+    const element = calendarElement({
       classNames: { day_button: 'caller-supplied' }
-    }) as React.ReactElement<CalendarProps>
+    })
 
     expect(element.props.classNames?.day_button).toBe('caller-supplied')
   })
@@ -113,7 +124,23 @@ describe('Calendar rendering', () => {
 
     // v9 `day` is the <td> container, `day_button` the <button> within it.
     expect(classesOf(openingTag(cell, 'td'))).toContain('w-9')
-    expect(classesOf(openingTag(cell, 'button'))).toContain('font-bold')
+    expect(classesOf(openingTag(cell, 'button'))).toContain('size-9')
+  })
+
+  it('sets days in regular weight and only today and the selected day in semibold', () => {
+    const html = render({ selected: SELECTED, today: new Date(2024, 5, 10) })
+    const tdClasses = (day: string) =>
+      classesOf(openingTag(cellFor(html, day), 'td'))
+    const buttonClasses = (day: string) =>
+      classesOf(openingTag(cellFor(html, day), 'button'))
+
+    expect(tdClasses('2024-06-11')).not.toContain('font-semibold')
+    expect(tdClasses('2024-06-10')).toContain('font-semibold')
+    expect(tdClasses('2024-06-15')).toContain('font-semibold')
+    for (const day of ['2024-06-10', '2024-06-11', '2024-06-15']) {
+      expect(buttonClasses(day)).not.toContain('font-bold')
+      expect(buttonClasses(day)).not.toContain('font-semibold')
+    }
   })
 
   it('styles the navigation buttons', () => {
@@ -130,13 +157,12 @@ describe('Calendar rendering', () => {
 
     for (const label of ['Previous Month', 'Next Month']) {
       const classes = classesOf(openingTag(html, 'button', label))
-      expect(classes).toContain('focus-visible:shadow-brandGreen')
-      expect(classes).toContain('dark:focus-visible:shadow-brandGreen10')
+      expect(classes).toContain('focus-visible:focus-ring')
       expect(classes).not.toContain('focus-visible:shadow-blue')
     }
   })
 
-  it('separates the dark day ring from the day fill with a surface-coloured gap', () => {
+  it('rings a focused day with the library focus ring in both modes', () => {
     const classes = classesOf(
       openingTag(
         cellFor(render({ selected: SELECTED }), '2024-06-15'),
@@ -144,11 +170,10 @@ describe('Calendar rendering', () => {
       )
     )
 
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
-    expect(classes).toContain(
-      'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]'
-    )
-    expect(classes).not.toContain('dark:focus-visible:shadow-brandGreen10')
+    expect(classes).toContain('focus-visible:focus-ring')
+    expect(
+      classes.filter(c => c.startsWith('dark:') && c.includes('shadow'))
+    ).toEqual([])
     expect(classes).not.toContain('focus-visible:shadow-blue')
   })
 
@@ -156,8 +181,8 @@ describe('Calendar rendering', () => {
     const html = render({ selected: SELECTED })
     const cell = openingTag(cellFor(html, '2024-06-15'), 'td')
 
-    expect(classesOf(cell)).toContain('bg-accent')
-    expect(classesOf(cell)).toContain('text-foreground-inverse')
+    expect(classesOf(cell)).toContain('bg-calendar-selected')
+    expect(classesOf(cell)).toContain('text-highlight-foreground')
   })
 
   it('styles the three range states', () => {
@@ -170,30 +195,53 @@ describe('Calendar rendering', () => {
     const classesForDay = (day: string) =>
       classesOf(openingTag(cellFor(html, day), 'td'))
 
-    expect(classesForDay('2024-06-10')).toContain('rounded-l-full!')
-    expect(classesForDay('2024-06-11')).toContain('bg-grey-400!')
-    expect(classesForDay('2024-06-11')).toContain('dark:bg-accent-alt!')
-    expect(classesForDay('2024-06-10')).toContain('dark:bg-blue-400!')
-    expect(classesForDay('2024-06-12')).toContain('rounded-r-full!')
+    expect(classesForDay('2024-06-10')).toContain('rounded-s-full!')
+    expect(classesForDay('2024-06-11')).toContain('bg-calendar-range!')
+    expect(classesForDay('2024-06-10')).toContain('bg-calendar-range-edge!')
+    expect(classesForDay('2024-06-12')).toContain('rounded-e-full!')
   })
 
   it('styles outside and disabled days', () => {
     const html = render({ disabled: new Date(2024, 5, 20) })
 
-    // 2024-06-01 is a Saturday, so the grid opens with five outside days.
-    expect(classesOf(openingTag(cellFor(html, '2024-05-26'), 'td'))).toContain(
-      'text-foreground-muted'
+    // 2024-06-01 is a Saturday, so the Monday-first grid opens with five outside days.
+    const outside = classesOf(openingTag(cellFor(html, '2024-05-27'), 'td'))
+    expect(outside).toContain('not-data-selected:text-calendar-outside')
+    const disabled = classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))
+    expect(disabled).toContain('text-disabled-foreground')
+    expect(disabled.filter(c => c.startsWith('opacity-'))).toEqual([])
+  })
+})
+
+describe('Calendar outside days', () => {
+  it('stamps data-selected on the same cell as the outside colour, so a selected outside day keeps the selected text colour', () => {
+    const html = render({ selected: new Date(2024, 4, 27) })
+    const cell = openingTag(cellFor(html, '2024-05-27'), 'td')
+
+    expect(cell).toMatch(/\sdata-selected="true"/)
+    expect(classesOf(cell)).toEqual(
+      expect.arrayContaining([
+        'not-data-selected:text-calendar-outside',
+        'text-highlight-foreground'
+      ])
     )
-    expect(classesOf(openingTag(cellFor(html, '2024-06-20'), 'td'))).toContain(
-      'opacity-50'
-    )
+  })
+
+  it('leaves data-selected off an unselected outside day', () => {
+    const cell = openingTag(cellFor(render(), '2024-05-27'), 'td')
+
+    expect(cell).not.toMatch(/\sdata-selected=/)
   })
 })
 
 describe('Calendar components', () => {
   it('keeps its arrow icons when the caller overrides another component', () => {
     const DayButton = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) =>
-      React.createElement('button', { ...props, 'data-custom-day': '' })
+      React.createElement('button', {
+        type: 'button',
+        ...props,
+        'data-custom-day': ''
+      })
     const html = render({ components: { DayButton } })
 
     expect(html).toContain('data-custom-day')
@@ -213,5 +261,31 @@ describe('Calendar components', () => {
 
     expect(html).toContain('data-own-chevron')
     expect(html).not.toContain('h-5 w-5 fill-current stroke-current')
+  })
+})
+
+describe('Calendar week start', () => {
+  const weekdays = (html: string) =>
+    [...html.matchAll(/<th[^>]*aria-label="([^"]+)"[^>]*>/g)].map(
+      match => match[1]
+    )
+  const firstDay = (html: string) => html.match(/data-day="([^"]+)"/)![1]
+
+  it('starts the week on Monday by default, like DateInput', () => {
+    const html = render()
+
+    expect(weekdays(html)[0]).toBe('Monday')
+    expect(firstDay(html)).toBe('2024-05-27')
+  })
+
+  it('takes its week start from the locale it is given', () => {
+    const html = render({ locale: enUS })
+
+    expect(weekdays(html)[0]).toBe('Sunday')
+    expect(firstDay(html)).toBe('2024-05-26')
+  })
+
+  it('lets weekStartsOn override the default locale', () => {
+    expect(weekdays(render({ weekStartsOn: 0 }))[0]).toBe('Sunday')
   })
 })

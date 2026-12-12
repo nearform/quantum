@@ -50,3 +50,21 @@ describe('token groups', () => {
     }
   )
 })
+
+describe('filled Button hover', () => {
+  const filled = ['primary', 'success', 'warning', 'danger'] as const
+
+  it.each(
+    filled.flatMap(variant =>
+      (['DEFAULT', 'dark'] as const)
+        .filter(mode => mode in theme.button[variant].hover)
+        .map(mode => [variant, mode] as const)
+    )
+  )('%s (%s) changes colour on hover', (variant, mode) => {
+    const rest = theme.button[variant] as Record<string, unknown>
+    const hover = theme.button[variant].hover as Record<string, string>
+    expect(hover[mode].toLowerCase()).not.toBe(
+      String(rest[mode] ?? rest.DEFAULT).toLowerCase()
+    )
+  })
+})

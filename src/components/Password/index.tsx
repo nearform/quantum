@@ -1,9 +1,19 @@
+'use client'
+
 import React, { useState } from 'react'
 import { cva } from 'class-variance-authority'
 
 import { cn } from '../../lib/utils.ts'
-import { Label } from '../Label/index.tsx'
-import { BsEye, BsEyeSlash } from '../../assets/index.ts'
+import { fieldTextDisabled, fieldTextStates } from '../../lib/fieldStates.ts'
+import {
+  FieldShell,
+  type FieldTextProps,
+  fieldAriaInvalid,
+  hasFieldText,
+  resolveInvalid,
+  useFieldIds
+} from '../../lib/field.tsx'
+import { BsEye, BsEyeSlash } from 'react-icons/bs'
 
 import { formVariants } from '../Input/index.tsx'
 
@@ -14,15 +24,17 @@ import { formVariants } from '../Input/index.tsx'
  * the eye rather than pushing it in from the edge of the field.
  */
 const toggleMaskVariants = cva([
+  'quantum-reset',
   'flex',
   'h-6',
   'w-6',
   'shrink-0',
-  '-mr-1',
+  '-me-1',
   'items-center',
   'justify-center',
   'self-center text-inherit',
   'rounded-sm',
+  'enabled:cursor-pointer',
   'focus-visible:outline-2',
   'focus-visible:outline-offset-2',
   'focus-visible:outline-current',
@@ -31,14 +43,19 @@ const toggleMaskVariants = cva([
 ])
 
 const passwordVariants = cva(
-  ['flex', 'flex-grow', 'items-center', 'outline-hidden', 'bg-transparent'],
+  [
+    'quantum-reset',
+    'flex',
+    'flex-grow',
+    'items-center',
+    'outline-hidden',
+    'bg-transparent',
+    '[&::-ms-reveal]:hidden',
+    ...fieldTextDisabled
+  ],
   {
     variants: {
-      variant: {
-        primary: ['text-foreground', 'dark:text-foreground-dark'],
-        error: ['text-feedback-error', 'dark:text-feedback-error-dark'],
-        success: ['text-green-700', 'dark:text-feedback-success-dark']
-      }
+      variant: fieldTextStates
     },
     defaultVariants: {
       variant: 'primary'
@@ -51,16 +68,14 @@ const passwordVariants = cva(
  * `Input` uses so the two line up in a form. As there, it displaces the HTML
  * attribute of that name, which the `flex-grow` input was overruling anyway.
  */
-interface PasswordProps extends Omit<
-  React.HTMLProps<HTMLInputElement>,
-  'size'
-> {
+interface PasswordProps
+  extends
+    Omit<React.HTMLProps<HTMLInputElement>, 'size' | 'type' | 'label'>,
+    FieldTextProps {
   formClassName?: string
-  variant?: 'primary' | 'error' | 'success'
+  variant?: 'primary' | 'success'
   size?: 'sm' | 'default' | 'lg'
   toggleMask?: boolean
-  labelText?: string
-  helpText?: string
   showLabel?: string
   hideLabel?: string
 }
@@ -74,41 +89,54 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       variant = 'primary',
       size,
       toggleMask = true,
-      labelText,
-      helpText,
+      label,
+      hint,
+      invalid,
+      error,
       showLabel = 'Show password',
       hideLabel = 'Hide password',
       'aria-describedby': ariaDescribedby,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
   ) => {
     const [isMaskOn, setIsMaskOn] = useState(true)
+    const [wasDisabled, setWasDisabled] = useState(props.disabled)
+    if (props.disabled !== wasDisabled) {
+      setWasDisabled(props.disabled)
+      if (props.disabled) setIsMaskOn(true)
+    }
 
-    const generatedId = React.useId()
-    const inputId = id ?? generatedId
-    const helpTextId = `${inputId}-helptext`
-    const describedBy =
-      [ariaDescribedby, helpText ? helpTextId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined
+    const {
+      controlId: inputId,
+      hintId,
+      errorId,
+      describedBy
+    } = useFieldIds(id, { hint, error }, ariaDescribedby)
+    const isInvalid = resolveInvalid(invalid, error, ariaInvalid)
+    const state = isInvalid ? 'error' : variant
 
     const onToggleMask = () => setIsMaskOn(isMaskOn => !isMaskOn)
 
     const field = (
-      <div className={cn(formVariants({ variant, size }), formClassName)}>
+      <div
+        className={cn(formVariants({ variant: state, size }), formClassName)}
+      >
         <input
           id={inputId}
-          type={isMaskOn ? 'password' : 'text'}
-          className={cn(passwordVariants({ variant }), className)}
+          className={cn(passwordVariants({ variant: state }), className)}
           ref={ref}
           aria-describedby={describedBy}
+          aria-invalid={fieldAriaInvalid(isInvalid, ariaInvalid, invalid)}
           {...props}
+          type={isMaskOn ? 'password' : 'text'}
         />
         {toggleMask && (
           <button
             type="button"
             onClick={onToggleMask}
+            disabled={props.disabled}
             aria-label={isMaskOn ? showLabel : hideLabel}
             aria-pressed={!isMaskOn}
             aria-controls={inputId}
@@ -124,30 +152,22 @@ const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
       </div>
     )
 
-    if (!labelText && !helpText) {
+    if (!hasFieldText({ label, hint, error })) {
       return field
     }
 
     return (
-      <div className="flex flex-col gap-3">
-        {labelText && (
-          <Label
-            htmlFor={inputId}
-            className="text-foreground dark:text-foreground-dark"
-          >
-            {labelText}
-          </Label>
-        )}
+      <FieldShell
+        controlId={inputId}
+        hintId={hintId}
+        errorId={errorId}
+        label={label}
+        hint={hint}
+        error={error}
+        disabled={props.disabled}
+      >
         {field}
-        {helpText && (
-          <span
-            id={helpTextId}
-            className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
-          >
-            {helpText}
-          </span>
-        )}
-      </div>
+      </FieldShell>
     )
   }
 )

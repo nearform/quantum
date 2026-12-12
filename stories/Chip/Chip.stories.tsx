@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { expect } from 'storybook/test'
+
 import { Chip } from '@/index'
+import { LongContentFrame, longWord, overflowingElements } from '../longContent'
 
 // More on how to set up stories at: https://storybook.js.org/docs/react/writing-stories/introduction#default-export
 const meta = {
@@ -77,5 +80,20 @@ export const LargeActive: Story = {
     active: true,
     size: 'lg',
     children: 'Hello, this is a chip'
+  }
+}
+
+export const LongContent: Story = {
+  args: { children: longWord },
+  render: args => (
+    <LongContentFrame>
+      <Chip {...args} />
+      <Chip size="lg" variant="info">
+        Filter: {longWord}
+      </Chip>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
   }
 }

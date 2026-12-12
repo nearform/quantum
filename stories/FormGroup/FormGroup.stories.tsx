@@ -20,7 +20,7 @@ const meta = {
       options: ['vertical', 'horizontal'],
       control: 'inline-radio'
     },
-    description: {
+    hint: {
       control: 'text'
     },
     error: {
@@ -37,7 +37,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    description: 'This is a hint'
+    hint: 'This is a hint'
   },
   render: props => (
     <FormGroup {...props} className="w-72">
@@ -56,16 +56,20 @@ export const Default: Story = {
  */
 export const Orientation: Story = {
   args: {
-    description: 'This is a hint'
+    hint: 'This is a hint'
   },
   render: props => (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-full flex-col gap-8">
       <FormGroup {...props} orientation="vertical" className="w-72">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
       </FormGroup>
-      <FormGroup {...props} orientation="horizontal" className="w-96">
+      <FormGroup
+        {...props}
+        orientation="horizontal"
+        className="w-96 max-w-full"
+      >
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
@@ -84,13 +88,13 @@ export const Orientation: Story = {
 export const Parts: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
-      <FormGroup {...props} description="This is a hint" className="w-72">
+    <div className="flex max-w-full flex-col gap-6">
+      <FormGroup {...props} hint="This is a hint" className="w-72">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
       </FormGroup>
-      <FormGroup {...props} description="This is a hint" className="w-72">
+      <FormGroup {...props} hint="This is a hint" className="w-72">
         <TextControl aria-label="Label" />
         <FieldDescription />
       </FormGroup>
@@ -103,10 +107,9 @@ export const Parts: Story = {
 }
 
 /**
- * `error` colours the message and marks the control `aria-invalid`. The
- * control's own error styling is separate, so a field can be flagged to
- * assistive technology without being repainted, and repainted without being
- * flagged.
+ * `error` colours the message and marks the control `aria-invalid`, which our
+ * fields read to draw their error state. Pass `invalid={false}` to the group
+ * to show the message without flagging the control.
  */
 export const WithError: Story = {
   args: {
@@ -115,7 +118,7 @@ export const WithError: Story = {
   render: props => (
     <FormGroup {...props} className="w-72">
       <Label>Label</Label>
-      <TextControl variant="error" />
+      <TextControl />
       <FieldError />
     </FormGroup>
   )
@@ -128,11 +131,11 @@ export const WithError: Story = {
  */
 export const HintThenError: Story = {
   args: {
-    description: 'This is a hint',
+    hint: 'This is a hint',
     error: 'This is an error'
   },
   render: ({ error, ...props }) => (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-full flex-col gap-6">
       <FormGroup {...props} className="w-72">
         <Label>Label</Label>
         <TextControl />
@@ -141,7 +144,7 @@ export const HintThenError: Story = {
       </FormGroup>
       <FormGroup {...props} error={error} className="w-72">
         <Label>Label</Label>
-        <TextControl variant="error" />
+        <TextControl />
         <FieldDescription />
         <FieldError />
       </FormGroup>
@@ -152,11 +155,11 @@ export const HintThenError: Story = {
 export const Horizontal: Story = {
   args: {
     orientation: 'horizontal',
-    description: 'This is a hint'
+    hint: 'This is a hint'
   },
   render: props => (
-    <div className="flex flex-col gap-6">
-      <FormGroup {...props} className="w-96">
+    <div className="flex max-w-full flex-col gap-6">
+      <FormGroup {...props} className="w-96 max-w-full">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
@@ -164,11 +167,11 @@ export const Horizontal: Story = {
       <FormGroup
         {...props}
         error="This is an error"
-        description={undefined}
-        className="w-96"
+        hint={undefined}
+        className="w-96 max-w-full"
       >
         <Label>Label</Label>
-        <TextControl variant="error" />
+        <TextControl />
         <FieldError />
       </FormGroup>
     </div>
@@ -179,23 +182,13 @@ export const Horizontal: Story = {
 export const DisabledAndRequired: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
-      <FormGroup
-        {...props}
-        required
-        description="This is a hint"
-        className="w-72"
-      >
+    <div className="flex max-w-full flex-col gap-6">
+      <FormGroup {...props} required hint="This is a hint" className="w-72">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
       </FormGroup>
-      <FormGroup
-        {...props}
-        disabled
-        description="This is a hint"
-        className="w-72"
-      >
+      <FormGroup {...props} disabled hint="This is a hint" className="w-72">
         <Label>Label</Label>
         <TextControl />
         <FieldDescription />
@@ -211,8 +204,8 @@ export const DisabledAndRequired: Story = {
 export const AnyControl: Story = {
   args: {},
   render: props => (
-    <div className="flex flex-col gap-6">
-      <FormGroup {...props} description="This is a hint" className="w-72">
+    <div className="flex max-w-full flex-col gap-6">
+      <FormGroup {...props} hint="This is a hint" className="w-72">
         <Label>Select</Label>
         <SelectControl />
         <FieldDescription />
@@ -221,7 +214,7 @@ export const AnyControl: Story = {
         <Label>Date</Label>
         <input
           type="date"
-          className="w-full rounded-lg border-2 border-feedback-error bg-red-50 p-3 text-feedback-error outline-hidden dark:border-feedback-error-dark dark:bg-background-alt-dark dark:text-feedback-error-dark dark:[color-scheme:dark]"
+          className="box-border w-full rounded-lg border-2 border-feedback-error bg-feedback-error-field p-3 font-sans text-base text-feedback-error outline-hidden [&::-webkit-datetime-edit]:py-0 [&::-webkit-datetime-edit-month-field]:py-0 [&::-webkit-datetime-edit-day-field]:py-0 [&::-webkit-datetime-edit-year-field]:py-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0"
         />
         <FieldError />
       </FormGroup>
@@ -233,7 +226,7 @@ export const AnyControl: Story = {
 export const WithCheckbox: Story = {
   args: {
     orientation: 'horizontal',
-    description: 'This is a hint'
+    hint: 'This is a hint'
   },
   render: props => (
     <FormGroup {...props}>

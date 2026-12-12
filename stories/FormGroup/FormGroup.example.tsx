@@ -6,9 +6,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  TriggerProps,
-  BsPersonFill
+  TriggerProps
 } from '@/index'
+import { BsPersonFill } from '@/icons'
 
 /**
  * The controls the design file draws a form group around, reduced to the one
@@ -30,7 +30,7 @@ export const TextControl = ({
     type="text"
     variant={variant}
     placeholder="Text"
-    leftSideChild={<BsPersonFill aria-hidden="true" />}
+    startSideChild={<BsPersonFill aria-hidden="true" />}
     onClear={() => {}}
     {...props}
   />

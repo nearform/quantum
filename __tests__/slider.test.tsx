@@ -80,6 +80,18 @@ describe('Slider', () => {
     expect(slider.getAttribute('data-disabled')).not.toBeNull()
   })
 
+  it('greys out the disabled thumb through its data-disabled attribute', () => {
+    mount(<Slider defaultValue={[50]} disabled aria-label="Volume" />)
+
+    const thumb = container!.querySelector('[role="slider"]')!
+    expect(thumb.tagName).toBe('SPAN')
+    expect(thumb.classList).toContain(
+      'data-[disabled]:bg-slider-thumb-disabled'
+    )
+    expect(thumb.classList).toContain('data-[disabled]:pointer-events-none')
+    expect(thumb.classList).not.toContain('disabled:bg-grey-700')
+  })
+
   it('forwards its ref', () => {
     const ref = React.createRef<HTMLSpanElement>()
     mount(<Slider ref={ref} defaultValue={[50]} aria-label="Volume" />)
@@ -228,7 +240,7 @@ describe('Slider', () => {
   })
 
   it('renders label above and hint text beside it', () => {
-    mount(<Slider defaultValue={[50]} label="Brightness" hintText="Screen" />)
+    mount(<Slider defaultValue={[50]} label="Brightness" hint="Screen" />)
 
     const texts = container!.textContent
     expect(texts).toContain('Brightness')

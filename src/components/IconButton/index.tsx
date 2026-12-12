@@ -1,8 +1,11 @@
+'use client'
+
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { buttonVariants } from '../Button/index.tsx'
 import { cn } from '../../lib/utils.ts'
+import { guardAriaDisabled } from '../../lib/ariaDisabled.ts'
 
 /**
  * An icon button is a `Button` with the label taken out, so it takes its
@@ -162,6 +165,11 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       label,
       type = 'button',
       'aria-label': ariaLabel,
+      onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown,
       ...props
     },
     ref
@@ -218,9 +226,18 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       warnUnnamed()
     }
 
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown
+    })
+
     return (
       <button
         ref={ref}
+        // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
         type={type}
         aria-label={name}
         className={cn(
@@ -228,6 +245,11 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           iconButtonVariants({ size, shape }),
           className
         )}
+        onClick={handlers.onClick}
+        onAuxClick={handlers.onAuxClick}
+        onMouseDown={handlers.onMouseDown}
+        onPointerDown={handlers.onPointerDown}
+        onKeyDown={handlers.onKeyDown}
         {...props}
       >
         {icon}

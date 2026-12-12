@@ -13,7 +13,7 @@ const meta = {
   },
   // // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/react/writing-docs/autodocs
   argTypes: {
-    leftSideChild: {
+    startSideChild: {
       control: false
     },
     clearable: {
@@ -25,7 +25,7 @@ const meta = {
     size: {
       options: ['sm', 'default', 'lg'],
       control: 'inline-radio',
-      description: 'The height of the field: 37px, 42px or 48px'
+      description: 'The height of the field: 36px, 40px or 48px'
     },
     className: {
       controle: 'text',
@@ -43,14 +43,14 @@ export const PrimaryInput: Story = {
   args: {
     variant: 'primary',
     type: 'text',
-    labelText: 'Full name'
+    label: 'Full name'
   }
 }
 export const ErrorInput: Story = {
   args: {
-    variant: 'error',
     type: 'text',
-    labelText: 'Full name'
+    label: 'Full name',
+    error: 'Enter your full name'
   }
 }
 
@@ -58,7 +58,7 @@ export const SuccessInput: Story = {
   args: {
     variant: 'success',
     type: 'text',
-    labelText: 'Full name'
+    label: 'Full name'
   }
 }
 export const Disabled: Story = {
@@ -66,14 +66,14 @@ export const Disabled: Story = {
     variant: 'primary',
     type: 'text',
     disabled: true,
-    labelText: 'Full name'
+    label: 'Full name'
   }
 }
 export const Search: Story = {
   args: {
     variant: 'primary',
     type: 'search',
-    labelText: 'Search'
+    label: 'Search'
   }
 }
 
@@ -81,8 +81,8 @@ export const LeftIcon: Story = {
   args: {
     variant: 'primary',
     type: 'text',
-    labelText: 'Full name',
-    leftSideChild: <BsPersonFill aria-hidden="true" />
+    label: 'Full name',
+    startSideChild: <BsPersonFill aria-hidden="true" />
   }
 }
 
@@ -90,7 +90,7 @@ export const ClearWhenFilled: Story = {
   args: {
     variant: 'primary',
     type: 'text',
-    labelText: 'Full name',
+    label: 'Full name',
     clearable: 'auto'
   }
 }
@@ -102,9 +102,9 @@ export const Sizes: Story = {
   },
   render: props => (
     <div className="flex flex-col gap-4">
-      <Input {...props} size="sm" labelText="Small — 37px" />
-      <Input {...props} size="default" labelText="Default — 42px" />
-      <Input {...props} size="lg" labelText="Large — 48px" />
+      <Input {...props} size="sm" label="Small — 36px" />
+      <Input {...props} size="default" label="Default — 40px" />
+      <Input {...props} size="lg" label="Large — 48px" />
     </div>
   )
 }

@@ -87,15 +87,17 @@ describe('Card', () => {
 
     const plain = container!.querySelector('[data-testid="plain"]')!
     const selected = container!.querySelector('[data-testid="selected"]')!
-    expect(plain.className).not.toContain('border-brandGreen-100')
-    expect(selected.className).toContain('border-brandGreen-100')
+    expect(plain.className).not.toContain('border-card-selected')
+    expect(selected.className).toContain('border-card-selected')
   })
   describe('asChild', () => {
     const RouterLink = React.forwardRef<
       HTMLAnchorElement,
       React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
-    >(({ to, ...props }, ref) => (
-      <a ref={ref} href={to} data-router-link="" {...props} />
+    >(({ to, children, ...props }, ref) => (
+      <a ref={ref} href={to} data-router-link="" {...props}>
+        {children}
+      </a>
     ))
     RouterLink.displayName = 'RouterLink'
 
@@ -128,7 +130,7 @@ describe('Card', () => {
       const link = container!.querySelector('a')!
       expect(link.classList).toContain('p-4')
       expect(link.classList).toContain('rounded-lg')
-      expect(link.classList).toContain('focus-visible:shadow-brandGreen')
+      expect(link.classList).toContain('focus-visible:focus-ring')
       expect(link.classList).toContain('gap-2')
       expect(link.classList).toContain('flex')
       expect(link.classList).not.toContain('block')
@@ -179,6 +181,22 @@ describe('Card', () => {
       expect(ref.current).toBe(first)
       expect(nodes).toEqual([second])
     })
+
+    it('keeps a ref set on the child alongside its own', () => {
+      const ref = React.createRef<HTMLAnchorElement>()
+      const childRef = React.createRef<HTMLAnchorElement>()
+      mount(
+        <Card asChild ref={ref}>
+          <RouterLink ref={childRef} to="/guides">
+            Guides
+          </RouterLink>
+        </Card>
+      )
+
+      const link = container!.querySelector('a')!
+      expect(ref.current).toBe(link)
+      expect(childRef.current).toBe(link)
+    })
   })
 })
 
@@ -206,6 +224,20 @@ describe('CardTitle', () => {
     expect(heading.id).toBe('title')
     expect(ref.current).toBe(heading)
     expect(container!.querySelector('h3')).toBeNull()
+  })
+
+  it('keeps a ref set on the child heading alongside its own', () => {
+    const ref = React.createRef<HTMLHeadingElement>()
+    const childRef = React.createRef<HTMLHeadingElement>()
+    mount(
+      <CardTitle asChild ref={ref}>
+        <h2 ref={childRef}>Heading</h2>
+      </CardTitle>
+    )
+
+    const heading = container!.querySelector('h2')!
+    expect(ref.current).toBe(heading)
+    expect(childRef.current).toBe(heading)
   })
 
   it('merges its classes with the child heading, letting the child win', () => {
@@ -362,5 +394,32 @@ describe('SwitchCard', () => {
     act(() => remove.click())
 
     expect(onRemove).toHaveBeenCalledTimes(1)
+  })
+
+  it('names each remove button after its string label by default', () => {
+    mount(
+      <>
+        <SwitchCard label="Email" onRemove={() => {}} />
+        <SwitchCard label="SMS" onRemove={() => {}} />
+        <SwitchCard label="Push" onRemove={() => {}} />
+      </>
+    )
+
+    expect(
+      Array.from(
+        container!.querySelectorAll('button:not([role="switch"])'),
+        button => button.getAttribute('aria-label')
+      )
+    ).toEqual(['Remove Email', 'Remove SMS', 'Remove Push'])
+  })
+
+  it('falls back to "Remove" when the label is not a string', () => {
+    mount(<SwitchCard label={<strong>Email</strong>} onRemove={() => {}} />)
+
+    expect(
+      container!
+        .querySelector('button:not([role="switch"])')!
+        .getAttribute('aria-label')
+    ).toBe('Remove')
   })
 })

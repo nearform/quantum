@@ -78,7 +78,7 @@ export const WithLabelAndHint: Story = {
   args: {
     defaultValue: [70],
     label: 'Brightness',
-    hintText: 'Adjust screen brightness',
+    hint: 'Adjust screen brightness',
     minLabel: '0%',
     maxLabel: '100%'
   }

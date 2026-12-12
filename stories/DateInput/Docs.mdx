@@ -82,7 +82,7 @@ controlled `<input>` does. Show the reason for the rejection beside the field
 yourself; only the parent knows it.
 
 The field also flags that text itself. When it loses focus holding text that
-is not a date, it takes the `error` variant's styling and `aria-invalid`, and
+is not a date, it takes the error styling and `aria-invalid`, and
 drops both as soon as the text becomes a date or is cleared. While the text is
 invalid the input also carries a custom validity message, so a form using the
 browser's own validation will not submit and will say why. Text that is not a
@@ -94,6 +94,36 @@ own message beside the field as well, as with any other control; `reason`
 says which one.
 
 <Canvas of={DateInputStories.CustomFormat} />
+
+## Language and week start
+
+`locale` is a [date-fns locale](https://date-fns.org/docs/I18n). It is used to
+read and write the typed text, so a `format` with month or day names such as
+`d MMMM yyyy` takes them in that language, and it is passed to the calendar,
+which takes its month and weekday names, its first day of the week and the
+`lang` of the grid from it. react-day-picker's locales, from
+`react-day-picker/locale`, are date-fns locales with the calendar's own
+labels translated too, and can be passed in the same way.
+
+The default is `enGB`, to match the `dd/MM/yyyy` default format, so the
+calendar starts its weeks on **Monday**, like a standalone
+[Calendar](?path=/docs/components-calendar--docs). Pass `enUS` from
+`date-fns/locale` for the Sunday-first calendar of earlier versions.
+
+The rest of the field's text is not taken from the locale: pass
+`calendarLabel`, `invalidMessage`, `rangeMessage` and `formatHint` in the same
+language. The message for a date outside `min` and `max` writes the dates in
+`format` and `locale`, but its words are English, so pass `rangeMessage` with
+a translated sentence.
+
+<Canvas of={DateInputStories.Localised} />
+
+`calendarProps` passes a few of [Calendar](?path=/docs/components-calendar--docs)'s
+props on: `weekStartsOn` to override the locale's first day of the week,
+`showWeekNumber`, `fixedWeeks` and `numberOfMonths`. The rest of Calendar's
+props are set by the field.
+
+<Canvas of={DateInputStories.WithCalendarProps} />
 
 ## Minimum and maximum
 
@@ -111,9 +141,10 @@ flagged as above.
 
 ## Variants
 
-`error` also sets `aria-invalid` on the input, unless you pass one yourself.
-The field switches to `error` on its own when it is left holding text that is
-not a date.
+`invalid` draws the error state and sets `aria-invalid` on the input, unless
+you pass one yourself. Setting `error` shows the message in place of the hint
+and implies `invalid`. The field also switches to the error state on its own
+when it is left holding text that is not a date.
 
 <Canvas of={DateInputStories.Error} />
 
@@ -131,8 +162,8 @@ still posts its value, as a read-only `<input>` does.
 
 ## Sizes
 
-The same three heights as `Input`, from the same variants: `sm` is 37px,
-`default` is 42px and `lg` is 48px. See
+The same three heights as `Input`, from the same variants: `sm` is 36px,
+`default` is 40px and `lg` is 48px. See
 [the table in Input's docs](?path=/docs/form-input--docs#matching-the-other-form-controls)
 for every control's height.
 
@@ -190,6 +221,16 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
       <td>`format`, upper-cased</td>
     </tr>
     <tr>
+      <td>locale</td>
+      <td>date-fns `Locale`</td>
+      <td>`enGB`</td>
+    </tr>
+    <tr>
+      <td>calendarProps</td>
+      <td>`Pick<CalendarProps, 'weekStartsOn' | 'showWeekNumber' | 'fixedWeeks' | 'numberOfMonths'>`</td>
+      <td>-</td>
+    </tr>
+    <tr>
       <td>min</td>
       <td>`Date`</td>
       <td>-</td>
@@ -201,7 +242,7 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
     </tr>
     <tr>
       <td>variant</td>
-      <td>`'primary' | 'error' | 'success'`</td>
+      <td>`'primary' | 'success'`</td>
       <td>`'primary'`</td>
     </tr>
     <tr>
@@ -225,13 +266,23 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
       <td>names `min` and `max` in `format`</td>
     </tr>
     <tr>
-      <td>labelText</td>
+      <td>label</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>helpText</td>
-      <td>`string`</td>
+      <td>hint</td>
+      <td>`ReactNode`</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>invalid</td>
+      <td>`boolean`</td>
+      <td>`true` when `error` is set or `aria-invalid` asserts it</td>
+    </tr>
+    <tr>
+      <td>error</td>
+      <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
@@ -246,13 +297,13 @@ Everything an `<input>` takes, plus the props below. `type`, `size`, `min`,
 
 The field's container is `Input`'s and the popup is `Calendar`, so their
 backgrounds, borders and the calendar's days follow whatever those components
-do in the dark theme, including the `error` variant's switch to
+do in the dark theme, including the error state's switch to
 `feedback-error`'s dark half on the border.
 
 The text is DateInput's own, and each part carries its own dark colour: the
-typed date takes `foreground-dark`, `feedback-error-dark` or
-`feedback-success-dark` by variant, the label `foreground-dark` and the help
-text `foreground-muted-dark`. Moving these into `Input` would need their dark
+typed date takes dark `foreground`, dark `feedback-error` or
+dark `feedback-success` by variant, the label dark `foreground` and the help
+text dark `foreground-muted`. Moving these into `Input` would need their dark
 halves to move with them -- without them, error and success text would render
 in their light colours on the dark field.
 
@@ -271,7 +322,7 @@ in their light colours on the dark field.
 - Opening the calendar moves focus to the selected day, or to today, and the
   arrow keys move between days. Choosing one, or pressing Escape, closes it
   and returns focus to the button.
-- `labelText` is associated with the field and `helpText` describes it. An
+- `label` is associated with the field and `hint` describes it. An
   `aria-describedby` you pass in is kept alongside both.
 
 ## Usage
@@ -285,7 +336,7 @@ const DateOfBirth = () => {
 
   return (
     <DateInput
-      labelText="Date of birth"
+      label="Date of birth"
       name="dateOfBirth"
       max={new Date()}
       value={date}

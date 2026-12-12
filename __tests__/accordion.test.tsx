@@ -75,7 +75,7 @@ describe('Accordion', () => {
     const triggerClasses = classOf(html, 'button')
 
     expect(itemClasses).not.toContain('overflow-hidden')
-    expect(triggerClasses).toContain('focus-visible:shadow-brandGreen')
+    expect(triggerClasses).toContain('focus-visible:focus-ring')
     expect(triggerClasses).toContain('focus-visible:z-10')
   })
 })

@@ -23,56 +23,38 @@ import { cn } from '../../lib/utils.ts'
 const badgeVariants = cva(
   [
     [
+      'box-border',
       'inline-flex',
       'shrink-0',
       'items-center',
       'justify-center',
       'border-2',
+      'font-sans',
       'font-semibold',
       'whitespace-nowrap'
     ],
-    ['text-foreground', 'dark:text-foreground-dark', 'dark:bg-background-dark']
+    ['text-foreground']
   ],
   {
     variants: {
       variant: {
-        default: [
-          'bg-background',
-          'border-border-subtle',
-          'dark:border-border-subtle-dark'
-        ],
-        info: ['bg-blue-50', 'border-blue-500'],
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:border-feedback-success-dark'
-        ],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:border-feedback-warning-dark'
-        ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:border-feedback-error-dark'
-        ],
+        default: ['bg-background', 'border-border-subtle'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info'],
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
         // The two flat variants keep `border-2` and paint it out rather than
         // dropping it, so they stay exactly the same size as the bordered ones
         // and a row of mixed badges still lines up.
         active: [
           'bg-foreground',
           'border-transparent',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
+          'text-foreground-inverse'
         ],
         disabled: [
           'bg-background-subtle',
           'border-transparent',
-          'text-foreground-subtle',
-          'dark:bg-background-subtle-dark',
-          'dark:text-foreground-subtle-dark'
+          'text-foreground-subtle'
         ]
       },
       // `min-w` matches the height, so a badge holding a single digit is a
@@ -100,10 +82,10 @@ const dotVariants = cva(['shrink-0', 'rounded-full'], {
   variants: {
     variant: {
       default: ['bg-current'],
-      info: ['bg-blue-500'],
-      success: ['bg-feedback-success', 'dark:bg-feedback-success-dark'],
-      warning: ['bg-feedback-warning', 'dark:bg-feedback-warning-dark'],
-      error: ['bg-feedback-error', 'dark:bg-feedback-error-dark'],
+      info: ['bg-feedback-info'],
+      success: ['bg-feedback-success'],
+      warning: ['bg-feedback-warning'],
+      error: ['bg-feedback-error'],
       active: ['bg-current'],
       disabled: ['bg-current']
     },

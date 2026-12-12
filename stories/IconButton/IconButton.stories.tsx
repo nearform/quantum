@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 
+import { Badge, Button, IconButton, Tooltip } from '@/index'
 import {
   BsArrowRight,
   BsBell,
@@ -8,12 +9,8 @@ import {
   BsPlusLg,
   BsThreeDotsVertical,
   BsTrash,
-  BsX,
-  Badge,
-  Button,
-  IconButton,
-  Tooltip
-} from '@/index'
+  BsX
+} from '@/icons'
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const
 const VARIANTS = [
@@ -129,7 +126,11 @@ export const Sizes: Story = {
   render: props => (
     <div className="flex flex-col gap-3">
       {SIZES.map(size => (
-        <div key={size} data-size={size} className="flex items-center gap-2">
+        <div
+          key={size}
+          data-size={size}
+          className="flex flex-wrap items-center gap-2"
+        >
           {VARIANTS.map(variant => (
             <IconButton
               {...props}
@@ -280,8 +281,8 @@ export const WithBadge: Story = {
  */
 export const Close: Story = {
   render: () => (
-    <div className="flex w-72 items-start justify-between gap-4 rounded-lg border border-border p-4 dark:border-border-dark">
-      <p className="text-sm text-foreground dark:text-foreground-dark">
+    <div className="box-border flex w-72 items-start justify-between gap-4 rounded-lg border border-border p-4">
+      <p className="m-0 font-sans text-sm text-foreground">
         Your changes have been saved.
       </p>
       <IconButton

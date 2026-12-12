@@ -26,10 +26,10 @@ const meta = {
       control: 'inline-radio'
     },
     labelPosition: {
-      options: ['left', 'right'],
+      options: ['start', 'end'],
       control: 'inline-radio'
     },
-    description: { control: 'text' },
+    hint: { control: 'text' },
     error: { control: 'text' },
     legend: { control: 'text' },
     value: { control: false },
@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    description: 'Select all that apply',
+    hint: 'Select all that apply',
     defaultValue: ['email']
   }
 }
@@ -84,17 +84,17 @@ export const WithOptionHints: Story = {
       <CheckboxGroupItem
         value="email"
         label="Email"
-        description="One message when the parcel is dispatched"
+        hint="One message when the parcel is dispatched"
       />
       <CheckboxGroupItem
         value="sms"
         label="Text message"
-        description="Hourly on the day of delivery"
+        hint="Hourly on the day of delivery"
       />
       <CheckboxGroupItem
         value="push"
         label="Push notification"
-        description="Requires the mobile app"
+        hint="Requires the mobile app"
       />
     </CheckboxGroup>
   )
@@ -107,17 +107,17 @@ export const WithOptionHints: Story = {
 export const Horizontal: Story = {
   args: {
     orientation: 'horizontal',
-    description: 'Select all that apply'
+    hint: 'Select all that apply'
   }
 }
 
 /**
- * `labelPosition="left"` moves every label to the other side of its control
+ * `labelPosition="start"` moves every label to the other side of its control (the left in LTR)
  * and right-aligns the column, so the controls still line up.
  */
 export const LabelsOnTheLeft: Story = {
   args: {
-    labelPosition: 'left',
+    labelPosition: 'start',
     defaultValue: ['phone']
   }
 }
@@ -131,7 +131,7 @@ export const LabelsOnTheLeft: Story = {
  */
 export const WithAnError: Story = {
   args: {
-    description: 'Select all that apply',
+    hint: 'Select all that apply',
     error: 'Choose at least one way for us to reach you'
   }
 }
@@ -160,7 +160,7 @@ export const Disabled: Story = {
         <CheckboxGroupItem
           value="beta"
           label="Beta programme"
-          description="Not available on your plan"
+          hint="Not available on your plan"
           disabled
         />
       </CheckboxGroup>
@@ -174,7 +174,7 @@ export const Disabled: Story = {
  */
 export const Controlled: Story = {
   args: {
-    description: 'Select all that apply'
+    hint: 'Select all that apply'
   },
   render: function Controlled(props) {
     const [value, setValue] = React.useState<string[]>(['email'])
@@ -190,7 +190,7 @@ export const Controlled: Story = {
             />
           ))}
         </CheckboxGroup>
-        <p className="text-xs text-foreground-muted dark:text-foreground-muted-dark">
+        <p className="m-0 font-sans text-xs text-foreground-muted">
           Selected:{' '}
           <span data-testid="selection">{value.join(', ') || 'none'}</span>
         </p>

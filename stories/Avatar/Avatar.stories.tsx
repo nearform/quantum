@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Avatar, BsBuildingsFill } from '@/index'
+import { Avatar } from '@/index'
+import { BsBuildingsFill } from '@/icons'
 
 // Served from `public/` by Storybook's `staticDirs`, so the image resolves
 // offline and the story stays deterministic in CI.
@@ -100,7 +101,7 @@ export const Stacked: Story = {
   render: () => {
     // The ring separates each avatar from the one it overlaps, so it takes the
     // colour of the surface behind them rather than a colour of its own.
-    const ring = 'ring-2 ring-background dark:ring-background-dark'
+    const ring = 'ring-2 ring-background'
 
     return (
       <div className="flex -space-x-2">

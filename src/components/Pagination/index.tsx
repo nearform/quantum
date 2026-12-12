@@ -1,11 +1,27 @@
-import React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from '../../lib/utils.ts'
-import { BsChevronLeft, BsChevronRight } from '../../assets/index.ts'
+'use client'
 
-interface PaginationProps {
+import React from 'react'
+import { cva } from 'class-variance-authority'
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
+import { cn, toCount } from '../../lib/utils.ts'
+import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
+
+type PaginationChangeProps =
+  | {
+      /** Called with the page to show when a page or step button is pressed. */
+      onPageChange: (page: number) => void
+      /** @deprecated Use `onPageChange`. Removed in 3.0. */
+      setCurrentPage?: (page: number) => void
+    }
+  | {
+      /** Called with the page to show when a page or step button is pressed. */
+      onPageChange?: (page: number) => void
+      /** @deprecated Use `onPageChange`. Removed in 3.0. */
+      setCurrentPage: (page: number) => void
+    }
+
+interface PaginationOwnProps {
   currentPage: number
-  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
   numberOfItemsPerPage: number
   totalNumberOfFilteredItems: number
   label?: string
@@ -15,6 +31,9 @@ interface PaginationProps {
 }
 
 const PaginationVariants = cva([
+  'box-border',
+  'font-sans',
+  'leading-normal',
   '[&>*]:flex',
   '[&>*]:flex-wrap',
   '[&>*]:items-center',
@@ -25,48 +44,43 @@ const PaginationVariants = cva([
 ])
 
 const PageNumberStyles = cva([
+  'quantum-reset',
+  'flex',
+  'items-center',
+  'justify-center',
+  'enabled:cursor-pointer',
   'min-w-10',
   'h-10',
   'px-3',
   'py-2',
   'rounded-md',
   'text-foreground-muted',
-  'dark:text-foreground-muted-dark',
   'hover:bg-button-tertiary-hover',
-  'dark:hover:bg-button-tertiary-hover-dark',
   'active:bg-accent',
-  'active:text-primary-10',
-  'dark:active:bg-accent-dark',
-  'dark:active:text-accent',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
+  'active:text-accent-foreground',
+  'focus-visible:focus-ring'
 ])
 
 const PageNumberActiveStyles = cva([
   'bg-accent',
-  'text-primary-10',
+  'text-accent-foreground',
   'hover:bg-accent',
-  'hover:text-primary-10',
-  'dark:bg-accent-dark',
-  'dark:text-accent',
-  'dark:hover:bg-accent-dark',
-  'dark:hover:text-accent'
+  'hover:text-accent-foreground'
 ])
 
 const StepButtonStyles = cva([
+  'quantum-reset',
+  'flex',
+  'items-center',
+  'justify-center',
+  'enabled:cursor-pointer',
   'h-10',
   'px-4',
   'rounded-md',
   'text-foreground',
-  'dark:text-foreground-dark',
   'enabled:hover:bg-button-tertiary-hover',
-  'dark:enabled:hover:bg-button-tertiary-hover-dark',
-  'disabled:text-foreground-subtle',
-  'dark:disabled:text-foreground-subtle-dark',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
+  'disabled:text-disabled-foreground',
+  'focus-visible:focus-ring'
 ])
 
 const noOfSiblings = 1
@@ -111,16 +125,19 @@ const pageWindow = (currentPage: number, totalPages: number) => {
   }
 }
 
-interface PaginationProps
-  extends
-    React.ComponentPropsWithoutRef<'div'>,
-    VariantProps<typeof PaginationVariants> {}
+export type PaginationProps = PaginationOwnProps &
+  PaginationChangeProps &
+  Omit<
+    React.ComponentPropsWithoutRef<'nav'>,
+    keyof PaginationOwnProps | keyof PaginationChangeProps
+  >
 
-export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
+export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
     {
       className,
       currentPage,
+      onPageChange,
       setCurrentPage,
       numberOfItemsPerPage,
       totalNumberOfFilteredItems,
@@ -132,16 +149,16 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
     },
     ref
   ) => {
-    const currentRowsLength = totalNumberOfFilteredItems ?? 0
+    const currentRowsLength = toCount(totalNumberOfFilteredItems ?? 0)
+    const perPage = toCount(numberOfItemsPerPage)
 
-    const totalPages = React.useMemo(() => {
-      return Math.ceil(
-        currentRowsLength > 0 ? currentRowsLength / numberOfItemsPerPage : 0
-      )
-    }, [currentRowsLength, numberOfItemsPerPage])
+    const totalPages = React.useMemo(
+      () => (perPage > 0 ? Math.ceil(currentRowsLength / perPage) : 0),
+      [currentRowsLength, perPage]
+    )
 
     const activePage = Math.min(
-      Math.max(currentPage, 1),
+      Math.max(toCount(currentPage), 1),
       Math.max(totalPages, 1)
     )
 
@@ -150,12 +167,21 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
       [activePage, totalPages]
     )
 
+    const onChange = resolveRenamedProp(
+      'Pagination',
+      { current: 'onPageChange', deprecated: 'setCurrentPage' },
+      onPageChange,
+      setCurrentPage
+    )
+
+    const changePage = (page: number) => onChange?.(page)
+
     const goToNextPage = () => {
-      if (activePage < totalPages) setCurrentPage(activePage + 1)
+      if (activePage < totalPages) changePage(activePage + 1)
     }
 
     const goToPrevPage = () => {
-      if (activePage > 1) setCurrentPage(activePage - 1)
+      if (activePage > 1) changePage(activePage - 1)
     }
     return (
       <nav
@@ -164,7 +190,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
         ref={ref}
         {...props}
       >
-        <ul>
+        <ul className="quantum-reset">
           <li>
             <button
               type="button"
@@ -173,7 +199,10 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               onClick={goToPrevPage}
               disabled={activePage <= 1}
             >
-              <BsChevronLeft aria-hidden="true" className={'w-3'} />
+              <BsChevronLeft
+                aria-hidden="true"
+                className={'w-3 rtl:-scale-x-100'}
+              />
             </button>
           </li>
 
@@ -182,7 +211,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               {pgNumber === totalPages && showRightDots ? (
                 <li
                   aria-hidden="true"
-                  className="flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted"
                 >
                   ...
                 </li>
@@ -193,20 +222,20 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                   type="button"
                   aria-label={pageLabel(pgNumber)}
                   aria-current={activePage === pgNumber ? 'page' : undefined}
-                  onClick={() => setCurrentPage(pgNumber)}
+                  onClick={() => changePage(pgNumber)}
                   className={cn(
                     PageNumberStyles(),
                     activePage === pgNumber && PageNumberActiveStyles()
                   )}
                 >
-                  <div className="text-sm">{pgNumber}</div>
+                  <span className="block text-sm">{pgNumber}</span>
                 </button>
               </li>
 
               {pgNumber === 1 && showLeftDots ? (
                 <li
                   aria-hidden="true"
-                  className="flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted dark:text-foreground-muted-dark"
+                  className="box-border flex items-center justify-center min-w-10 h-10 px-3 text-foreground-muted"
                 >
                   ...
                 </li>
@@ -222,7 +251,10 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               onClick={goToNextPage}
               disabled={activePage >= totalPages}
             >
-              <BsChevronRight aria-hidden="true" className={'w-3'} />
+              <BsChevronRight
+                aria-hidden="true"
+                className={'w-3 rtl:-scale-x-100'}
+              />
             </button>
           </li>
         </ul>

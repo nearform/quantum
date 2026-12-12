@@ -1,19 +1,27 @@
+'use client'
+
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
+import { inertChild } from '../../lib/inertChild.ts'
+import {
+  guardAriaDisabled,
+  guardAriaDisabledChild
+} from '../../lib/ariaDisabled.ts'
 
 const heroButtonVariants = cva(
   [
-    'inline-flex items-center justify-center',
+    'quantum-reset inline-flex items-center justify-center',
     'rounded-full',
     'transition-colors',
-    'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
     'cursor-pointer',
     'disabled:cursor-default',
-    'font-bold'
+    'aria-disabled:cursor-default',
+    'font-sans font-bold'
   ],
   {
     variants: {
@@ -21,47 +29,32 @@ const heroButtonVariants = cva(
         primary: [
           'border-0',
           'bg-button-primary',
-          'text-white',
+          'text-foreground-inverse',
           'hover:bg-button-primary-hover',
-          'focus:bg-button-primary-focus',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:bg-button-primary-focus',
+          'focus-visible:focus-ring',
           'active:shadow-none',
           'disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-primary-dark',
-          'dark:text-foreground-inverse-dark',
-          'dark:hover:bg-button-primary-hover-dark',
-          'dark:focus:bg-button-primary-dark',
-          'dark:focus:border-brandGreen-30',
-          'dark:active:border-transparent',
-          'dark:disabled:bg-button-primary-disabled-dark',
-          'dark:disabled:text-foreground-subtle'
+          'aria-disabled:bg-button-primary-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         secondary: [
           'border-2',
-          'bg-white',
-          'text-grey-900',
-          'border-border',
+          'bg-button-secondary',
+          'text-foreground',
+          'border-button-secondary-border',
           'hover:bg-button-secondary-hover',
           'hover:border-button-secondary-border-hover',
-          'focus-visible:shadow-brandGreen',
-          'active:border-border',
+          'focus-visible:focus-ring',
+          'active:border-button-secondary-border',
           'active:shadow-none',
           'disabled:bg-button-secondary-disabled',
+          'aria-disabled:bg-button-secondary-disabled',
           'disabled:border-button-secondary-border-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-secondary-dark',
-          'dark:border-button-secondary-border-dark',
-          'dark:text-white',
-          'dark:hover:bg-button-secondary-hover-dark',
-          'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:focus:bg-button-secondary-dark',
-          'dark:focus-visible:shadow-brandGreen10',
-          'dark:active:border-button-secondary-border-dark',
-          'dark:active:shadow-none',
-          'dark:disabled:bg-button-secondary-disabled-dark',
-          'dark:disabled:text-foreground-subtle-dark',
-          'dark:disabled:border-button-secondary-disabled-dark'
+          'aria-disabled:border-button-secondary-border-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ]
       },
       size: {
@@ -86,12 +79,21 @@ export interface HeroButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof heroButtonVariants> {
+  /** Content drawn before the label: on the left in LTR, on the right in RTL. */
+  startSideChild?: React.ReactNode
+  /** Content drawn after the label: on the right in LTR, on the left in RTL. */
+  endSideChild?: React.ReactNode
+  startSideClassName?: string
+  endSideClassName?: string
+  /** @deprecated Use `startSideChild`. Removed in 3.0. */
   leftSideChild?: React.ReactNode
+  /** @deprecated Use `endSideChild`. Removed in 3.0. */
   rightSideChild?: React.ReactNode
+  /** @deprecated Use `startSideClassName`. Removed in 3.0. */
   leftSideClassName?: string
+  /** @deprecated Use `endSideClassName`. Removed in 3.0. */
   rightSideClassName?: string
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  children: any
+  children: React.ReactNode
   asChild?: boolean
   onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
 }
@@ -103,13 +105,22 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
       variant,
       children,
       size,
+      startSideChild: startSideChildProp,
+      endSideChild: endSideChildProp,
+      startSideClassName: startSideClassNameProp,
+      endSideClassName: endSideClassNameProp,
       leftSideChild,
       rightSideChild,
       leftSideClassName,
       rightSideClassName,
       disabled = false,
       asChild = false,
+      type,
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown,
       ...props
     },
     ref
@@ -117,30 +128,73 @@ const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
     const sideChildClassed =
       'inline-flex items-center justify-center text-inherit text-justify'
 
+    const startSideChild = resolveRenamedProp(
+      'HeroButton',
+      { current: 'startSideChild', deprecated: 'leftSideChild' },
+      startSideChildProp,
+      leftSideChild
+    )
+    const endSideChild = resolveRenamedProp(
+      'HeroButton',
+      { current: 'endSideChild', deprecated: 'rightSideChild' },
+      endSideChildProp,
+      rightSideChild
+    )
+    const startSideClassName = resolveRenamedProp(
+      'HeroButton',
+      { current: 'startSideClassName', deprecated: 'leftSideClassName' },
+      startSideClassNameProp,
+      leftSideClassName
+    )
+    const endSideClassName = resolveRenamedProp(
+      'HeroButton',
+      { current: 'endSideClassName', deprecated: 'rightSideClassName' },
+      endSideClassNameProp,
+      rightSideClassName
+    )
+
     const Comp = asChild ? Slot : 'button'
+    const inert = asChild && disabled
+    const slotted = inert
+      ? inertChild(children)
+      : guardAriaDisabledChild(props['aria-disabled'], children)
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown
+    })
 
     return (
       <Comp
-        className={cn(heroButtonVariants({ variant, size }), className)}
+        className={cn(
+          heroButtonVariants({ variant, size }),
+          inert && 'pointer-events-none cursor-default',
+          className
+        )}
         ref={ref}
-        disabled={disabled}
-        onClick={e => {
-          if (onClick) onClick(e)
-        }}
+        disabled={asChild ? undefined : disabled}
+        type={asChild ? type : (type ?? 'button')}
+        onClick={inert ? undefined : handlers.onClick}
+        onAuxClick={handlers.onAuxClick}
+        onMouseDown={handlers.onMouseDown}
+        onPointerDown={handlers.onPointerDown}
+        onKeyDown={handlers.onKeyDown}
         {...props}
       >
-        {leftSideChild ? (
-          <div className={cn(sideChildClassed, 'mr-3', leftSideClassName)}>
-            {leftSideChild}
-          </div>
+        {startSideChild ? (
+          <span className={cn(sideChildClassed, 'me-3', startSideClassName)}>
+            {startSideChild}
+          </span>
         ) : (
           <></>
         )}
-        <Slottable>{asChild ? children : <div>{children}</div>}</Slottable>
-        {rightSideChild ? (
-          <div className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
-            {rightSideChild}
-          </div>
+        <Slottable>{asChild ? slotted : <span>{children}</span>}</Slottable>
+        {endSideChild ? (
+          <span className={cn(sideChildClassed, 'ms-3', endSideClassName)}>
+            {endSideChild}
+          </span>
         ) : (
           <></>
         )}

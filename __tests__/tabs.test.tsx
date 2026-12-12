@@ -251,14 +251,16 @@ describe('Tabs', () => {
     count => {
       mount({ count })
 
-      expect(tab('Two').querySelector('span')).toBeNull()
+      expect(tab('Two').querySelector('span:not([data-truncate])')).toBeNull()
     }
   )
 
   it('renders a count of 0', () => {
     mount({ count: 0 })
 
-    expect(tab('Two').querySelector('span')?.textContent).toBe('0')
+    expect(
+      tab('Two').querySelector('span:not([data-truncate])')?.textContent
+    ).toBe('0')
   })
 
   it.each([undefined, 4])(

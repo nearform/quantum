@@ -2,9 +2,12 @@
 
 import * as React from 'react'
 import { Chevron, DayPicker } from 'react-day-picker'
+import { enGB } from 'date-fns/locale/en-GB'
+import { overlaySurface } from '../../lib/overlay.ts'
 import { cn } from '../../lib/utils.ts'
-import { BsArrowLeft, BsArrowRight } from '../../assets/index.ts'
+import { BsArrowLeft, BsArrowRight } from 'react-icons/bs'
 import { cva } from 'class-variance-authority'
+import { useDirection } from '@radix-ui/react-direction'
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
 /**
@@ -17,7 +20,7 @@ export type CalendarProps = React.ComponentProps<typeof DayPicker>
 const calendarVariants = cva([], {
   variants: {
     component: {
-      months: ['relative', 'flex', 'flex-row', 'gap-4'],
+      months: ['relative', 'flex', 'flex-col', 'sm:flex-row', 'gap-4'],
       month: ['flex', 'w-full', 'flex-col', 'gap-2'],
       month_caption: ['flex', 'h-7', 'items-center', 'justify-center'],
       caption_label: ['text-sm', 'font-medium'],
@@ -33,9 +36,11 @@ const calendarVariants = cva([], {
         'items-center',
         'justify-between',
         'bg-transparent',
-        'dark:text-foreground-muted-dark'
+        'text-foreground-muted',
+        'rtl:[&_svg]:-scale-x-100'
       ],
       nav_button: [
+        'quantum-reset',
         'flex',
         'h-7',
         'w-7',
@@ -45,22 +50,32 @@ const calendarVariants = cva([], {
         'bg-transparent',
         'p-0',
         'outline-hidden',
-        'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-brandGreen10',
-        'aria-disabled:opacity-50'
+        'enabled:cursor-pointer',
+        'focus-visible:focus-ring',
+        'aria-disabled:text-disabled-foreground'
       ],
       weekday: [
+        'quantum-reset',
         'text-foreground-muted',
-        'dark:text-foreground-muted-dark',
         'px-1',
-        'py-2',
-        'w-9',
+        'size-9',
         'font-semibold',
+        'text-xs'
+      ],
+      week_number: [
+        'quantum-reset',
+        'flex',
+        'size-9',
+        'shrink-0',
+        'items-center',
+        'justify-center',
         'text-xs',
-        'h-[34px]'
+        'font-semibold',
+        'text-foreground-muted'
       ],
       day: [
         [
+          'quantum-reset',
           'w-9',
           'p-0',
           'flex',
@@ -75,35 +90,29 @@ const calendarVariants = cva([], {
         ['focus-within:relative', 'focus-within:z-20']
       ],
       day_button: [
+        'quantum-reset',
+        'cursor-pointer',
         'rounded-md',
         'px-1',
-        'w-full',
-        'py-2',
-        'h-[34px]',
+        'size-9',
         'flex',
         'flex-col',
         'justify-center',
         'text-sm',
-        'font-bold',
         'items-center',
         'shrink-0',
-        'focus-visible:shadow-brandGreen',
-        'dark:focus-visible:shadow-[0_0_0_2px_var(--color-background-alt-dark),0_0_0_4px_var(--color-brandGreen-10)]',
+        'focus-visible:focus-ring',
         'outline-hidden',
         'disabled:cursor-not-allowed'
       ],
+      today: ['font-semibold'],
       selected: [
-        'bg-accent',
-        'text-foreground-inverse',
-        'dark:bg-brandGreen-100',
-        'dark:text-foreground-inverse-dark'
+        'font-semibold',
+        'bg-calendar-selected',
+        'text-highlight-foreground'
       ],
-      outside: ['text-foreground-muted', 'dark:text-foreground-muted-dark'],
-      disabled: [
-        'text-foreground-muted',
-        'dark:text-foreground-muted-dark',
-        'opacity-50'
-      ]
+      outside: ['not-data-selected:text-calendar-outside'],
+      disabled: ['text-disabled-foreground']
     }
   }
 })
@@ -113,27 +122,35 @@ const calendarVariants = cva([], {
  * `<td>`. `!` pins the range surface above `selected`'s rather than leaving the
  * winner to the order Tailwind happens to emit the two backgrounds in.
  */
-const rangeEdge = [
-  'bg-accent!',
-  'text-foreground-inverse!',
-  'dark:bg-blue-400!',
-  'dark:text-foreground-inverse-dark!'
-]
+const rangeEdge = ['bg-calendar-range-edge!', 'text-highlight-foreground!']
+
+function CalendarChevron(props: React.ComponentProps<typeof Chevron>) {
+  switch (props.orientation) {
+    case 'left':
+      return <BsArrowLeft className="h-5 w-5 fill-current stroke-current" />
+    case 'right':
+      return <BsArrowRight className="h-5 w-5 fill-current stroke-current" />
+    default:
+      return <Chevron {...props} />
+  }
+}
 
 function Calendar({
   className,
   classNames,
   components,
   showOutsideDays = true,
+  locale = enGB,
+  dir,
   ...props
 }: CalendarProps) {
+  const contextDir = useDirection()
   return (
     <DayPicker
+      dir={dir ?? (contextDir === 'rtl' ? 'rtl' : undefined)}
       showOutsideDays={showOutsideDays}
-      className={cn(
-        'p-4 rounded-lg bg-background-alt dark:bg-background-alt-dark dark:text-foreground-inverse shadow-[0_4px_6px_0px_rgba(0,0,0,0.08)] flex w-fit',
-        className
-      )}
+      locale={locale}
+      className={cn(overlaySurface, 'p-4 flex w-fit', className)}
       classNames={{
         months: calendarVariants({ component: 'months' }),
         month: calendarVariants({ component: 'month' }),
@@ -142,37 +159,27 @@ function Calendar({
         nav: calendarVariants({ component: 'nav' }),
         button_previous: calendarVariants({ component: 'nav_button' }),
         button_next: calendarVariants({ component: 'nav_button' }),
-        month_grid: 'w-full border-collapse',
+        month_grid: 'quantum-reset w-full border-collapse',
         weekdays: 'flex',
         weekday: calendarVariants({ component: 'weekday' }),
+        week_number_header: calendarVariants({ component: 'weekday' }),
+        week_number: calendarVariants({ component: 'week_number' }),
         week: 'flex w-full',
         day: calendarVariants({ component: 'day' }),
         day_button: calendarVariants({ component: 'day_button' }),
+        today: calendarVariants({ component: 'today' }),
         selected: calendarVariants({ component: 'selected' }),
-        range_start: cn(rangeEdge, 'rounded-l-full! rounded-r-none!'),
-        range_end: cn(rangeEdge, 'rounded-r-full! rounded-l-none!'),
+        range_start: cn(rangeEdge, 'rounded-s-full! rounded-e-none!'),
+        range_end: cn(rangeEdge, 'rounded-e-full! rounded-s-none!'),
         range_middle:
-          'rounded-none! bg-grey-400! text-grey-900! dark:bg-accent-alt! dark:text-foreground-inverse!',
+          'rounded-none! bg-calendar-range! text-calendar-range-foreground!',
         outside: calendarVariants({ component: 'outside' }),
         disabled: calendarVariants({ component: 'disabled' }),
         hidden: 'invisible',
         ...classNames
       }}
       components={{
-        Chevron: props => {
-          switch (props.orientation) {
-            case 'left':
-              return (
-                <BsArrowLeft className="h-5 w-5 fill-current stroke-current" />
-              )
-            case 'right':
-              return (
-                <BsArrowRight className="h-5 w-5 fill-current stroke-current" />
-              )
-            default:
-              return <Chevron {...props} />
-          }
-        },
+        Chevron: CalendarChevron,
         ...components
       }}
       {...props}

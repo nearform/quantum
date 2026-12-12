@@ -31,10 +31,16 @@ const namedShadows = [
 
 describe('shadow utilities in components', () => {
   it('finds the named shadows to check', () => {
-    expect(namedShadows).toContain('brandGreen10')
+    expect(namedShadows).toContain('raised')
   })
 
-  it.each(namedShadows)('shadow-%s resolves to a --shadow token', name => {
-    expect(THEME).toContain(`--shadow-${name}:`)
-  })
+  it.each(namedShadows)(
+    'shadow-%s resolves to a --shadow token or a shadow colour',
+    name => {
+      const resolves =
+        THEME.includes(`--shadow-${name}:`) ||
+        THEME.includes(`--color-${name}:`)
+      expect(resolves).toBe(true)
+    }
+  )
 })

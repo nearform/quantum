@@ -1,6 +1,11 @@
 import * as React from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import {
   ChoiceGroupContext,
@@ -14,7 +19,7 @@ interface RadioGroupProps extends React.ComponentPropsWithoutRef<
   /** The group's name, rendered as its `<legend>`. */
   legend?: React.ReactNode
   /** Hint under the legend, announced when focus enters the group. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
   /** Validation message under the options, announced the same way. */
   error?: React.ReactNode
   /**
@@ -22,8 +27,11 @@ interface RadioGroupProps extends React.ComponentPropsWithoutRef<
    * both directions -- the same split `FormGroup` and `CheckboxGroup` draw.
    */
   invalid?: boolean
-  /** Which side of its control each label sits on. */
-  labelPosition?: 'left' | 'right'
+  /**
+   * Which side of its control each label sits on. `'left'` and `'right'` are
+   * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+   */
+  labelPosition?: LogicalSide | PhysicalSide
   /** Classes for the `<fieldset>` the group renders. */
   className?: string
 }
@@ -34,8 +42,8 @@ interface RadioGroupProps extends React.ComponentPropsWithoutRef<
  *
  * ```tsx
  * <RadioGroup legend="Delivery" defaultValue="standard" name="delivery">
- *   <Radio value="standard" label="Standard" description="3-5 working days" />
- *   <Radio value="express" label="Express" description="Next working day" />
+ *   <Radio value="standard" label="Standard" hint="3-5 working days" />
+ *   <Radio value="express" label="Express" hint="Next working day" />
  * </RadioGroup>
  * ```
  *
@@ -56,28 +64,31 @@ const RadioGroup = React.forwardRef<
   (
     {
       legend,
-      description,
+      hint,
       error,
       invalid,
-      labelPosition = 'right',
+      labelPosition: labelPositionProp = 'end',
       orientation = 'vertical',
+      disabled,
       className,
       ...props
     },
     ref
   ) => {
+    const labelPosition =
+      toLogicalSide('RadioGroup', 'labelPosition', labelPositionProp) ?? 'end'
     const isInvalid = invalid ?? Boolean(error)
     const groupContext = React.useMemo(
-      () => ({ invalid: isInvalid, labelPosition, disabled: props.disabled }),
-      [isInvalid, labelPosition, props.disabled]
+      () => ({ invalid: isInvalid, labelPosition, disabled }),
+      [isInvalid, labelPosition, disabled]
     )
 
     return (
       <ChoiceGroupFieldset
         legend={legend}
-        description={description}
+        hint={hint}
         error={error}
-        disabled={props.disabled}
+        disabled={disabled}
         className={className}
       >
         <ChoiceGroupContext.Provider value={groupContext}>

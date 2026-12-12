@@ -1,8 +1,14 @@
+import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { StorybookConfig } from '@storybook/react-vite'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
+const require = createRequire(import.meta.url)
+const fontFiles = join(
+  dirname(require.resolve('@fontsource-variable/inter/package.json')),
+  'files'
+)
 
 const config: StorybookConfig = {
   stories: [
@@ -13,13 +19,18 @@ const config: StorybookConfig = {
     '@storybook/addon-links',
     '@storybook/addon-docs',
     '@storybook/addon-a11y',
-    'storybook-dark-mode'
+    '@storybook/addon-vitest'
   ],
   framework: {
     name: '@storybook/react-vite',
     options: {}
   },
-  staticDirs: ['../public/'],
+  storySorts: [{ order: ['Get Started', 'Guides'] }],
+  staticDirs: [
+    '../public/',
+    { from: '../src/fonts.css', to: '/fonts.css' },
+    { from: fontFiles, to: '/fonts' }
+  ],
   async viteFinal(config) {
     // Vite 8 leaves `resolve` undefined here, so the alias has to be created
     // rather than merged into an existing object.

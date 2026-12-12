@@ -1,4 +1,5 @@
 import baseStyles from '../src/tailwind-base'
+import utilities from '../src/tailwind-utilities'
 import theme from '../src/theme'
 
 /**
@@ -40,7 +41,7 @@ const flatten = (tree: TokenTree, path: string[] = []): [string, string][] =>
     ]
   })
 
-/** `--color-brandGreen-100`, or bare `--shadow` for a top-level `DEFAULT`. */
+/** `--color-brandAlt-100`, or bare `--shadow` for a top-level `DEFAULT`. */
 const declarations = (namespace: string, tree: TokenTree, indent: string) =>
   flatten(tree).map(
     ([name, value]) =>
@@ -50,15 +51,16 @@ const declarations = (namespace: string, tree: TokenTree, indent: string) =>
 const kebab = (property: string) =>
   property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
 
-const rules = (
-  styles: Record<string, Record<string, string>>,
-  indent: string
-) =>
+type Block = { [key: string]: string | Block }
+
+const rules = (styles: Record<string, Block>, indent: string): string[] =>
   Object.entries(styles).map(([selector, block]) =>
     [
       `${indent}${selector} {`,
-      ...Object.entries(block).map(
-        ([property, value]) => `${indent}  ${kebab(property)}: ${value};`
+      ...Object.entries(block).map(([key, value]) =>
+        typeof value === 'string'
+          ? `${indent}  ${kebab(key)}: ${value};`
+          : rules({ [key]: value }, `${indent}  `).join('\n')
       ),
       `${indent}}`
     ].join('\n')
@@ -86,8 +88,9 @@ const NAMESPACES = [
   ['stroke-width', 'strokeWidth']
 ] as const
 
-const HEADER = `/* Generated from src/theme.ts and src/tailwind-base.ts — do not edit by hand.
-   Run \`npm run build:theme\` after changing either, or \`npm test\` will fail.
+const HEADER = `/* Generated from src/theme.ts, src/tailwind-base.ts and src/tailwind-utilities.ts
+   — do not edit by hand.
+   Run \`npm run build:theme\` after changing any of them, or \`npm test\` will fail.
 
    This is the whole of Quantum's Tailwind configuration. There is no JS config
    and no \`@config\` directive: v4 loads a JS config only through that explicitly
@@ -98,12 +101,6 @@ export const themeCss = () =>
   [
     HEADER,
     '',
-    `/* Our dark mode is driven by a \`.dark\` class, not by the operating system.
-   v4's \`dark:\` variant defaults to a \`prefers-color-scheme\` media query, so it
-   has to be pinned back — this is the CSS-first spelling of v3's
-   \`darkMode: 'class'\`. */`,
-    '@custom-variant dark (&:is(.dark, .dark *));',
-    '',
     '@theme {',
     ...NAMESPACES.flatMap(([namespace, key]) => [
       `  /* ${key} replaces Tailwind's defaults rather than extending them. */`,
@@ -111,6 +108,10 @@ export const themeCss = () =>
       ...declarations(namespace, theme[key] as TokenTree, '  '),
       ''
     ]),
+    '  /* Named stacking layers. Extends rather than replaces, so `z-10` and the',
+    '     rest of the numeric scale stay available. */',
+    ...declarations('z-index', theme.extend.zIndex as TokenTree, '  '),
+    '',
     '  /* Extends rather than replaces, so no `--animate-*: initial` above. The',
     '     `@keyframes` live in here so Tailwind emits them only when the matching',
     '     `animate-*` utility is actually used. */',
@@ -123,13 +124,20 @@ export const themeCss = () =>
     ]),
     '}',
     '',
-    `/* Quantum's own base styles — see src/tailwind-base.ts for why they exist and
-   why they must stay in the \`base\` cascade layer. \`src/tailwind-plugin.ts\`
+    `/* Quantum's own base styles, from src/tailwind-base.ts. \`src/tailwind-plugin.ts\`
    registers the same rules through \`addBase\` for consumers who never import
    this stylesheet. */`,
     '@layer base {',
     ...rules(baseStyles, '  '),
     '}',
+    '',
+    `/* Quantum's own utilities, from src/tailwind-utilities.ts. \`src/tailwind-plugin.ts\`
+   registers the same ones through \`addUtilities\`. */`,
+    ...Object.entries(utilities).flatMap(([selector, block]) => [
+      `@utility ${selector.replace(/^\./, '')} {`,
+      ...Object.keys(block).map(directive => `  ${directive};`),
+      '}'
+    ]),
     ''
   ]
     .join('\n')

@@ -1,129 +1,113 @@
-/* Generated from src/theme.ts and src/tailwind-base.ts — do not edit by hand.
-   Run `npm run build:theme` after changing either, or `npm test` will fail.
+/* Generated from src/theme.ts, src/tailwind-base.ts and src/tailwind-utilities.ts
+   — do not edit by hand.
+   Run `npm run build:theme` after changing any of them, or `npm test` will fail.
 
    This is the whole of Quantum's Tailwind configuration. There is no JS config
    and no `@config` directive: v4 loads a JS config only through that explicitly
    transitional path, and going through it would mean none of these tokens exist
    as CSS custom properties a consumer can read or override at runtime. */
 
-/* Our dark mode is driven by a `.dark` class, not by the operating system.
-   v4's `dark:` variant defaults to a `prefers-color-scheme` media query, so it
-   has to be pinned back — this is the CSS-first spelling of v3's
-   `darkMode: 'class'`. */
-@custom-variant dark (&:is(.dark, .dark *));
-
 @theme {
   /* colors replaces Tailwind's defaults rather than extending them. */
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-primary-10: #f4f8fa;
-  --color-primary-30: #97a1b8;
-  --color-primary-50: #526288;
-  --color-primary-80: #0c3d60;
-  --color-primary-100: #000e38;
-  --color-secondary-10: #e5fcf5;
-  --color-secondary-30: #b2f7e1;
-  --color-secondary-50: #78edc4;
-  --color-secondary-80: #32ebae;
-  --color-secondary-100: #03e5a4;
   --color-foreground: #111928;
-  --color-foreground-dark: #FFF;
   --color-foreground-muted: #4B5563;
-  --color-foreground-muted-dark: #D1D5DB;
   --color-foreground-subtle: #6B7280;
-  --color-foreground-subtle-dark: #6B7280;
   --color-foreground-inverse: #FFF;
-  --color-foreground-inverse-dark: #111928;
   --color-background: #FFF;
-  --color-background-dark: #000;
   --color-background-alt: #F3F4F6;
-  --color-background-alt-dark: #374151;
   --color-background-subtle: #F9FAFB;
-  --color-background-subtle-dark: #1F2A37;
   --color-background-surface: #FFF;
-  --color-background-surface-dark: #111928;
   --color-background-inverse: #111928;
-  --color-background-inverse-dark: #FFF;
   --color-accent: #000e38;
-  --color-accent-dark: #f4f8fa;
+  --color-accent-foreground: #f4f8fa;
   --color-accent-alt: #0c3d60;
-  --color-accent-alt-dark: #4B5563;
-  --color-accent-hover: #0c3d60;
-  --color-accent-hover-dark: #97a1b8;
-  --color-accent-focus: #000e38;
-  --color-accent-focus-dark: #F3F4F6;
+  --color-highlight: #03e5a4;
+  --color-highlight-foreground: #111928;
   --color-border: #6B7280;
-  --color-border-dark: #6B7280;
   --color-border-hover: #1F2A37;
-  --color-border-hover-dark: #97a1b8;
   --color-border-focus: #0c3d60;
-  --color-border-focus-dark: #9CA3AF;
-  --color-border-subtle: #f4f8fa;
-  --color-border-subtle-dark: #374151;
+  --color-border-subtle: #D1D5DB;
+  --color-border-overlay: #E5E7EB;
   --color-feedback-success: #0E9F6E;
-  --color-feedback-success-dark: #84E1BC;
+  --color-feedback-success-subtle: #F3FAF7;
+  --color-feedback-success-strong: #046C4E;
+  --color-feedback-success-field: #F3FAF7;
+  --color-feedback-success-ring: #0E9F6E;
   --color-feedback-warning: #FACA15;
-  --color-feedback-warning-dark: #FACA15;
-  --color-feedback-danger: #FF8A4C;
-  --color-feedback-danger-dark: #FDBA8C;
+  --color-feedback-warning-subtle: #FDFDEA;
+  --color-feedback-warning-strong: #9F580A;
   --color-feedback-error: #C81E1E;
-  --color-feedback-error-dark: #F8B4B4;
+  --color-feedback-error-subtle: #FDF2F2;
+  --color-feedback-error-strong: #C81E1E;
+  --color-feedback-error-field: #FDF2F2;
+  --color-feedback-error-ring: #F05252;
+  --color-feedback-error-border: #C81E1E;
+  --color-feedback-info: #3F83F8;
+  --color-feedback-info-subtle: #F5FAFF;
+  --color-feedback-info-strong: #2165E3;
   --color-button-primary: #000e38;
-  --color-button-primary-dark: #f4f8fa;
   --color-button-primary-hover: #0c3d60;
-  --color-button-primary-hover-dark: #97a1b8;
   --color-button-primary-focus: #000e38;
-  --color-button-primary-focus-dark: #F3F4F6;
   --color-button-primary-disabled: #F9FAFB;
-  --color-button-primary-disabled-dark: #1F2A37;
-  --color-button-primary-selected: #F3F4F6;
-  --color-button-primary-selected-dark: #1F2A37;
   --color-button-secondary: #FFF;
-  --color-button-secondary-dark: #111928;
   --color-button-secondary-hover: #F9FAFB;
-  --color-button-secondary-hover-dark: #1F2A37;
   --color-button-secondary-focus: #F3F4F6;
-  --color-button-secondary-focus-dark: #374151;
   --color-button-secondary-disabled: #F9FAFB;
-  --color-button-secondary-disabled-dark: #1F2A37;
   --color-button-secondary-border: #6B7280;
-  --color-button-secondary-border-dark: #6B7280;
   --color-button-secondary-border-hover: #1F2A37;
-  --color-button-secondary-border-hover-dark: #97a1b8;
-  --color-button-secondary-border-focus: #6B7280;
-  --color-button-secondary-border-focus-dark: #9CA3AF;
-  --color-button-secondary-border-disabled: #f4f8fa;
-  --color-button-secondary-border-disabled-dark: #374151;
-  --color-button-secondary-border-selected: #F3F4F6;
-  --color-button-secondary-border-selected-dark: #1F2A37;
+  --color-button-secondary-border-disabled: #D1D5DB;
+  --color-button-separator: #D1D5DB;
+  --color-button-link: currentColor;
   --color-button-tertiary-hover: #F9FAFB;
-  --color-button-tertiary-hover-dark: #1F2A37;
   --color-button-tertiary-focus: #FFF;
-  --color-button-tertiary-focus-dark: #000E38;
-  --color-button-tertiary-selected: #F3F4F6;
-  --color-button-tertiary-selected-dark: #1F2A37;
   --color-button-success: #057A55;
+  --color-button-success-foreground: #fff;
   --color-button-success-hover: #046C4E;
   --color-button-success-focus: #03543F;
   --color-button-success-disabled: #F9FAFB;
-  --color-button-success-disabled-dark: #1F2A37;
-  --color-button-success-selected: #F3F4F6;
-  --color-button-success-selected-dark: #1F2A37;
   --color-button-warning: #FACA15;
+  --color-button-warning-foreground: #111928;
   --color-button-warning-hover: #E3A008;
   --color-button-warning-focus: #E3A008;
   --color-button-warning-disabled: #F9FAFB;
-  --color-button-warning-disabled-dark: #1F2A37;
-  --color-button-warning-selected: #F3F4F6;
-  --color-button-warning-selected-dark: #1F2A37;
   --color-button-danger: #C81E1E;
-  --color-button-danger-hover: #C81E1E;
-  --color-button-danger-focus: #9B1C1C;
+  --color-button-danger-foreground: #fff;
+  --color-button-danger-hover: #9B1C1C;
   --color-button-danger-disabled: #F9FAFB;
-  --color-button-danger-disabled-dark: #1F2A37;
-  --color-button-danger-selected: #F3F4F6;
-  --color-button-danger-selected-dark: #1F2A37;
+  --color-disabled-fill: #F9FAFB;
+  --color-disabled-border: #D1D5DB;
+  --color-disabled-foreground: #6B7280;
+  --color-focus-ring-halo: #03e5a4;
+  --color-focus-ring-edge: #000e38;
+  --color-card-border: #6B7280;
+  --color-card-border-hover: #1F2A37;
+  --color-card-filled: #F5FAFF;
+  --color-card-selected: var(--color-highlight, #03e5a4);
+  --color-calendar-selected: var(--color-highlight, #03e5a4);
+  --color-calendar-range: #9CA3AF;
+  --color-calendar-range-edge: var(--color-highlight, #03e5a4);
+  --color-calendar-range-foreground: #111928;
+  --color-calendar-outside: #6B7280;
+  --color-chat-received: #E5E7EB;
+  --color-checkbox-selected-row: #6B7280;
+  --color-control-indicator: #fff;
+  --color-meter-stripe: rgba(255, 255, 255, 0.4);
+  --color-page-header: #F3F4F6;
+  --color-progress-ring: transparent;
+  --color-scrollbar-thumb: #9CA3AF;
+  --color-separator: #D1D5DB;
+  --color-slider-thumb-disabled: #374151;
+  --color-sort-and-show-hover: #E5E7EB;
+  --color-steps-selected: var(--color-highlight, #03e5a4);
+  --color-stepper-current: #111928;
+  --color-stepper-current-foreground: #FFF;
+  --color-tabs-count: #FFF;
+  --color-tabs-count-foreground: #111928;
+  --color-tabs-count-border: #D1D5DB;
+  --color-track: #6B7280;
   --color-white: #fff;
   --color-black: #000;
   --color-grey-50: #F9FAFB;
@@ -226,16 +210,16 @@
   --color-pink-700: #D95477;
   --color-pink-800: #A02042;
   --color-pink-900: #731837;
-  --color-brandMidnight-10: #f4f8fa;
-  --color-brandMidnight-30: #97a1b8;
-  --color-brandMidnight-50: #526288;
-  --color-brandMidnight-80: #0c3d60;
-  --color-brandMidnight-100: #000e38;
-  --color-brandGreen-10: #e5fcf5;
-  --color-brandGreen-30: #b2f7e1;
-  --color-brandGreen-50: #78edc4;
-  --color-brandGreen-80: #32ebae;
-  --color-brandGreen-100: #03e5a4;
+  --color-brand-10: #f4f8fa;
+  --color-brand-30: #97a1b8;
+  --color-brand-50: #526288;
+  --color-brand-80: #0c3d60;
+  --color-brand-100: #000e38;
+  --color-brandAlt-10: #e5fcf5;
+  --color-brandAlt-30: #b2f7e1;
+  --color-brandAlt-50: #78edc4;
+  --color-brandAlt-80: #32ebae;
+  --color-brandAlt-100: #03e5a4;
 
   /* boxShadow replaces Tailwind's defaults rather than extending them. */
   --shadow-*: initial;
@@ -245,16 +229,17 @@
   --shadow-lg: 0px 4px 6px 0px rgba(0, 0, 0, 0.05);
   --shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.05);
   --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.05);
-  --shadow-blue: 0px 0px 0px 4px rgb(118,169,250);
-  --shadow-red: 0px 0px 0px 4px rgb(249,128,128);
-  --shadow-green: 0px 0px 0px 4px rgb(49,196,141,1);
-  --shadow-brandGreen: 0px 0px 0px 4px #03e5a4, 0px 0px 0px 6px var(--quantum-focus-ring, #000e38);
-  --shadow-brandGreen10: 0px 0px 0px 4px #e5fcf5;
+  --shadow-focus: 0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38);
+  --shadow-focus-error: 0px 0px 0px 4px var(--color-feedback-error-ring, #F05252);
+  --shadow-focus-success: 0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E);
+  --shadow-raised: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);
+  --shadow-overlay: 0px 4px 6px -1px rgba(0, 0, 0, 0.08), 0px 10px 15px -3px rgba(0, 0, 0, 0.08);
   --shadow-none: 0px 0px;
 
   /* fontFamily replaces Tailwind's defaults rather than extending them. */
   --font-*: initial;
   --font-sans: 'Inter', 'Inter Variable', 'Quantum Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* strokeWidth replaces Tailwind's defaults rather than extending them. */
   --stroke-width-*: initial;
@@ -263,6 +248,11 @@
   --stroke-width-2: 2px;
   --stroke-width-3: 4px;
   --stroke-width-4: 6px;
+
+  /* Named stacking layers. Extends rather than replaces, so `z-10` and the
+     rest of the numeric scale stay available. */
+  --z-index-overlay: 50;
+  --z-index-toast: 100;
 
   /* Extends rather than replaces, so no `--animate-*: initial` above. The
      `@keyframes` live in here so Tailwind emits them only when the matching
@@ -291,26 +281,361 @@
 
   @keyframes progressIndeterminate {
     from {
-      transform: translateX(-100%);
+      transform: translateX(calc(-100% * var(--quantum-progress-direction, 1)));
     }
     to {
-      transform: translateX(250%);
+      transform: translateX(calc(250% * var(--quantum-progress-direction, 1)));
     }
   }
 }
 
-/* Quantum's own base styles — see src/tailwind-base.ts for why they exist and
-   why they must stay in the `base` cascade layer. `src/tailwind-plugin.ts`
+/* Quantum's own base styles, from src/tailwind-base.ts. `src/tailwind-plugin.ts`
    registers the same rules through `addBase` for consumers who never import
    this stylesheet. */
 @layer base {
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
+  [data-theme] {
+    --color-card-selected: var(--color-highlight);
+    --color-calendar-selected: var(--color-highlight);
+    --color-calendar-range-edge: var(--color-highlight);
+    --color-steps-selected: var(--color-highlight);
   }
-  :root {
-    --quantum-focus-ring: #000e38;
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-foreground: #FFF;
+    --color-foreground-muted: #D1D5DB;
+    --color-foreground-subtle: #6B7280;
+    --color-foreground-inverse: #111928;
+    --color-background: #000;
+    --color-background-alt: #374151;
+    --color-background-subtle: #1F2A37;
+    --color-background-surface: #111928;
+    --color-background-inverse: #FFF;
+    --color-accent: #f4f8fa;
+    --color-accent-foreground: #000e38;
+    --color-accent-alt: #4B5563;
+    --color-highlight: #03e5a4;
+    --color-highlight-foreground: #111928;
+    --color-border: #6B7280;
+    --color-border-hover: #97a1b8;
+    --color-border-focus: #9CA3AF;
+    --color-border-subtle: #4B5563;
+    --color-border-overlay: #374151;
+    --color-feedback-success: #84E1BC;
+    --color-feedback-success-subtle: #000;
+    --color-feedback-success-strong: #84E1BC;
+    --color-feedback-success-field: #374151;
+    --color-feedback-success-ring: #31C48D;
+    --color-feedback-warning: #FACA15;
+    --color-feedback-warning-subtle: #000;
+    --color-feedback-warning-strong: #FACA15;
+    --color-feedback-error: #F8B4B4;
+    --color-feedback-error-subtle: #000;
+    --color-feedback-error-strong: #F8B4B4;
+    --color-feedback-error-field: #374151;
+    --color-feedback-error-ring: #F98080;
+    --color-feedback-error-border: #F98080;
+    --color-feedback-info: #A4CAFE;
+    --color-feedback-info-subtle: #000;
+    --color-feedback-info-strong: #A4CAFE;
+    --color-button-primary: #f4f8fa;
+    --color-button-primary-hover: #97a1b8;
+    --color-button-primary-focus: #f4f8fa;
+    --color-button-primary-disabled: #1F2A37;
+    --color-button-secondary: #111928;
+    --color-button-secondary-hover: #1F2A37;
+    --color-button-secondary-focus: #374151;
+    --color-button-secondary-disabled: #1F2A37;
+    --color-button-secondary-border: #6B7280;
+    --color-button-secondary-border-hover: #97a1b8;
+    --color-button-secondary-border-disabled: #374151;
+    --color-button-separator: #6B7280;
+    --color-button-link: #FFF;
+    --color-button-tertiary-hover: #1F2A37;
+    --color-button-tertiary-focus: #000E38;
+    --color-button-success-foreground: #fff;
+    --color-button-success-disabled: #1F2A37;
+    --color-button-warning-foreground: #111928;
+    --color-button-warning-disabled: #1F2A37;
+    --color-button-danger-foreground: #fff;
+    --color-button-danger-disabled: #1F2A37;
+    --color-disabled-fill: #1F2A37;
+    --color-disabled-border: #374151;
+    --color-disabled-foreground: #6B7280;
+    --color-focus-ring-halo: #03e5a4;
+    --color-focus-ring-edge: #fff;
+    --color-card-border: #4B5563;
+    --color-card-border-hover: #9CA3AF;
+    --color-card-filled: #000e38;
+    --color-card-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-range: #374151;
+    --color-calendar-range-edge: var(--color-highlight, #03e5a4);
+    --color-calendar-range-foreground: #FFF;
+    --color-calendar-outside: #9CA3AF;
+    --color-chat-received: #374151;
+    --color-checkbox-selected-row: #9CA3AF;
+    --color-control-indicator: #fff;
+    --color-meter-stripe: rgba(255, 255, 255, 0.4);
+    --color-page-header: #111928;
+    --color-progress-ring: #9CA3AF;
+    --color-scrollbar-thumb: #E5E7EB;
+    --color-separator: #4B5563;
+    --color-slider-thumb-disabled: #D1D5DB;
+    --color-sort-and-show-hover: #374151;
+    --color-steps-selected: var(--color-highlight, #03e5a4);
+    --color-stepper-current: #000;
+    --color-stepper-current-foreground: #FFF;
+    --color-tabs-count: #FFF;
+    --color-tabs-count-foreground: #111928;
+    --color-tabs-count-border: transparent;
+    --color-track: #6B7280;
   }
-  .dark {
-    --quantum-focus-ring: #fff;
+  [data-theme="light"] {
+    color-scheme: light;
+    --color-foreground: #111928;
+    --color-foreground-muted: #4B5563;
+    --color-foreground-subtle: #6B7280;
+    --color-foreground-inverse: #FFF;
+    --color-background: #FFF;
+    --color-background-alt: #F3F4F6;
+    --color-background-subtle: #F9FAFB;
+    --color-background-surface: #FFF;
+    --color-background-inverse: #111928;
+    --color-accent: #000e38;
+    --color-accent-foreground: #f4f8fa;
+    --color-accent-alt: #0c3d60;
+    --color-highlight: #03e5a4;
+    --color-highlight-foreground: #111928;
+    --color-border: #6B7280;
+    --color-border-hover: #1F2A37;
+    --color-border-focus: #0c3d60;
+    --color-border-subtle: #D1D5DB;
+    --color-border-overlay: #E5E7EB;
+    --color-feedback-success: #0E9F6E;
+    --color-feedback-success-subtle: #F3FAF7;
+    --color-feedback-success-strong: #046C4E;
+    --color-feedback-success-field: #F3FAF7;
+    --color-feedback-success-ring: #0E9F6E;
+    --color-feedback-warning: #FACA15;
+    --color-feedback-warning-subtle: #FDFDEA;
+    --color-feedback-warning-strong: #9F580A;
+    --color-feedback-error: #C81E1E;
+    --color-feedback-error-subtle: #FDF2F2;
+    --color-feedback-error-strong: #C81E1E;
+    --color-feedback-error-field: #FDF2F2;
+    --color-feedback-error-ring: #F05252;
+    --color-feedback-error-border: #C81E1E;
+    --color-feedback-info: #3F83F8;
+    --color-feedback-info-subtle: #F5FAFF;
+    --color-feedback-info-strong: #2165E3;
+    --color-button-primary: #000e38;
+    --color-button-primary-hover: #0c3d60;
+    --color-button-primary-focus: #000e38;
+    --color-button-primary-disabled: #F9FAFB;
+    --color-button-secondary: #FFF;
+    --color-button-secondary-hover: #F9FAFB;
+    --color-button-secondary-focus: #F3F4F6;
+    --color-button-secondary-disabled: #F9FAFB;
+    --color-button-secondary-border: #6B7280;
+    --color-button-secondary-border-hover: #1F2A37;
+    --color-button-secondary-border-disabled: #D1D5DB;
+    --color-button-separator: #D1D5DB;
+    --color-button-link: currentColor;
+    --color-button-tertiary-hover: #F9FAFB;
+    --color-button-tertiary-focus: #FFF;
+    --color-button-success-foreground: #fff;
+    --color-button-success-disabled: #F9FAFB;
+    --color-button-warning-foreground: #111928;
+    --color-button-warning-disabled: #F9FAFB;
+    --color-button-danger-foreground: #fff;
+    --color-button-danger-disabled: #F9FAFB;
+    --color-disabled-fill: #F9FAFB;
+    --color-disabled-border: #D1D5DB;
+    --color-disabled-foreground: #6B7280;
+    --color-focus-ring-halo: #03e5a4;
+    --color-focus-ring-edge: #000e38;
+    --color-card-border: #6B7280;
+    --color-card-border-hover: #1F2A37;
+    --color-card-filled: #F5FAFF;
+    --color-card-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-selected: var(--color-highlight, #03e5a4);
+    --color-calendar-range: #9CA3AF;
+    --color-calendar-range-edge: var(--color-highlight, #03e5a4);
+    --color-calendar-range-foreground: #111928;
+    --color-calendar-outside: #6B7280;
+    --color-chat-received: #E5E7EB;
+    --color-checkbox-selected-row: #6B7280;
+    --color-control-indicator: #fff;
+    --color-meter-stripe: rgba(255, 255, 255, 0.4);
+    --color-page-header: #F3F4F6;
+    --color-progress-ring: transparent;
+    --color-scrollbar-thumb: #9CA3AF;
+    --color-separator: #D1D5DB;
+    --color-slider-thumb-disabled: #374151;
+    --color-sort-and-show-hover: #E5E7EB;
+    --color-steps-selected: var(--color-highlight, #03e5a4);
+    --color-stepper-current: #111928;
+    --color-stepper-current-foreground: #FFF;
+    --color-tabs-count: #FFF;
+    --color-tabs-count-foreground: #111928;
+    --color-tabs-count-border: #D1D5DB;
+    --color-track: #6B7280;
   }
+  .quantum-reset, .quantum-reset::before, .quantum-reset::after, .quantum-reset::backdrop {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  .quantum-reset:where(hr) {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  .quantum-reset:where(abbr[title]) {
+    text-decoration: underline dotted;
+  }
+  .quantum-reset:where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .quantum-reset:where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .quantum-reset:where(b, strong) {
+    font-weight: bolder;
+  }
+  .quantum-reset:where(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    font-size: 1em;
+  }
+  .quantum-reset:where(small) {
+    font-size: 80%;
+  }
+  .quantum-reset:where(sub, sup) {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  .quantum-reset:where(sub) {
+    bottom: -0.25em;
+  }
+  .quantum-reset:where(sup) {
+    top: -0.5em;
+  }
+  .quantum-reset:where(table) {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  .quantum-reset:where(progress) {
+    vertical-align: baseline;
+  }
+  .quantum-reset:where(summary) {
+    display: list-item;
+  }
+  .quantum-reset:where(ol, ul, menu) {
+    list-style: none;
+  }
+  .quantum-reset:where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+  .quantum-reset:where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  .quantum-reset:where(button, input, select, optgroup, textarea) {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  .quantum-reset::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+    margin-inline-end: 4px;
+    appearance: button;
+  }
+  .quantum-reset:where(select) :where(option, optgroup) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  .quantum-reset:where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  .quantum-reset:where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  .quantum-reset::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px) {
+    .quantum-reset::placeholder {
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
+  }
+  .quantum-reset:where(textarea) {
+    resize: vertical;
+  }
+  .quantum-reset::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  .quantum-reset::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  .quantum-reset::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  .quantum-reset::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  .quantum-reset::-webkit-datetime-edit, .quantum-reset::-webkit-datetime-edit-year-field, .quantum-reset::-webkit-datetime-edit-month-field, .quantum-reset::-webkit-datetime-edit-day-field, .quantum-reset::-webkit-datetime-edit-hour-field, .quantum-reset::-webkit-datetime-edit-minute-field, .quantum-reset::-webkit-datetime-edit-second-field, .quantum-reset::-webkit-datetime-edit-millisecond-field, .quantum-reset::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  .quantum-reset::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  .quantum-reset:-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  .quantum-reset:-moz-ui-invalid {
+    box-shadow: none;
+  }
+  .quantum-reset:where(button, input:where([type='button'], [type='reset'], [type='submit'])) {
+    appearance: button;
+  }
+  .quantum-reset::-webkit-inner-spin-button, .quantum-reset::-webkit-outer-spin-button {
+    height: auto;
+  }
+  .quantum-reset:where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+
+/* Quantum's own utilities, from src/tailwind-utilities.ts. `src/tailwind-plugin.ts`
+   registers the same ones through `addUtilities`. */
+@utility focus-ring {
+  @apply outline-hidden shadow-focus;
 }

@@ -15,6 +15,7 @@ import {
   ToastTitle,
   ToastViewport
 } from '../src/components/Toast'
+import { DirectionProvider } from '../src/direction'
 import type { ToastProps } from '../src/components/Toast'
 
 const actEnvironment = globalThis as typeof globalThis & {
@@ -117,10 +118,10 @@ describe('Toast', () => {
   })
 
   it.each([
-    ['success', 'bg-green-50', 'text-feedback-success'],
-    ['error', 'bg-red-50', 'text-feedback-error'],
-    ['warning', 'bg-yellow-50', 'text-orange-400'],
-    ['info', 'bg-blue-50', 'text-blue-600']
+    ['success', 'bg-feedback-success-subtle', 'text-feedback-success'],
+    ['error', 'bg-feedback-error-subtle', 'text-feedback-error'],
+    ['warning', 'bg-feedback-warning-subtle', 'text-feedback-warning-strong'],
+    ['info', 'bg-feedback-info-subtle', 'text-feedback-info-strong']
   ] as const)(
     'styles the %s variant and its icon',
     (variant, fill, iconColour) => {
@@ -137,7 +138,7 @@ describe('Toast', () => {
   it('defaults to the info variant', () => {
     renderToast()
 
-    expect(toast()!.className).toContain('bg-blue-50')
+    expect(toast()!.className).toContain('bg-feedback-info-subtle')
   })
 
   it('treats variant={null} as info for the fill, icon and announcement', () => {
@@ -145,9 +146,9 @@ describe('Toast', () => {
 
     const icon = toast()!.querySelector('[aria-hidden="true"]')!
 
-    expect(toast()!.className).toContain('bg-blue-50')
-    expect(toast()!.className).toContain('border-border')
-    expect(icon.className).toContain('text-blue-600')
+    expect(toast()!.className).toContain('bg-feedback-info-subtle')
+    expect(toast()!.className).toContain('border-feedback-info')
+    expect(icon.className).toContain('text-feedback-info-strong')
     expect(
       document.body.querySelector('[aria-live]')!.getAttribute('aria-live')
     ).toBe('polite')
@@ -256,5 +257,71 @@ describe('Toast', () => {
     expect(
       document.body.querySelector('[aria-live]')!.getAttribute('aria-live')
     ).toBe('polite')
+  })
+})
+
+describe('ToastProvider swipe direction', () => {
+  afterEach(async () => {
+    await act(async () => {
+      document.documentElement.removeAttribute('dir')
+      document.documentElement.style.direction = ''
+      await Promise.resolve()
+    })
+  })
+
+  const swipeDirection = (element: React.ReactElement) => {
+    mount(element)
+    return toast()!.getAttribute('data-swipe-direction')
+  }
+
+  const toastIn = (providerProps = {}) => (
+    <ToastProvider {...providerProps}>
+      <Toast open>
+        <ToastTitle>Saved</ToastTitle>
+      </Toast>
+      <ToastViewport />
+    </ToastProvider>
+  )
+
+  it('swipes right by default', () => {
+    expect(swipeDirection(toastIn())).toBe('right')
+  })
+
+  it('swipes left when the document is right-to-left', () => {
+    document.documentElement.dir = 'rtl'
+    document.documentElement.style.direction = 'rtl'
+    expect(swipeDirection(toastIn())).toBe('left')
+  })
+
+  it('follows the document over DirectionProvider, since the document places the viewport', () => {
+    expect(
+      swipeDirection(
+        <DirectionProvider dir="rtl">{toastIn()}</DirectionProvider>
+      )
+    ).toBe('right')
+  })
+
+  it('swipes left when DirectionProvider and the document are both right-to-left', () => {
+    document.documentElement.dir = 'rtl'
+    document.documentElement.style.direction = 'rtl'
+    expect(
+      swipeDirection(
+        <DirectionProvider dir="rtl">{toastIn()}</DirectionProvider>
+      )
+    ).toBe('left')
+  })
+
+  it('follows the document direction when it changes later', async () => {
+    expect(swipeDirection(toastIn())).toBe('right')
+    await act(async () => {
+      document.documentElement.style.direction = 'rtl'
+      await Promise.resolve()
+    })
+    expect(toast()!.getAttribute('data-swipe-direction')).toBe('left')
+  })
+
+  it('keeps an explicit swipeDirection', () => {
+    document.documentElement.style.direction = 'rtl'
+    expect(swipeDirection(toastIn({ swipeDirection: 'up' }))).toBe('up')
   })
 })

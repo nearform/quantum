@@ -6,37 +6,123 @@ on:
       - main
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    name: Lint and test
+  lint-and-unit:
+    name: Lint, unit tests and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
-      - run: |
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Check a fresh install of the packed package
+        run: npm run check:packed
+      - name: Build Storybook
+        run: npm run build-storybook --quiet
+
+  playwright-version:
+    name: Read Playwright version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      - id: read
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")" >> "$GITHUB_OUTPUT"
+
+  storybook:
+    name: Storybook tests (${{ matrix.browser }})
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-resolute
+    env:
+      HOME: /root
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - run: npm ci
+      - name: Run Storybook tests
+        run: npm run test-storybook:ci -- --browser ${{ matrix.browser }}
+
+  test:
+    name: Lint and test
+    if: always()
+    needs: [lint-and-unit, storybook]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required jobs passed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+
+  test-react-18:
+    name: Test on React 18
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - name: Install dependencies with React 18
+        run: |
           npm ci
-          npm run lint
-          npm run typecheck
+          npm i --no-save react@18.2.0 react-dom@18.2.0
+          node -e "
+            for (const pkg of ['react', 'react-dom']) {
+              const { version } = require(pkg + '/package.json')
+              console.log(pkg + '@' + version)
+              if (!version.startsWith('18.')) process.exit(1)
+            }
+          "
+      - run: |
           npm run build
           npm test
       - name: Install Playwright
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
       - name: Build Storybook
         run: npm run build-storybook --quiet
-      - name: Serve Storybook and run tests
-        run: |
-          npx concurrently -k -s first -n "SB,TEST" -c "magenta,blue" \
-            "npx http-server storybook-static --port 6006 --silent" \
-            "npx wait-on tcp:6006 && yarn test-storybook"
+      - name: Run Storybook tests
+        run: npm run test-storybook:ci -- --browser chromium
 
   automerge:
     name: Merge dependabot's PRs
-    needs: test
+    needs: [test, test-react-18]
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: write
       contents: write
     steps:
-      - uses: fastify/github-action-merge-dependabot@v3
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.metadata.outputs.dependency-type == 'direct:development' || steps.metadata.outputs.package-ecosystem == 'github_actions'
+        uses: fastify/github-action-merge-dependabot@v3

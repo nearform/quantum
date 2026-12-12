@@ -12,8 +12,8 @@ reach for [CheckboxGroup](?path=/docs/form-checkboxgroup--docs) instead.
 
 ```tsx
 <RadioGroup legend="Delivery" name="delivery" defaultValue="standard">
-  <Radio value="standard" label="Standard" description="3-5 working days" />
-  <Radio value="express" label="Express" description="Next working day" />
+  <Radio value="standard" label="Standard" hint="3-5 working days" />
+  <Radio value="express" label="Express" hint="Next working day" />
 </RadioGroup>
 ```
 
@@ -22,31 +22,39 @@ works inside a group, which is what makes exactly one of them selected and what
 moves the selection with the arrow keys.
 
 ## No default
+
 <Canvas of={RadioStories.NoDefault} />
 
 ## Default set
+
 <Canvas of={RadioStories.DefaultSet} />
 
 ## Disabled
+
 <Canvas of={RadioStories.Disabled} />
 
 ## Hints on a single option
+
 <Description of={RadioStories.WithOptionHints} />
 <Canvas of={RadioStories.WithOptionHints} />
 
 ## Horizontal
+
 <Description of={RadioStories.Horizontal} />
 <Canvas of={RadioStories.Horizontal} />
 
 ## With an error
+
 <Description of={RadioStories.WithAnError} />
 <Canvas of={RadioStories.WithAnError} />
 
 ## Labels on the left
+
 <Description of={RadioStories.LabelsOnTheLeft} />
 <Canvas of={RadioStories.LabelsOnTheLeft} />
 
 ## With ControlLabel
+
 <Description of={RadioStories.WithControlLabel} />
 <Canvas of={RadioStories.WithControlLabel} />
 
@@ -68,7 +76,7 @@ takes, plus the group's own text and layout.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -89,8 +97,8 @@ takes, plus the group's own text and layout.
     </tr>
     <tr>
       <td>labelPosition</td>
-      <td>`"left" | "right"`</td>
-      <td>`"right"`</td>
+      <td>`"start" | "end"`</td>
+      <td>`"end"`</td>
     </tr>
     <tr>
       <td>value</td>
@@ -135,6 +143,9 @@ takes, plus the group's own text and layout.
   </tbody>
 </table>
 
+`"left"` and `"right"` are the old values of `labelPosition`. They still work, as
+`"start"` and `"end"`, but are deprecated and will be removed in 3.0.
+
 `orientation` lays the options out **and** sets which arrow keys move between
 them. It used to do only the second, so a horizontal group was a column you
 navigated with the left and right arrows; the two were never independent in
@@ -142,7 +153,7 @@ practice, because a reader arrows in the direction the options are drawn.
 
 `className` lands on the `<fieldset>`, which is the group's outermost element
 and the one to size or space. The gaps between the options are `orientation`'s
-job, and `labelPosition` is what right-aligns a column of left-hand labels —
+job, and `labelPosition` is what lines up a column of labels at the start —
 neither needs a class of its own any more.
 
 ## Radio
@@ -167,7 +178,7 @@ Everything Radix's radio group item takes, plus its own text.
       <td>-</td>
     </tr>
     <tr>
-      <td>description</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -219,7 +230,7 @@ row — the row is layout, and what a caller wants to restyle is the radio.
 
 Every part of the group has a dark half: the legend and labels take the same
 `foreground-inverse` the rest of the library's labels do, hints take
-`foreground-muted-dark`, and the error takes `red-300` rather than
+dark `foreground-muted`, and the error takes `red-300` rather than
 `feedback-error`, which is 3.66:1 on the dark page background. The invalid border
 takes `red-400`: a border owes only 3:1 under 1.4.11, and at 20px across
 `red-300` reads as pale grey rather than as red.

@@ -34,12 +34,12 @@ Set `variant="zebra"` on `TableBody` to shade every other row.
 
 ## Alignment
 
-`TableHead` and `TableCell` take `align="left" | "center" | "right"`. Right-align numbers, such as amounts and counts, so their digits line up. Give a column's header and its cells the same `align`.
+`TableHead` and `TableCell` take `align="start" | "center" | "end"`. Align numbers, such as amounts and counts, to the end so their digits line up; that is the right-hand side in left-to-right pages and the left in right-to-left ones. Give a column's header and its cells the same `align`. `"left"` and `"right"` still work as deprecated aliases for `"start"` and `"end"`, and will be removed in 3.0.
 
 ```tsx
-<TableHead align="right">Amount</TableHead>
+<TableHead align="end">Amount</TableHead>
 …
-<TableCell align="right">$1,400.00</TableCell>
+<TableCell align="end">$1,400.00</TableCell>
 ```
 
 ## Sortable columns

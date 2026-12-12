@@ -86,6 +86,8 @@ Read the height rather than the name when lining an icon button up against an
 
 <Canvas of={IconButtonStories.Disabled} />
 
+Use `aria-disabled="true"` instead of `disabled` when the button must stay focusable, for example so a tooltip can explain why it is unavailable. It looks the same as `disabled` and ignores clicks, Enter and Space, so `onClick` does not run.
+
 ### Naming the button
 
 The label says what the button does, not what the icon is a picture of:
@@ -250,14 +252,15 @@ Everything a `<button>` takes, plus:
 `children` and `title` are deliberately not among them. An icon button holds
 an icon, and a button holding text is a
 [Button](?path=/docs/form-button--docs), which takes an icon beside its label
-through `leftSideChild` and `rightSideChild`. For `title`, see the
+through `startSideChild` and `endSideChild`. For `title`, see the
 accessibility notes above — `Tooltip` and `label` between them cover what it
 would have been for.
 
 ## Usage
 
 ```tsx
-import { IconButton, BsTrash, BsX } from '@nearform/quantum'
+import { IconButton } from '@nearform/quantum'
+import { BsTrash, BsX } from '@nearform/quantum/icons'
 
 // Named for what it does
 <IconButton icon={<BsTrash />} label="Delete article" variant="danger" />

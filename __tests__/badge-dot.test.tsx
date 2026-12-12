@@ -108,7 +108,9 @@ describe('Badge dot', () => {
         </Badge>
       )
       expect(badge.classList).toContain('text-foreground')
-      expect(badge.classList).toContain('dark:text-foreground-dark')
+      expect(
+        [...badge.classList].filter(c => c.startsWith('dark:text-'))
+      ).toEqual([])
     }
   )
 

@@ -1,0 +1,32 @@
+name: Label breaking changes
+'on':
+  pull_request_target:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    name: Label breaking changes
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request
+            const breaking = /^\w+(\([^)]*\))?!:|^BREAKING[ -]CHANGE:/m
+            const commits = await github.paginate(github.rest.pulls.listCommits, {
+              ...context.repo,
+              pull_number: pr.number,
+              per_page: 100
+            })
+            const messages = [pr.title, pr.body ?? '', ...commits.map(c => c.commit.message)]
+            if (!messages.some(message => breaking.test(message))) return
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: pr.number,
+              labels: ['breaking-change']
+            })

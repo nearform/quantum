@@ -1,23 +1,26 @@
+'use client'
+
 import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { BsPersonFill } from '../../assets/index.ts'
+import { BsPersonFill } from 'react-icons/bs'
 
 const avatarVariants = cva(
   [
     [
       'relative',
+      'box-border',
       'inline-flex',
       'shrink-0',
       'items-center',
       'justify-center',
       'overflow-hidden',
       'select-none',
+      'font-sans',
       'font-semibold',
       'uppercase'
     ],
-    ['bg-background-alt', 'text-foreground'],
-    ['dark:bg-background-alt-dark', 'dark:text-foreground-dark']
+    ['border', 'border-border-subtle', 'bg-background-alt', 'text-foreground']
   ],
   {
     variants: {
@@ -164,7 +167,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             alt={label ?? ''}
             loading={loading}
             onError={() => setFailedSrc(src)}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="quantum-reset absolute inset-0 h-full w-full object-cover"
           />
         )}
       </span>

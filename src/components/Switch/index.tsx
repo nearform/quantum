@@ -6,6 +6,7 @@ import { cva } from 'class-variance-authority'
 
 const switchVariants = cva([
   [
+    'quantum-reset',
     'peer',
     'inline-flex',
     'h-5',
@@ -18,20 +19,15 @@ const switchVariants = cva([
     'rounded-full',
     'border-none',
     'transition-colors ',
-    'focus-visible:outline-hidden',
-    'focus-visible:shadow-brandGreen',
+    'focus-visible:focus-ring',
     'disabled:cursor-not-allowed'
-  ],
-  [
-    'dark:enabled:data-[state=checked]:bg-accent-dark',
-    'dark:enabled:bg-foreground-subtle-dark',
-    'dark:disabled:bg-grey-200',
-    'dark:focus-visible:shadow-brandGreen10'
   ],
   [
     'enabled:data-[state=checked]:bg-accent',
     'enabled:bg-foreground-subtle',
-    'disabled:bg-grey-200'
+    'disabled:bg-disabled-fill',
+    'disabled:inset-ring',
+    'disabled:inset-ring-disabled-border'
   ]
 ])
 
@@ -57,9 +53,9 @@ const Switch = React.forwardRef<
         'motion-reduce:transition-none',
         'data-[state=checked]:translate-x-[22px]',
         'data-[state=unchecked]:translate-x-[2px]',
-        'data-[disabled]:bg-grey-300',
-        'dark:bg-black',
-        'dark:data-[disabled]:bg-grey-300'
+        'rtl:data-[state=checked]:-translate-x-[22px]',
+        'rtl:data-[state=unchecked]:-translate-x-[2px]',
+        'data-[disabled]:bg-disabled-foreground'
       ])}
     />
   </SwitchPrimitives.Root>

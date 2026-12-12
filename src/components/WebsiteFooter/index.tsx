@@ -3,7 +3,17 @@ import { VariantProps, cva } from 'class-variance-authority'
 import React from 'react'
 
 const websiteFooterVariants = cva(
-  ['flex', 'flex-col', 'w-full', 'items-center', 'px-16', 'py-4'],
+  [
+    'box-border',
+    'flex',
+    'flex-col',
+    'w-full',
+    'items-center',
+    'px-16',
+    'py-4',
+    'font-sans',
+    'leading-normal'
+  ],
   {
     variants: {
       size: {
@@ -26,7 +36,6 @@ const footerStatementVariants = cva(
     'gap-1',
     'items-center',
     'text-foreground-muted',
-    'dark:text-foreground-muted-dark',
     'py-4',
     'text-sm'
   ],
@@ -57,7 +66,9 @@ const linkColumnVariants = cva(
     'px-8',
     'pb-6',
     'gap-2',
-    'dark:text-white',
+    'text-foreground',
+    '[&>a]:text-inherit',
+    '[&>a]:no-underline',
     '[&>div]:font-semibold',
     '[&>div]:mb-2',
     '[&>div]:text-xl',

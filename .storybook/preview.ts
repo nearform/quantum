@@ -1,12 +1,34 @@
 import './global.css'
 import { Preview } from '@storybook/react-vite'
+import { checkA11yInEveryTheme } from './a11yModes'
+import { checkPointerCursors } from './pointerCursor'
+import { checkResetIndependence } from './resetIndependence'
 import { withColorScheme } from './colorScheme'
+import { DIR_GLOBAL, withDirection } from './direction'
 import { DarkModeDocsContainer } from './DarkModeDocsContainer'
-import theme, { darkTheme } from './theme'
+import { initialScheme, SCHEME_GLOBAL, THEMES } from './scheme'
 
 const preview: Preview = {
-  decorators: [withColorScheme],
+  decorators: [withColorScheme, withDirection],
+  afterEach: [
+    checkA11yInEveryTheme,
+    checkResetIndependence,
+    checkPointerCursors
+  ],
   globalTypes: {
+    [SCHEME_GLOBAL]: {
+      description: 'Colour scheme for the manager, docs and single preview',
+      toolbar: {
+        title: 'Theme',
+        icon: 'sun',
+        items: THEMES.map(({ name, title, mode }) => ({
+          value: name,
+          title,
+          icon: mode === 'dark' ? 'moon' : 'sun'
+        })),
+        dynamicTitle: true
+      }
+    },
     theme: {
       description: 'Preview colour scheme',
       toolbar: {
@@ -15,7 +37,7 @@ const preview: Preview = {
         items: [
           {
             value: 'side-by-side',
-            title: 'Light and dark side by side',
+            title: "The theme's light and dark variants side by side",
             icon: 'sidebyside'
           },
           {
@@ -26,26 +48,30 @@ const preview: Preview = {
         ],
         dynamicTitle: true
       }
+    },
+    [DIR_GLOBAL]: {
+      description: 'Text direction',
+      toolbar: {
+        title: 'Direction',
+        icon: 'transfer',
+        items: [
+          { value: 'ltr', title: 'Left to right' },
+          { value: 'rtl', title: 'Right to left' }
+        ],
+        dynamicTitle: true
+      }
     }
   },
   initialGlobals: {
-    theme: 'side-by-side'
+    [SCHEME_GLOBAL]: initialScheme(),
+    theme: 'side-by-side',
+    [DIR_GLOBAL]: 'ltr'
   },
   parameters: {
     backgrounds: { disable: true },
-    darkMode: {
-      current: 'light',
-      light: theme,
-      dark: darkTheme
-    },
     docs: {
       container: DarkModeDocsContainer,
       toc: true
-    },
-    options: {
-      storySort: {
-        order: ['Get Started']
-      }
     }
   }
 }

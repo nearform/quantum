@@ -1,77 +1,56 @@
+'use client'
+
 import React from 'react'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { BsPlus } from '../../assets/index.ts'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
+import { BsPlus } from 'react-icons/bs'
 
 const chipVariants = cva(
   [
     [
+      'quantum-reset',
       'inline-flex',
       'rounded-full',
       'shrink-0',
+      'max-w-full',
       'items-center',
       'justify-center',
-      'border border-2',
+      'border-2',
+      'font-sans',
       'font-semibold',
       'leading-normal',
+      'enabled:cursor-pointer',
       'text-foreground',
-      'dark:text-foreground-dark',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen',
-      'dark:focus-visible:shadow-brandGreen10'
+      'focus-visible:focus-ring'
     ],
     [
-      'disabled:border-none',
-      'disabled:text-foreground-subtle',
-      'disabled:bg-background-subtle',
-      'dark:disabled:bg-background-subtle-dark',
-      'dark:disabled:text-foreground-subtle-dark'
+      'disabled:border-disabled-border',
+      'disabled:text-disabled-foreground',
+      'disabled:bg-disabled-fill'
     ],
     [
       'data-[active]:bg-foreground',
       'data-[active]:border-none',
-      'data-[active]:text-foreground-inverse',
-      'dark:data-[active]:bg-foreground-dark',
-      'dark:data-[active]:text-foreground-inverse-dark'
+      'data-[active]:text-foreground-inverse'
     ]
   ],
   {
     variants: {
       variant: {
-        default: [
-          'bg-background',
-          'border-border-subtle',
-          'dark:bg-background-dark',
-          'dark:border-border-subtle-dark'
-        ],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:bg-background-dark',
-          'dark:border-feedback-warning-dark'
-        ],
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:bg-background-dark',
-          'dark:border-feedback-success-dark'
-        ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:bg-background-dark',
-          'dark:border-feedback-error-dark'
-        ],
-        info: [
-          'bg-blue-50',
-          'border-primary-30',
-          'dark:bg-background-dark',
-          'dark:border-primary-30'
-        ]
+        default: ['bg-background', 'border-border-subtle'],
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info']
       },
       size: {
-        default: ['text-xs', 'px-2.5', 'py-2 h-[26px]', 'gap-1'],
-        lg: ['text-sm', 'pl-4', 'pr-3', 'py-1.5', 'h-[33px]', 'gap-1.5']
+        default: ['h-6', 'text-xs', 'px-2.5', 'gap-1'],
+        lg: ['h-8', 'text-sm', 'ps-4', 'pe-3', 'gap-1.5']
       }
     },
     defaultVariants: {
@@ -98,26 +77,33 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       disabled,
       onClick,
       active,
-      type,
+      type = 'button',
+      onPointerEnter,
       ...props
     },
     ref
   ) => {
     return (
       <button
-        type={type ?? 'button'}
+        // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
+        type={type}
         onClick={onClick}
         data-active={active || undefined}
         aria-pressed={active === undefined ? undefined : active}
         className={cn(chipVariants({ variant, size }), className)}
         disabled={disabled}
         ref={ref}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >
-        {children}
-        <div
+        {isTextOnly(children) ? (
+          <TruncateText>{children}</TruncateText>
+        ) : (
+          children
+        )}
+        <span
           aria-hidden="true"
-          className="flex items-center justify-center w-6 h-6 p-2.5"
+          className="box-border flex shrink-0 items-center justify-center w-6 h-6"
         >
           <BsPlus
             className={cn(size == 'lg' ? 'h-4 w-4' : 'h-3 w-3', [
@@ -125,7 +111,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
               'shrink-0'
             ])}
           />
-        </div>
+        </span>
       </button>
     )
   }

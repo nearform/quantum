@@ -24,7 +24,7 @@ export const Default: Story = {
     formatValue: v => `€${v.toLocaleString()}`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )
@@ -41,7 +41,7 @@ export const WithMarker: Story = {
     formatValue: v => `€${v.toLocaleString()}`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )
@@ -57,7 +57,7 @@ export const OverLimit: Story = {
     formatValue: v => `€${v.toLocaleString()}`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )
@@ -70,7 +70,7 @@ export const Empty: Story = {
     formatValue: v => `${v} GB`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )
@@ -83,7 +83,7 @@ export const Full: Story = {
     formatValue: v => `${v}%`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )
@@ -101,7 +101,7 @@ export const MultipleSegments: Story = {
     formatValue: v => `${v} GB`
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-[480px] max-w-full">
       <Meter {...args} />
     </div>
   )

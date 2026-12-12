@@ -21,7 +21,7 @@ export const SelectDemo = ({ variant, size, example }: DemoProps) => {
   if (example === 'small') {
     return (
       <Select>
-        <SelectTrigger variant={variant} aria-label={label}>
+        <SelectTrigger variant={variant} size={size} aria-label={label}>
           <SelectValue placeholder="Small List" />
         </SelectTrigger>
         <SelectContent>

@@ -4,10 +4,15 @@ import * as React from 'react'
 import * as LabelPrimitive from '@radix-ui/react-label'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 
 const labelVariants = cva(
-  'font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-foreground-inverse',
+  'box-border font-sans font-medium leading-normal peer-disabled:cursor-not-allowed peer-disabled:text-disabled-foreground text-foreground',
   {
     variants: {
       size: {
@@ -27,12 +32,12 @@ const labelVariants = cva(
 const alignVariants = cva('', {
   variants: {
     align: {
-      left: 'text-left',
-      right: 'text-right'
+      start: 'text-start',
+      end: 'text-end'
     }
   },
   defaultVariants: {
-    align: 'left'
+    align: 'start'
   }
 })
 
@@ -40,14 +45,28 @@ interface LabelProps
   extends
     React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>,
     VariantProps<typeof labelVariants> {
-  hintText?: string
-  align?: 'left' | 'right'
+  hint?: React.ReactNode
+  /**
+   * Id of the `hint` element, for the control's `aria-describedby`.
+   * Defaults to `${htmlFor}-hint`, or a generated id when there is no
+   * `htmlFor`. `FormGroup` wires it to its control automatically.
+   */
+  hintId?: string
+  /**
+   * Which edge the text lines up with. `'left'` and `'right'` are deprecated
+   * aliases for `'start'` and `'end'`, removed in 3.0.
+   */
+  align?: LogicalSide | PhysicalSide
 }
 
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,
   LabelProps
->(({ className, size, hintText, align, ...props }, ref) => {
+>(({ className, size, hint, hintId, align: alignProp, ...props }, ref) => {
+  const align = toLogicalSide('Label', 'align', alignProp)
+  const generatedId = React.useId()
+  const resolvedHintId =
+    hintId ?? (props.htmlFor ? `${props.htmlFor}-hint` : `${generatedId}-hint`)
   const label = (
     <LabelPrimitive.Root
       ref={ref}
@@ -60,17 +79,18 @@ const Label = React.forwardRef<
     />
   )
 
-  if (hintText) {
+  if (hint) {
     return (
-      <div className="flex flex-col">
+      <div className="box-border flex flex-col font-sans">
         {label}
         <div
+          id={resolvedHintId}
           className={cn(
             alignVariants({ align }),
-            'font-semibold	text-xs text-foreground-muted dark:text-foreground-muted-dark'
+            'font-semibold	text-xs text-foreground-muted'
           )}
         >
-          {hintText}
+          {hint}
         </div>
       </div>
     )

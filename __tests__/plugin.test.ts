@@ -8,6 +8,7 @@ import postcss from 'postcss'
 import { compile } from 'tailwindcss'
 import tailwindcssPostcss from '@tailwindcss/postcss'
 import qPlugin from '../src/tailwind-plugin'
+import { describeIfBuilt } from './helpers/built'
 
 const requireCjs = createRequire(__filename)
 const repoRoot = path.join(__dirname, '..')
@@ -19,27 +20,6 @@ const loadQuantumPlugin = async () => ({
   module: qPlugin
 })
 
-/**
- * The base rule from `src/tailwind-base.ts`, as it survives a compile.
- *
- * A pattern rather than a literal because the two callers below see it
- * differently: their attribute-selector quoting can differ, and neither
- * output's whitespace is a contract worth asserting on.
- */
-const BASE_CURSOR_RULE =
-  /button:not\(:disabled\),\s*\[role="?button"?\]:not\(:disabled\)\s*\{\s*cursor:\s*pointer;?\s*\}/
-
-/**
- * The contents of every `@layer base { … }` block in a stylesheet, joined.
- *
- * Asserting on the whole file is not enough. `button:not(:disabled)` is
- * specificity (0,1,1) and `.cursor-default` is (0,1,0), so the only reason
- * Accordion's trigger keeps its arrow is that base is an earlier cascade layer.
- * The same rule emitted unlayered — trivial to do by accident, since an
- * `@layer base` block written straight into src/global.css does exactly that —
- * outranks every layer and silently breaks it, while a whole-file match stays
- * green.
- */
 const baseLayerOf = (css: string) => {
   const marker = '@layer base'
   let out = ''
@@ -64,10 +44,7 @@ const baseLayerOf = (css: string) => {
   return out
 }
 
-// A fresh global copy each call: a shared /g regex would carry `lastIndex`
-// between `.test()` calls and start returning false on alternate invocations.
-const countRule = (css: string) =>
-  css.match(new RegExp(BASE_CURSOR_RULE.source, 'g'))?.length ?? 0
+const countReset = (css: string) => css.split('.quantum-reset').length - 1
 
 /**
  * A representative class per theme key the plugin contributes, mapped to the
@@ -80,20 +57,25 @@ const countRule = (css: string) =>
  * candidate core can emit without help.
  */
 const CANDIDATES = {
-  'bg-brandGreen-100': {
+  'bg-brandAlt-100': {
     themeKey: 'colors',
     declaration: 'background-color: #03e5a4'
   },
-  'text-primary-80': { themeKey: 'colors', declaration: 'color: #0c3d60' },
-  'border-brandGreen-30': {
+  'text-brand-80': { themeKey: 'colors', declaration: 'color: #0c3d60' },
+  'border-brandAlt-30': {
     themeKey: 'colors',
     declaration: 'border-color: #b2f7e1'
   },
-  'shadow-brandGreen': {
+  'shadow-focus': {
     themeKey: 'boxShadow',
-    declaration: '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, #03e5a4)'
+    declaration:
+      '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, var(--color-focus-ring-halo, #03e5a4))'
   },
   'font-sans': { themeKey: 'fontFamily', declaration: "font-family: 'Inter'," },
+  'font-mono': {
+    themeKey: 'fontFamily',
+    declaration: 'font-family: ui-monospace, SFMono-Regular,'
+  },
   'stroke-1': { themeKey: 'strokeWidth', declaration: 'stroke-width: 1px' },
   'stroke-2': { themeKey: 'strokeWidth', declaration: 'stroke-width: 2px' },
   'animate-slideDown': {
@@ -121,15 +103,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
     }
   })
 
-  /**
-   * v3's preflight set `cursor: pointer` on buttons and v4's does not, so
-   * without this rule every button in the library turns into an arrow on
-   * upgrade. It has to come from the plugin: a consumer on any of the README's
-   * Tailwind routes loads `@plugin`/`plugins: [quantumPlugin]` and never
-   * imports `dist/global.css`, so a `@layer base` block in `src/global.css`
-   * would not reach them.
-   */
-  it('restores the pointer cursor v4 preflight drops', async () => {
+  it('registers the component reset in the base layer', async () => {
     const compiler = await compile('@plugin "quantum";\n@tailwind base;', {
       base: repoRoot,
       loadModule: loadQuantumPlugin
@@ -137,8 +111,8 @@ describe('tailwind plugin supplies the Quantum theme', () => {
 
     const css = compiler.build([])
 
-    expect(`base cursor rule: ${BASE_CURSOR_RULE.test(css)}`).toBe(
-      'base cursor rule: true'
+    expect(`base layer resets: ${countReset(baseLayerOf(css)) > 0}`).toBe(
+      'base layer resets: true'
     )
   })
 
@@ -160,15 +134,20 @@ describe('tailwind plugin supplies the Quantum theme', () => {
         )
     ]
   ])(
-    'resolves the focus ring on the focused element through %s',
+    'resolves the focus-ring utility on the focused element through %s',
     async (_route, build) => {
-      const css = (await build()).build(['focus-visible:shadow-brandGreen'])
-      const rule = css.slice(css.indexOf('.focus-visible\\:shadow-brandGreen'))
+      const css = (await build()).build(['focus-visible:focus-ring'])
+      const rule = css.slice(css.indexOf('.focus-visible\\:focus-ring'))
 
+      expect(rule).toMatch(/^[^{]*:focus-visible \{/)
       expect(rule).toMatch(
-        /^[^}]*--tw-shadow:[^;]*var\(--quantum-focus-ring, #000e38\)/
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-halo, #03e5a4\)/
       )
-      expect(css).not.toContain('var(--shadow-brandGreen)')
+      expect(rule).toMatch(
+        /^[^}]*--tw-shadow:[^;]*var\(--color-focus-ring-edge, #000e38\)/
+      )
+      expect(rule).toMatch(/^[^}]*outline-style: none/)
+      expect(css).not.toContain('var(--shadow-focus)')
     }
   )
 
@@ -181,9 +160,10 @@ describe('tailwind plugin supplies the Quantum theme', () => {
         seen.push(args)
         return undefined
       },
-      // Not optional padding: the handler calls `addBase`, and the container
+      // Not optional padding: the handler calls `addBase` and `addUtilities`, and the container
       // cast below would let a missing key through to a runtime TypeError.
-      addBase: () => undefined
+      addBase: () => undefined,
+      addUtilities: () => undefined
     } as unknown as Parameters<typeof qPlugin.handler>[0])
 
     expect(seen).toEqual([])
@@ -198,13 +178,7 @@ describe('tailwind plugin supplies the Quantum theme', () => {
  * `npm run build` runs before `npm test` in CI, so this always runs there. It is
  * skipped for anyone running `npm test` against a clean tree.
  */
-const describeBuilt = fs.existsSync(distPlugin) ? describe : describe.skip
-
-if (!fs.existsSync(distPlugin)) {
-  console.warn(
-    '[plugin.test] dist/ not found — skipping published-artifact tests. Run `npm run build` first.'
-  )
-}
+const describeBuilt = describeIfBuilt(distPlugin)
 
 const pkg = JSON.parse(
   fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')
@@ -223,11 +197,19 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
 
   it('exposes both an ESM and a CJS entry point', () => {
     expect(exported).toEqual({
-      import: './dist/esm/tailwind-plugin.js',
-      require: './dist/tailwind-plugin.js'
+      import: {
+        types: './dist/esm/tailwind-plugin.d.ts',
+        default: './dist/esm/tailwind-plugin.js'
+      },
+      require: {
+        types: './dist/tailwind-plugin.d.ts',
+        default: './dist/tailwind-plugin.js'
+      }
     })
-    expect(fs.existsSync(path.join(repoRoot, exported.import))).toBe(true)
-    expect(fs.existsSync(path.join(repoRoot, exported.require))).toBe(true)
+    for (const condition of [exported.import, exported.require]) {
+      expect(fs.existsSync(path.join(repoRoot, condition.types))).toBe(true)
+      expect(fs.existsSync(path.join(repoRoot, condition.default))).toBe(true)
+    }
   })
 
   // Tailwind resolves `@plugin` through the `import` condition. A CJS build
@@ -235,11 +217,11 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
   // every source-level test, so this must run against the real ESM artifact.
   it('is loadable via @plugin and emits Quantum utilities', async () => {
     const result = await postcss([tailwindcssPostcss()]).process(
-      `@plugin "${exported.import}";\n@tailwind base;\n@tailwind utilities;`,
+      `@plugin "${exported.import.default}";\n@tailwind base;\n@tailwind utilities;`,
       { from: path.join(repoRoot, 'fixture.test.css') }
     )
 
-    expect(result.css).toContain('.bg-brandGreen-100')
+    expect(result.css).toContain('.bg-brandAlt-100')
     expect(result.css).toContain('#03e5a4')
 
     // The base rule has to be asserted here and not only at source level: the
@@ -247,12 +229,12 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
     // published without the `addBase` call would ship green on that alone.
     // This is the artifact a consumer's `@plugin` actually resolves.
     expect(
-      `published base cursor rule: ${BASE_CURSOR_RULE.test(result.css)}`
-    ).toBe('published base cursor rule: true')
+      `published base layer resets: ${countReset(baseLayerOf(result.css)) > 0}`
+    ).toBe('published base layer resets: true')
   })
 
   it('is importable by the native Node ESM loader', () => {
-    const url = pathToFileURL(path.join(repoRoot, exported.import)).href
+    const url = pathToFileURL(path.join(repoRoot, exported.import.default)).href
     const loaded = execFileSync(
       process.execPath,
       [
@@ -266,9 +248,9 @@ describeBuilt('published artifact loads in a real Tailwind build', () => {
     expect(loaded).toBe('function')
   })
 
-  // The README's JS-config routes load the CJS build through `require`.
+  // The documented JS-config routes load the CJS build through `require`.
   it('is requireable from CJS and carries the full theme', () => {
-    const required = requireCjs(path.join(repoRoot, exported.require))
+    const required = requireCjs(path.join(repoRoot, exported.require.default))
     const plugin = required.default ?? required
 
     expect(typeof plugin.handler).toBe('function')
@@ -318,23 +300,25 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * Separate from `CANDIDATES` above on purpose, and not interchangeable with
    * it: the plugin hands consumers a JS theme and Tailwind inlines those values
    * into the utilities, while `@theme` emits them as custom properties the
-   * utilities then reference. So the same token is `color: #f4f8fa` on the
-   * plugin route and `--color-primary-10: #f4f8fa` here.
+   * utilities then reference. So the same colour is `background-color: #03e5a4`
+   * on the plugin route and `--color-focus-ring-halo:#03e5a4` here, minified.
+   * Only colours something references are emitted, so this is a token the
+   * focus ring reads rather than a palette colour.
    *
-   * `boxShadow` is the exception that stays a literal: Tailwind has to rewrite
-   * the colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
-   * value over as a variable.
+   * `boxShadow` is the exception that is inlined: Tailwind has to rewrite the
+   * colour slot to pick up `--tw-shadow-color`, so it cannot hand the whole
+   * value over as a variable. The colour inside it still reads its token.
    *
    * Each of these is absent when the `@import './quantum.css'` is removed from
    * src/global.css.
    */
   const THEME_DECLARATIONS = {
-    colors: '--color-primary-10: #f4f8fa',
-    boxShadow: '--tw-shadow: 0px 0px 0px 4px var(--tw-shadow-color, #03e5a4)',
-    fontFamily: "--font-sans: 'Inter',",
-    strokeWidth: '--stroke-width-1: 1px',
-    animation:
-      '--animate-slideDown: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1)'
+    colors: '--color-focus-ring-halo:#03e5a4',
+    boxShadow:
+      '--tw-shadow:0px 0px 0px 4px var(--tw-shadow-color,var(--color-focus-ring-halo,#03e5a4))',
+    fontFamily: '--font-sans:"Inter",',
+    strokeWidth: '--stroke-width-1:1px',
+    animation: '--animate-slideDown:slideDown .3s cubic-bezier(.87, 0, .13, 1)'
   } as const
 
   it('emits the configured declaration for every theme key', () => {
@@ -363,10 +347,10 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     const css = globalCss()
 
     const REFERENCES = {
-      colors: 'color: var(--color-primary-10)',
-      strokeWidth: 'stroke-width: var(--stroke-width-1)',
-      animation: 'animation: var(--animate-slideDown)',
-      fontFamily: 'var(--default-font-family'
+      colors: 'border-color:var(--color-card-selected)',
+      strokeWidth: 'stroke-width:var(--stroke-width-1)',
+      animation: 'animation:var(--animate-slideDown)',
+      fontFamily: 'font-family:var(--font-sans)'
     } as const
 
     for (const [themeKey, reference] of Object.entries(REFERENCES)) {
@@ -383,8 +367,8 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * `--<namespace>-*: initial` reset before each group.
    *
    * Drop one and there is no error — the default palette simply reappears.
-   * Measured: without the resets this file grows by 322 bytes, gains
-   * `--font-mono` and `--color-gray-800`, and emits a `.text-gray-800` utility
+   * Measured: without the resets this file grew by 322 bytes, gained
+   * `--color-gray-800`, and emitted a `.text-gray-800` utility
    * for a misspelt class Accordion then had (our palette is `grey`), which
    * resolved to nothing with them; `palette-classes.test.ts` now keeps such
    * classes out of `src/`. `oklch` is the tell: every Quantum colour is a hex
@@ -397,19 +381,17 @@ describeBuilt('published global.css carries the Quantum theme', () => {
     expect(`default colours: ${css.includes('oklch(')}`).toBe(
       'default colours: false'
     )
-    expect(css).not.toContain('--font-mono:')
     expect(css).not.toContain('.text-gray-800')
   })
 
-  // The `@custom-variant dark` in src/quantum.css, which replaces the old
-  // config's `darkMode: 'class'`. v4 defaults `dark:` to a
-  // `prefers-color-scheme` media query, which would make the components' dark
-  // mode operating-system dependent.
-  it('drives dark mode from the .dark class, not the OS', () => {
+  it('drives the dark theme from data-theme alone, not a class or the OS', () => {
     const css = globalCss()
 
-    expect(css).toContain(':is(.dark')
-    expect(css).not.toContain('prefers-color-scheme: dark')
+    expect(css).toMatch(
+      /\[data-theme=["']?dark["']?\]\s*\{[^}]*color-scheme:\s*dark/
+    )
+    expect(css).not.toMatch(/(^|[^\w-])\.(dark|light)[\s,{:]/)
+    expect(css).not.toMatch(/prefers-color-scheme:\s*dark/)
   })
 
   /**
@@ -423,7 +405,7 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * The canary is a sentinel that exists nowhere else in the repo rather than a
    * real utility. Probing with a real one would be self-defeating: it only works
    * while no component happens to use it, so the day someone writes
-   * `text-primary-80` in `src/` the assertion has to be deleted and the
+   * `text-brand-80` in `src/` the assertion has to be deleted and the
    * regression it guards goes unnoticed. The arbitrary colour can never be
    * legitimately used, and the first assertion keeps the second from quietly
    * becoming vacuous if the sentinel is ever edited out.
@@ -444,43 +426,31 @@ describeBuilt('published global.css carries the Quantum theme', () => {
    * `@layer base` block of src/quantum.css here — so removing either
    * registration leaves the other test green.
    */
-  it('carries the pointer-cursor base rule for the Tailwind-free route', () => {
-    const inBaseLayer = BASE_CURSOR_RULE.test(baseLayerOf(globalCss()))
+  it('carries the component reset for the Tailwind-free route', () => {
+    const inBaseLayer = countReset(baseLayerOf(globalCss())) > 0
 
-    expect(`base cursor rule in @layer base: ${inBaseLayer}`).toBe(
-      'base cursor rule in @layer base: true'
+    expect(`resets in @layer base: ${inBaseLayer}`).toBe(
+      'resets in @layer base: true'
     )
   })
 
-  /**
-   * Accordion's trigger sets `cursor-default` on purpose and has to keep it.
-   *
-   * That works only because the rule is layered. `button:not(:disabled)` is
-   * specificity (0,1,1) against `.cursor-default`'s (0,1,0), so an unlayered
-   * copy would outrank the utility and turn the trigger into a pointer — with
-   * every other assertion in this file still green, since the rule would still
-   * be present and the layer statement would still read the same.
-   *
-   * Hence counting: every occurrence in the file must be inside `@layer base`,
-   * and base must precede utilities in the order statement Tailwind emits.
-   */
-  it('layers that rule below utilities, so cursor-default still wins', () => {
+  it('layers the reset below utilities, so component utilities still win', () => {
     const css = globalCss()
 
     expect(
-      `unlayered copies: ${countRule(css) - countRule(baseLayerOf(css))}`
-    ).toBe('unlayered copies: 0')
+      `unlayered resets: ${countReset(css) - countReset(baseLayerOf(css))}`
+    ).toBe('unlayered resets: 0')
 
-    // The statement that names `utilities`, not simply the first one — the file
-    // opens with a standalone `@layer properties;`.
-    const order = [...css.matchAll(/@layer ([^;{]+);/g)]
-      .map(([, names]) => names.split(', '))
-      .find(names => names.includes('utilities'))
+    const order = [
+      ...new Set(
+        [...css.matchAll(/@layer ([^;{]+)[;{]/g)].flatMap(([, names]) =>
+          names.split(',').map(name => name.trim())
+        )
+      )
+    ]
 
-    expect(order).toBeDefined()
-    expect(order!.indexOf('base')).toBeGreaterThan(-1)
-    expect(order!.indexOf('base')).toBeLessThan(order!.indexOf('utilities'))
-    expect(css).toContain('.cursor-default {')
+    expect(order.indexOf('base')).toBeGreaterThan(-1)
+    expect(order.indexOf('base')).toBeLessThan(order.indexOf('utilities'))
   })
 
   it('is resolvable through the exports map', () => {

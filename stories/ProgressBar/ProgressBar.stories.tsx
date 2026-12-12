@@ -1,5 +1,6 @@
 import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 
 import { ProgressBar } from '@/index'
 
@@ -14,7 +15,7 @@ const meta: Meta<typeof ProgressBar> = {
   },
   decorators: [
     Story => (
-      <div className="w-[480px]">
+      <div className="w-[480px] max-w-full">
         <Story />
       </div>
     )
@@ -56,7 +57,7 @@ export const WithVisibleLabel: Story = {
   },
   render: args => (
     <div className="flex flex-col gap-2">
-      <div className="flex justify-between text-sm text-foreground dark:text-foreground-dark">
+      <div className="flex justify-between font-sans text-sm text-foreground">
         <span id="upload-label">Uploading files</span>
         <span aria-hidden="true">3 of 10</span>
       </div>
@@ -69,5 +70,34 @@ export const Complete: Story = {
   args: {
     value: 100,
     'aria-label': 'Upload complete'
+  }
+}
+
+const backgroundOfClass = (container: HTMLElement, className: string) => {
+  const swatch = document.createElement('span')
+  swatch.className = className
+  container.append(swatch)
+  const color = getComputedStyle(swatch).backgroundColor
+  swatch.remove()
+  return color
+}
+
+export const DarkThemeClassNameOverride: Story = {
+  tags: ['!dev', '!autodocs'],
+  globals: { scheme: 'dark', theme: 'single' },
+  args: {
+    value: 40,
+    'aria-label': 'Uploading report.pdf',
+    className: 'bg-purple-600'
+  },
+  play: async ({ canvasElement }) => {
+    const track = canvasElement.querySelector<HTMLElement>(
+      '[role="progressbar"]'
+    )!
+
+    expect(track.closest('[data-theme="dark"]')).not.toBeNull()
+    expect(getComputedStyle(track).backgroundColor).toBe(
+      backgroundOfClass(canvasElement, 'bg-purple-600')
+    )
   }
 }

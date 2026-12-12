@@ -43,7 +43,7 @@ const meta = {
           <TableRow>
             <TableHead>User</TableHead>
             <TableHead>Method</TableHead>
-            <TableHead align="right">Amount</TableHead>
+            <TableHead align="end">Amount</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody variant={props.variant}>
@@ -51,7 +51,7 @@ const meta = {
             <TableRow key={row[0]}>
               <TableCell>{row[0]}</TableCell>
               <TableCell>{row[1]}</TableCell>
-              <TableCell align="right">{row[2]}</TableCell>
+              <TableCell align="end">{row[2]}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -106,7 +106,7 @@ const SortableTable = () => {
           </TableHead>
           <TableHead>Method</TableHead>
           <TableHead
-            align="right"
+            align="end"
             sortDirection={directionFor(2)}
             onSort={() => toggle(2)}
           >
@@ -119,7 +119,7 @@ const SortableTable = () => {
           <TableRow key={row[0]}>
             <TableCell>{row[0]}</TableCell>
             <TableCell>{row[1]}</TableCell>
-            <TableCell align="right">{row[2]}</TableCell>
+            <TableCell align="end">{row[2]}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -157,7 +157,7 @@ const SelectableTable = ({ variant }: { variant?: 'zebra' | null }) => {
           </TableHead>
           <TableHead>User</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody variant={variant}>
@@ -172,7 +172,7 @@ const SelectableTable = ({ variant }: { variant?: 'zebra' | null }) => {
             </TableCell>
             <TableCell>{row[0]}</TableCell>
             <TableCell>{row[1]}</TableCell>
-            <TableCell align="right">{row[2]}</TableCell>
+            <TableCell align="end">{row[2]}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -191,7 +191,7 @@ export const Empty: Story = {
         <TableRow>
           <TableHead>User</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -230,7 +230,7 @@ export const Divided: Story = {
         <TableRow>
           <TableHead>User</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -238,7 +238,7 @@ export const Divided: Story = {
           <TableRow key={row[0]}>
             <TableCell>{row[0]}</TableCell>
             <TableCell>{row[1]}</TableCell>
-            <TableCell align="right">{row[2]}</TableCell>
+            <TableCell align="end">{row[2]}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -254,7 +254,7 @@ export const Bordered: Story = {
         <TableRow>
           <TableHead>User</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -262,7 +262,7 @@ export const Bordered: Story = {
           <TableRow key={row[0]}>
             <TableCell>{row[0]}</TableCell>
             <TableCell>{row[1]}</TableCell>
-            <TableCell align="right">{row[2]}</TableCell>
+            <TableCell align="end">{row[2]}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -278,7 +278,7 @@ export const BorderedAndDivided: Story = {
         <TableRow>
           <TableHead>User</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -286,7 +286,7 @@ export const BorderedAndDivided: Story = {
           <TableRow key={row[0]}>
             <TableCell>{row[0]}</TableCell>
             <TableCell>{row[1]}</TableCell>
-            <TableCell align="right">{row[2]}</TableCell>
+            <TableCell align="end">{row[2]}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -302,7 +302,7 @@ export const AvatarCells: Story = {
         <TableRow>
           <TableHead>Customer</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -312,7 +312,7 @@ export const AvatarCells: Story = {
               <TableCellAvatar name={row.name} subtext={row.email} />
             </TableCell>
             <TableCell>{row.method}</TableCell>
-            <TableCell align="right">{row.amount}</TableCell>
+            <TableCell align="end">{row.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -360,7 +360,7 @@ export const ResponsiveColumns: Story = {
           <TableHead hideBelow="sm">Date</TableHead>
           <TableHead hideBelow="md">Category</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -370,7 +370,7 @@ export const ResponsiveColumns: Story = {
             <TableCell hideBelow="sm">{row.date}</TableCell>
             <TableCell hideBelow="md">{row.category}</TableCell>
             <TableCell>{row.method}</TableCell>
-            <TableCell align="right">{row.amount}</TableCell>
+            <TableCell align="end">{row.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -386,7 +386,7 @@ export const AvatarCellsWithoutSubtext: Story = {
         <TableRow>
           <TableHead>Customer</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead align="right">Amount</TableHead>
+          <TableHead align="end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -396,7 +396,7 @@ export const AvatarCellsWithoutSubtext: Story = {
               <TableCellAvatar name={row.name} />
             </TableCell>
             <TableCell>{row.method}</TableCell>
-            <TableCell align="right">{row.amount}</TableCell>
+            <TableCell align="end">{row.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>

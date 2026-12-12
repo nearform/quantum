@@ -62,7 +62,7 @@ export const WithLabel: Story = {
 
 export const WithLabelAndHint: Story = {
   render: props => (
-    <ControlLabel htmlFor="withHintId" label="Label" hintText="This is a hint">
+    <ControlLabel htmlFor="withHintId" label="Label" hint="This is a hint">
       <Checkbox id="withHintId" {...props} />
     </ControlLabel>
   )
@@ -73,8 +73,8 @@ export const WithLabelOnTheLeft: Story = {
     <ControlLabel
       htmlFor="withLabelOnTheLeftId"
       label="Label"
-      hintText="This is a hint"
-      position="left"
+      hint="This is a hint"
+      position="start"
     >
       <Checkbox id="withLabelOnTheLeftId" {...props} />
     </ControlLabel>
@@ -87,7 +87,7 @@ export const WithLabelOnTheLeft: Story = {
  */
 export const InALineOfText: Story = {
   render: props => (
-    <p data-testid="line">
+    <p data-testid="line" className="m-0 font-sans text-base">
       Tick <Checkbox aria-label="Example checkbox" {...props} /> and nothing
       around it moves.
     </p>

@@ -9,7 +9,7 @@ export const PaginationDemo = () => {
   return (
     <Pagination
       currentPage={currentPage}
-      setCurrentPage={setCurrentPage}
+      onPageChange={setCurrentPage}
       numberOfItemsPerPage={numberOfItemsPerPage}
       totalNumberOfFilteredItems={totalNumberOfFilteredItems}
     />

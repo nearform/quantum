@@ -3,25 +3,17 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import {
-  BsCheckCircleFill,
-  BsExclamationCircleFill,
-  BsExclamationTriangleFill,
-  BsInfoCircleFill,
-  BsXLg,
-  type IconType
-} from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
+import { BsXLg } from 'react-icons/bs'
+import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 
-const focusClasses = [
-  'outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
-]
+const focusClasses = ['outline-hidden', 'focus-visible:focus-ring']
 
 const noticeVariants = cva(
   [
     'relative',
+    'box-border',
     'flex',
     'w-full',
     'items-center',
@@ -29,42 +21,22 @@ const noticeVariants = cva(
     'gap-2',
     'px-10',
     'py-2.5',
+    'font-sans',
     'text-sm',
     'rounded-lg'
   ],
   {
     variants: {
       variant: {
-        'warning-filled': [
-          'bg-foreground',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
-        ],
+        'warning-filled': ['bg-foreground', 'text-foreground-inverse'],
         warning: [
           'border',
           'border-feedback-warning',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-warning-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ],
-        'info-filled': [
-          'bg-foreground',
-          'text-foreground-inverse',
-          'dark:bg-foreground-dark',
-          'dark:text-foreground-inverse-dark'
-        ],
-        info: [
-          'border',
-          'border-border',
-          'bg-background',
-          'text-foreground',
-          'dark:border-border-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
-        ],
+        'info-filled': ['bg-foreground', 'text-foreground-inverse'],
+        info: ['border', 'border-border', 'bg-background', 'text-foreground'],
         /**
          * The outcome of something the user just did. Drawn like `warning` --
          * the intent is carried by the border and the icon, on the page's own
@@ -76,19 +48,13 @@ const noticeVariants = cva(
           'border',
           'border-feedback-success',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-success-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ],
         error: [
           'border',
           'border-feedback-error',
           'bg-background',
-          'text-foreground',
-          'dark:border-feedback-error-dark',
-          'dark:bg-background-dark',
-          'dark:text-foreground-dark'
+          'text-foreground'
         ]
       }
     },
@@ -100,33 +66,20 @@ const noticeVariants = cva(
 
 type NoticeVariant = NonNullable<VariantProps<typeof noticeVariants>['variant']>
 
+const filledIconClassName = 'text-foreground-inverse'
+
 const noticeIcons: Record<
   NoticeVariant,
   { icon: IconType; className: string }
 > = {
+  ...severityIcons,
   'warning-filled': {
-    icon: BsExclamationTriangleFill,
-    className: 'text-foreground-inverse dark:text-foreground-inverse-dark'
-  },
-  warning: {
-    icon: BsExclamationTriangleFill,
-    className: 'text-feedback-warning dark:text-feedback-warning-dark'
+    icon: severityIcons.warning.icon,
+    className: filledIconClassName
   },
   'info-filled': {
-    icon: BsInfoCircleFill,
-    className: 'text-foreground-inverse dark:text-foreground-inverse-dark'
-  },
-  info: {
-    icon: BsInfoCircleFill,
-    className: 'text-foreground-muted dark:text-foreground-muted-dark'
-  },
-  success: {
-    icon: BsCheckCircleFill,
-    className: 'text-feedback-success dark:text-feedback-success-dark'
-  },
-  error: {
-    icon: BsExclamationCircleFill,
-    className: 'text-feedback-error dark:text-feedback-error-dark'
+    icon: severityIcons.info.icon,
+    className: filledIconClassName
   }
 }
 
@@ -194,7 +147,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
             'items-start',
             'justify-start',
             'px-4',
-            onDismiss && 'pr-10'
+            onDismiss && 'pe-10'
           ],
           className
         )}
@@ -203,7 +156,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         {titled ? (
           <div className="flex min-w-0 items-start gap-2">
             {iconNode}
-            <div className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-1 wrap-break-word">
               <div className="font-semibold">{title}</div>
               {description != null && <div>{description}</div>}
               {children != null && <div>{children}</div>}
@@ -212,7 +165,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
         ) : (
           <div className="flex min-w-0 items-center justify-center gap-2">
             {iconNode}
-            <div className="min-w-0">
+            <div className="min-w-0 wrap-break-word">
               {description != null && <div>{description}</div>}
               {children}
             </div>
@@ -224,8 +177,9 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
             aria-label={dismissLabel}
             onClick={onDismiss}
             className={cn(
+              'quantum-reset',
               'absolute',
-              'right-3',
+              'inset-e-3',
               titled ? 'top-2' : ['top-1/2', '-translate-y-1/2'],
               'flex',
               'h-6',
@@ -236,7 +190,6 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
               'justify-center',
               'rounded-sm',
               'hover:bg-foreground/10',
-              'dark:hover:bg-foreground-dark/10',
               '[&>svg]:h-3.5',
               '[&>svg]:w-3.5',
               ...focusClasses

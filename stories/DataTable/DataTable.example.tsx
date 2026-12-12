@@ -154,7 +154,7 @@ export const columns: ColumnDef<typeof features, Payment>[] = [
         {currency.format(row.original.amount)}
       </span>
     ),
-    meta: { align: 'right' }
+    meta: { align: 'end' }
   },
   {
     id: 'actions',
@@ -173,7 +173,7 @@ export const columns: ColumnDef<typeof features, Payment>[] = [
           <PopoverClose asChild>
             <button
               type="button"
-              className="w-full rounded-xs px-3 py-2 text-left hover:bg-background-subtle dark:hover:bg-background-subtle-dark"
+              className="w-full rounded-xs px-3 py-2 text-left hover:bg-background-subtle"
               onClick={() => navigator.clipboard?.writeText(row.original.id)}
             >
               Copy payment ID
@@ -227,16 +227,10 @@ export const DataTableDemo = ({
     table.setPageIndex(0)
   }
 
-  const setCurrentPage: React.Dispatch<React.SetStateAction<number>> = page =>
-    table.setPageIndex(index =>
-      typeof page === 'function' ? page(index + 1) - 1 : page - 1
-    )
-
   return (
     <div className="flex w-[720px] max-w-full flex-col gap-4">
       <Input
         type="search"
-        className="[&::-webkit-search-cancel-button]:appearance-none"
         variant="primary"
         aria-label="Filter customers"
         placeholder="Filter customers..."
@@ -292,7 +286,7 @@ export const DataTableDemo = ({
       </Table>
       <p
         aria-live="polite"
-        className="text-sm text-foreground-muted dark:text-foreground-muted-dark"
+        className="m-0 font-sans text-sm text-foreground-muted"
       >
         {table.getFilteredSelectedRowModel().rows.length} of{' '}
         {table.getFilteredRowModel().rows.length} row(s) selected.
@@ -300,7 +294,7 @@ export const DataTableDemo = ({
       {table.getPageCount() > 1 && (
         <Pagination
           currentPage={pagination.pageIndex + 1}
-          setCurrentPage={setCurrentPage}
+          onPageChange={page => table.setPageIndex(page - 1)}
           numberOfItemsPerPage={pagination.pageSize}
           totalNumberOfFilteredItems={table.getFilteredRowModel().rows.length}
         />

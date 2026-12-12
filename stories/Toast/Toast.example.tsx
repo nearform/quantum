@@ -12,6 +12,8 @@ import {
 } from '@/index'
 import type { ToastProps, ToastVariant } from '@/index'
 
+import { LongContentFrame, longTitle, longUrl } from '../longContent'
+
 const messages: Record<
   ToastVariant,
   { title: string; action: string; altText: string }
@@ -164,4 +166,24 @@ const ToastDescriptionDemo = () => {
   )
 }
 
-export { ToastDemo, ToastDescriptionDemo, ToastTriggerDemo, ToastVariants }
+const ToastLongContentDemo = () => (
+  <ToastProvider>
+    <LongContentFrame>
+      <Toast variant="info" open duration={Infinity}>
+        <ToastTitle>{longTitle}</ToastTitle>
+        <ToastDescription>Shared from {longUrl}</ToastDescription>
+        <ToastAction altText="Open the migration notes">Open</ToastAction>
+        <ToastClose />
+      </Toast>
+      <InlineViewport />
+    </LongContentFrame>
+  </ToastProvider>
+)
+
+export {
+  ToastDemo,
+  ToastDescriptionDemo,
+  ToastLongContentDemo,
+  ToastTriggerDemo,
+  ToastVariants
+}

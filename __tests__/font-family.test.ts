@@ -52,3 +52,18 @@ describe('the bundled Inter', () => {
     expect(fonts).toContain('font-weight: 100 900;')
   })
 })
+
+describe.each(['preview-head.html', 'manager-head.html'])(
+  'Storybook %s',
+  file => {
+    const head = readFileSync(`.storybook/${file}`, 'utf8')
+
+    it('loads the bundled Inter', () => {
+      expect(head).toContain('<link href="./fonts.css" rel="stylesheet" />')
+    })
+
+    it('makes no third-party font request', () => {
+      expect(head).not.toMatch(/https?:\/\//)
+    })
+  }
+)

@@ -21,9 +21,7 @@ export const ToolTipDemo = ({
         sideOffset={sideOffset}
         className={className}
       >
-        <Button className="dark:hover:bg-white dark:hover:text-foreground-inverse-dark">
-          Hover over me
-        </Button>
+        <Button>Hover over me</Button>
       </Tooltip>
     </div>
   )
@@ -33,9 +31,9 @@ export const TooltipContentComponent = () => {
   //Demonstrating that components can be passed in to the content of the Tooltip.
 
   return (
-    <p>
+    <p className="m-0">
       Here is a{' '}
-      <a className="underline" href={'https://www.example.com/'}>
+      <a className="text-inherit underline" href={'https://www.example.com/'}>
         link
       </a>
     </p>
@@ -51,7 +49,7 @@ export const ToolTipLongContentDemo = ({
   className
 }: TooltipProps) => {
   return (
-    <div className="h-56 w-96 bg-transparent flex items-center justify-center">
+    <div className="h-56 w-96 max-w-full bg-transparent flex items-center justify-center">
       <Tooltip
         content={longLabel}
         side={side}
@@ -60,7 +58,7 @@ export const ToolTipLongContentDemo = ({
       >
         <p
           tabIndex={0}
-          className="w-40 truncate text-sm text-foreground dark:text-foreground-dark"
+          className="m-0 w-40 truncate font-sans text-sm text-foreground"
         >
           {longLabel}
         </p>

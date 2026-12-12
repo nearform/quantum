@@ -103,12 +103,12 @@ describe('PageHeader', () => {
     }
   )
 
-  it('uses the surface tokens for both modes', () => {
+  it('paints its own page-header fill', () => {
     const container = render(<PageHeader />)
 
     const classes = container.firstElementChild!.classList
-    expect(classes).toContain('bg-background-surface')
-    expect(classes).toContain('dark:bg-background-surface-dark')
+    expect(classes).toContain('bg-page-header')
+    expect(classes).not.toContain('bg-background-surface')
   })
 
   it('renders a back link and actions, passing refs and attributes', () => {

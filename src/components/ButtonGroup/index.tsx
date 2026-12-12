@@ -4,8 +4,10 @@ import { cn } from '../../lib/utils.ts'
 
 const buttonGroupVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'items-start',
+    'font-sans',
     'p-0',
     'rounded-md',
     '[&>*]:flex',
@@ -14,7 +16,7 @@ const buttonGroupVariants = cva(
     '[&>*]:gap-[10px]',
     '[&>*]:px-3',
     '[&>*]:outline-hidden',
-    '[&>*:focus-visible]:shadow-brandGreen',
+    '[&>*:focus-visible]:focus-ring',
     '[&>*:focus]:z-10'
   ],
   {
@@ -22,41 +24,28 @@ const buttonGroupVariants = cva(
       variant: {
         primary: [
           '[&>*]:bg-button-primary',
-          '[&>*]:text-white',
+          '[&>*]:text-foreground-inverse',
           '[&>*:hover]:bg-button-primary-hover',
           '[&>*:focus]:bg-button-primary-focus',
           '[&>*:disabled]:bg-button-primary-disabled',
-          '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-primary-dark',
-          'dark:[&>*]:text-foreground-inverse-dark',
-          'dark:[&>*:hover]:bg-button-primary-hover-dark',
-          'dark:[&>*:focus]:bg-button-primary-dark',
-          'dark:[&>*:disabled]:bg-button-primary-disabled-dark',
-          'dark:[&>*:disabled]:text-foreground-subtle'
+          '[&>*:disabled]:text-disabled-foreground'
         ],
         secondary: [
-          '[&>*]:bg-white',
-          '[&>*]:text-grey-900',
+          '[&>*]:bg-button-secondary',
+          '[&>*]:text-foreground',
           '[&>*:hover]:bg-button-secondary-hover',
           '[&>*:disabled]:bg-button-secondary-disabled',
           '[&>*:disabled]:border-button-secondary-border-disabled',
-          '[&>*:disabled]:text-foreground-subtle',
-          'dark:[&>*]:bg-button-secondary-dark',
-          'dark:[&>*]:text-foreground-dark',
-          'dark:[&>*:hover]:bg-button-secondary-hover-dark',
-          'dark:[&>*:focus-visible]:shadow-brandGreen10',
-          'dark:[&>*:disabled]:bg-button-secondary-disabled-dark',
-          'dark:[&>*:disabled]:border-button-secondary-disabled-dark',
-          'dark:[&>*:disabled]:text-foreground-subtle-dark'
+          '[&>*:disabled]:text-disabled-foreground'
         ]
       },
       orientation: {
         horizontal: [
           'inline-flex',
-          '[&>*:first-child]:rounded-l-md',
-          '[&>*:last-child]:rounded-r-md',
-          '[&>*:not(:first-child)]:rounded-l-none',
-          '[&>*:not(:last-child)]:rounded-r-none'
+          '[&>*:first-child]:rounded-s-md',
+          '[&>*:last-child]:rounded-e-md',
+          '[&>*:not(:first-child)]:rounded-s-none',
+          '[&>*:not(:last-child)]:rounded-e-none'
         ],
         vertical: [
           'flex-col',

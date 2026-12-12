@@ -55,8 +55,9 @@ to `false` to remove it.
 on the first step and Next is disabled on the last. Pass `onStepChange` to
 update `currentStep`.
 
-The default indicator is a row of dots. Each dot is a button that jumps to its
-step.
+The default indicator is a row of dots. With `onStepChange`, each dot is a
+button that jumps to its step. Without it, the dots are not focusable and the
+current step is announced once.
 
 <Canvas of={StepperStories.NavWithDots} />
 
@@ -85,7 +86,8 @@ from assistive technology, because the list already gives the position.
 
 `StepperNav` is a group labelled by `label`. The counter is a live region, so
 screen readers announce the new step, read out as `stepLabel` rather than
-"1/2". The dots use `stepLabel` to name each button.
+"1/2". The dots use `stepLabel` to name each button, or the current step when
+they are not buttons.
 
 ## Attributes
 

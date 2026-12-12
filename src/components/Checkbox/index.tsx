@@ -1,7 +1,7 @@
 import * as React from 'react'
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
 import { assertsInvalid, cn } from '../../lib/utils.ts'
-import { BsCheck, BsDash } from '../../assets/index.ts'
+import { BsCheck, BsDash } from 'react-icons/bs'
 import { cva } from 'class-variance-authority'
 
 /**
@@ -16,6 +16,7 @@ import { cva } from 'class-variance-authority'
 const checkboxVariants = cva(
   [
     [
+      'quantum-reset',
       'peer',
       'h-5 w-5',
       'p-0.5',
@@ -25,24 +26,18 @@ const checkboxVariants = cva(
       'rounded-sm',
       'border',
       'bg-background-alt',
-      // The same dimming `Radio` has always had. Without it a disabled box was
-      // indistinguishable from a live one -- only its label dimmed, which
-      // reads as the label being disabled rather than the control.
-      'disabled:opacity-50',
+      'cursor-pointer',
       'disabled:cursor-not-allowed',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen',
-      'dark:focus-visible:shadow-brandGreen10'
+      'disabled:bg-disabled-fill',
+      'disabled:border-disabled-border',
+      'disabled:text-disabled-foreground',
+      'focus-visible:focus-ring'
     ],
     [
-      'data-[state=checked]:bg-border',
-      'data-[state=checked]:text-foreground-inverse',
-      'data-[state=indeterminate]:bg-border',
-      'data-[state=indeterminate]:text-foreground-inverse'
-    ],
-    [
-      'dark:data-[state=unchecked]:bg-background-alt-dark',
-      'dark:data-[state=checked]:bg-border-dark'
+      'enabled:data-[state=checked]:bg-border',
+      'enabled:data-[state=checked]:text-control-indicator',
+      'enabled:data-[state=indeterminate]:bg-border',
+      'enabled:data-[state=indeterminate]:text-control-indicator'
     ]
   ],
   {
@@ -51,23 +46,13 @@ const checkboxVariants = cva(
        * Driven by the box's own `aria-invalid` rather than by a prop of its
        * own, so the box that announces itself as invalid is the box that looks
        * it and the two cannot drift apart.
-       *
-       * `red-400` in dark mode: `feedback-error` is 3.66:1 on the dark page
-       * background, and a border owes 3:1 under 1.4.11 on every surface a
-       * group can sit on. Not `FieldError`'s `red-300`, which the message
-       * takes because text owes 4.5:1 -- at 20px across, that weight reads as
-       * pale grey rather than as red, and the border's whole job is to say
-       * "this one". `red-400` is 4.14:1 at its worst, which is the dark
-       * surface a card puts under it.
        */
       invalid: {
-        true: ['border-feedback-error', 'dark:border-red-400'],
+        true: ['enabled:border-feedback-error-border'],
         false: [
           'border-border',
-          'data-[state=checked]:border-border',
-          'dark:data-[state=unchecked]:border-border-dark',
-          'dark:data-[state=checked]:border-border-dark',
-          'dark:[tr[data-state=selected]_&]:border-grey-400'
+          'enabled:data-[state=checked]:border-border',
+          '[tr[data-state=selected]_&]:enabled:border-checkbox-selected-row'
         ]
       }
     },

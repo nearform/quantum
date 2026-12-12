@@ -3,20 +3,36 @@
    `__tests__/`. Storybook deliberately covers `stories/` as well as `src/`,
    which the published stylesheet does not — that difference is the point of
    listing both explicitly. */
-@import 'tailwindcss' source(none);
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) source(none);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 /* The same generated theme the published stylesheet compiles against, so the
    preview cannot drift from what consumers get. */
 @import '../src/quantum.css';
+@import '../docs/themes/ocean.css';
 @source '../src';
 @source '../stories';
 @source './colorScheme.tsx';
 
-body {
-  @apply bg-background text-foreground;
+@theme {
+  --color-placeholder: #e5fcf5;
+  --color-placeholder-strong: #78edc4;
 }
 
-body.dark {
-  @apply bg-background-dark text-foreground-dark;
+@layer base {
+  [data-theme='dark'] {
+    --color-placeholder: #03e5a4;
+    --color-placeholder-strong: #03e5a4;
+  }
+
+  [data-theme='light'] {
+    --color-placeholder: #e5fcf5;
+    --color-placeholder-strong: #78edc4;
+  }
+}
+
+body {
+  @apply bg-background text-foreground;
 }
 
 .docs-story:has([data-color-grid]) {
@@ -32,11 +48,11 @@ body.dark {
   border: 0 !important;
 }
 
-body:has([data-color-grid]) {
+body:has(#storybook-root [data-color-grid]) {
   padding: 0 !important;
 }
 
-body:has([data-color-grid]) #storybook-root {
+#storybook-root:has([data-color-grid]) {
   display: flex;
   width: 100%;
   min-height: 100vh;

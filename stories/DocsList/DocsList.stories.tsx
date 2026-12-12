@@ -1,5 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longUrl,
+  longWord
+} from '../longContent'
 import { useState } from 'react'
+
+import { BsFileEarmarkPlus } from '@/assets'
 
 import {
   DocsList,
@@ -102,7 +112,7 @@ function ControlledExample() {
     <div className="flex flex-col items-start gap-4">
       <button
         type="button"
-        className="text-sm underline dark:text-foreground-dark"
+        className="cursor-pointer border-0 bg-transparent p-0 font-sans text-sm text-foreground underline"
         onClick={() => setOpen(!open)}
       >
         {open ? 'Collapse' : 'Expand'} Checks from outside
@@ -127,4 +137,50 @@ function ControlledExample() {
 
 export const Controlled: Story = {
   render: () => <ControlledExample />
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <DocsList className="w-full p-2">
+        <DocsListItems>
+          <DocsListItem>
+            <DocsListLink href="#" active>
+              {longUrl}
+            </DocsListLink>
+          </DocsListItem>
+          <DocsListItem>
+            <DocsListLink href="#">
+              <span>{longTitle}</span>
+            </DocsListLink>
+          </DocsListItem>
+          <DocsListGroup>
+            <DocsListGroupTrigger>
+              {longWord} ({12})
+            </DocsListGroupTrigger>
+            <DocsListGroupContent>
+              <DocsListItem>
+                <DocsListLink href="#">
+                  <BsFileEarmarkPlus
+                    className="mr-2 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  {longWord}.pdf
+                </DocsListLink>
+              </DocsListItem>
+            </DocsListGroupContent>
+          </DocsListGroup>
+        </DocsListItems>
+      </DocsList>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+    const links = Array.from(canvasElement.querySelectorAll('a'))
+    const heights = links.map(link => link.getBoundingClientRect().height)
+    for (const link of links) {
+      await expect(link.querySelector('[data-truncate]')).not.toBeNull()
+    }
+    await expect(new Set(heights).size).toBe(1)
+  }
 }

@@ -12,11 +12,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'error', 'success']
+      options: ['default', 'success']
     },
     size: {
       control: 'select',
-      options: ['sm', 'lg']
+      options: ['sm', 'default', 'lg']
     },
     disabled: { control: 'boolean' },
     multiple: { control: 'boolean' }
@@ -48,11 +48,14 @@ const Template: StoryFn<NativeSelectProps> = (args, { id }) => (
 export const Default = Template.bind({})
 Default.args = {}
 
+export const Small = Template.bind({})
+Small.args = { size: 'sm' }
+
 export const Large = Template.bind({})
 Large.args = { size: 'lg' }
 
 export const Error = Template.bind({})
-Error.args = { variant: 'error', 'aria-invalid': true }
+Error.args = { invalid: true }
 
 export const Success = Template.bind({})
 Success.args = { variant: 'success' }

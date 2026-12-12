@@ -32,6 +32,16 @@ A header with no nav and only a few compact actions, such as a language select a
 </WebsiteHeader>
 ```
 
+## Mobile menu
+
+The mobile menu is controlled: you hold the `open` state and pass it to both `WebsiteHeaderMenuButton` and `WebsiteHeaderMobileMenu`. Pass your setter as `onOpenChange` to both, and link them with a shared id from `useId()`: `menuId` on the button and `id` on the menu. The components then handle the rest:
+
+- the button gets `aria-expanded` and `aria-controls` pointing at the menu
+- clicking the button toggles the menu
+- Escape closes the menu, from the button or from inside the menu, and focus goes back to the button
+
+Always pass the shared id. Without it, the button has no `aria-controls`, so screen readers can't tell which menu it opens, and Escape closes the menu without returning focus to the button. In development, both components log an error when they get `onOpenChange` without their id.
+
 ## Attributes
 
 ### WebsiteHeader
@@ -118,8 +128,30 @@ When `true`, the actions are hidden below `sm` and should be repeated in `Websit
       <td>`boolean`</td>
       <td>`false`</td>
     </tr>
+    <tr>
+      <td>openMenuLabel</td>
+      <td>`string`</td>
+      <td>`"Open menu"`</td>
+    </tr>
+    <tr>
+      <td>closeMenuLabel</td>
+      <td>`string`</td>
+      <td>`"Close menu"`</td>
+    </tr>
+    <tr>
+      <td>onOpenChange</td>
+      <td>`(open: boolean) => void`</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>menuId</td>
+      <td>`string`</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
+
+Clicking the button calls `onOpenChange(!open)`, and Escape on the open button calls `onOpenChange(false)`. `menuId` sets `aria-controls`; pass the same value as the `id` of `WebsiteHeaderMobileMenu`. An `onClick` that calls `event.preventDefault()` stops the toggle.
 
 ### WebsiteHeaderMobileMenu
 
@@ -137,8 +169,20 @@ When `true`, the actions are hidden below `sm` and should be repeated in `Websit
       <td>`boolean`</td>
       <td>`false`</td>
     </tr>
+    <tr>
+      <td>onOpenChange</td>
+      <td>`(open: boolean) => void`</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>id</td>
+      <td>`string`</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
+
+Escape anywhere inside the menu calls `onOpenChange(false)` and moves focus back to the button whose `aria-controls` matches `id`.
 
 ## Structure
 
@@ -156,7 +200,7 @@ WebsiteHeaderMobileMenu (sibling, below header)
 ## Example
 
 ```tsx
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   WebsiteHeader,
   WebsiteHeaderLogo,
@@ -170,6 +214,7 @@ import {
 
 export const MyHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <>
       <WebsiteHeader>
@@ -190,11 +235,16 @@ export const MyHeader = () => {
 
         <WebsiteHeaderMenuButton
           open={menuOpen}
-          onClick={() => setMenuOpen(v => !v)}
+          onOpenChange={setMenuOpen}
+          menuId={menuId}
         />
       </WebsiteHeader>
 
-      <WebsiteHeaderMobileMenu open={menuOpen}>
+      <WebsiteHeaderMobileMenu
+        id={menuId}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+      >
         <WebsiteHeaderLink href="/docs" active>
           Docs
         </WebsiteHeaderLink>

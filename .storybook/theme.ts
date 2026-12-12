@@ -1,12 +1,15 @@
 import { create } from 'storybook/theming/create'
 import { themes } from 'storybook/theming'
 import colors from '../src/colors'
+import quantumTheme from '../src/theme'
+
+const fontBase = quantumTheme.fontFamily.sans.join(', ')
 
 export const darkTheme = {
   ...themes.dark,
   brandTitle: 'Quantum',
   brandImage: './quantum-logo-dark.png',
-  fontBase: 'Inter'
+  fontBase
 }
 
 export default create({
@@ -14,7 +17,7 @@ export default create({
   brandTitle: 'Quantum',
   brandImage: './quantum-logo-light.png',
 
-  fontBase: 'Inter',
+  fontBase,
 
   appBg: colors.white.DEFAULT,
 

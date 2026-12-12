@@ -3,16 +3,20 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
-import { BsChevronUp } from '../../assets/index.ts'
+import { BsChevronUp } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateSlotChildren,
+  truncateTextChildren,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
 
 const linkClasses = [
-  'flex w-full items-center rounded-sm px-3 py-1.5',
-  'text-sm leading-normal text-left',
+  'quantum-reset w-full rounded-sm px-3 py-1.5',
+  'text-sm leading-normal text-start',
   'cursor-pointer',
-  'hover:bg-background-alt dark:hover:bg-background-alt-dark',
-  'focus-visible:outline-hidden',
-  'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10'
+  'hover:bg-background-alt',
+  'focus-visible:focus-ring'
 ]
 
 const DocsList = React.forwardRef<
@@ -22,9 +26,9 @@ const DocsList = React.forwardRef<
   <nav
     ref={ref}
     className={cn(
-      'flex flex-col',
-      'bg-background-surface dark:bg-background-surface-dark',
-      'text-foreground dark:text-foreground-dark',
+      'box-border flex flex-col font-sans',
+      'bg-background-surface',
+      'text-foreground',
       className
     )}
     {...props}
@@ -36,7 +40,11 @@ const DocsListItems = React.forwardRef<
   HTMLUListElement,
   React.HTMLAttributes<HTMLUListElement>
 >(({ className, ...props }, ref) => (
-  <ul ref={ref} className={cn('flex flex-col gap-0.5', className)} {...props} />
+  <ul
+    ref={ref}
+    className={cn('quantum-reset flex flex-col gap-0.5', className)}
+    {...props}
+  />
 ))
 DocsListItems.displayName = 'DocsListItems'
 
@@ -58,6 +66,8 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       asChild = false,
       active = false,
       'aria-current': ariaCurrent,
+      onPointerEnter,
+      children,
       ...props
     },
     ref
@@ -67,14 +77,17 @@ const DocsListLink = React.forwardRef<HTMLAnchorElement, DocsListLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
+          'flex min-w-0 items-center',
           linkClasses,
           'aria-[current=page]:bg-background-alt',
-          'dark:aria-[current=page]:bg-background-alt-dark',
           className
         )}
         {...props}
-      />
+      >
+        {truncateSlotChildren(children, asChild)}
+      </Comp>
     )
   }
 )
@@ -142,7 +155,7 @@ DocsListGroup.displayName = 'DocsListGroup'
 const DocsListGroupTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ className, children, onClick, ...props }, ref) => {
+>(({ className, children, onClick, onPointerEnter, ...props }, ref) => {
   const { open, setOpen, contentId } = useDocsListGroup('DocsListGroupTrigger')
   return (
     <button
@@ -150,14 +163,19 @@ const DocsListGroupTrigger = React.forwardRef<
       type="button"
       aria-expanded={open}
       aria-controls={contentId}
-      className={cn(linkClasses, 'justify-between gap-2', className)}
+      className={cn(
+        'flex min-w-0 items-center justify-between gap-2',
+        linkClasses,
+        className
+      )}
+      onPointerEnter={withTruncatedTitle(onPointerEnter)}
       onClick={event => {
         onClick?.(event)
         if (!event.defaultPrevented) setOpen(!open)
       }}
       {...props}
     >
-      {children}
+      {truncateTextChildren(children)}
       <BsChevronUp
         className={cn(
           'h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none',
@@ -181,8 +199,8 @@ const DocsListGroupContent = React.forwardRef<
       id={contentId}
       hidden={!open}
       className={cn(
-        'ml-3 flex flex-col gap-0.5 border-l pl-2',
-        'border-border-subtle dark:border-border-subtle-dark',
+        'quantum-reset ms-3 flex flex-col gap-0.5 border-s ps-2',
+        'border-border-subtle',
         className
       )}
       {...props}

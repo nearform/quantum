@@ -54,7 +54,7 @@ describe('corner radius scale', () => {
       classesOf(
         <Pagination
           currentPage={1}
-          setCurrentPage={() => {}}
+          onPageChange={() => {}}
           numberOfItemsPerPage={10}
           totalNumberOfFilteredItems={30}
         />,

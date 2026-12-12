@@ -1,5 +1,28 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+export const THEME_SHADOWS = [
+  'sm',
+  '',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  'focus',
+  'focus-error',
+  'focus-success',
+  'raised',
+  'overlay',
+  'none'
+]
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      shadow: [{ shadow: THEME_SHADOWS }, 'focus-ring']
+    }
+  }
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -22,3 +45,6 @@ export type AriaInvalid =
  */
 export const assertsInvalid = (value: AriaInvalid) =>
   value !== undefined && value !== false && value !== 'false'
+
+export const toCount = (n: number) =>
+  Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0

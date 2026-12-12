@@ -166,16 +166,13 @@ describe('ProgressBar labelling', () => {
 })
 
 describe('ProgressBar colours', () => {
-  it('paints the track grey-500 and the fill accent in both modes', () => {
+  it('paints the track and the fill accent in both modes', () => {
     const bar = render(<ProgressBar aria-label="Upload" value={50} />)
 
     expect([classesOf(bar), classesOf(fillOf(bar))]).toEqual([
-      expect.arrayContaining([
-        'bg-grey-500',
-        'dark:bg-grey-500',
-        'dark:ring-grey-400'
-      ]),
-      expect.arrayContaining(['bg-accent', 'dark:bg-accent-dark'])
+      expect.arrayContaining(['bg-track', 'ring-1', 'ring-progress-ring']),
+      expect.arrayContaining(['bg-accent'])
     ])
+    expect(classesOf(bar).filter(name => name.startsWith('dark:'))).toEqual([])
   })
 })

@@ -20,7 +20,6 @@ A control label is a label for a form control component (e.g. switch, checkbox, 
 
 <Canvas of={ControlLabelStories.LeftLabel} />
 
-
 ## Attributes
 
 <table>
@@ -36,7 +35,7 @@ A control label is a label for a form control component (e.g. switch, checkbox, 
       <td>-</td>
     </tr>
     <tr>
-      <td>hintText</td>
+      <td>hint</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
@@ -47,13 +46,16 @@ A control label is a label for a form control component (e.g. switch, checkbox, 
     </tr>
     <tr>
       <td>position</td>
-      <td>`"left" | "right"`</td>
-      <td>`"right"`</td>
+      <td>`"start" | "end"`</td>
+      <td>`"end"`</td>
     </tr>
     <tr>
-      <td>varticalAlign</td>
+      <td>verticalAlign</td>
       <td>`"top" | "middle" | "bottom"`</td>
       <td>`"top"`</td>
     </tr>
   </tbody>
 </table>
+
+`"left"` and `"right"` are the old values of `position`. They still work, as
+`"start"` and `"end"`, but are deprecated and will be removed in 3.0.

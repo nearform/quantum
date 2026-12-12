@@ -8,8 +8,14 @@
     "moduleResolution": "bundler",
     "declaration": true,
     "sourceMap": true,
+    "inlineSources": true,
     "paths": {}
   },
   "include": [],
-  "files": ["src/index.ts", "src/tailwind-plugin.ts", "src/theme-init.ts"]
+  "files": [
+    "src/index.ts",
+    "src/tailwind-plugin.ts",
+    "src/theme-init.ts",
+    "src/icons.ts"
+  ]
 }

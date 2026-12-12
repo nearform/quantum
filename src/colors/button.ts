@@ -3,27 +3,21 @@ import { accent } from './accent.ts'
 import { background } from './background.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
+import { disabled } from './disabled.ts'
 
 export const button = {
   primary: {
     DEFAULT: accent.DEFAULT,
     dark: accent.dark,
     hover: {
-      DEFAULT: accent.hover.DEFAULT,
-      dark: accent.hover.dark
+      DEFAULT: colors.brand['80'],
+      dark: colors.brand['30']
     },
     focus: {
-      DEFAULT: accent.focus.DEFAULT,
-      dark: accent.focus.dark
+      DEFAULT: accent.DEFAULT,
+      dark: accent.dark
     },
-    disabled: {
-      DEFAULT: background.subtle.DEFAULT,
-      dark: background.subtle.dark
-    },
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   secondary: {
     DEFAULT: '#FFF',
@@ -36,10 +30,7 @@ export const button = {
       DEFAULT: background.alt.DEFAULT,
       dark: background.alt.dark
     },
-    disabled: {
-      DEFAULT: background.subtle.DEFAULT,
-      dark: background.subtle.dark
-    },
+    disabled: { ...disabled.fill },
     border: {
       DEFAULT: border.DEFAULT,
       dark: border.dark,
@@ -47,19 +38,16 @@ export const button = {
         DEFAULT: border.hover.DEFAULT,
         dark: border.hover.dark
       },
-      focus: {
-        DEFAULT: border.DEFAULT,
-        dark: border.focus.dark
-      },
-      disabled: {
-        DEFAULT: border.subtle.DEFAULT,
-        dark: border.subtle.dark
-      },
-      selected: {
-        DEFAULT: colors.grey['100'],
-        dark: background.subtle.dark
-      }
+      disabled: { ...disabled.border }
     }
+  },
+  separator: {
+    DEFAULT: border.subtle.DEFAULT,
+    dark: border.dark
+  },
+  link: {
+    DEFAULT: 'currentColor',
+    dark: '#FFF'
   },
   tertiary: {
     hover: {
@@ -69,61 +57,45 @@ export const button = {
     focus: {
       DEFAULT: background.DEFAULT,
       dark: colors.blue['900']
-    },
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
     }
   },
   success: {
     DEFAULT: colors.green['600'],
+    foreground: {
+      DEFAULT: '#fff',
+      dark: '#fff'
+    },
     hover: {
       DEFAULT: colors.green['700']
     },
     focus: {
       DEFAULT: colors.green['800']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   warning: {
     DEFAULT: feedback.warning.DEFAULT,
+    foreground: {
+      DEFAULT: colors.grey['900'],
+      dark: colors.grey['900']
+    },
     hover: {
       DEFAULT: colors.yellow['400']
     },
     focus: {
       DEFAULT: colors.yellow['400']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   },
   danger: {
     DEFAULT: feedback.error.DEFAULT,
-    hover: {
-      DEFAULT: colors.red['700']
+    foreground: {
+      DEFAULT: '#fff',
+      dark: '#fff'
     },
-    focus: {
+    hover: {
       DEFAULT: colors.red['800']
     },
-    disabled: {
-      DEFAULT: colors.grey['50'],
-      dark: background.subtle.dark
-    },
-    selected: {
-      DEFAULT: colors.grey['100'],
-      dark: background.subtle.dark
-    }
+    disabled: { ...disabled.fill }
   }
 }

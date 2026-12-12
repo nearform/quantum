@@ -17,6 +17,6 @@ describe('Chip className', () => {
 
     expect(classes).toContain('ml-2')
     expect(classes).toContain('border-2')
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:focus-ring')
   })
 })

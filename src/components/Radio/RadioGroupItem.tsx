@@ -2,7 +2,7 @@ import * as React from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import { assertsInvalid, cn } from '../../lib/utils.ts'
 import { cva } from 'class-variance-authority'
-import { BsCircleFill } from '../../assets/index.ts'
+import { BsCircleFill } from 'react-icons/bs'
 import {
   ChoiceItem,
   resolveAriaInvalid,
@@ -14,7 +14,7 @@ interface RadioGroupItemProps extends React.ComponentPropsWithoutRef<
 > {
   label?: React.ReactNode
   /** Hint for this option alone, announced with the radio it belongs to. */
-  description?: React.ReactNode
+  hint?: React.ReactNode
 }
 
 /**
@@ -26,30 +26,27 @@ interface RadioGroupItemProps extends React.ComponentPropsWithoutRef<
 const radioVariant = cva(
   [
     [
+      'quantum-reset',
       'h-5 w-5',
       'rounded-full',
       'border-[0.533px]',
       'bg-background-alt',
-      'disabled:opacity-50',
+      'cursor-pointer',
       'disabled:cursor-not-allowed',
-      'text-foreground-inverse',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen',
-      'dark:focus-visible:shadow-brandGreen10'
+      'disabled:bg-disabled-fill',
+      'disabled:border-disabled-border',
+      'enabled:text-control-indicator',
+      'disabled:text-disabled-foreground',
+      'focus-visible:focus-ring'
     ],
-    ['data-[state=checked]:bg-border'],
-    ['dark:bg-background-alt-dark', 'dark:data-[state=checked]:bg-border-dark']
+    ['enabled:data-[state=checked]:bg-border']
   ],
   {
     variants: {
       /** Driven by the radio's own `aria-invalid`. See `Checkbox`. */
       invalid: {
-        true: ['border-feedback-error', 'dark:border-red-400'],
-        false: [
-          'border-border',
-          'data-[state=checked]:border-border',
-          'dark:border-border-dark'
-        ]
+        true: ['enabled:border-feedback-error-border'],
+        false: ['border-border', 'enabled:data-[state=checked]:border-border']
       }
     },
     defaultVariants: {
@@ -74,7 +71,7 @@ const RadioGroupItem = React.forwardRef<
     {
       className,
       label,
-      description,
+      hint,
       id,
       'aria-describedby': ariaDescribedBy,
       'aria-invalid': ownAriaInvalid,
@@ -85,7 +82,8 @@ const RadioGroupItem = React.forwardRef<
     const group = useChoiceGroup()
     const generatedId = React.useId()
     const controlId = id ?? generatedId
-    const descriptionId = `${controlId}-description`
+    const descriptionId = `${controlId}-hint`
+    const disabled = props.disabled ?? group?.disabled
 
     // One resolved value behind both the attribute and the border, so an
     // option cannot announce one state and render the other.
@@ -94,7 +92,7 @@ const RadioGroupItem = React.forwardRef<
       Boolean(group?.invalid)
     )
     const describedBy =
-      [ariaDescribedBy, description ? descriptionId : undefined]
+      [ariaDescribedBy, hint ? descriptionId : undefined]
         .filter(Boolean)
         .join(' ') || undefined
 
@@ -103,9 +101,9 @@ const RadioGroupItem = React.forwardRef<
         controlId={controlId}
         descriptionId={descriptionId}
         label={label}
-        description={description}
-        disabled={props.disabled ?? group?.disabled}
-        labelPosition={group?.labelPosition ?? 'right'}
+        hint={hint}
+        disabled={disabled}
+        labelPosition={group?.labelPosition ?? 'end'}
       >
         <RadioGroupPrimitive.Item
           ref={ref}
@@ -117,6 +115,7 @@ const RadioGroupItem = React.forwardRef<
           aria-describedby={describedBy}
           aria-invalid={ariaInvalid}
           {...props}
+          disabled={disabled}
         >
           <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
             <BsCircleFill

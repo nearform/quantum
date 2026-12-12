@@ -14,6 +14,8 @@ import {
   AccordionItem,
   AccordionTrigger
 } from '../src/components/Accordion'
+import { background } from '../src/colors/background'
+import { feedback } from '../src/colors/feedback'
 import { Avatar } from '../src/components/Avatar'
 import { Badge } from '../src/components/Badge'
 import { ButtonGroup } from '../src/components/ButtonGroup'
@@ -97,7 +99,7 @@ describe('Input accessibility', () => {
       <Input
         type="text"
         variant="primary"
-        labelText="Full name"
+        label="Full name"
         onClear={() => {}}
       />
     )
@@ -113,15 +115,15 @@ describe('Input accessibility', () => {
         type="text"
         variant="primary"
         id="email"
-        helpText="We never share it"
+        hint="We never share it"
         onClear={() => {}}
       />
     )
 
     const input = openingTag(html, 'input')
-    expect(attribute(input, 'aria-describedby')).toBe('email-helptext')
+    expect(attribute(input, 'aria-describedby')).toBe('email-field-hint')
     expect(attribute(input, 'aria-labelledby')).toBeUndefined()
-    expect(html).toContain('id="email-helptext"')
+    expect(html).toContain('id="email-field-hint"')
   })
 
   it('keeps a caller-supplied description alongside its own', () => {
@@ -130,14 +132,14 @@ describe('Input accessibility', () => {
         type="text"
         variant="primary"
         id="email"
-        helpText="We never share it"
+        hint="We never share it"
         aria-describedby="policy"
         onClear={() => {}}
       />
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy email-helptext'
+      'policy email-field-hint'
     )
   })
 
@@ -160,7 +162,7 @@ describe('Password accessibility', () => {
   })
 
   it('associates its label with the field when no id is supplied', () => {
-    const html = renderToStaticMarkup(<Password labelText="Password" />)
+    const html = renderToStaticMarkup(<Password label="Password" />)
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
     expect(labelFor).toBeTruthy()
@@ -188,7 +190,7 @@ describe('DateInput accessibility', () => {
   })
 
   it('associates its label with the field when no id is supplied', () => {
-    const html = renderToStaticMarkup(<DateInput labelText="Start date" />)
+    const html = renderToStaticMarkup(<DateInput label="Start date" />)
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
     expect(labelFor).toBeTruthy()
@@ -197,15 +199,11 @@ describe('DateInput accessibility', () => {
 
   it('describes the field with its format, then its help text', () => {
     const html = renderToStaticMarkup(
-      <DateInput
-        id="start"
-        helpText="Your first day"
-        aria-describedby="policy"
-      />
+      <DateInput id="start" hint="Your first day" aria-describedby="policy" />
     )
 
     expect(attribute(openingTag(html, 'input'), 'aria-describedby')).toBe(
-      'policy start-format start-helptext'
+      'policy start-format start-field-hint'
     )
     expect(openingTag(html, 'span', 'id="start-format"')).toContain('sr-only')
     expect(html).toContain('>DD/MM/YYYY</span>')
@@ -219,10 +217,10 @@ describe('DateInput accessibility', () => {
     expect(html).toContain('>For example, 15/06/2024</span>')
   })
 
-  it('marks the error variant invalid unless told otherwise', () => {
-    const invalid = renderToStaticMarkup(<DateInput variant="error" />)
+  it('marks an invalid field invalid unless told otherwise', () => {
+    const invalid = renderToStaticMarkup(<DateInput invalid />)
     const overridden = renderToStaticMarkup(
-      <DateInput variant="error" aria-invalid="spelling" />
+      <DateInput invalid aria-invalid="spelling" />
     )
     const valid = renderToStaticMarkup(<DateInput />)
 
@@ -239,7 +237,7 @@ describe('DateInput accessibility', () => {
 describe('Textarea accessibility', () => {
   it('associates its label with the field when no id is supplied', () => {
     const html = renderToStaticMarkup(
-      <Textarea variant="primary" labelText="Message" />
+      <Textarea variant="primary" label="Message" />
     )
 
     const labelFor = attribute(openingTag(html, 'label'), 'for')
@@ -252,13 +250,13 @@ describe('Textarea accessibility', () => {
       <Textarea
         variant="primary"
         id="bio"
-        labelText="Bio"
-        helpText="Up to 200 characters"
+        label="Bio"
+        hint="Up to 200 characters"
       />
     )
 
     const textarea = openingTag(html, 'textarea')
-    expect(attribute(textarea, 'aria-describedby')).toBe('bio-helptext')
+    expect(attribute(textarea, 'aria-describedby')).toBe('bio-field-hint')
     expect(attribute(textarea, 'aria-labelledby')).toBeUndefined()
   })
 })
@@ -428,8 +426,8 @@ describe('Badge accessibility', () => {
         ) ?? ''
 
       expect(classes).toContain('text-foreground')
-      expect(classes).toContain('dark:text-foreground-dark')
-      expect(classes).toMatch(/(?:^| )bg-[a-z]+-50(?: |$)/)
+      expect(classes).not.toMatch(/dark:text-/)
+      expect(classes).toContain(`bg-feedback-${variant}-subtle`)
       expect(classes).toMatch(/(?:^| )border-[a-z][a-z0-9-]*(?: |$)/)
     }
   })
@@ -453,8 +451,8 @@ describe('Badge accessibility', () => {
           'class'
         ) ?? ''
 
-      expect(classes).toContain('dark:bg-background-dark')
-      expect(classes).not.toMatch(/dark:bg-[a-z]+-900/)
+      expect(classes).not.toMatch(/dark:bg-/)
+      expect(feedback[variant].subtle.dark).toBe(background.dark)
     }
   })
 
@@ -486,8 +484,8 @@ describe('Badge accessibility', () => {
 
     expect(classes).toContain('bg-background')
     expect(classes).toContain('border-border-subtle')
-    expect(classes).toContain('dark:bg-background-dark')
-    expect(classes).toContain('dark:text-foreground-dark')
+    expect(classes).toContain('text-foreground')
+    expect(classes).not.toMatch(/dark:/)
   })
 })
 
@@ -724,7 +722,7 @@ describe('IconButton accessibility', () => {
         'class'
       ) ?? ''
 
-    expect(classes).toContain('focus-visible:shadow-brandGreen')
+    expect(classes).toContain('focus-visible:focus-ring')
   })
 
   /**
@@ -813,7 +811,7 @@ describe('Link accessibility', () => {
     )
 
     expect(attribute(openingTag(html, 'a'), 'class')).toContain(
-      'focus-visible:shadow-brandGreen'
+      'focus-visible:focus-ring'
     )
   })
 })
@@ -822,7 +820,7 @@ describe('Pagination accessibility', () => {
   const html = renderToStaticMarkup(
     <Pagination
       currentPage={2}
-      setCurrentPage={() => {}}
+      onPageChange={() => {}}
       numberOfItemsPerPage={10}
       totalNumberOfFilteredItems={50}
     />
@@ -875,7 +873,7 @@ describe('Pagination accessibility', () => {
 
 describe('StepsIndicator accessibility', () => {
   const html = renderToStaticMarkup(
-    <StepsIndicator length={4} selectedIndex={1} />
+    <StepsIndicator length={4} selectedIndex={1} onClick={() => {}} />
   )
 
   it('exposes the dots as one named group', () => {
@@ -908,8 +906,27 @@ describe('StepsIndicator accessibility', () => {
 
   it('keeps a focus indicator on each step', () => {
     expect(attribute(openingTag(html, 'button'), 'class')).toContain(
-      'focus-visible:outline-2'
+      'focus-visible:focus-ring'
     )
+  })
+})
+
+describe('StepsIndicator without onClick', () => {
+  const html = renderToStaticMarkup(
+    <StepsIndicator length={4} selectedIndex={1} />
+  )
+
+  it('renders no focusable dots', () => {
+    expect(openingTags(html, 'button')).toHaveLength(0)
+  })
+
+  it('hides the dots and announces the current step once', () => {
+    expect(html.match(/<span aria-hidden="true"/g)).toHaveLength(4)
+    expect(html).toContain('<span class="sr-only">Step 2 of 4</span>')
+  })
+
+  it('drops the hover style that suggests the dots are clickable', () => {
+    expect(html).not.toContain('hover:')
   })
 })
 
@@ -946,7 +963,7 @@ describe('WebsiteFooter accessibility', () => {
     const classes = attribute(openingTag(html, 'div', 'text-'), 'class') ?? ''
 
     expect(classes).toContain('text-foreground-muted')
-    expect(classes).toContain('dark:text-foreground-muted-dark')
+    expect(classes).not.toMatch(/dark:text-/)
     expect(classes).not.toContain('text-foreground-subtle')
   })
 })
@@ -1027,7 +1044,7 @@ describe('FormGroup accessibility', () => {
 
   it('describes the control with its hint rather than naming it', () => {
     const html = renderToStaticMarkup(
-      <FormGroup controlId="email" description="We never share it">
+      <FormGroup controlId="email" hint="We never share it">
         <Label>Email</Label>
         <input type="email" />
         <FieldDescription />
@@ -1078,7 +1095,7 @@ describe('FormGroup accessibility', () => {
     const html = renderToStaticMarkup(
       <FormGroup
         controlId="email"
-        description="We never share it"
+        hint="We never share it"
         error="Enter a valid address"
       >
         <input type="email" />
@@ -1096,7 +1113,7 @@ describe('FormGroup accessibility', () => {
 
   it('shows the hint again once the error clears', () => {
     const html = renderToStaticMarkup(
-      <FormGroup controlId="email" description="We never share it">
+      <FormGroup controlId="email" hint="We never share it">
         <input type="email" />
         <FieldDescription />
         <FieldError />
@@ -1334,7 +1351,7 @@ describe('focus indicators', () => {
     const html = renderToStaticMarkup(<Checkbox />)
 
     expect(attribute(openingTag(html, 'button'), 'class')).toContain(
-      'focus-visible:shadow-brandGreen'
+      'focus-visible:focus-ring'
     )
   })
 
@@ -1346,7 +1363,7 @@ describe('focus indicators', () => {
     )
 
     expect(attribute(openingTag(html, 'button'), 'class')).toContain(
-      'focus-visible:shadow-brandGreen'
+      'focus-visible:focus-ring'
     )
   })
 
@@ -1360,7 +1377,7 @@ describe('focus indicators', () => {
     )
 
     expect(attribute(openingTag(html, 'button'), 'class')).toContain(
-      'focus-visible:shadow-brandGreen'
+      'focus-visible:focus-ring'
     )
   })
 
@@ -1368,8 +1385,8 @@ describe('focus indicators', () => {
     const html = renderToStaticMarkup(<ButtonGroup>{null}</ButtonGroup>)
     const classes = attribute(openingTag(html, 'div'), 'class') ?? ''
 
-    expect(classes).toContain('[&>*:focus-visible]:shadow-brandGreen')
-    expect(classes).not.toContain('[&>*:focus]:shadow-brandGreen')
+    expect(classes).toContain('[&>*:focus-visible]:focus-ring')
+    expect(classes).not.toContain('[&>*:focus]:focus-ring')
   })
 })
 
@@ -1546,7 +1563,7 @@ describe('CheckboxGroup accessibility', () => {
 
   it('describes the group with its hint', () => {
     const html = renderToStaticMarkup(
-      <CheckboxGroup legend="Contact" description="Select all that apply">
+      <CheckboxGroup legend="Contact" hint="Select all that apply">
         <CheckboxGroupItem value="email" label="Email" />
       </CheckboxGroup>
     )
@@ -1596,7 +1613,7 @@ describe('CheckboxGroup accessibility', () => {
     const html = renderToStaticMarkup(
       <CheckboxGroup
         legend="Contact"
-        description="Select all that apply"
+        hint="Select all that apply"
         error="Choose at least one"
       >
         <CheckboxGroupItem value="email" label="Email" />
@@ -1650,7 +1667,7 @@ describe('CheckboxGroup accessibility', () => {
         <CheckboxGroupItem
           value="push"
           label="Push notification"
-          description="Requires the mobile app"
+          hint="Requires the mobile app"
         />
       </CheckboxGroup>
     )
@@ -1729,7 +1746,7 @@ describe('CheckboxGroup accessibility', () => {
 
     openingTags(html, 'button').forEach(button => {
       expect(attribute(button, 'aria-invalid')).toBeTruthy()
-      expect(button).toContain('border-feedback-error')
+      expect(button).toContain('border-feedback-error-border')
     })
 
     const valid = renderToStaticMarkup(
@@ -1851,13 +1868,13 @@ describe('RadioGroup accessibility', () => {
     expect(attribute(radio, 'aria-invalid')).toBe('true')
     // The border follows the attribute rather than the group, so the two
     // cannot come apart.
-    expect(radio).toContain('border-feedback-error')
+    expect(radio).toContain('border-feedback-error-border')
   })
 
   it('describes a single radio with the hint that belongs to it', () => {
     const html = renderToStaticMarkup(
       <RadioGroup legend="Delivery">
-        <Radio value="express" label="Express" description="Next working day" />
+        <Radio value="express" label="Express" hint="Next working day" />
       </RadioGroup>
     )
 

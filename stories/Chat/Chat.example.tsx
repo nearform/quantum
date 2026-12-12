@@ -45,7 +45,7 @@ function ChatDemo() {
   const [messages, setMessages] = useState(sampleMessages)
 
   return (
-    <ChatContainer className="h-[480px] w-[400px]">
+    <ChatContainer className="h-[480px] w-[400px] max-w-full">
       <ChatList className="flex-1">
         {messages.map(msg => (
           <ChatBubble

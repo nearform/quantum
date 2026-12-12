@@ -30,6 +30,12 @@ field when it is given an `onClear`. Giving it `type="search"` also puts a magni
 
 <Canvas of={InputStories.Search} />
 
+The magnifier can be swapped for another icon with `startSideChild`, or removed
+with `startSideChild={null}`. When the field has its own clear button (an
+`onClear`, `clearable` not `false`, and not `readOnly`), the browser's search
+clear button is hidden, so ours is the only one and it always calls `onClear`.
+Otherwise the browser's button is left to its default behaviour.
+
 ## Left Icon
 
 <Canvas of={InputStories.LeftIcon} />
@@ -37,7 +43,7 @@ field when it is given an `onClear`. Giving it `type="search"` also puts a magni
 ## Clear button
 
 The clear button is rendered when the field is given an `onClear`. Leave
-`onClear` out and there is no button; a `rightSideChild` is still shown, as
+`onClear` out and there is no button; an `endSideChild` is still shown, as
 decoration rather than a control.
 
 `clearable` decides when the button is shown:
@@ -57,11 +63,9 @@ to keep it on an empty field.
 
 ## Sizes
 
-Three heights: `sm` is 37px, `default` is 42px and `lg` is 48px.
-
-The first two come from the design file. `lg` is not in it — it is 48px
-because that is the height of a large [Button](?path=/docs/form-button--docs),
-so a large field and the button that submits it match.
+Three heights: `sm` is 36px, `default` is 40px and `lg` is 48px — `h-9`,
+`h-10` and `h-12` on Tailwind's spacing scale, the same three heights as
+[Button](?path=/docs/form-button--docs).
 
 The height is set on the field rather than added up out of padding and text, so
 it holds whatever font size the field inherits, and a disabled field — which
@@ -71,49 +75,37 @@ drops its border — is the same height as an enabled one.
 
 ### Matching the other form controls
 
-**The size names do not line up across components, so read the height, not the
-name.** An `Input` and a `Select` of the same height are `size="default"` and
-`size="lg"`; giving both `size="lg"` puts a 48px input beside a 42px select,
-and nothing will warn you.
+`Input`, `Password`, `DateInput`, `Select` and `NativeSelect` share one
+scale: the same `size`, or none, is the same height. Buttons name their sizes
+differently, so read the height rather than the name when a button joins the
+row.
 
-The measured heights, in a row:
+The heights, in a row:
 
 <table>
   <tbody>
     <tr>
       <td>Height</td>
-      <td>Input, Password</td>
-      <td>Select</td>
+      <td>Input, Password, DateInput</td>
+      <td>Select, NativeSelect</td>
       <td>Button, IconButton</td>
     </tr>
     <tr>
       <td>36px</td>
-      <td>-</td>
-      <td>-</td>
+      <td>`sm`</td>
+      <td>`sm`</td>
       <td>`xs`, `sm`</td>
     </tr>
     <tr>
-      <td>37px</td>
-      <td>`sm`</td>
-      <td>`sm` (its default)</td>
-      <td>-</td>
-    </tr>
-    <tr>
       <td>40px</td>
-      <td>-</td>
-      <td>-</td>
+      <td>`default` (its default)</td>
+      <td>`default` (its default)</td>
       <td>`md` (its default)</td>
-    </tr>
-    <tr>
-      <td>42px</td>
-      <td>`default`</td>
-      <td>`lg`</td>
-      <td>-</td>
     </tr>
     <tr>
       <td>48px</td>
       <td>`lg`</td>
-      <td>-</td>
+      <td>`lg`</td>
       <td>`lg`</td>
     </tr>
   </tbody>
@@ -122,33 +114,18 @@ The measured heights, in a row:
 The `Button` column holds for **every** button variant, not just `primary`,
 and [IconButton](?path=/docs/form-iconbutton--docs) shares it by construction:
 its box is square and the side is the `Button` height of the same name, so an
-icon button belongs in any row a button does.
-A button's height is arithmetic rather than a class — padding, line box and
-border — and `secondary` is the one variant with a border, so the compound
-variants in `Button` take its 2px back out of its padding to keep it level:
-`secondary lg` is `py-2.5` where `primary lg` is `py-3`, and `border-box`
-counts the difference. Read off the class lists that looks like a 4px
-discrepancy; measured, both are 48px. `Button`'s **Sizes** story asserts it in
-the browser on every CI run, so a variant that gains a border, or a compound
-dropped as redundant, fails rather than quietly moving one button in a row.
+icon button belongs in any row a button does. Every control sets its height
+with an `h-*` class and pads only horizontally, so a border — `secondary`'s, or
+a field's — is counted inside the height and cannot change it. `Button`'s
+**Sizes** story asserts that in the browser on every CI run.
 
-So the pairs that line up are:
-
-- **37px** — `Input size="sm"` with `Select size="sm"`
-- **42px** — `Input size="default"` with `Select size="lg"`
-- **48px** — `Input size="lg"` with `Button size="lg"`, which is the only field
-  and button that meet exactly; a 42px field beside a 40px `Button size="md"`
-  is 2px out, and `Select` has no 48px tier
-
-Two components defaulting to different ends of the same pair is the trap worth
-knowing about: an `Input` with no `size` is 42px and a `Select` with no `size`
-is 37px, so a form that leaves both alone is already misaligned. Set `size`
-explicitly on every control in a row.
+A form that leaves `size` off every control is aligned: fields default to
+40px and buttons to `md`, which is also 40px.
 
 ## Icons
 
 The leading icon is drawn at 16×16 and the clear icon at 12×12, and the field
-sizes both of them, so an icon passed as `leftSideChild` or `rightSideChild`
+sizes both of them, so an icon passed as `startSideChild` or `endSideChild`
 comes out at the size the design specifies rather than at the `1em` that
 `react-icons` defaults to.
 
@@ -173,8 +150,8 @@ overruling it anyway.
     </tr>
     <tr>
       <td>variant</td>
-      <td>`'primary' | 'error' | 'success'`</td>
-      <td>-</td>
+      <td>`'primary' | 'success'`</td>
+      <td>`'primary'`</td>
     </tr>
     <tr>
       <td>size</td>
@@ -202,22 +179,32 @@ overruling it anyway.
       <td>`'Clear input'`</td>
     </tr>
     <tr>
-      <td>labelText</td>
+      <td>label</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>helpText</td>
-      <td>`string`</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td>leftSideChild</td>
+      <td>hint</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
     <tr>
-      <td>rightSideChild</td>
+      <td>invalid</td>
+      <td>`boolean`</td>
+      <td>`true` when `error` is set or `aria-invalid` asserts it</td>
+    </tr>
+    <tr>
+      <td>error</td>
+      <td>`ReactNode`</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>startSideChild</td>
+      <td>`ReactNode`</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>endSideChild</td>
       <td>`ReactNode`</td>
       <td>-</td>
     </tr>
@@ -227,20 +214,25 @@ overruling it anyway.
       <td>-</td>
     </tr>
     <tr>
-      <td>leftSideClassName</td>
+      <td>startSideClassName</td>
       <td>`string`</td>
       <td>-</td>
     </tr>
   </tbody>
 </table>
 
+`leftSideChild`, `rightSideChild` and `leftSideClassName` are the old names for
+`startSideChild`, `endSideChild` and `startSideClassName`. They still work, but
+are deprecated and will be removed in 3.0. If both names are passed, the new one
+wins.
+
 ## Dark mode
 
 The `error` and `success` variants drop their `-50` fill to
-`background-alt-dark` — the surface the resting field already uses — and the
+dark `background-alt` — the surface the resting field already uses — and the
 border and text take the dark half of their descriptor. The light weights are
 picked against a white page and do not survive a black one: `feedback-error` is
-1.80:1 on `background-alt-dark`, so the field that says something is wrong would
+1.80:1 on dark `background-alt`, so the field that says something is wrong would
 be the one you could not read.
 
 ## Accessibility
@@ -248,11 +240,11 @@ be the one you could not read.
 - The clear button has no text, so it carries an accessible name of its own.
   `clearLabel` renames it for its context — "Clear search" reads better than
   "Clear input" on a search field.
-- `labelText` is associated with the field, and `helpText` describes it rather
+- `label` is associated with the field, and `hint` describes it rather
   than naming it. An `aria-describedby` you pass in is kept alongside the help
   text rather than replaced by it.
 - Both icons are hidden from assistive technology. An icon passed in as
-  `leftSideChild` or `rightSideChild` should be too — it repeats what the label
+  `startSideChild` or `endSideChild` should be too — it repeats what the label
   already says.
 
 ## Usage

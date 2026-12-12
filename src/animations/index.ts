@@ -9,8 +9,14 @@ export default {
       to: { height: '0' }
     },
     progressIndeterminate: {
-      from: { transform: 'translateX(-100%)' },
-      to: { transform: 'translateX(250%)' }
+      from: {
+        transform:
+          'translateX(calc(-100% * var(--quantum-progress-direction, 1)))'
+      },
+      to: {
+        transform:
+          'translateX(calc(250% * var(--quantum-progress-direction, 1)))'
+      }
     }
   },
   animation: {

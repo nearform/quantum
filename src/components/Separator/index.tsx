@@ -6,12 +6,12 @@ import { cn } from '../../lib/utils.ts'
 type SeparatorOrientation = 'horizontal' | 'vertical'
 
 const separatorLineVariants = cva(
-  ['shrink-0', 'border-grey-300', 'dark:border-border-subtle-dark'],
+  ['box-border', 'shrink-0', 'border-separator'],
   {
     variants: {
       orientation: {
         horizontal: 'h-0 w-full border-t',
-        vertical: 'w-0 min-h-4 self-stretch border-l'
+        vertical: 'w-0 min-h-4 self-stretch border-s'
       }
     },
     defaultVariants: {
@@ -71,7 +71,7 @@ const Separator = React.forwardRef<
         orientation={orientation}
         aria-labelledby={decorative ? undefined : labelId}
         className={cn(
-          'flex items-center gap-3',
+          'box-border flex items-center gap-3 font-sans',
           orientation === 'horizontal'
             ? 'w-full flex-row'
             : 'flex-col self-stretch',
@@ -83,7 +83,7 @@ const Separator = React.forwardRef<
         <span
           id={labelId}
           data-separator-label=""
-          className="shrink-0 text-sm text-foreground-muted dark:text-foreground-muted-dark"
+          className="shrink-0 text-sm text-foreground-muted"
         >
           {label}
         </span>

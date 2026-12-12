@@ -1,13 +1,15 @@
 import { describe, expect, it } from '@jest/globals'
 
 import { accent } from '../src/colors/accent'
+import palette from '../src/colors'
 import { colors } from '../src/colors/base'
 import { background } from '../src/colors/background'
 import { border } from '../src/colors/border'
 import { button } from '../src/colors/button'
 import { feedback } from '../src/colors/feedback'
 import { foreground } from '../src/colors/foreground'
-import baseStyles from '../src/tailwind-base'
+import baseStyles, { DARK_THEME, LIGHT_THEME } from '../src/tailwind-base'
+import { severityIcons, type Severity } from '../src/lib/severity'
 import theme from '../src/theme'
 
 /**
@@ -101,7 +103,7 @@ describe('body-text tokens against every surface', () => {
  * than a requirement, for the disabled control text 1.4.3 exempts.
  *
  * Only the two surfaces it is rendered on are checked. It is 2.13:1 on
- * `background-alt-dark` and does not belong there at all — that gap is what
+ * dark `background-alt` and does not belong there at all — that gap is what
  * scopes the token, so holding the whole of `background` to 3:1 would be
  * asserting a rule the palette does not keep. The dark pairing it does keep has
  * almost no room (3.01:1), which is the point: a nudge to either end of it is a
@@ -128,6 +130,15 @@ describe('foreground-subtle as a non-text token', () => {
     expect(luminance(foreground.subtle.DEFAULT)).toBeGreaterThan(
       luminance(foreground.muted.DEFAULT)
     )
+  })
+})
+
+describe('Calendar outside-month days', () => {
+  it.each([
+    ['light', colors.grey['500'], background.surface.DEFAULT],
+    ['dark', colors.grey['400'], background.surface.dark]
+  ])('clear AA on the calendar surface in %s mode', (_mode, fg, surface) => {
+    expect(ratioOf(fg, surface)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 })
 
@@ -195,13 +206,13 @@ describe('feedback descriptors in dark mode', () => {
 /**
  * A control's edge is what WCAG 1.4.11 holds to 3:1. In dark mode Checkbox,
  * Radio, a secondary Button and the outline of Input, Textarea and Select
- * all draw `border-dark`, and a hovered secondary Button draws its hover.
+ * all draw dark `border`, and a hovered secondary Button draws its hover.
  *
- * Checked Checkbox and Radio also fill with `border-dark` under a
+ * Checked Checkbox and Radio also fill with dark `border` under a
  * `foreground-inverse` tick or dot, so the token cannot simply be lightened
  * until the edge is comfortable: the glyph drawn on it is held here too.
  *
- * `background-alt-dark` is left out of the sweep: it is the fill of an
+ * dark `background-alt` is left out of the sweep: it is the fill of an
  * unchecked box and of a field. It is also a selected table row, where a
  * Checkbox lifts its edge to `grey-400`, held below.
  */
@@ -210,7 +221,7 @@ describe('control edges in dark mode', () => {
     ([name]) => !name.startsWith('background-alt')
   )
 
-  it.each(surfaces)('keeps border-dark at 3:1 on %s', (_name, surface) => {
+  it.each(surfaces)('keeps the dark border at 3:1 on %s', (_name, surface) => {
     expect(ratioOf(border.dark, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 
@@ -388,13 +399,23 @@ describe('a surface is distinguishable from the page it sits on', () => {
 
 describe('the focus indicator', () => {
   const ring = {
-    light: baseStyles[':root']['--quantum-focus-ring'],
-    dark: baseStyles['.dark']['--quantum-focus-ring']
+    light: colors.brand[100],
+    dark: palette.white.DEFAULT
   } as const
 
+  it('draws the contrast ring from brand-100 and white', () => {
+    const block = (selector: string) =>
+      (baseStyles as unknown as Record<string, Record<string, string>>)[
+        selector
+      ]
+
+    expect(block(LIGHT_THEME)['--color-focus-ring-edge']).toBe(ring.light)
+    expect(block(DARK_THEME)['--color-focus-ring-edge']).toBe(ring.dark)
+  })
+
   it('keeps the brand green halo inside the contrast ring', () => {
-    expect(theme.boxShadow.brandGreen).toBe(
-      `0px 0px 0px 4px ${colors.brandGreen[100]}, 0px 0px 0px 6px var(--quantum-focus-ring, ${ring.light})`
+    expect(theme.boxShadow.focus).toBe(
+      `0px 0px 0px 4px var(--color-focus-ring-halo, ${colors.brandAlt[100]}), 0px 0px 0px 6px var(--color-focus-ring-edge, ${ring.light})`
     )
   })
 
@@ -410,9 +431,75 @@ describe('the focus indicator', () => {
   it.each(surfaceCases('dark'))(
     'clears 3:1 with the dark mode halo on %s',
     (_name, surface) => {
-      expect(ratioOf(colors.brandGreen[10], surface)).toBeGreaterThanOrEqual(
+      expect(ratioOf(colors.brandAlt[10], surface)).toBeGreaterThanOrEqual(
         AA_NON_TEXT
       )
+    }
+  )
+})
+
+describe('severity icons on the surfaces they are drawn on', () => {
+  const resolveColour = (name: string, mode: 'light' | 'dark') => {
+    let node: unknown = theme.colors
+    for (const part of name.split('-')) {
+      node = (node as Record<string, unknown>)[part]
+    }
+    if (typeof node === 'string') return node
+    const pair = node as { DEFAULT: string; dark?: string }
+    return mode === 'dark' && pair.dark ? pair.dark : pair.DEFAULT
+  }
+
+  const iconColour = (severity: Severity, mode: 'light' | 'dark') => {
+    const classes = severityIcons[severity].className.split(' ')
+    const light = classes.find(c => c.startsWith('text-'))!
+    const dark = classes.find(c => c.startsWith('dark:text-'))
+    const cls = mode === 'dark' && dark ? dark.slice('dark:'.length) : light
+    return resolveColour(cls.slice('text-'.length), mode)
+  }
+
+  const SURFACES_BY_COMPONENT: Record<
+    'Toast' | 'Notice',
+    Record<Severity, { light: string; dark: string }>
+  > = {
+    Toast: {
+      info: { light: colors.blue['50'], dark: background.dark },
+      success: { light: colors.green['50'], dark: background.dark },
+      warning: { light: colors.yellow['50'], dark: background.dark },
+      error: { light: colors.red['50'], dark: background.dark }
+    },
+    Notice: {
+      info: { light: background.DEFAULT, dark: background.dark },
+      success: { light: background.DEFAULT, dark: background.dark },
+      warning: { light: background.DEFAULT, dark: background.dark },
+      error: { light: background.DEFAULT, dark: background.dark }
+    }
+  }
+
+  const cases = Object.entries(SURFACES_BY_COMPONENT).flatMap(
+    ([component, bySeverity]) =>
+      Object.entries(bySeverity).flatMap(([severity, surface]) =>
+        (['light', 'dark'] as const).map(
+          mode =>
+            [
+              `${component} ${severity} in ${mode} mode`,
+              iconColour(severity as Severity, mode),
+              surface[mode]
+            ] as const
+        )
+      )
+  )
+
+  it.each(cases)('clears 3:1 for %s', (_case, icon, surface) => {
+    expect(ratioOf(icon, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
+  })
+
+  it.each([
+    ['light', foreground.inverse.DEFAULT, foreground.DEFAULT],
+    ['dark', foreground.inverse.dark, foreground.dark]
+  ])(
+    'clears 3:1 for filled Notice icons in %s mode',
+    (_mode, icon, surface) => {
+      expect(ratioOf(icon, surface)).toBeGreaterThanOrEqual(AA_NON_TEXT)
     }
   )
 })

@@ -53,22 +53,22 @@ export const Secondary: Story = {
 export const LeftIcon: Story = {
   args: {
     variant: 'primary',
-    leftSideChild: <BsChevronLeft />
+    startSideChild: <BsChevronLeft />
   }
 }
 
 export const RightIcon: Story = {
   args: {
     variant: 'secondary',
-    rightSideChild: <BsChevronRight />
+    endSideChild: <BsChevronRight />
   }
 }
 
 export const BothIcons: Story = {
   args: {
     variant: 'primary',
-    leftSideChild: <BsChevronLeft />,
-    rightSideChild: <BsChevronRight />
+    startSideChild: <BsChevronLeft />,
+    endSideChild: <BsChevronRight />
   }
 }
 

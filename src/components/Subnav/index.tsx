@@ -1,7 +1,14 @@
+'use client'
+
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
 import { cn } from '../../lib/utils.ts'
+import {
+  truncateText,
+  withTruncatedTitle,
+  wrapText
+} from '../../lib/textOverflow.tsx'
 
 const SubnavContext = React.createContext<
   React.Dispatch<React.SetStateAction<string | undefined>> | undefined
@@ -27,9 +34,9 @@ const Subnav = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
             ariaLabelledBy ?? (ariaLabel ? undefined : headingId)
           }
           className={cn(
-            'flex flex-col gap-4',
-            'bg-background-surface dark:bg-background-surface-dark',
-            'text-foreground dark:text-foreground-dark',
+            'box-border flex flex-col gap-4 font-sans leading-normal',
+            'bg-background-surface',
+            'text-foreground',
             className
           )}
           {...props}
@@ -64,7 +71,11 @@ const SubnavHeading = React.forwardRef<HTMLHeadingElement, SubnavHeadingProps>(
       <Comp
         ref={ref}
         id={headingId}
-        className={cn('text-sm font-semibold leading-normal', className)}
+        className={cn(
+          'quantum-reset text-sm font-semibold leading-normal',
+          wrapText,
+          className
+        )}
         {...props}
       >
         {children}
@@ -80,7 +91,10 @@ const SubnavList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn('flex flex-col gap-2 text-xs leading-normal', className)}
+    className={cn(
+      'quantum-reset flex flex-col gap-2 text-xs leading-normal',
+      className
+    )}
     {...props}
   />
 ))
@@ -104,6 +118,7 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
       asChild = false,
       active = false,
       'aria-current': ariaCurrent,
+      onPointerEnter,
       ...props
     },
     ref
@@ -113,14 +128,16 @@ const SubnavLink = React.forwardRef<HTMLAnchorElement, SubnavLinkProps>(
       <Comp
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
+        data-truncate=""
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         className={cn(
-          'inline-flex py-0.5',
+          'quantum-reset block w-fit max-w-full py-0.5',
+          truncateText,
           'rounded-sm',
           'cursor-pointer',
           'underline-offset-2 hover:underline',
           'aria-[current=page]:font-semibold',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}

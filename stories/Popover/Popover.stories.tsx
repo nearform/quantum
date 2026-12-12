@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, screen } from 'storybook/test'
 
 import {
   Popover,
@@ -6,7 +7,8 @@ import {
   PopoverTrigger,
   PopoverFooter,
   PopoverScrollArea,
-  PopoverHeader
+  PopoverHeader,
+  PopoverSeparator
 } from '@/components/Popover'
 
 import {
@@ -52,12 +54,45 @@ export const Default: Story = {
       <PopoverContent>
         <div className="space-y-1 pb-1">
           {items.map(({ label }) => (
-            <Link>{label}</Link>
+            <Link key={label}>{label}</Link>
           ))}
         </div>
       </PopoverContent>
     </Popover>
   )
+}
+
+const phoneLandscape = {
+  name: 'Phone landscape',
+  styles: { width: '667px', height: '375px' },
+  type: 'mobile'
+} as const
+
+export const ShortViewport: Story = {
+  render: props => (
+    <Popover {...props}>
+      <PopoverTrigger asChild>
+        <Button>Open Popover</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="space-y-1 pb-1">
+          {[...items, ...items].map(({ label }, index) => (
+            <Link key={index}>{label}</Link>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  ),
+  parameters: { viewport: { options: { phoneLandscape } } },
+  globals: { viewport: { value: 'phoneLandscape' } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open Popover' }))
+    const dialog = await screen.findByRole('dialog')
+    const { top, bottom } = dialog.getBoundingClientRect()
+    await expect(top).toBeGreaterThanOrEqual(0)
+    await expect(bottom).toBeLessThanOrEqual(window.innerHeight)
+    await expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight)
+  }
 }
 
 export const HeaderFooterAndScrollingContent: Story = {
@@ -74,11 +109,33 @@ export const HeaderFooterAndScrollingContent: Story = {
         <PopoverScrollArea className="h-40">
           <div className="space-y-1 pb-1">
             {items.map(({ label }) => (
-              <Link>{label}</Link>
+              <Link key={label}>{label}</Link>
             ))}
           </div>
         </PopoverScrollArea>
         <PopoverFooter>
+          <Link icon={BsBoxArrowLeft}>Sign out</Link>
+        </PopoverFooter>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export const WithVerticalSeparator: Story = {
+  render: props => (
+    <Popover {...props}>
+      <PopoverTrigger asChild>
+        <Button>Open Popover</Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <div className="space-y-1 pb-1">
+          {items.slice(0, 3).map(({ label }) => (
+            <Link key={label}>{label}</Link>
+          ))}
+        </div>
+        <PopoverFooter className="flex items-center gap-3">
+          <Link>Settings</Link>
+          <PopoverSeparator orientation="vertical" />
           <Link icon={BsBoxArrowLeft}>Sign out</Link>
         </PopoverFooter>
       </PopoverContent>

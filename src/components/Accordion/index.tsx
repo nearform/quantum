@@ -4,7 +4,7 @@ import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 import { cn } from '../../lib/utils.ts'
 
 const sizeVariants = cva('', {
@@ -32,7 +32,7 @@ const Accordion = React.forwardRef<
   <AccordionPrimitive.Root
     className={cn(
       sizeVariants({ size }),
-      'dark:bg-grey-900 bg-white w-full rounded-lg shadow-[0_2px_10px] shadow-black/5',
+      'box-border font-sans bg-background-surface text-foreground w-full rounded-lg shadow-raised',
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ const AccordionItem = React.forwardRef<
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Item
     className={cn(
-      'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-grey-200 dark:border-grey-700 last:border-0',
+      'first:mt-0 first:rounded-t-sm last:rounded-b-sm border-b border-border-subtle last:border-0',
       className
     )}
     {...props}
@@ -65,7 +65,7 @@ const AccordionHeader = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Header>
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Header
-    className={cn('flex font-semibold', className)}
+    className={cn('quantum-reset flex font-semibold', className)}
     {...props}
     ref={ref}
   >
@@ -92,8 +92,8 @@ const AccordionTrigger = React.forwardRef<
       <Heading>
         <AccordionPrimitive.Trigger
           className={cn(
-            'relative px-4 py-4 dark:text-white group flex flex-1 cursor-pointer items-center justify-between leading-none',
-            'focus-visible:z-10 focus-visible:outline-hidden focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+            'quantum-reset relative px-4 py-4 text-foreground group flex flex-1 cursor-pointer items-center justify-between leading-none',
+            'focus-visible:z-10 focus-visible:focus-ring',
             className
           )}
           {...props}
@@ -117,7 +117,7 @@ const AccordionContent = React.forwardRef<
 >(({ children, className, ...props }, ref) => (
   <AccordionPrimitive.Content
     className={cn(
-      'dark:text-white data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp overflow-hidden',
+      'text-foreground data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp overflow-hidden',
       'motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
       className
     )}

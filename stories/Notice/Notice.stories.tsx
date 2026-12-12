@@ -1,4 +1,11 @@
 import { useState } from 'react'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longUrl
+} from '../longContent'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Link, Notice } from '@/index'
@@ -68,6 +75,7 @@ export const Dismissible: Story = {
         ))}
         {dismissed.length > 0 && (
           <button
+            type="button"
             className="text-sm underline"
             onClick={() => setDismissed([])}
           >
@@ -108,7 +116,7 @@ export const WithTitle: Story = {
     title: 'Runs can’t start until this is set up',
     description: 'Fix the items below, then try again.',
     children: (
-      <ul className="list-disc pl-5">
+      <ul className="m-0 list-disc pl-5">
         <li>
           No API key. Add one in{' '}
           <Link href="#" variant="inline">
@@ -117,7 +125,7 @@ export const WithTitle: Story = {
           .
         </li>
         <li>
-          No checkout for <code>nearform/quantum</code>.{' '}
+          No checkout for <code className="font-mono">nearform/quantum</code>.{' '}
           <Link href="#" variant="inline">
             Clone it
           </Link>
@@ -138,10 +146,26 @@ export const TitleVariants: Story = {
           title="Scheduled maintenance"
           onDismiss={() => {}}
         >
-          <p>The service will be unavailable on Saturday from 02:00 UTC.</p>
-          <p>Save your work before then.</p>
+          <p className="m-0">
+            The service will be unavailable on Saturday from 02:00 UTC.
+          </p>
+          <p className="m-0">Save your work before then.</p>
         </Notice>
       ))}
     </div>
   )
+}
+
+export const LongContent: Story = {
+  render: () => (
+    <LongContentFrame>
+      <Notice variant="warning" title={longTitle} onDismiss={() => {}}>
+        Check {longUrl} before you continue.
+      </Notice>
+      <Notice variant="info">Your export is ready at {longUrl}</Notice>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

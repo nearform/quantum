@@ -21,6 +21,11 @@ type Story = StoryObj<typeof meta>
 // More on writing stories with args: https://storybook.js.org/docs/react/writing-stories/args
 export const Default: Story = {
   args: {
+    example: 'small'
+  }
+}
+export const Small: Story = {
+  args: {
     example: 'small',
     size: 'sm'
   }
@@ -42,7 +47,7 @@ export const Success: Story = {
 export const Error: Story = {
   args: {
     example: 'small',
-    variant: 'error'
+    invalid: true
   }
 }
 export const Long: Story = {

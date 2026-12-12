@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { BsGithub, BsGlobe } from 'react-icons/bs'
 import {
   WebsiteHeader,
@@ -27,29 +27,30 @@ const Logo = () => (
 
 export const WebsiteHeaderDemo = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuId = useId()
   return (
     <div className="w-full">
       <WebsiteHeader>
-        <WebsiteHeaderLogo href="#">
+        <WebsiteHeaderLogo href="#example">
           <Logo />
         </WebsiteHeaderLogo>
 
         <WebsiteHeaderNav aria-label="Main">
-          <WebsiteHeaderLink href="#" active>
+          <WebsiteHeaderLink href="#example" active>
             Docs
           </WebsiteHeaderLink>
-          <WebsiteHeaderLink href="#">Link 1</WebsiteHeaderLink>
+          <WebsiteHeaderLink href="#example">Link 1</WebsiteHeaderLink>
         </WebsiteHeaderNav>
 
         <WebsiteHeaderActions>
           <a
-            href="#"
+            href="#example"
             aria-label="GitHub"
-            className="text-foreground dark:text-foreground-dark"
+            className="flex text-foreground no-underline"
           >
             <BsGithub size={20} />
           </a>
-          <span className="inline-flex items-center rounded border border-border-subtle dark:border-border-subtle-dark px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted-dark">
+          <span className="inline-flex items-center rounded border border-border-subtle px-2 py-0.5 text-xs font-medium text-foreground-muted">
             npm
           </span>
           <Button size="sm">Get started</Button>
@@ -57,24 +58,29 @@ export const WebsiteHeaderDemo = () => {
 
         <WebsiteHeaderMenuButton
           open={menuOpen}
-          onClick={() => setMenuOpen(v => !v)}
+          onOpenChange={setMenuOpen}
+          menuId={menuId}
         />
       </WebsiteHeader>
 
-      <WebsiteHeaderMobileMenu open={menuOpen}>
-        <WebsiteHeaderLink href="#" active>
+      <WebsiteHeaderMobileMenu
+        id={menuId}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+      >
+        <WebsiteHeaderLink href="#example" active>
           Docs
         </WebsiteHeaderLink>
-        <WebsiteHeaderLink href="#">Link 1</WebsiteHeaderLink>
+        <WebsiteHeaderLink href="#example">Link 1</WebsiteHeaderLink>
         <div className="flex items-center gap-2 pt-2">
           <a
-            href="#"
+            href="#example"
             aria-label="GitHub"
-            className="text-foreground dark:text-foreground-dark"
+            className="flex text-foreground no-underline"
           >
             <BsGithub size={20} />
           </a>
-          <span className="inline-flex items-center rounded border border-border-subtle dark:border-border-subtle-dark px-2 py-0.5 text-xs font-medium text-foreground-subtle dark:text-foreground-muted-dark">
+          <span className="inline-flex items-center rounded border border-border-subtle px-2 py-0.5 text-xs font-medium text-foreground-muted">
             npm
           </span>
           <Button size="sm">Get started</Button>
@@ -87,7 +93,7 @@ export const WebsiteHeaderDemo = () => {
 export const WebsiteHeaderWithoutMobileMenuDemo = () => (
   <div className="w-full">
     <WebsiteHeader>
-      <WebsiteHeaderLogo href="#">
+      <WebsiteHeaderLogo href="#example">
         <Logo />
       </WebsiteHeaderLogo>
 
@@ -99,9 +105,9 @@ export const WebsiteHeaderWithoutMobileMenuDemo = () => (
           label="Change language"
         />
         <a
-          href="#"
+          href="#example"
           aria-label="GitHub"
-          className="text-foreground dark:text-foreground-dark"
+          className="flex text-foreground no-underline"
         >
           <BsGithub size={20} />
         </a>

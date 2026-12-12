@@ -56,7 +56,7 @@ const fieldClasses = (el: Element) =>
         'peer',
         'cursor-pointer',
         'appearance-none',
-        'pr-8',
+        'pe-8',
         'dark:[color-scheme:dark]'
       ].includes(cls)
   )
@@ -77,13 +77,19 @@ describe('NativeSelect', () => {
   it.each([
     [undefined, undefined],
     ['error', 'lg'],
-    ['success', 'sm']
+    ['success', 'sm'],
+    [undefined, 'default']
   ] as const)(
     'is drawn exactly like SelectTrigger (variant %p, size %p)',
     (variant, size) => {
       const native = selectIn(
         render(
-          <NativeSelect aria-label="Fruit" variant={variant} size={size}>
+          <NativeSelect
+            aria-label="Fruit"
+            variant={variant === 'error' ? undefined : variant}
+            invalid={variant === 'error'}
+            size={size}
+          >
             {options}
           </NativeSelect>
         )
@@ -94,7 +100,12 @@ describe('NativeSelect', () => {
 
       const trigger = render(
         <Select>
-          <SelectTrigger aria-label="Fruit" variant={variant} size={size} />
+          <SelectTrigger
+            aria-label="Fruit"
+            variant={variant === 'error' ? undefined : variant}
+            invalid={variant === 'error'}
+            size={size}
+          />
         </Select>
       ).querySelector('button')!
 
@@ -111,13 +122,17 @@ describe('NativeSelect', () => {
 
   it.each([
     [undefined, 'text-foreground'],
-    ['error', 'text-red-700'],
-    ['success', 'text-green-700']
+    ['error', 'text-feedback-error-strong'],
+    ['success', 'text-feedback-success-strong']
   ] as const)(
     'colours the chevron like the %p field text',
     (variant, colour) => {
       const el = render(
-        <NativeSelect aria-label="Fruit" variant={variant}>
+        <NativeSelect
+          aria-label="Fruit"
+          variant={variant === 'error' ? undefined : variant}
+          invalid={variant === 'error'}
+        >
           {options}
         </NativeSelect>
       )
@@ -125,7 +140,7 @@ describe('NativeSelect', () => {
     }
   )
 
-  it('fades the chevron with the field when disabled', () => {
+  it('greys the chevron with the field when disabled', () => {
     const el = render(
       <NativeSelect aria-label="Fruit" disabled>
         {options}
@@ -133,7 +148,9 @@ describe('NativeSelect', () => {
     )
     expect(selectIn(el).disabled).toBe(true)
     expect(selectIn(el).classList).toContain('peer')
-    expect(chevronIn(el)?.classList).toContain('peer-disabled:opacity-50')
+    expect(chevronIn(el)?.classList).toContain(
+      'peer-disabled:text-disabled-foreground'
+    )
   })
 
   it('shows a list box with no chevron and no fixed height when multiple', () => {
@@ -148,9 +165,9 @@ describe('NativeSelect', () => {
     expect(chevronIn(el)).toBeNull()
   })
 
-  it('opens the browser list in the dark scheme in dark mode', () => {
+  it('leaves the browser list scheme to the theme', () => {
     const el = render(<NativeSelect aria-label="Fruit">{options}</NativeSelect>)
-    expect(selectIn(el).classList).toContain('dark:[color-scheme:dark]')
+    expect(selectIn(el).className).not.toContain('color-scheme')
   })
 
   it('reports changes and forwards the ref', () => {

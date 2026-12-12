@@ -1,4 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle
+} from '../longContent'
 
 import { BsThreeDots } from '@/assets'
 import {
@@ -65,13 +71,6 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['md', 'sm'] }
   },
-  decorators: [
-    Story => (
-      <div className="rounded-lg bg-background-alt p-6 dark:bg-background-alt-dark">
-        <Story />
-      </div>
-    )
-  ],
   render: args => (
     <PageHeader {...args}>
       <PageHeaderTitle count="216 Results">Projects</PageHeaderTitle>
@@ -117,4 +116,38 @@ export const MobileWithBackLink: Story = {
     size: 'sm'
   },
   decorators: Mobile.decorators
+}
+
+export const LongContent: Story = {
+  render: args => (
+    <LongContentFrame className="">
+      <PageHeader {...args}>
+        <PageHeaderTitle count="216 Results">{longTitle}</PageHeaderTitle>
+        <PageHeaderActions>
+          <MoreOptions />
+        </PageHeaderActions>
+      </PageHeader>
+      <PageHeader {...args} size="md">
+        <PageHeaderTitle>Results</PageHeaderTitle>
+        <PageHeaderActions>
+          <SortAndShowControl
+            label="Sort by"
+            options={sortOptions}
+            defaultValue="alphabetical"
+          />
+          <SortAndShowControl
+            label="Show results per page"
+            options={[
+              { value: 'all', label: 'Every result on a single page' },
+              ...showOptions
+            ]}
+            defaultValue="all"
+          />
+        </PageHeaderActions>
+      </PageHeader>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
 }

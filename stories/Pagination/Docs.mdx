@@ -30,10 +30,15 @@ export const PaginationDemo = () => {
   return (
     <Pagination
       currentPage={currentPage}
-      setCurrentPage={setCurrentPage}
+      onPageChange={setCurrentPage}
       numberOfItemsPerPage={numberOfItemsPerPage}
       totalNumberOfFilteredItems={totalNumberOfFilteredItems}
     />
   )
 }
 ```
+
+`onPageChange` is called with the page number to show. Any `(page: number) => void`
+fits, so a state setter works as above and so does a router call such as
+`page => router.push("?page=" + page)`. `setCurrentPage` is the old name for the
+same prop; it still works but is deprecated and will be removed in 3.0.

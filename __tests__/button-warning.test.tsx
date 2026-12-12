@@ -6,6 +6,7 @@ import { IconButton } from '../src/components/IconButton'
 import { button } from '../src/colors/button'
 import { colors } from '../src/colors/base'
 import { feedback } from '../src/colors/feedback'
+import { switchesInDark } from './helpers/colorScheme'
 import { classesOf } from './helpers/markup'
 
 const AA_TEXT = 4.5
@@ -34,8 +35,9 @@ describe('warning Button', () => {
   })
 
   it('writes dark text on the yellow rather than white', () => {
-    expect(warning).toContain('text-grey-900')
-    expect(warning).not.toContain('text-white')
+    expect(warning).toContain('text-button-warning-foreground')
+    expect(button.warning.foreground.DEFAULT).toBe(text)
+    expect(button.warning.foreground.dark).toBe(text)
   })
 
   it.each([
@@ -59,11 +61,12 @@ describe('warning Button', () => {
   })
 
   it('uses the system focus ring, which stays visible next to the yellow', () => {
-    expect(warning).toContain('focus-visible:shadow-brandGreen')
+    expect(warning).toContain('focus-visible:focus-ring')
   })
 
-  it('gives its disabled state a dark background', () => {
-    expect(warning).toContain('dark:disabled:bg-button-warning-disabled-dark')
+  it('gives its disabled state a background that switches in dark mode', () => {
+    expect(warning).toContain('disabled:bg-button-warning-disabled')
+    expect(switchesInDark('bg-button-warning-disabled')).toBe(true)
   })
 
   it('reaches IconButton, which borrows the same variant', () => {

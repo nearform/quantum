@@ -2,25 +2,47 @@
 
 import * as React from 'react'
 import * as ToastPrimitive from '@radix-ui/react-toast'
+import { useDirection } from '@radix-ui/react-direction'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import {
-  BsCheckCircleFill,
-  BsExclamationCircleFill,
-  BsInfoCircleFill,
-  BsQuestionCircleFill,
-  BsXLg,
-  type IconType
-} from '../../assets/index.ts'
+import { BsXLg } from 'react-icons/bs'
+import { severityIcons } from '../../lib/severity.ts'
 import { cn } from '../../lib/utils.ts'
 
-const focusClasses = [
-  'outline-hidden',
-  'focus-visible:shadow-brandGreen',
-  'dark:focus-visible:shadow-brandGreen10'
-]
+const focusClasses = ['outline-hidden', 'focus-visible:focus-ring']
 
-const ToastProvider = ToastPrimitive.Provider
+const subscribeToDocumentDirection = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['dir', 'style', 'class']
+  })
+  return () => observer.disconnect()
+}
+
+const documentDirection = () =>
+  getComputedStyle(document.documentElement).direction
+
+const noDocumentDirection = () => undefined
+
+function ToastProvider({
+  swipeDirection,
+  ...props
+}: React.ComponentProps<typeof ToastPrimitive.Provider>) {
+  const contextDir = useDirection()
+  const documentDir = React.useSyncExternalStore(
+    subscribeToDocumentDirection,
+    documentDirection,
+    noDocumentDirection
+  )
+  const rtl = (documentDir ?? contextDir) === 'rtl'
+  return (
+    <ToastPrimitive.Provider
+      swipeDirection={swipeDirection ?? (rtl ? 'left' : 'right')}
+      {...props}
+    />
+  )
+}
 
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitive.Viewport>,
@@ -29,11 +51,12 @@ const ToastViewport = React.forwardRef<
   <ToastPrimitive.Viewport
     ref={ref}
     className={cn(
+      'quantum-reset',
       'pointer-events-none',
       'fixed',
       'bottom-0',
-      'right-0',
-      'z-[100]',
+      'inset-e-0',
+      'z-toast',
       'flex',
       'max-h-screen',
       'w-full',
@@ -52,6 +75,7 @@ ToastViewport.displayName = ToastPrimitive.Viewport.displayName
 
 const toastVariants = cva(
   [
+    'box-border',
     'pointer-events-auto',
     'grid',
     'grid-cols-[auto_minmax(0,1fr)_auto_auto]',
@@ -62,10 +86,10 @@ const toastVariants = cva(
     'border',
     'px-2',
     'py-1.5',
+    'font-sans',
     'text-xs',
     'text-foreground',
-    'dark:text-foreground-dark',
-    'shadow-sm',
+    'shadow-raised',
     'data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)',
     'data-[swipe=cancel]:translate-x-0',
     'data-[swipe=cancel]:transition-transform',
@@ -76,30 +100,10 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        success: [
-          'bg-green-50',
-          'border-feedback-success',
-          'dark:bg-background-dark',
-          'dark:border-feedback-success-dark'
-        ],
-        error: [
-          'bg-red-50',
-          'border-feedback-error',
-          'dark:bg-background-dark',
-          'dark:border-feedback-error-dark'
-        ],
-        warning: [
-          'bg-yellow-50',
-          'border-feedback-warning',
-          'dark:bg-background-dark',
-          'dark:border-feedback-warning-dark'
-        ],
-        info: [
-          'bg-blue-50',
-          'border-border',
-          'dark:bg-background-dark',
-          'dark:border-border-dark'
-        ]
+        success: ['bg-feedback-success-subtle', 'border-feedback-success'],
+        error: ['bg-feedback-error-subtle', 'border-feedback-error'],
+        warning: ['bg-feedback-warning-subtle', 'border-feedback-warning'],
+        info: ['bg-feedback-info-subtle', 'border-feedback-info']
       }
     },
     defaultVariants: {
@@ -109,26 +113,6 @@ const toastVariants = cva(
 )
 
 type ToastVariant = NonNullable<VariantProps<typeof toastVariants>['variant']>
-
-const toastIcons: Record<ToastVariant, { icon: IconType; className: string }> =
-  {
-    success: {
-      icon: BsCheckCircleFill,
-      className: 'text-feedback-success dark:text-feedback-success-dark'
-    },
-    error: {
-      icon: BsExclamationCircleFill,
-      className: 'text-feedback-error dark:text-feedback-error-dark'
-    },
-    warning: {
-      icon: BsQuestionCircleFill,
-      className: 'text-orange-400 dark:text-orange-300'
-    },
-    info: {
-      icon: BsInfoCircleFill,
-      className: 'text-blue-600 dark:text-blue-400'
-    }
-  }
 
 interface ToastProps
   extends
@@ -143,7 +127,7 @@ const Toast = React.forwardRef<
   ToastProps
 >(({ className, variant, icon, type, children, ...props }, ref) => {
   const resolved = variant ?? 'info'
-  const { icon: Icon, className: iconClassName } = toastIcons[resolved]
+  const { icon: Icon, className: iconClassName } = severityIcons[resolved]
 
   return (
     <ToastPrimitive.Root
@@ -158,7 +142,7 @@ const Toast = React.forwardRef<
           className={cn(
             'col-start-1',
             'row-start-1',
-            'mr-2',
+            'me-2',
             'flex',
             'shrink-0',
             'items-center',
@@ -182,7 +166,13 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn('col-start-2', 'row-start-1', 'font-medium', className)}
+    className={cn(
+      'col-start-2',
+      'row-start-1',
+      'font-medium',
+      'wrap-break-word',
+      className
+    )}
     {...props}
   />
 ))
@@ -197,8 +187,8 @@ const ToastDescription = React.forwardRef<
     className={cn(
       'col-start-2',
       'row-start-2',
+      'wrap-break-word',
       'text-foreground-muted',
-      'dark:text-foreground-muted-dark',
       className
     )}
     {...props}
@@ -213,9 +203,10 @@ const ToastAction = React.forwardRef<
   <ToastPrimitive.Action
     ref={ref}
     className={cn(
+      'quantum-reset',
       'col-start-3',
       'row-start-1',
-      'ml-4',
+      'ms-4',
       'shrink-0',
       'cursor-pointer',
       'rounded-sm',
@@ -246,9 +237,10 @@ const ToastClose = React.forwardRef<
     ref={ref}
     aria-label={label}
     className={cn(
+      'quantum-reset',
       'col-start-4',
       'row-start-1',
-      'ml-1',
+      'ms-1',
       'flex',
       'h-5',
       'w-5',
@@ -258,7 +250,6 @@ const ToastClose = React.forwardRef<
       'justify-center',
       'rounded-sm',
       'hover:bg-foreground/10',
-      'dark:hover:bg-foreground-dark/10',
       '[&>svg]:h-3',
       '[&>svg]:w-3',
       ...focusClasses,

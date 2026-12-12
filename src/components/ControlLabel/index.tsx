@@ -1,5 +1,10 @@
 import * as React from 'react'
 
+import {
+  toLogicalSide,
+  type LogicalSide,
+  type PhysicalSide
+} from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -7,14 +12,14 @@ import { Label, type LabelProps } from '../Label/index.tsx'
 
 const verticalAlignVariants = cva('', {
   variants: {
-    varticalAlign: {
+    verticalAlign: {
       top: 'items-start',
       middle: 'items-center',
       bottom: 'items-end'
     }
   },
   defaultVariants: {
-    varticalAlign: 'top'
+    verticalAlign: 'top'
   }
 })
 
@@ -22,18 +27,23 @@ type Props = Omit<LabelProps, 'children' | 'align'> &
   VariantProps<typeof verticalAlignVariants> &
   React.PropsWithChildren<{
     label: string
-    position?: 'left' | 'right'
-    varticalAlign?: 'top' | 'middle' | 'bottom'
+    /**
+     * Which side of the control the label sits on. `'left'` and `'right'` are
+     * deprecated aliases for `'start'` and `'end'`, removed in 3.0.
+     */
+    position?: LogicalSide | PhysicalSide
+    verticalAlign?: 'top' | 'middle' | 'bottom'
   }>
 
 const ControlLabel: React.FC<Props> = ({
   label,
-  position = 'right',
-  varticalAlign,
+  position: positionProp = 'end',
+  verticalAlign,
   children,
   htmlFor,
   ...labelProps
 }) => {
+  const position = toLogicalSide('ControlLabel', 'position', positionProp)
   const generatedId = React.useId()
   const onlyChild = React.isValidElement<{ id?: string }>(children)
     ? children
@@ -45,7 +55,7 @@ const ControlLabel: React.FC<Props> = ({
       ? React.cloneElement(onlyChild, { id: controlId })
       : children
 
-  const labelElement = (align: 'left' | 'right') => (
+  const labelElement = (align: LogicalSide) => (
     <Label {...labelProps} htmlFor={controlId} align={align}>
       {label}
     </Label>
@@ -54,15 +64,13 @@ const ControlLabel: React.FC<Props> = ({
   return (
     <div
       className={cn(
-        verticalAlignVariants({
-          varticalAlign
-        }),
-        'flex space-x-2'
+        verticalAlignVariants({ verticalAlign }),
+        'box-border flex space-x-2 font-sans'
       )}
     >
-      {position === 'left' && labelElement('right')}
+      {position === 'start' && labelElement('end')}
       {control}
-      {position === 'right' && labelElement('left')}
+      {position === 'end' && labelElement('start')}
     </div>
   )
 }

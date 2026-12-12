@@ -4,17 +4,21 @@ import * as React from 'react'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { overlay, overlayCollisionPadding } from '../../lib/overlay.ts'
+import { usePortalTheme } from '../../lib/portalTheme.tsx'
 import { cn } from '../../lib/utils.ts'
-import { BsChevronDown } from '../../assets/index.ts'
+import { BsChevronDown } from 'react-icons/bs'
 
 const splitButtonVariants = cva(
   [
+    'box-border',
     'inline-flex',
     'items-stretch',
     'overflow-hidden',
     'rounded-md',
+    'font-sans',
     'transition-shadow',
-    'has-[:focus-visible]:shadow-brandGreen'
+    'has-[:focus-visible]:focus-ring'
   ],
   {
     variants: {
@@ -22,24 +26,26 @@ const splitButtonVariants = cva(
         primary: [],
         secondary: [
           'border',
-          'border-border',
+          'border-button-secondary-border',
           'hover:border-button-secondary-border-hover',
-          'has-[:disabled]:border-button-secondary-border-disabled',
-          'dark:border-button-secondary-border-dark',
-          'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:has-[:focus-visible]:shadow-brandGreen10',
-          'dark:has-[:disabled]:border-button-secondary-disabled-dark'
+          'has-[:disabled]:border-button-secondary-border-disabled'
         ]
+      },
+      size: {
+        md: ['h-10'],
+        sm: ['h-9']
       }
     },
     defaultVariants: {
-      variant: 'primary'
+      variant: 'primary',
+      size: 'md'
     }
   }
 )
 
 const splitButtonSegmentVariants = cva(
   [
+    'quantum-reset',
     'relative',
     'inline-flex',
     'items-center',
@@ -55,46 +61,30 @@ const splitButtonSegmentVariants = cva(
       variant: {
         primary: [
           'bg-button-primary',
-          'text-white',
+          'text-foreground-inverse',
           'hover:bg-button-primary-hover',
           'focus-visible:bg-button-primary-focus',
           'active:bg-button-primary-focus',
           'data-[state=open]:bg-button-primary-focus',
           'disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-primary-dark',
-          'dark:text-foreground-inverse-dark',
-          'dark:hover:bg-button-primary-hover-dark',
-          'dark:focus-visible:bg-button-primary-dark',
-          'dark:active:bg-button-primary-dark',
-          'dark:data-[state=open]:bg-button-primary-dark',
-          'dark:disabled:bg-button-primary-disabled-dark',
-          'dark:disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground'
         ],
         secondary: [
-          'bg-white',
-          'text-grey-900',
+          'bg-button-secondary',
+          'text-foreground',
           'hover:bg-button-secondary-hover',
-          'focus-visible:bg-white',
+          'focus-visible:bg-button-secondary',
           'active:bg-button-secondary-focus',
           'data-[state=open]:bg-button-secondary-focus',
           'disabled:bg-button-secondary-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-secondary-dark',
-          'dark:text-foreground-dark',
-          'dark:hover:bg-button-secondary-hover-dark',
-          'dark:focus-visible:bg-button-secondary-dark',
-          'dark:active:bg-button-secondary-focus-dark',
-          'dark:data-[state=open]:bg-button-secondary-focus-dark',
-          'dark:disabled:bg-button-secondary-disabled-dark',
-          'dark:disabled:text-foreground-subtle-dark'
+          'disabled:text-disabled-foreground'
         ]
       },
       segment: {
         action: [],
         trigger: [
           'before:absolute',
-          'before:left-0',
+          'before:inset-s-0',
           'before:inset-y-2',
           'before:w-px',
           'before:bg-current',
@@ -110,11 +100,7 @@ const splitButtonSegmentVariants = cva(
       { segment: 'action', size: 'md', class: 'px-4' },
       { segment: 'action', size: 'sm', class: 'px-3' },
       { segment: 'trigger', size: 'md', class: 'px-3' },
-      { segment: 'trigger', size: 'sm', class: 'px-2.5' },
-      { variant: 'primary', size: 'md', class: 'py-2.5' },
-      { variant: 'primary', size: 'sm', class: 'py-2' },
-      { variant: 'secondary', size: 'md', class: 'py-[9px]' },
-      { variant: 'secondary', size: 'sm', class: 'py-[7px]' }
+      { segment: 'trigger', size: 'sm', class: 'px-2.5' }
     ],
     defaultVariants: {
       variant: 'primary',
@@ -125,20 +111,13 @@ const splitButtonSegmentVariants = cva(
 )
 
 const splitButtonMenuVariants = cva([
-  'z-50',
+  ...overlay,
   'min-w-40',
+  'max-h-[var(--radix-dropdown-menu-content-available-height)]',
+  'overflow-y-auto',
   'p-1',
-  'rounded-md',
-  'border-2',
-  'border-border-subtle',
-  'bg-background-surface',
   'text-sm',
-  'text-foreground',
-  'shadow',
-  'outline-hidden',
-  'dark:border-border-dark',
-  'dark:bg-background-surface-dark',
-  'dark:text-foreground-dark'
+  'outline-hidden'
 ])
 
 const splitButtonItemVariants = cva([
@@ -152,10 +131,8 @@ const splitButtonItemVariants = cva([
   'select-none',
   'outline-hidden',
   'data-[highlighted]:bg-button-tertiary-hover',
-  'dark:data-[highlighted]:bg-button-tertiary-hover-dark',
   'data-[disabled]:pointer-events-none',
-  'data-[disabled]:text-foreground-subtle',
-  'dark:data-[disabled]:text-foreground-subtle-dark'
+  'data-[disabled]:text-disabled-foreground'
 ])
 
 interface SplitButtonProps
@@ -192,50 +169,57 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
       ...props
     },
     ref
-  ) => (
-    <DropdownMenuPrimitive.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
-      modal={false}
-    >
-      <div className={cn(splitButtonVariants({ variant }), className)}>
-        <button
-          ref={ref}
-          type={type}
-          disabled={disabled}
-          className={splitButtonSegmentVariants({
-            variant,
-            size,
-            segment: 'action'
-          })}
-          {...props}
-        >
-          {label}
-        </button>
-        <DropdownMenuPrimitive.Trigger
-          disabled={disabled}
-          aria-label={menuLabel}
-          className={splitButtonSegmentVariants({
-            variant,
-            size,
-            segment: 'trigger'
-          })}
-        >
-          <BsChevronDown aria-hidden="true" className="h-3 w-3" />
-        </DropdownMenuPrimitive.Trigger>
-      </div>
-      <DropdownMenuPrimitive.Portal>
-        <DropdownMenuPrimitive.Content
-          align={align}
-          sideOffset={4}
-          className={cn(splitButtonMenuVariants(), menuClassName)}
-        >
-          {children}
-        </DropdownMenuPrimitive.Content>
-      </DropdownMenuPrimitive.Portal>
-    </DropdownMenuPrimitive.Root>
-  )
+  ) => {
+    const { anchor, contentRef } = usePortalTheme()
+    return (
+      <DropdownMenuPrimitive.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        modal={false}
+      >
+        <div className={cn(splitButtonVariants({ variant, size }), className)}>
+          <button
+            ref={ref}
+            // oxlint-disable-next-line react/button-has-type -- forwarded prop, defaults to "button"
+            type={type}
+            disabled={disabled}
+            className={splitButtonSegmentVariants({
+              variant,
+              size,
+              segment: 'action'
+            })}
+            {...props}
+          >
+            {label}
+          </button>
+          <DropdownMenuPrimitive.Trigger
+            disabled={disabled}
+            aria-label={menuLabel}
+            className={splitButtonSegmentVariants({
+              variant,
+              size,
+              segment: 'trigger'
+            })}
+          >
+            <BsChevronDown aria-hidden="true" className="h-3 w-3" />
+          </DropdownMenuPrimitive.Trigger>
+          {anchor}
+        </div>
+        <DropdownMenuPrimitive.Portal>
+          <DropdownMenuPrimitive.Content
+            ref={contentRef}
+            align={align}
+            sideOffset={4}
+            collisionPadding={overlayCollisionPadding}
+            className={cn(splitButtonMenuVariants(), menuClassName)}
+          >
+            {children}
+          </DropdownMenuPrimitive.Content>
+        </DropdownMenuPrimitive.Portal>
+      </DropdownMenuPrimitive.Root>
+    )
+  }
 )
 SplitButton.displayName = 'SplitButton'
 
@@ -257,10 +241,7 @@ const SplitButtonSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn(
-      '-mx-1 my-1 h-px bg-border-subtle dark:bg-border-dark',
-      className
-    )}
+    className={cn('-mx-1 my-1 h-px bg-button-separator', className)}
     {...props}
   />
 ))

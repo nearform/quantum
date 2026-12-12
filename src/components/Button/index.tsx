@@ -1,18 +1,32 @@
+'use client'
+
 import * as React from 'react'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { resolveRenamedProp } from '../../lib/deprecated.ts'
 import { cn } from '../../lib/utils.ts'
+import {
+  isTextOnly,
+  TruncateText,
+  withTruncatedTitle
+} from '../../lib/textOverflow.tsx'
+import { inertChild } from '../../lib/inertChild.ts'
+import {
+  guardAriaDisabled,
+  guardAriaDisabledChild
+} from '../../lib/ariaDisabled.ts'
 
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center',
-    'rounded-md',
+    'quantum-reset inline-flex items-center justify-center',
+    'max-w-full',
+    'rounded-md font-sans',
     'transition-colors',
-    'focus-visible:outline-hidden',
     'disabled:pointer-events-none',
     'cursor-pointer',
-    'disabled:cursor-default'
+    'disabled:cursor-default',
+    'aria-disabled:cursor-default'
   ],
   {
     variants: {
@@ -20,55 +34,37 @@ const buttonVariants = cva(
         primary: [
           'border-0',
           'bg-button-primary',
-          'text-white',
+          'text-foreground-inverse',
           'border-button-primary',
           'hover:bg-button-primary-hover',
           'hover:border-button-primary-hover',
-          'focus:bg-button-primary-focus',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:bg-button-primary-focus',
+          'focus-visible:focus-ring',
           'active:border-transparent',
           'active:shadow-none',
           'disabled:bg-button-primary-disabled',
-          'disabled:text-foreground-subtle',
+          'aria-disabled:bg-button-primary-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground',
           'disabled:border-button-primary-disabled',
-          'selected:text-foreground-selected',
-          'dark:bg-button-primary-dark',
-          'dark:border-button-primary-dark',
-          'dark:text-foreground-inverse-dark',
-          'dark:hover:bg-button-primary-hover-dark',
-          'dark:hover:border-button-primary-hover-dark',
-          'dark:focus:bg-button-primary-dark',
-          'dark:focus:border-brandGreen-30',
-          'dark:active:border-transparent',
-          'dark:disabled:bg-button-primary-disabled-dark',
-          'dark:disabled:text-foreground-subtle',
-          'dark:disabled:border-button-primary-disabled-dark'
+          'aria-disabled:border-button-primary-disabled'
         ],
         secondary: [
           'border-2',
-          'bg-white',
-          'text-grey-900',
-          'border-border',
+          'bg-button-secondary',
+          'text-foreground',
+          'border-button-secondary-border',
           'hover:bg-button-secondary-hover',
           'hover:border-button-secondary-border-hover',
-          'focus-visible:shadow-brandGreen',
-          'active:border-border',
+          'focus-visible:focus-ring',
+          'active:border-button-secondary-border',
           'active:shadow-none',
           'disabled:bg-button-secondary-disabled',
+          'aria-disabled:bg-button-secondary-disabled',
           'disabled:border-button-secondary-border-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:bg-button-secondary-dark',
-          'dark:border-button-secondary-border-dark',
-          'dark:text-white',
-          'dark:hover:bg-button-secondary-hover-dark',
-          'dark:hover:border-button-secondary-border-hover-dark',
-          'dark:focus:bg-button-secondary-dark',
-          'dark:focus-visible:shadow-brandGreen10',
-          'dark:active:border-button-secondary-border-dark',
-          'dark:active:shadow-none',
-          'dark:disabled:bg-button-secondary-disabled-dark',
-          'dark:disabled:text-foreground-subtle-dark',
-          'dark:disabled:border-button-secondary-disabled-dark'
+          'aria-disabled:border-button-secondary-border-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         /**
          * The dark half of this variant was a text colour standing in for the
@@ -76,15 +72,15 @@ const buttonVariants = cva(
          * `focus:bg-button-tertiary-focus` carried no `dark:` counterpart, so
          * in dark mode they painted their light values -- `grey-50` and white
          * -- and the button lit up as a pale chip on a black page. The text
-         * was then darkened to `button-tertiary-hover-dark` on hover to stay
+         * was then darkened to dark `button-tertiary-hover` on hover to stay
          * legible against that, which is a background token worn as a
          * foreground one, and it only covered hover: focus left white text on
          * the white background, at 1:1.
          *
-         * The palette has held `button-tertiary-hover-dark` (`grey-800`) and
-         * `button-tertiary-focus-dark` (`blue-900`) since the states were
+         * The palette has held dark `button-tertiary-hover` (`grey-800`) and
+         * dark `button-tertiary-focus` (`blue-900`) since the states were
          * drawn -- nothing here was reaching for them. So each state takes its
-         * own dark surface and the text goes back to `foreground-dark`
+         * own dark surface and the text goes back to dark `foreground`
          * throughout, which is what Input, Textarea, Select, Badge and Chip
          * all write their dark text as: 14.54:1 on hover and active, 18.75:1
          * on focus. `__tests__/button-dark-mode.test.tsx` is
@@ -93,64 +89,59 @@ const buttonVariants = cva(
         tertiary: [
           'bg-transparent border-transparent',
           'text-foreground',
-          'dark:text-foreground-dark',
           'hover:bg-button-tertiary-hover',
-          'dark:hover:bg-button-tertiary-hover-dark',
-          'focus:bg-button-tertiary-focus',
-          'focus-visible:shadow-brandGreen',
-          'dark:focus:bg-button-tertiary-focus-dark',
+          'focus-visible:bg-button-tertiary-focus',
+          'focus-visible:focus-ring',
           'active:bg-button-tertiary-hover',
-          'dark:active:bg-button-tertiary-hover-dark',
           'active:shadow-none',
-          'disabled:text-foreground-subtle'
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground',
+          'aria-disabled:bg-transparent'
         ],
         success: [
           'bg-button-success',
-          'text-white',
+          'text-button-success-foreground',
           'hover:bg-button-success-hover',
-          'focus:bg-button-success-focus',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:bg-button-success-focus',
+          'focus-visible:focus-ring',
           'active:shadow-none',
           'disabled:bg-button-success-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-success-disabled-dark'
+          'aria-disabled:bg-button-success-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         warning: [
           'bg-button-warning',
-          'text-grey-900',
+          'text-button-warning-foreground',
           'hover:bg-button-warning-hover',
-          'focus:bg-button-warning-focus',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:bg-button-warning-focus',
+          'focus-visible:focus-ring',
           'active:shadow-none',
           'disabled:bg-button-warning-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-warning-disabled-dark'
+          'aria-disabled:bg-button-warning-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ],
         danger: [
           'bg-button-danger',
-          'text-white',
+          'text-button-danger-foreground',
           'hover:bg-button-danger-hover',
-          'focus:bg-button-danger',
-          'focus-visible:shadow-brandGreen',
+          'focus-visible:bg-button-danger',
+          'focus-visible:focus-ring',
           'active:shadow-none',
           'disabled:bg-button-danger-disabled',
-          'disabled:text-foreground-subtle',
-          'dark:disabled:bg-button-danger-disabled-dark'
+          'aria-disabled:bg-button-danger-disabled',
+          'disabled:text-disabled-foreground',
+          'aria-disabled:text-disabled-foreground'
         ]
       },
       size: {
-        lg: ['px-4', 'py-3', 'text-base'],
-        md: ['p-2.5', 'text-sm'],
-        sm: ['px-2.5', 'py-2', 'text-sm'],
-        xs: ['px-2', 'py-2.5', 'text-xs']
+        lg: ['h-12', 'px-4', 'text-base'],
+        md: ['h-10', 'px-2.5', 'text-sm'],
+        sm: ['h-9', 'px-2.5', 'text-sm'],
+        xs: ['h-9', 'px-2', 'text-xs']
       }
     },
-    compoundVariants: [
-      { variant: 'secondary', size: 'lg', class: 'py-2.5' },
-      { variant: 'secondary', size: 'md', class: 'py-2' },
-      { variant: 'secondary', size: 'sm', class: 'py-1.5' },
-      { variant: 'secondary', size: 'xs', class: 'py-2' }
-    ],
     defaultVariants: {
       variant: 'primary',
       size: 'md'
@@ -162,12 +153,21 @@ export interface ButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
+  /** Content drawn before the label: on the left in LTR, on the right in RTL. */
+  startSideChild?: React.ReactNode
+  /** Content drawn after the label: on the right in LTR, on the left in RTL. */
+  endSideChild?: React.ReactNode
+  startSideClassName?: string
+  endSideClassName?: string
+  /** @deprecated Use `startSideChild`. Removed in 3.0. */
   leftSideChild?: React.ReactNode
+  /** @deprecated Use `endSideChild`. Removed in 3.0. */
   rightSideChild?: React.ReactNode
+  /** @deprecated Use `startSideClassName`. Removed in 3.0. */
   leftSideClassName?: string
+  /** @deprecated Use `endSideClassName`. Removed in 3.0. */
   rightSideClassName?: string
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  children: any
+  children: React.ReactNode
   asChild?: boolean
   onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
 }
@@ -179,44 +179,106 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       children,
       size,
+      startSideChild: startSideChildProp,
+      endSideChild: endSideChildProp,
+      startSideClassName: startSideClassNameProp,
+      endSideClassName: endSideClassNameProp,
       leftSideChild,
       rightSideChild,
       leftSideClassName,
       rightSideClassName,
       disabled = false,
       asChild = false,
+      type,
       onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown,
+      onPointerEnter,
       ...props
     },
     ref
   ) => {
     const sideChildClassed =
-      'inline-flex items-center justify-center text-inherit text-justify'
+      'inline-flex shrink-0 items-center justify-center text-inherit text-justify'
+
+    const startSideChild = resolveRenamedProp(
+      'Button',
+      { current: 'startSideChild', deprecated: 'leftSideChild' },
+      startSideChildProp,
+      leftSideChild
+    )
+    const endSideChild = resolveRenamedProp(
+      'Button',
+      { current: 'endSideChild', deprecated: 'rightSideChild' },
+      endSideChildProp,
+      rightSideChild
+    )
+    const startSideClassName = resolveRenamedProp(
+      'Button',
+      { current: 'startSideClassName', deprecated: 'leftSideClassName' },
+      startSideClassNameProp,
+      leftSideClassName
+    )
+    const endSideClassName = resolveRenamedProp(
+      'Button',
+      { current: 'endSideClassName', deprecated: 'rightSideClassName' },
+      endSideClassNameProp,
+      rightSideClassName
+    )
 
     const Comp = asChild ? Slot : 'button'
+    const inert = asChild && disabled
+    const slotted = inert
+      ? inertChild(children)
+      : guardAriaDisabledChild(props['aria-disabled'], children)
+    const handlers = guardAriaDisabled(props['aria-disabled'], {
+      onClick,
+      onAuxClick,
+      onMouseDown,
+      onPointerDown,
+      onKeyDown
+    })
 
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size }), className)}
+        className={cn(
+          buttonVariants({ variant, size }),
+          inert && 'pointer-events-none cursor-default',
+          className
+        )}
         ref={ref}
-        disabled={disabled}
-        onClick={e => {
-          if (onClick) onClick(e)
-        }}
+        disabled={asChild ? undefined : disabled}
+        type={asChild ? type : (type ?? 'button')}
+        onClick={inert ? undefined : handlers.onClick}
+        onAuxClick={handlers.onAuxClick}
+        onMouseDown={handlers.onMouseDown}
+        onPointerDown={handlers.onPointerDown}
+        onKeyDown={handlers.onKeyDown}
+        onPointerEnter={withTruncatedTitle(onPointerEnter)}
         {...props}
       >
-        {leftSideChild ? (
-          <div className={cn(sideChildClassed, 'mr-3', leftSideClassName)}>
-            {leftSideChild}
-          </div>
+        {startSideChild ? (
+          <span className={cn(sideChildClassed, 'me-3', startSideClassName)}>
+            {startSideChild}
+          </span>
         ) : (
           <></>
         )}
-        <Slottable>{asChild ? children : <div>{children}</div>}</Slottable>
-        {rightSideChild ? (
-          <div className={cn(sideChildClassed, 'ml-3', rightSideClassName)}>
-            {rightSideChild}
-          </div>
+        <Slottable>
+          {asChild ? (
+            slotted
+          ) : isTextOnly(children) ? (
+            <TruncateText>{children}</TruncateText>
+          ) : (
+            <span>{children}</span>
+          )}
+        </Slottable>
+        {endSideChild ? (
+          <span className={cn(sideChildClassed, 'ms-3', endSideClassName)}>
+            {endSideChild}
+          </span>
         ) : (
           <></>
         )}

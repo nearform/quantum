@@ -12,6 +12,7 @@ import { Select, SelectTrigger, SelectValue } from '../src/components/Select'
 import { Slider } from '../src/components/Slider'
 import { Table, TableBody, TableCell, TableRow } from '../src/components/Table'
 import { Textarea } from '../src/components/Textarea'
+import { switchesInDark } from './helpers/colorScheme'
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -52,7 +53,7 @@ const classesOf = (element: Element | null | undefined) => {
 /**
  * `border-subtle` is a divider token, within 1.1:1 of the light page and 1.7:1
  * of the dark surface, so a field outlined with it is hard to find. The outline
- * of these fields takes `border` and `border-dark`, the tokens Checkbox and
+ * of these fields takes `border`, the token Checkbox and
  * Radio already use for their edge, which `contrast.test.ts` holds to 3:1.
  */
 describe('field outlines', () => {
@@ -69,14 +70,16 @@ describe('field outlines', () => {
         </Select>
       )
     ]
-  ])('outlines %s with border and border-dark', (_name, render) => {
+  ])('outlines %s with the border token in both modes', (_name, render) => {
     mount(render())
 
     const outlined = container!.querySelector('[class~="border-border"]')
 
-    expect(classesOf(outlined)).toContain('dark:border-border-dark')
+    expect(switchesInDark('border-border')).toBe(true)
+    expect(
+      classesOf(outlined).filter(name => name.startsWith('dark:border-'))
+    ).toEqual([])
     expect(classesOf(outlined)).not.toContain('border-border-subtle')
-    expect(classesOf(outlined)).not.toContain('dark:border-border-subtle-dark')
   })
 
   it.each([
@@ -99,12 +102,15 @@ describe('field outlines', () => {
       '[class~="hover:border-border-hover"]'
     )
 
-    expect(classesOf(outlined)).toContain('dark:hover:border-border-hover-dark')
+    expect(switchesInDark('hover:border-border-hover')).toBe(true)
+    expect(
+      classesOf(outlined).filter(name => name.startsWith('dark:hover:border-'))
+    ).toEqual([])
   })
 })
 
 describe('Checkbox in a selected table row', () => {
-  it('lifts the dark edge to grey-400 inside a selected row', () => {
+  it('uses the selected-row edge token inside a selected row', () => {
     mount(
       <Table>
         <TableBody>
@@ -118,7 +124,7 @@ describe('Checkbox in a selected table row', () => {
     )
 
     expect(classesOf(container!.querySelector('[role="checkbox"]'))).toContain(
-      'dark:[tr[data-state=selected]_&]:border-grey-400'
+      '[tr[data-state=selected]_&]:enabled:border-checkbox-selected-row'
     )
   })
 
@@ -132,15 +138,16 @@ describe('Checkbox in a selected table row', () => {
 })
 
 describe('Slider track', () => {
-  it('paints the track grey-500 in both modes', () => {
+  it('paints the track from the track token in both modes', () => {
     mount(<Slider defaultValue={[50]} aria-label="Volume" />)
 
     // A thumb sits in a positioning wrapper beside the track, inside the root
     const thumb = container!.querySelector('[role="slider"]')
     const track = thumb?.parentElement?.parentElement?.firstElementChild
 
-    expect(classesOf(track)).toEqual(
-      expect.arrayContaining(['bg-grey-500', 'dark:bg-grey-500'])
+    expect(classesOf(track)).toContain('bg-track')
+    expect(classesOf(track).filter(name => name.startsWith('dark:'))).toEqual(
+      []
     )
   })
 })

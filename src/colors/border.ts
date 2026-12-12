@@ -4,9 +4,9 @@ export const border = {
   DEFAULT: colors.grey['500'],
   /**
    * The dark-mode edge of a control: Checkbox, Radio, and Input, Textarea and
-   * Select's outline. WCAG 1.4.11 wants 3:1 for it, and `brandMidnight-50`
-   * managed 2.90:1 on `background-surface-dark`. `grey-500` clears every
-   * surface a control sits on (3.01:1 on `background-subtle-dark` is the
+   * Select's outline. WCAG 1.4.11 wants 3:1 for it, and `brand-50`
+   * managed 2.90:1 on dark `background-surface`. `grey-500` clears every
+   * surface a control sits on (3.01:1 on dark `background-subtle` is the
    * floor), and keeps the white tick that checked Checkbox and Radio draw on
    * this same token at 4.83:1.
    */
@@ -14,14 +14,14 @@ export const border = {
   hover: {
     DEFAULT: colors.grey['800'],
     /**
-     * Hovering strengthens the edge in both modes. `brandMidnight-80` darkened
+     * Hovering strengthens the edge in both modes. `brand-80` darkened
      * it instead, to 1.6:1 on the dark surface, so a hovered secondary Button
      * all but lost its outline.
      */
-    dark: colors.brandMidnight['30']
+    dark: colors.brand['30']
   },
   focus: {
-    DEFAULT: colors.brandMidnight['80'],
+    DEFAULT: colors.brand['80'],
     dark: colors.grey['400']
   },
   /**
@@ -29,7 +29,11 @@ export const border = {
    * take `border` rather than this.
    */
   subtle: {
-    DEFAULT: colors.brandMidnight['10'],
+    DEFAULT: colors.grey['300'],
+    dark: colors.grey['600']
+  },
+  overlay: {
+    DEFAULT: colors.grey['200'],
     dark: colors.grey['700']
   }
 }

@@ -9,7 +9,7 @@ const meta = {
     layout: 'centered'
   },
   argTypes: {
-    varticalAlign: {
+    verticalAlign: {
       control: 'radio',
       options: ['top', 'middle', 'bottom']
     }
@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     label: 'Label',
-    position: 'right'
+    position: 'end'
   },
   render: props => (
     <ControlLabel htmlFor="defaultId" {...props}>
@@ -34,8 +34,8 @@ export const Default: Story = {
 export const WithHintText: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
-    position: 'right'
+    hint: 'This is a hint',
+    position: 'end'
   },
   render: props => (
     <ControlLabel htmlFor="hintId" {...props}>
@@ -47,8 +47,8 @@ export const WithHintText: Story = {
 export const LeftLabel: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
-    position: 'left'
+    hint: 'This is a hint',
+    position: 'start'
   },
   render: props => (
     <RadioGroup>
@@ -62,8 +62,8 @@ export const LeftLabel: Story = {
 export const VerticalAlignment: Story = {
   args: {
     label: 'Label',
-    hintText: 'This is a hint',
-    varticalAlign: 'middle'
+    hint: 'This is a hint',
+    verticalAlign: 'middle'
   },
   render: props => (
     <ControlLabel htmlFor="verticalId" {...props}>

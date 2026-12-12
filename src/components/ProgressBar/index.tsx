@@ -42,8 +42,8 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         aria-valuenow={now}
         data-state={indeterminate ? 'indeterminate' : 'determinate'}
         className={cn(
-          'relative h-1.5 w-full overflow-hidden rounded-full',
-          'bg-grey-500 dark:bg-grey-500 dark:ring-1 dark:ring-grey-400',
+          'relative box-border h-1.5 w-full overflow-hidden rounded-full',
+          'bg-track ring-1 ring-progress-ring',
           'forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-transparent forced-colors:ring-0',
           className
         )}
@@ -53,18 +53,18 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
           <span
             aria-hidden="true"
             className={cn(
-              'absolute inset-y-0 left-0 w-2/5 rounded-full',
-              'bg-accent dark:bg-accent-dark forced-colors:bg-[CanvasText]',
-              'animate-progressIndeterminate',
-              'motion-reduce:left-[30%] motion-reduce:animate-none'
+              'absolute inset-y-0 inset-s-0 w-2/5 rounded-full',
+              'bg-accent forced-colors:bg-[CanvasText]',
+              'animate-progressIndeterminate rtl:[--quantum-progress-direction:-1]',
+              'motion-reduce:inset-s-[30%] motion-reduce:animate-none'
             )}
           />
         ) : (
           <span
             aria-hidden="true"
             className={cn(
-              'absolute inset-y-0 left-0 rounded-full',
-              'bg-accent dark:bg-accent-dark forced-colors:bg-[CanvasText]',
+              'absolute inset-y-0 inset-s-0 rounded-full',
+              'bg-accent forced-colors:bg-[CanvasText]',
               'transition-[width] duration-300 motion-reduce:transition-none'
             )}
             style={{ width: `${percent}%` }}

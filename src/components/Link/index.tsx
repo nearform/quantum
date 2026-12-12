@@ -1,17 +1,19 @@
+'use client'
+
 import React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils.ts'
-import { IconType } from '../../assets/index.ts'
+import type { IconType } from 'react-icons'
 
-const linkVariants = cva('cursor-pointer outline-hidden', {
+const linkVariants = cva('quantum-reset cursor-pointer outline-hidden', {
   variants: {
     variant: {
       nav: [
         'flex items-center space-x-3',
         'py-1 px-1.5',
         'rounded-sm',
-        'dark:text-white',
-        'focus-visible:shadow-brandGreen focus-visible:underline dark:focus-visible:shadow-brandGreen10'
+        'text-button-link',
+        'focus-visible:focus-ring focus-visible:underline'
       ],
       inline: [
         'inline',
@@ -19,7 +21,7 @@ const linkVariants = cva('cursor-pointer outline-hidden', {
         'underline underline-offset-2 decoration-1',
         'hover:decoration-2',
         'focus-visible:decoration-2',
-        'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10'
+        'focus-visible:focus-ring'
       ]
     },
     selected: {
@@ -31,14 +33,13 @@ const linkVariants = cva('cursor-pointer outline-hidden', {
     {
       variant: 'nav',
       selected: true,
-      className:
-        'cursor-default text-white dark:text-foreground-inverse-dark bg-background-inverse dark:bg-background-inverse-dark'
+      className: 'cursor-default text-foreground-inverse bg-background-inverse'
     },
     {
       variant: 'nav',
       selected: false,
       className:
-        'hover:bg-grey-100 hover:underline dark:hover:bg-grey-700 focus:bg-grey-100 dark:focus:bg-grey-700'
+        'hover:bg-background-alt hover:underline focus-visible:bg-background-alt'
     },
     {
       variant: 'inline',
@@ -77,6 +78,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
     const inline = variant === 'inline'
 
     return (
+      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- href arrives through props
       <a
         className={cn(linkVariants({ variant, selected }), className)}
         ref={ref}
@@ -92,7 +94,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
       >
         {Icon ? (
           <Icon
-            className={inline ? 'mr-1 inline-block align-[-0.125em]' : 'mr-1'}
+            className={inline ? 'me-1 inline-block align-[-0.125em]' : 'me-1'}
             aria-hidden="true"
           />
         ) : null}

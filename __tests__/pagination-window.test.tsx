@@ -8,7 +8,7 @@ const firstPaint = (currentPage: number, totalNumberOfFilteredItems: number) =>
   elementOf(
     <Pagination
       currentPage={currentPage}
-      setCurrentPage={() => {}}
+      onPageChange={() => {}}
       numberOfItemsPerPage={50}
       totalNumberOfFilteredItems={totalNumberOfFilteredItems}
     />,

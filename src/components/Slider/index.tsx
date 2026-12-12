@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 
@@ -7,7 +9,7 @@ import { cva } from 'class-variance-authority'
 /**
  * The track shows how far the slider runs, so WCAG 1.4.11 holds it to 3:1
  * against the surface. `grey-200` was 1.2:1 on white and `grey-600` 2.3:1 on
- * `background-surface-dark`. `grey-500` is 4.83:1 and 3.64:1, and the filled
+ * dark `background-surface`. `grey-500` is 4.83:1 and 3.64:1, and the filled
  * range stays clear of it in both modes (3.88:1 and 4.52:1).
  */
 const trackVariants = cva([
@@ -18,48 +20,45 @@ const trackVariants = cva([
     'w-full',
     'overflow-hidden',
     'rounded-full',
-    'bg-grey-500'
-  ],
-  ['dark:bg-grey-500']
+    'bg-track',
+    'data-[disabled]:bg-disabled-border'
+  ]
 ])
 
 const rangeVariants = cva([
-  ['absolute', 'h-full', 'rounded-full', 'bg-accent'],
-  ['dark:bg-accent-dark']
+  [
+    'absolute',
+    'h-full',
+    'rounded-full',
+    'bg-accent',
+    'data-[disabled]:bg-disabled-foreground'
+  ]
 ])
 
 const thumbVariants = cva([
   [
+    'box-border',
     'block',
     'h-4',
     'w-4',
     'rounded-full',
     'bg-accent',
     'border-2',
-    'border-white',
+    'border-background-surface',
     'shadow-sm',
     'transition-colors',
-    'focus-visible:outline-hidden',
-    'focus-visible:shadow-brandGreen',
-    'disabled:pointer-events-none',
-    'disabled:bg-grey-300'
-  ],
-  [
-    'dark:bg-accent-dark',
-    'dark:border-grey-900',
-    'dark:focus-visible:shadow-brandGreen10',
-    'dark:disabled:bg-grey-300'
+    'focus-visible:focus-ring',
+    'data-[disabled]:pointer-events-none',
+    'data-[disabled]:bg-slider-thumb-disabled'
   ]
 ])
 
 const endLabelVariants = cva([
-  ['text-sm', 'text-foreground-muted', 'tabular-nums'],
-  ['dark:text-foreground-muted-dark']
+  ['text-sm', 'text-foreground-muted', 'tabular-nums']
 ])
 
 const labelVariants = cva([
-  ['text-sm', 'font-medium', 'leading-normal', 'text-foreground'],
-  ['dark:text-foreground-inverse']
+  ['text-sm', 'font-medium', 'leading-normal', 'text-foreground']
 ])
 
 const valueVariants = cva([
@@ -69,13 +68,11 @@ const valueVariants = cva([
     'leading-normal',
     'text-foreground',
     'tabular-nums'
-  ],
-  ['dark:text-foreground-inverse']
+  ]
 ])
 
 const hintVariants = cva([
-  ['text-xs', 'font-semibold', 'text-foreground-muted'],
-  ['dark:text-foreground-muted-dark']
+  ['text-xs', 'font-semibold', 'text-foreground-muted']
 ])
 
 type SliderProps = Omit<
@@ -83,7 +80,7 @@ type SliderProps = Omit<
   'orientation'
 > & {
   label?: string
-  hintText?: string
+  hint?: React.ReactNode
   minLabel?: React.ReactNode
   maxLabel?: React.ReactNode
   endLabelPosition?: 'inline' | 'below'
@@ -101,7 +98,7 @@ const Slider = React.forwardRef<
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       label,
-      hintText,
+      hint,
       minLabel,
       maxLabel,
       endLabelPosition = 'inline',
@@ -123,7 +120,12 @@ const Slider = React.forwardRef<
 
     const generatedId = React.useId()
     const labelId = label ? `${generatedId}-label` : undefined
+    const hintId = label && hint ? `${generatedId}-hint` : undefined
     const thumbLabelledBy = ariaLabelledBy ?? labelId
+    const isRange = values.length > 1
+    const thumbSuffix = (i: number) =>
+      isRange ? (i === 0 ? '(minimum)' : '(maximum)') : ''
+    const thumbSuffixId = (i: number) => `${generatedId}-thumb-${i}`
 
     const formatValue = (v: number, i: number) =>
       getAriaValueText?.(v, i) || String(v)
@@ -139,8 +141,7 @@ const Slider = React.forwardRef<
       <SliderPrimitive.Root
         ref={ref}
         className={cn(
-          'relative flex w-full touch-none select-none items-center',
-          'data-[disabled]:opacity-50'
+          'relative flex w-full touch-none select-none items-center'
         )}
         {...props}
         onValueChange={handleValueChange}
@@ -148,23 +149,36 @@ const Slider = React.forwardRef<
         <SliderPrimitive.Track className={cn(trackVariants())}>
           <SliderPrimitive.Range className={cn(rangeVariants())} />
         </SliderPrimitive.Track>
-        {values.map((v, i, arr) => {
-          const suffix =
-            arr.length > 1 ? (i === 0 ? ' (minimum)' : ' (maximum)') : ''
-          return (
-            <SliderPrimitive.Thumb
-              key={i}
-              className={cn(thumbVariants())}
-              aria-label={
-                !thumbLabelledBy ? `${ariaLabel ?? ''}${suffix}` : undefined
-              }
-              aria-labelledby={thumbLabelledBy}
-              aria-valuetext={getAriaValueText?.(v, i) || undefined}
-            />
-          )
-        })}
+        {values.map((v, i) => (
+          <SliderPrimitive.Thumb
+            key={i}
+            className={cn(thumbVariants())}
+            aria-label={
+              thumbLabelledBy
+                ? undefined
+                : [ariaLabel, thumbSuffix(i)].filter(Boolean).join(' ') ||
+                  undefined
+            }
+            aria-labelledby={
+              thumbLabelledBy && isRange
+                ? `${thumbLabelledBy} ${thumbSuffixId(i)}`
+                : thumbLabelledBy
+            }
+            aria-describedby={hintId}
+            aria-valuetext={getAriaValueText?.(v, i) || undefined}
+          />
+        ))}
       </SliderPrimitive.Root>
     )
+
+    const thumbSuffixes =
+      thumbLabelledBy && isRange
+        ? values.map((_, i) => (
+            <span key={i} id={thumbSuffixId(i)} hidden>
+              {thumbSuffix(i)}
+            </span>
+          ))
+        : null
 
     const track = hasEndLabels ? (
       endLabelPosition === 'below' ? (
@@ -192,27 +206,48 @@ const Slider = React.forwardRef<
 
     if (!label) {
       if (!valueReadout)
-        return <div className={cn('w-full', className)}>{track}</div>
+        return (
+          <div className={cn('box-border w-full font-sans', className)}>
+            {track}
+            {thumbSuffixes}
+          </div>
+        )
       return (
-        <div className={cn('flex w-full flex-col gap-2', className)}>
+        <div
+          className={cn(
+            'box-border flex w-full flex-col gap-2 font-sans',
+            className
+          )}
+        >
           <div className="flex justify-end">{valueReadout}</div>
           {track}
+          {thumbSuffixes}
         </div>
       )
     }
 
     return (
-      <div className={cn('flex w-full flex-col gap-2', className)}>
+      <div
+        className={cn(
+          'box-border flex w-full flex-col gap-2 font-sans',
+          className
+        )}
+      >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col">
             <span id={labelId} className={cn(labelVariants())}>
               {label}
             </span>
-            {hintText && <span className={cn(hintVariants())}>{hintText}</span>}
+            {hint && (
+              <span id={hintId} className={cn(hintVariants())}>
+                {hint}
+              </span>
+            )}
           </div>
           {valueReadout}
         </div>
         {track}
+        {thumbSuffixes}
       </div>
     )
   }

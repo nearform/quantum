@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { themeCss } from '../scripts/theme-css'
 import colors from '../src/colors'
+import theme from '../src/theme'
 
 const GENERATED = path.join(__dirname, '../src/quantum.css')
 const SRC = path.join(__dirname, '../src')
@@ -54,9 +55,9 @@ describe('the generated Tailwind stylesheet', () => {
   })
 
   /**
-   * `brandGreen`, `brandMidnight` and the `slideDown`/`slideUp` animations are
-   * camelCase, and that spelling is public API: renaming them to the idiomatic
-   * `--color-brand-green` would rename the utility to `bg-brand-green` across
+   * `brandAlt` and the `slideDown`/`slideUp` animations are camelCase, and
+   * that spelling is public API: renaming them to the idiomatic
+   * `--color-brand-alt` would rename the utility to `bg-brand-alt` across
    * every consumer. The decision on record is to keep the camelCase names, which
    * is why package.json floors `tailwindcss` at `4.1.18` — `4.0.0`–`4.1.17` drop
    * theme keys containing an uppercase letter (tailwindlabs/tailwindcss#18114).
@@ -65,9 +66,8 @@ describe('the generated Tailwind stylesheet', () => {
     const css = themeCss()
 
     for (const variable of [
-      '--color-brandGreen-100',
-      '--color-primary-80',
-      '--shadow-brandGreen',
+      '--color-brandAlt-100',
+      '--color-brand-100',
       '--animate-slideDown',
       '--animate-slideUp'
     ]) {
@@ -76,6 +76,14 @@ describe('the generated Tailwind stylesheet', () => {
       )
     }
   })
+
+  it.each(['primary', 'secondary', 'brandMidnight', 'brandGreen'])(
+    'no longer emits the %s palette',
+    name => {
+      expect(Object.keys(colors)).not.toContain(name)
+      expect(themeCss()).not.toContain(`--color-${name}-`)
+    }
+  )
 })
 
 const COLOUR_UTILITY =
@@ -148,12 +156,62 @@ describe('colour classes in src/ against the generated stylesheet', () => {
    * Tailwind drops a utility whose theme variable is absent, silently and
    * without a build error, so a token deleted from `src/theme.ts` takes the
    * styling with it while the sync test above stays green.
-   *
-   * The one below already resolves to nothing and is recorded rather than
-   * fixed: `foreground-selected` is not a token. What this holds is that the
-   * set does not grow.
    */
-  it('resolves every colour class but the one already dead', () => {
-    expect(unresolved).toEqual(['selected:text-foreground-selected'])
+  it('resolves every colour class', () => {
+    expect(unresolved).toEqual([])
   })
+})
+
+describe('colours inside shadow and focus-ring values', () => {
+  const colourTokens = new Map(
+    [
+      ...fs
+        .readFileSync(GENERATED, 'utf8')
+        .matchAll(/--color-([A-Za-z0-9-]+): ([^;]+);/g)
+    ].map(match => [match[1], match[2].toLowerCase()])
+  )
+
+  const hex = (colour: string) => {
+    const rgb = /^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/i.exec(colour)
+    if (!rgb) return colour.toLowerCase()
+    return `#${rgb
+      .slice(1)
+      .map(channel => Number(channel).toString(16).padStart(2, '0'))
+      .join('')}`
+  }
+
+  const values: [string, string][] = Object.entries(theme.boxShadow).map(
+    ([name, value]): [string, string] => [`--shadow-${name}`, value]
+  )
+
+  const TOKEN_REFERENCE = /var\(--color-([A-Za-z0-9-]+),\s*([^)]+)\)/g
+  const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi
+
+  it('finds the values to check', () => {
+    expect(values.map(([name]) => name)).toEqual(
+      expect.arrayContaining(['--shadow-focus'])
+    )
+  })
+
+  it.each(values)(
+    '%s refers to colour tokens instead of copying their value',
+    (_, value) => {
+      const bare = (value.replace(TOKEN_REFERENCE, '').match(COLOUR) ?? [])
+        .map(hex)
+        .filter(colour => [...colourTokens.values()].includes(colour))
+
+      expect(bare).toEqual([])
+    }
+  )
+
+  it.each(values)(
+    '%s falls back to the value of the token it refers to',
+    (_, value) => {
+      for (const [, token, fallback] of value.matchAll(TOKEN_REFERENCE)) {
+        expect(`${token}: ${hex(fallback.trim())}`).toBe(
+          `${token}: ${colourTokens.get(token)}`
+        )
+      }
+    }
+  )
 })

@@ -1,6 +1,13 @@
+'use client'
+
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 
+import {
+  menuButtonHandlers,
+  mobileMenuKeyDown,
+  warnUnlinkedMenu
+} from '../../lib/mobileMenu.ts'
 import { cn } from '../../lib/utils.ts'
 
 const AppHeader = React.forwardRef<
@@ -10,11 +17,11 @@ const AppHeader = React.forwardRef<
   <header
     ref={ref}
     className={cn(
-      'flex items-center justify-between',
-      'w-full px-6 py-2',
-      'bg-background-surface dark:bg-background-surface-dark',
-      'border-b border-border-subtle dark:border-border-subtle-dark',
-      'text-foreground dark:text-foreground-dark',
+      'box-border flex items-center justify-between',
+      'w-full px-6 py-2 font-sans leading-normal',
+      'bg-background-surface',
+      'border-b border-border-subtle',
+      'text-foreground',
       className
     )}
     {...props}
@@ -33,10 +40,9 @@ const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoProps>(
       <Comp
         ref={ref}
         className={cn(
-          'inline-flex items-center shrink-0',
-          'text-foreground dark:text-foreground-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'quantum-reset inline-flex items-center shrink-0',
+          'text-foreground',
+          'focus-visible:focus-ring',
           'rounded-sm',
           className
         )}
@@ -81,15 +87,14 @@ const AppHeaderLink = React.forwardRef<HTMLAnchorElement, AppHeaderLinkProps>(
         ref={ref}
         aria-current={ariaCurrent ?? (active ? 'page' : undefined)}
         className={cn(
-          'inline-flex items-center px-3 py-1.5',
+          'quantum-reset inline-flex items-center px-3 py-1.5',
           'text-sm font-medium rounded-sm',
           'cursor-pointer',
-          'text-foreground-subtle dark:text-foreground-muted-dark',
-          'hover:text-foreground dark:hover:text-foreground-dark',
-          'aria-[current=page]:text-foreground dark:aria-[current=page]:text-foreground-dark',
-          'aria-[current=page]:bg-background dark:aria-[current=page]:bg-background-dark',
-          'focus-visible:outline-hidden',
-          'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
+          'text-foreground-muted',
+          'hover:text-foreground',
+          'aria-[current=page]:text-foreground',
+          'aria-[current=page]:bg-background',
+          'focus-visible:focus-ring',
           className
         )}
         {...props}
@@ -121,74 +126,113 @@ AppHeaderActions.displayName = 'AppHeaderActions'
 
 interface AppHeaderMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   open?: boolean
+  onOpenChange?: (open: boolean) => void
+  menuId?: string
+  openMenuLabel?: string
+  closeMenuLabel?: string
 }
 
 const AppHeaderMenuButton = React.forwardRef<
   HTMLButtonElement,
   AppHeaderMenuButtonProps
->(({ className, open = false, children, ...props }, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    aria-expanded={open}
-    aria-label={open ? 'Close menu' : 'Open menu'}
-    className={cn(
-      'inline-flex sm:hidden items-center justify-center',
-      'size-8 rounded-sm',
-      'cursor-pointer',
-      'text-foreground dark:text-foreground-dark',
-      'hover:bg-background dark:hover:bg-background-dark',
-      'focus-visible:outline-hidden',
-      'focus-visible:shadow-brandGreen dark:focus-visible:shadow-brandGreen10',
-      className
-    )}
-    {...props}
-  >
-    {children ?? (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden="true"
-      >
-        {open ? (
-          <path
-            d="M4 4L12 12M12 4L4 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        ) : (
-          <path
-            d="M2 4H14M2 8H14M2 12H14"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
+>(
+  (
+    {
+      className,
+      open = false,
+      onOpenChange,
+      menuId,
+      openMenuLabel = 'Open menu',
+      closeMenuLabel = 'Close menu',
+      onClick,
+      onKeyDown,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      onOpenChange &&
+      !menuId &&
+      !props['aria-controls']
+    )
+      warnUnlinkedMenu('AppHeaderMenuButton', 'menuId')
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={open ? closeMenuLabel : openMenuLabel}
+        className={cn(
+          'quantum-reset inline-flex sm:hidden items-center justify-center',
+          'size-8 rounded-sm',
+          'cursor-pointer',
+          'text-foreground',
+          'hover:bg-background',
+          'focus-visible:focus-ring',
+          className
         )}
-      </svg>
-    )}
-  </button>
-))
+        {...props}
+        {...menuButtonHandlers({ open, onOpenChange, onClick, onKeyDown })}
+      >
+        {children ?? (
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            {open ? (
+              <path
+                d="M4 4L12 12M12 4L4 12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            ) : (
+              <path
+                d="M2 4H14M2 8H14M2 12H14"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            )}
+          </svg>
+        )}
+      </button>
+    )
+  }
+)
 AppHeaderMenuButton.displayName = 'AppHeaderMenuButton'
+
+interface AppHeaderMobileMenuProps extends React.HTMLAttributes<HTMLDivElement> {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
 
 const AppHeaderMobileMenu = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { open?: boolean }
->(({ className, open = false, ...props }, ref) => {
+  AppHeaderMobileMenuProps
+>(({ className, open = false, onOpenChange, onKeyDown, ...props }, ref) => {
   if (!open) return null
+  if (process.env.NODE_ENV !== 'production' && onOpenChange && !props.id)
+    warnUnlinkedMenu('AppHeaderMobileMenu', 'id')
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape bubbles up from the menu's links
     <div
       ref={ref}
       className={cn(
-        'sm:hidden flex flex-col gap-1',
-        'w-full px-6 py-3',
-        'bg-background-surface dark:bg-background-surface-dark',
-        'border-b border-border-subtle dark:border-border-subtle-dark',
+        'box-border sm:hidden flex flex-col gap-1',
+        'w-full px-6 py-3 font-sans leading-normal',
+        'bg-background-surface',
+        'border-b border-border-subtle',
         className
       )}
       {...props}
+      onKeyDown={mobileMenuKeyDown(onOpenChange, onKeyDown)}
     />
   )
 })
@@ -205,5 +249,6 @@ export {
   type AppHeaderLogoProps,
   type AppHeaderLinkProps,
   type AppHeaderActionsProps,
-  type AppHeaderMenuButtonProps
+  type AppHeaderMenuButtonProps,
+  type AppHeaderMobileMenuProps
 }

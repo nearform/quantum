@@ -28,7 +28,7 @@ afterEach(() => {
 })
 
 const mount = (currentPage: number, items: number) => {
-  const setCurrentPage = jest.fn<(page: React.SetStateAction<number>) => void>()
+  const onPageChange = jest.fn<(page: number) => void>()
   container = document.createElement('div')
   document.body.appendChild(container)
   act(() => {
@@ -36,13 +36,13 @@ const mount = (currentPage: number, items: number) => {
     root.render(
       <Pagination
         currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+        onPageChange={onPageChange}
         numberOfItemsPerPage={perPage}
         totalNumberOfFilteredItems={items}
       />
     )
   })
-  return setCurrentPage
+  return onPageChange
 }
 
 const currentPages = () =>
@@ -107,33 +107,33 @@ describe('Pagination with an out-of-range current page', () => {
   })
 
   it('does not request a page past the last one when Next is clicked', () => {
-    const setCurrentPage = mount(5, 20)
+    const onPageChange = mount(5, 20)
 
     click('Go to next page')
 
-    expect(setCurrentPage).not.toHaveBeenCalled()
+    expect(onPageChange).not.toHaveBeenCalled()
   })
 
   it('does not request a page below 1 when Previous is clicked', () => {
-    const setCurrentPage = mount(0, 20)
+    const onPageChange = mount(0, 20)
 
     click('Go to previous page')
 
-    expect(setCurrentPage).not.toHaveBeenCalled()
+    expect(onPageChange).not.toHaveBeenCalled()
   })
 
   it('steps back from the last page, not from the out-of-range page', () => {
-    const setCurrentPage = mount(5, 20)
+    const onPageChange = mount(5, 20)
 
     click('Go to previous page')
 
-    expect(setCurrentPage).toHaveBeenCalledWith(1)
+    expect(onPageChange).toHaveBeenCalledWith(1)
   })
 
   it('leaves the parent page alone until the user acts', () => {
-    const setCurrentPage = mount(5, 20)
+    const onPageChange = mount(5, 20)
 
-    expect(setCurrentPage).not.toHaveBeenCalled()
+    expect(onPageChange).not.toHaveBeenCalled()
   })
 })
 
@@ -153,26 +153,26 @@ describe('Pagination with zero items', () => {
 
 describe('Pagination with an in-range current page', () => {
   it('requests the next page when Next is clicked', () => {
-    const setCurrentPage = mount(3, 100)
+    const onPageChange = mount(3, 100)
 
     click('Go to next page')
 
-    expect(setCurrentPage).toHaveBeenCalledWith(4)
+    expect(onPageChange).toHaveBeenCalledWith(4)
   })
 
   it('requests the previous page when Previous is clicked', () => {
-    const setCurrentPage = mount(3, 100)
+    const onPageChange = mount(3, 100)
 
     click('Go to previous page')
 
-    expect(setCurrentPage).toHaveBeenCalledWith(2)
+    expect(onPageChange).toHaveBeenCalledWith(2)
   })
 
   it('requests the page that was clicked', () => {
-    const setCurrentPage = mount(3, 100)
+    const onPageChange = mount(3, 100)
 
     click('Go to page 4')
 
-    expect(setCurrentPage).toHaveBeenCalledWith(4)
+    expect(onPageChange).toHaveBeenCalledWith(4)
   })
 })

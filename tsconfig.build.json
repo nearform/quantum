@@ -8,6 +8,7 @@
     "moduleResolution": "node16",
     "declaration": true,
     "sourceMap": true,
+    "inlineSources": true,
     "paths": {}
   },
   "include": [],
@@ -15,6 +16,7 @@
     "src/index.ts",
     "src/colors/index.ts",
     "src/animations/index.ts",
-    "src/theme-init.ts"
+    "src/theme-init.ts",
+    "src/icons.ts"
   ]
 }

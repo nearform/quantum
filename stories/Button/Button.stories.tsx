@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import {
+  LongContentFrame,
+  overflowingElements,
+  longTitle,
+  longWord
+} from '../longContent'
+import { expect, fn, userEvent } from 'storybook/test'
 import { Button } from '@/components/Button'
+import { ButtonGroup } from '@/components/ButtonGroup'
 import { BsChevronLeft, BsChevronRight } from '@/assets'
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const
@@ -31,6 +38,12 @@ const meta = {
   parameters: {
     // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/react/configure/story-layout
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          '`type` defaults to `"button"`, so a `Button` inside a `<form>` does not submit it. Pass `type="submit"` to a button that should submit the form. `asChild` puts no `type` on the child. Use `aria-disabled="true"` instead of `disabled` when the button must stay focusable, for example so a tooltip can explain why it is unavailable. It looks the same as `disabled` and ignores clicks, Enter and Space, so `onClick` does not run.'
+      }
+    },
     controls: {
       hideNoControlsWarning: true
     }
@@ -112,20 +125,20 @@ export const Danger: Story = {
 export const LeftIcon: Story = {
   args: {
     variant: 'primary',
-    leftSideChild: <BsChevronLeft />
+    startSideChild: <BsChevronLeft />
   }
 }
 export const RightIcon: Story = {
   args: {
     variant: 'success',
-    rightSideChild: <BsChevronRight />
+    endSideChild: <BsChevronRight />
   }
 }
 export const BothIcon: Story = {
   args: {
     variant: 'tertiary',
-    leftSideChild: <BsChevronLeft />,
-    rightSideChild: <BsChevronRight />
+    startSideChild: <BsChevronLeft />,
+    endSideChild: <BsChevronRight />
   }
 }
 
@@ -143,7 +156,7 @@ export const BothIcon: Story = {
  * Nothing enforced that, and it is the kind of agreement a later edit breaks
  * silently: a variant that gains a border, or a compound that is dropped as
  * redundant, moves one button in a row by 4px and nothing fails. So this story
- * measures it in the browser the test-runner drives, and pins the numbers the
+ * measures it in the browser the Storybook tests drive, and pins the numbers the
  * docs publish along with it.
  */
 export const Sizes: Story = {
@@ -170,5 +183,117 @@ export const Sizes: Story = {
       expect(heights).toHaveLength(VARIANTS.length)
       expect(new Set(heights)).toEqual(new Set([HEIGHTS[size]]))
     }
+  }
+}
+
+export const DisabledLink: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-start gap-2">
+      {VARIANTS.map(variant => (
+        <Button key={variant} variant={variant} asChild disabled>
+          <a href="#checkout">{variant}</a>
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const links = [...canvasElement.querySelectorAll('a')]
+
+    expect(links).toHaveLength(VARIANTS.length)
+    for (const link of links) {
+      expect(link.getAttribute('aria-disabled')).toBe('true')
+      expect(link.getAttribute('tabindex')).toBe('-1')
+    }
+  }
+}
+
+export const AriaDisabled: Story = {
+  args: { onClick: fn() },
+  render: args => (
+    <div className="flex flex-wrap items-start gap-2">
+      {VARIANTS.map(variant => (
+        <Button
+          key={variant}
+          variant={variant}
+          aria-disabled="true"
+          onClick={args.onClick}
+        >
+          {variant}
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const buttons = [...canvasElement.querySelectorAll('button')]
+
+    expect(buttons).toHaveLength(VARIANTS.length)
+    for (const button of buttons) {
+      await userEvent.hover(button)
+      await userEvent.click(button)
+      expect(getComputedStyle(button).cursor).toBe('default')
+      expect(getComputedStyle(button).pointerEvents).toBe('auto')
+    }
+    const tertiary = buttons[VARIANTS.indexOf('tertiary')]
+    expect(getComputedStyle(tertiary).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    expect(args.onClick).not.toHaveBeenCalled()
+  }
+}
+
+export const LongContent: Story = {
+  args: { children: longTitle },
+  render: () => (
+    <LongContentFrame>
+      <Button>{longTitle}</Button>
+      <Button variant="secondary" endSideChild={<BsChevronRight />}>
+        Download {longWord}.pdf
+      </Button>
+    </LongContentFrame>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(overflowingElements(canvasElement)).toEqual([])
+  }
+}
+
+const backgroundOfClass = (container: HTMLElement, className: string) => {
+  const swatch = document.createElement('span')
+  swatch.className = className
+  container.append(swatch)
+  const color = getComputedStyle(swatch).backgroundColor
+  swatch.remove()
+  return color
+}
+
+export const DarkThemeClassNameOverride: Story = {
+  tags: ['!dev', '!autodocs'],
+  globals: { scheme: 'dark', theme: 'single' },
+  parameters: {
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } }
+  },
+  render: () => <Button className="bg-purple-600">Purple</Button>,
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('button')!
+
+    expect(button.closest('[data-theme="dark"]')).not.toBeNull()
+    expect(getComputedStyle(button).backgroundColor).toBe(
+      backgroundOfClass(canvasElement, 'bg-purple-600')
+    )
+  }
+}
+
+export const DarkThemeTertiaryInButtonGroup: Story = {
+  tags: ['!dev', '!autodocs'],
+  globals: { scheme: 'dark', theme: 'single' },
+  render: () => (
+    <ButtonGroup variant="secondary">
+      <Button variant="tertiary" aria-disabled="true">
+        Archived
+      </Button>
+    </ButtonGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const button = canvasElement.querySelector('button')!
+
+    expect(button.closest('[data-theme="dark"]')).not.toBeNull()
+    expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
   }
 }
