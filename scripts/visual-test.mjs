@@ -56,55 +56,80 @@ const { version } = lock.packages['node_modules/playwright']
 
 const image = `mcr.microsoft.com/playwright:v${version}-noble`
 
-const inContainer = [
+const VITEST_LIMIT = 'timeout 1200'
+
+const STORY_FILES = 'visual-regression/story-files.txt'
+
+const recordBase = [
   'set -e',
   'npm ci --no-audit --no-fund',
   'if [ "$(node scripts/visual-affected.mjs select)" = none ]; then exit 0; fi',
-  'STORY_FILES=$(node scripts/visual-affected.mjs files)',
-  'export VISUAL_TEST=true',
-  '(cd /base && npm ci --no-audit --no-fund && VISUAL_BASELINE=true npx vitest run --project visual --update=all --passWithNoTests $STORY_FILES)',
-  'mkdir -p visual-regression/baseline',
-  'if [ -d /base/visual-regression/baseline ]; then cp -R /base/visual-regression/baseline/. visual-regression/baseline/; fi',
-  'echo "Comparing with $(ls visual-regression/baseline | wc -l) base screenshots"',
-  'npx vitest run --project visual --update=none --passWithNoTests $STORY_FILES --reporter=default --reporter=json --outputFile.json=visual-regression/results.json "$@"'
+  `node scripts/visual-affected.mjs files > ${STORY_FILES}`,
+  `cd /base && npm ci --no-audit --no-fund`,
+  `VISUAL_BASELINE=true ${VITEST_LIMIT} npx vitest run --project visual --update=all --passWithNoTests $(cat /work/${STORY_FILES})`,
+  'mkdir -p /work/visual-regression/baseline',
+  'if [ -d visual-regression/baseline ]; then cp -R visual-regression/baseline/. /work/visual-regression/baseline/; fi'
 ].join('\n')
+
+const compareBranch = [
+  'set -e',
+  'npm ci --no-audit --no-fund',
+  'echo "Comparing with $(ls visual-regression/baseline | wc -l) base screenshots"',
+  `${VITEST_LIMIT} npx vitest run --project visual --update=none --passWithNoTests $(cat ${STORY_FILES}) --reporter=default --reporter=json --outputFile.json=visual-regression/results.json "$@"`
+].join('\n')
+
+const runInContainer = (script, scriptArgs = []) => {
+  const { status, error } = spawnSync(
+    'docker',
+    [
+      'run',
+      '--rm',
+      '--init',
+      '--ipc=host',
+      '-e',
+      'QUANTUM_VISUAL_CONTAINER=1',
+      '-e',
+      'VISUAL_TEST=true',
+      '-e',
+      'STORYBOOK_DISABLE_TELEMETRY=1',
+      '-e',
+      `VISUAL_ALL=${runAll}`,
+      '-v',
+      `${process.cwd()}:/work`,
+      '-v',
+      '/work/node_modules',
+      '-v',
+      `${baseDir}:/base`,
+      '-v',
+      '/base/node_modules',
+      '-v',
+      'quantum-visual-npm-cache:/root/.npm',
+      '-w',
+      '/work',
+      image,
+      'sh',
+      '-c',
+      script,
+      'sh',
+      ...scriptArgs
+    ],
+    { stdio: 'inherit' }
+  )
+  if (error) throw error
+  return status ?? 1
+}
 
 console.log(`Comparing against ${base.slice(0, 7)} (${baseRef})`)
 
-const { status, error } = spawnSync(
-  'docker',
-  [
-    'run',
-    '--rm',
-    '--init',
-    '--ipc=host',
-    '-e',
-    'QUANTUM_VISUAL_CONTAINER=1',
-    '-e',
-    `VISUAL_ALL=${runAll}`,
-    '-v',
-    `${process.cwd()}:/work`,
-    '-v',
-    '/work/node_modules',
-    '-v',
-    `${baseDir}:/base`,
-    '-v',
-    '/base/node_modules',
-    '-v',
-    'quantum-visual-npm-cache:/root/.npm',
-    '-w',
-    '/work',
-    image,
-    'sh',
-    '-c',
-    inContainer,
-    'sh',
-    ...args
-  ],
-  { stdio: 'inherit' }
-)
+const baseStatus = runInContainer(recordBase)
+if (baseStatus !== 0) process.exit(baseStatus)
 
-if (error) throw error
+const { mode } = JSON.parse(
+  readFileSync('visual-regression/selection.json', 'utf8')
+)
+if (mode === 'none') process.exit(0)
+
+const status = runInContainer(compareBranch, args)
 
 const RESULTS = 'visual-regression/results.json'
 
@@ -112,8 +137,18 @@ if (!reportOnly || status === 0 || !existsSync(RESULTS)) {
   process.exit(status ?? 1)
 }
 
+const storyFile = path => path.replace(/^.*?\/stories\//, '')
+
 const failed = JSON.parse(readFileSync(RESULTS, 'utf8')).testResults.flatMap(
-  file => file.assertionResults.filter(test => test.status === 'failed')
+  file =>
+    file.assertionResults
+      .filter(test => test.status === 'failed')
+      .map(test => ({
+        ...test,
+        label: [storyFile(file.name), ...test.ancestorTitles, test.title].join(
+          ' › '
+        )
+      }))
 )
 const otherFailures = failed.filter(
   test =>
@@ -121,13 +156,11 @@ const otherFailures = failed.filter(
 )
 
 if (failed.length === 0 || otherFailures.length > 0) {
-  for (const test of otherFailures) console.error(`Failed: ${test.fullName}`)
+  for (const test of otherFailures) console.error(`Failed: ${test.label}`)
   process.exit(status ?? 1)
 }
 
-const changed = failed.map(test =>
-  [...test.ancestorTitles, test.title].join(' › ')
-)
+const changed = failed.map(test => test.label)
 writeFileSync(
   'visual-regression/changed-stories.txt',
   `${changed.join('\n')}\n`

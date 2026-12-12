@@ -144,10 +144,11 @@ don't show up as differences:
 npm run test-storybook:visual -- --base origin/some-branch
 ```
 
-The script exports the base commit with `git archive`, then in the container
-runs the `visual` project on the base with `--update=all` to record its
-screenshots, and runs it again on your working tree (including uncommitted
-changes) to compare. The image tag comes from the `playwright` version in
+The script exports the base commit with `git archive`, runs the `visual`
+project on the base with `--update=all` in one container to record its
+screenshots, then runs it on your working tree (including uncommitted changes)
+in a fresh container to compare. Each run is stopped after 20 minutes, so a
+stuck story fails the check rather than hanging it. The image tag comes from the `playwright` version in
 `package-lock.json`, and the image runs on your machine's own architecture
 (Chromium crashes under x64 emulation on Apple Silicon). Dependencies stay
 inside the container, so your own `node_modules` is left alone. The first run
