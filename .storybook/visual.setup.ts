@@ -148,7 +148,7 @@ const snapshot: VisualSnapshot = async ({ id, canvasElement, parameters }) => {
     if (visual.open) await openOverlay(canvasElement, visual.open)
 
     for (const mode of MODES) {
-      const name = `${id}-${mode}`
+      const name = `${id.replace(/[^a-z0-9]+/gi, '-')}-${mode}`
       if (!(await commands.visualReferenceWanted(name))) {
         console.log(`${name}: not in the base branch, nothing to compare`)
         continue
