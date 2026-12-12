@@ -75,7 +75,7 @@ const compareBranch = [
   'set -e',
   'npm ci --no-audit --no-fund',
   'echo "Comparing with $(ls visual-regression/baseline | wc -l) base screenshots"',
-  `${VITEST_LIMIT} npx vitest run --project visual --update=none --passWithNoTests $(cat ${STORY_FILES}) --reporter=default --reporter=json --outputFile.json=visual-regression/results.json "$@"`
+  `${VITEST_LIMIT} npx vitest run --project visual --update=none --passWithNoTests $(cat ${STORY_FILES}) --reporter=default --reporter=json --reporter=./scripts/visual-run-end-reporter.mjs --outputFile.json=visual-regression/results.json "$@"`
 ].join('\n')
 
 const runInContainer = (script, scriptArgs = []) => {
@@ -133,6 +133,8 @@ const status = runInContainer(compareBranch, args)
 
 const RESULTS = 'visual-regression/results.json'
 
+const RUN_END = 'visual-regression/run-end.json'
+
 if (!reportOnly || status === 0 || !existsSync(RESULTS)) {
   process.exit(status ?? 1)
 }
@@ -162,6 +164,14 @@ const fileErrors = testResults
     file =>
       `${storyFile(file.name)}: ${file.message?.split('\n')[0] || 'failed to run'}`
   )
+const runErrors = (() => {
+  if (!existsSync(RUN_END)) return ['Vitest did not finish the run']
+  const { reason, unhandledErrors } = JSON.parse(readFileSync(RUN_END, 'utf8'))
+  return [
+    ...(reason === 'interrupted' ? ['the run was interrupted'] : []),
+    ...unhandledErrors.map(message => `unhandled error: ${message}`)
+  ]
+})()
 const otherFailures = failed
   .filter(
     test =>
@@ -171,10 +181,10 @@ const otherFailures = failed
   )
   .map(test => test.label)
 
-if (failed.length === 0 || otherFailures.length > 0 || fileErrors.length > 0) {
-  for (const failure of [...fileErrors, ...otherFailures]) {
-    console.error(`Failed: ${failure}`)
-  }
+const nonVisual = [...runErrors, ...fileErrors, ...otherFailures]
+
+if (failed.length === 0 || nonVisual.length > 0) {
+  for (const failure of nonVisual) console.error(`Failed: ${failure}`)
   process.exit(status ?? 1)
 }
 
