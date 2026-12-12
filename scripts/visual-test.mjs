@@ -27,7 +27,7 @@ const git = (...gitArgs) =>
 const base = git('merge-base', 'HEAD', baseRef)
 
 try {
-  git('cat-file', '-e', `${base}:scripts/visual-test.mjs`)
+  git('cat-file', '-e', `${base}:.storybook/visual.setup.ts`)
 } catch {
   console.log(
     `Skipping visual regression: ${base.slice(0, 7)} has no visual tests to compare against yet.`
@@ -60,16 +60,13 @@ const inContainer = [
   'set -e',
   'npm ci --no-audit --no-fund',
   'if [ "$(node scripts/visual-affected.mjs select)" = none ]; then exit 0; fi',
-  '(cd /base && npm ci --no-audit --no-fund && npx storybook build --quiet -o /tmp/storybook-base)',
-  'npx storybook build --quiet -o /tmp/storybook-head',
-  'BASE_STORIES=$(node scripts/visual-affected.mjs filter /tmp/storybook-base)',
-  'HEAD_STORIES=$(node scripts/visual-affected.mjs filter /tmp/storybook-head)',
-  'echo "Screenshotting $BASE_STORIES base and $HEAD_STORIES branch stories"',
-  '(npx --yes http-server /tmp/storybook-base --port 6006 --silent &)',
-  '(npx --yes http-server /tmp/storybook-head --port 6007 --silent &)',
-  'npx --yes wait-on tcp:6006 tcp:6007',
-  'if [ "$BASE_STORIES" -gt 0 ]; then VISUAL_TEST=true VISUAL_BASELINE=true npx test-storybook --index-json --url http://127.0.0.1:6006 -u; fi',
-  'if [ "$HEAD_STORIES" -gt 0 ]; then VISUAL_TEST=true npx test-storybook --index-json --url http://127.0.0.1:6007 "$@" -- --json --outputFile=visual-regression/results.json; fi'
+  'STORY_FILES=$(node scripts/visual-affected.mjs files)',
+  'export VISUAL_TEST=true',
+  '(cd /base && npm ci --no-audit --no-fund && VISUAL_BASELINE=true npx vitest run --project visual --update=all --passWithNoTests $STORY_FILES)',
+  'mkdir -p visual-regression/baseline',
+  'if [ -d /base/visual-regression/baseline ]; then cp -R /base/visual-regression/baseline/. visual-regression/baseline/; fi',
+  'echo "Comparing with $(ls visual-regression/baseline | wc -l) base screenshots"',
+  'npx vitest run --project visual --update=none --passWithNoTests $STORY_FILES --reporter=default --reporter=json --outputFile.json=visual-regression/results.json "$@"'
 ].join('\n')
 
 console.log(`Comparing against ${base.slice(0, 7)} (${baseRef})`)
@@ -128,7 +125,9 @@ if (failed.length === 0 || otherFailures.length > 0) {
   process.exit(status ?? 1)
 }
 
-const changed = failed.map(test => test.ancestorTitles.join(' › '))
+const changed = failed.map(test =>
+  [...test.ancestorTitles, test.title].join(' › ')
+)
 writeFileSync(
   'visual-regression/changed-stories.txt',
   `${changed.join('\n')}\n`

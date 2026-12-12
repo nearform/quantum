@@ -26,6 +26,7 @@ const AFFECTS_EVERY_STORY = [
   /\.css$/,
   /^\.storybook\//,
   /^package(-lock)?\.json$/,
+  /^vitest\.config\.ts$/,
   /^postcss\.config\.js$/,
   /^tsconfig\.json$/,
   /^public\//,
@@ -171,24 +172,12 @@ const select = () => {
   }
 }
 
-const filterIndex = storybookDir => {
+const listSelectedFiles = () => {
   const selection = JSON.parse(readFileSync(SELECTION, 'utf8'))
-  const indexPath = join(storybookDir, 'index.json')
-  const index = JSON.parse(readFileSync(indexPath, 'utf8'))
-  const keep = new Set(selection.storyFiles ?? [])
-  const entries = Object.fromEntries(
-    Object.entries(index.entries).filter(
-      ([, entry]) =>
-        entry.type === 'story' &&
-        (selection.mode === 'all' ||
-          keep.has(entry.importPath.replace(/^\.\//, '')))
-    )
-  )
-  writeFileSync(indexPath, JSON.stringify({ ...index, entries }))
-  console.log(Object.keys(entries).length)
+  console.log(selection.mode === 'all' ? '' : selection.storyFiles.join(' '))
 }
 
-const [command, argument] = process.argv.slice(2)
+const [command] = process.argv.slice(2)
 
 if (command === 'select') {
   const selection = select()
@@ -200,8 +189,8 @@ if (command === 'select') {
     `Visual selection: ${selection.mode} (${selection.reason})${files}`
   )
   console.log(selection.mode)
-} else if (command === 'filter') {
-  filterIndex(argument)
+} else if (command === 'files') {
+  listSelectedFiles()
 } else {
-  throw new Error('Usage: visual-affected.mjs select | filter <storybook-dir>')
+  throw new Error('Usage: visual-affected.mjs select | files')
 }
