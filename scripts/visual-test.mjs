@@ -139,24 +139,42 @@ if (!reportOnly || status === 0 || !existsSync(RESULTS)) {
 
 const storyFile = path => path.replace(/^.*?\/stories\//, '')
 
-const failed = JSON.parse(readFileSync(RESULTS, 'utf8')).testResults.flatMap(
-  file =>
-    file.assertionResults
-      .filter(test => test.status === 'failed')
-      .map(test => ({
-        ...test,
-        label: [storyFile(file.name), ...test.ancestorTitles, test.title].join(
-          ' › '
-        )
-      }))
-)
-const otherFailures = failed.filter(
-  test =>
-    !test.failureMessages.every(message => message.includes('Visual mismatch'))
-)
+const { testResults } = JSON.parse(readFileSync(RESULTS, 'utf8'))
 
-if (failed.length === 0 || otherFailures.length > 0) {
-  for (const test of otherFailures) console.error(`Failed: ${test.label}`)
+const failed = testResults.flatMap(file =>
+  file.assertionResults
+    .filter(test => test.status === 'failed')
+    .map(test => ({
+      ...test,
+      label: [storyFile(file.name), ...test.ancestorTitles, test.title].join(
+        ' › '
+      )
+    }))
+)
+const fileErrors = testResults
+  .filter(
+    file =>
+      file.status === 'failed' &&
+      (file.message ||
+        !file.assertionResults.some(test => test.status === 'failed'))
+  )
+  .map(
+    file =>
+      `${storyFile(file.name)}: ${file.message?.split('\n')[0] || 'failed to run'}`
+  )
+const otherFailures = failed
+  .filter(
+    test =>
+      !test.failureMessages.every(message =>
+        message.includes('Visual mismatch')
+      )
+  )
+  .map(test => test.label)
+
+if (failed.length === 0 || otherFailures.length > 0 || fileErrors.length > 0) {
+  for (const failure of [...fileErrors, ...otherFailures]) {
+    console.error(`Failed: ${failure}`)
+  }
   process.exit(status ?? 1)
 }
 
