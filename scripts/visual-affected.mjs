@@ -8,6 +8,7 @@ const CHANGED = 'visual-regression/changed-files.txt'
 const NOT_VISUAL = [
   /^\.github\//,
   /^\.husky\//,
+  /^\.vitest\//,
   /^__tests__\//,
   /\.test\.[cm]?[jt]sx?$/,
   /\.mdx?$/,

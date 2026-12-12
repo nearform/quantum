@@ -37,11 +37,12 @@ const visualProject: TestProjectInlineConfiguration = {
   test: {
     name: 'visual',
     api: { allowWrite: true },
+    testTimeout: 60_000,
     setupFiles: ['./.storybook/visual.setup.ts'],
     browser: {
       enabled: true,
       headless: true,
-      provider: playwright({}),
+      provider: playwright({ actionTimeout: 10_000 }),
       viewport: { width: 1280, height: 720 },
       instances: [{ browser: 'chromium' }],
       commands: { visualReferenceWanted },
