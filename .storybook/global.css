@@ -16,18 +16,18 @@
 
 @theme {
   --color-placeholder: #e5fcf5;
-  --color-placeholder-strong: #78edc4;
+  --color-placeholder-strong: #78eec5;
 }
 
 @layer base {
   [data-theme='dark'] {
-    --color-placeholder: #03e5a4;
-    --color-placeholder-strong: #03e5a4;
+    --color-placeholder: #00e5a4;
+    --color-placeholder-strong: #00e5a4;
   }
 
   [data-theme='light'] {
     --color-placeholder: #e5fcf5;
-    --color-placeholder-strong: #78edc4;
+    --color-placeholder-strong: #78eec5;
   }
 }
 

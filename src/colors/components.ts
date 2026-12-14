@@ -16,7 +16,7 @@ export const card = {
   },
   filled: {
     DEFAULT: feedback.info.subtle.DEFAULT,
-    dark: colors.brand['100']
+    dark: colors.brand['80']
   },
   selected: { ...followsHighlight }
 }
@@ -25,7 +25,7 @@ export const calendar = {
   selected: { ...followsHighlight },
   range: {
     DEFAULT: colors.grey['400'],
-    dark: colors.grey['700'],
+    dark: colors.brandDark.borderStrong,
     edge: { ...followsHighlight },
     foreground: {
       DEFAULT: foreground.DEFAULT,

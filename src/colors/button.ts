@@ -1,5 +1,4 @@
 import { colors } from './base.ts'
-import { accent } from './accent.ts'
 import { background } from './background.ts'
 import { border } from './border.ts'
 import { feedback } from './feedback.ts'
@@ -7,15 +6,19 @@ import { disabled } from './disabled.ts'
 
 export const button = {
   primary: {
-    DEFAULT: accent.DEFAULT,
-    dark: accent.dark,
+    DEFAULT: colors.brandAlt['100'],
+    dark: colors.brandAlt['100'],
+    foreground: {
+      DEFAULT: colors.brand['100'],
+      dark: colors.brand['100']
+    },
     hover: {
-      DEFAULT: colors.brand['80'],
-      dark: colors.brand['30']
+      DEFAULT: colors.brandPurple['10'],
+      dark: colors.brandPurple['10']
     },
     focus: {
-      DEFAULT: accent.DEFAULT,
-      dark: accent.dark
+      DEFAULT: colors.brandAlt['100'],
+      dark: colors.brandAlt['100']
     },
     disabled: { ...disabled.fill }
   },
@@ -23,7 +26,7 @@ export const button = {
     DEFAULT: '#FFF',
     dark: colors.grey['900'],
     hover: {
-      DEFAULT: background.subtle.DEFAULT,
+      DEFAULT: colors.brand['10'],
       dark: background.subtle.dark
     },
     focus: {
@@ -32,11 +35,11 @@ export const button = {
     },
     disabled: { ...disabled.fill },
     border: {
-      DEFAULT: border.DEFAULT,
-      dark: border.dark,
+      DEFAULT: colors.brand['100'],
+      dark: '#FFF',
       hover: {
-        DEFAULT: border.hover.DEFAULT,
-        dark: border.hover.dark
+        DEFAULT: colors.brand['100'],
+        dark: '#FFF'
       },
       disabled: { ...disabled.border }
     }
@@ -60,7 +63,7 @@ export const button = {
     }
   },
   success: {
-    DEFAULT: colors.green['600'],
+    DEFAULT: feedback.success.DEFAULT,
     foreground: {
       DEFAULT: '#fff',
       dark: '#fff'

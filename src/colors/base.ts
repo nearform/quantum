@@ -129,8 +129,34 @@ export const colors = {
   brandAlt: {
     10: '#e5fcf5',
     30: '#b2f7e1',
-    50: '#78edc4',
-    80: '#32ebae',
-    100: '#03e5a4'
+    50: '#78eec5',
+    80: '#33eaae',
+    100: '#00e5a4'
+  },
+  brandPurple: {
+    10: '#f3edff',
+    30: '#dccaff',
+    50: '#c4a7ff',
+    80: '#a173ff',
+    100: '#8950ff'
+  },
+  brandBlue: {
+    10: '#e8f0ff',
+    30: '#b9d3ff',
+    50: '#8ab5ff',
+    80: '#4589ff',
+    100: '#166bff'
+  },
+  brandGrey: {
+    10: '#eaebed',
+    30: '#d9d9d9',
+    80: '#454551'
+  },
+  brandDark: {
+    bg: '#070a14',
+    surface: '#0d1220',
+    raised: '#151b2c',
+    border: '#222941',
+    borderStrong: '#354061'
   }
 }

@@ -20,14 +20,14 @@ for a colour.
 
 `foreground` and `foreground-muted` are the body-text tokens. Both clear 4.5:1
 on `background`, `background-alt` and `background-subtle` in light and dark
-mode — `foreground` from 10.31:1, `foreground-muted` from 6.87:1 — so either can
+mode — `foreground` from 14.37:1, `foreground-muted` from 6.87:1 — so either can
 be used for text without checking which surface it lands on.
 `background-inverse` is the exception every palette has: it takes
 `foreground-inverse`, which clears it at 17.59:1 in both modes.
 
 `foreground-subtle` cannot. It clears 4.5:1 on `background` (4.83:1) and
 `background-subtle` (4.63:1) but not on `background-alt` (4.39:1), and its dark
-half is 2.13:1 on dark `background-alt`. It is a token for the things AA does
+half is 2.97:1 on dark `background-alt`. It is a token for the things AA does
 not measure at 4.5:1: the text of a disabled control, which 1.4.3 exempts, and
 UI parts such as Switch's track and StepsIndicator's dots, which owe 3:1 under
 1.4.11. Text a user is meant to read takes `foreground-muted`.
@@ -59,25 +59,26 @@ the colour.
 ### A feedback descriptor on a dark surface
 
 The light half of a feedback descriptor is chosen against a white page, and
-three of the four do not survive a black one. In the dark theme each token switches
+three of the four do not survive a dark one. In the dark theme each token switches
 to its dark half on its own, so `text-feedback-error` is already the right weight
 in both modes:
 
-| Descriptor | Light half   | Worst dark surface | Dark half    | Worst dark surface |
-| ---------- | ------------ | ------------------ | ------------ | ------------------ |
-| `success`  | `green-500`  | 3.04:1 ✗           | `green-300`  | 6.62:1 ✓           |
-| `warning`  | `yellow-300` | 6.64:1 ✓           | `yellow-300` | 6.64:1 ✓           |
-| `danger`   | `orange-400` | 4.41:1 ✗           | `orange-300` | 6.17:1 ✓           |
-| `error`    | `red-700`    | 1.80:1 ✗           | `red-300`    | 5.98:1 ✓           |
+| Descriptor | Light half   | Worst dark surface | Dark half     | Worst dark surface |
+| ---------- | ------------ | ------------------ | ------------- | ------------------ |
+| `success`  | `#2b7d63`    | 2.88:1 ✗           | `brandAlt-80` | 9.25:1 ✓           |
+| `warning`  | `yellow-300` | 9.25:1 ✓           | `#f0b429`     | 7.71:1 ✓           |
+| `error`    | `red-700`    | 2.50:1 ✗           | `#ff8177`     | 5.92:1 ✓           |
+| `info`     | `blue-500`   | 3.98:1 ✗           | `blue-300`    | 8.52:1 ✓           |
 
 "Worst dark surface" is the lowest of `background`, `background-alt` and
 `background-subtle` in dark mode, and ✓ is the 4.5:1 of 1.4.3. The dark halves
 are held to the text figure rather than the 3:1 a border owes under 1.4.11
 because the same four tokens are written both ways, and a descriptor should not
 need checking against which of the two a component picked. `warning`'s light
-half already sits at `-300`, so its two halves are the same value.
+half clears the dark surfaces too, but takes the brand's dark amber so the
+dark statuses come from one set.
 
-`error` is the one to watch: its light half is 1.80:1 on `background-alt` in
+`error` is the one to watch: its light half is 2.50:1 on `background-alt` in
 dark mode, close to invisible. Reaching for the raw ramp instead (`text-red-700`)
 keeps that light value in dark mode, so prefer the descriptor.
 `__tests__/contrast.test.ts` holds the dark halves to the figures above.
@@ -92,6 +93,11 @@ directly:
 | ------------ | --------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `blue-900`   | `#233876` | `#000E38` | The brand's darkest blue; the same value as `brand-100`. Raises `-900` on `blue-100` from 9.47:1 to 16.05:1, and white on dark `button-tertiary-focus` — its one semantic use — from 11.06:1 to 18.75:1. |
 | `purple-500` | `#9061F9` | `#8950FF` | Brand purple. Takes `-500` on white from 3.99:1 to 4.51:1, so it clears AA as text where the old value did not. Not swept by `__tests__/contrast.test.ts`, which pairs `-600`/`-700` against `-100`.       |
+
+`brandAlt` 50, 80 and 100 carry the published brand values (`#78eec5`,
+`#33eaae`, `#00e5a4`). `brandPurple`, `brandBlue`, `brandGrey` and `brandDark`
+are the rest of the brand palette; `brandDark` holds the navy surfaces the dark
+theme is built from.
 
 `blue-700` is deliberately left at `#1A56DB`. See the note in
 `__tests__/contrast.test.ts` and PR discussion — the rebrand value proposed for
@@ -127,9 +133,9 @@ and not what it looks like.
 
 Each one is a light/dark pair like the rest of the theme, and switches in the
 dark theme on its own, so a variant writes `border-feedback-error` and is done.
-The dark half is the `-300` stop of the same ramp in every case — see [A
-feedback descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface)
-for why it is that weight and not a nearer one.
+The dark halves are the brand's dark status colours, and `blue-300` for info —
+see [A feedback descriptor on a dark surface](#a-feedback-descriptor-on-a-dark-surface)
+for why they are that weight and not nearer ones.
 
 Every status has two companions. `-subtle` is the pale fill behind a status
 (`bg-feedback-error-subtle` on a Toast, Chip or Badge). In dark mode it is the
@@ -144,8 +150,8 @@ the 4px focus ring `shadow-focus-error` and `shadow-focus-success` draw, a
 lighter `-400` shade in dark mode.
 
 `feedback-error-border` is the invalid border of a Checkbox or Radio. It is
-`red-400` in dark mode rather than `feedback-error`'s `red-300`, which reads as
-pale grey at that size.
+`red-400` in dark mode, held to the 3:1 a border owes rather than the 4.5:1 of
+`feedback-error`'s text.
 
 </ThemeColourNotes>
 <ThemeColourNotes group="button">

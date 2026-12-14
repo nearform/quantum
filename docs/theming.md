@@ -28,8 +28,9 @@ redeclaring `--color-focus-ring-halo` recolours the focus ring's halo and
 any element.
 
 The ring itself is the `focus-ring` utility: a 4px `--color-focus-ring-halo`
-halo, brand green in both themes, with a 2px `--color-focus-ring-edge` outer edge, navy in the light theme and white in
-the dark one. Apply it
+halo, pale brand blue in the light theme and brand green in the dark one, with a
+2px `--color-focus-ring-edge` outer edge, brand blue in the light theme and
+white in the dark one. Apply it
 with the state you want, such as `focus-visible:focus-ring` on a control or
 `focus-within:focus-ring` on a wrapper, to match our components in your own.
 It draws `shadow-focus`. An invalid or valid field swaps it for
@@ -308,6 +309,7 @@ every token in the contract that has no default, and nothing else.
   --color-feedback-info-subtle: #f1f8fd;
   --color-feedback-info-strong: #1c5f99;
   --color-button-primary: #0b5563;
+  --color-button-primary-foreground: #ffffff;
   --color-button-primary-hover: #0e6f80;
   --color-button-primary-focus: #0b5563;
   --color-button-primary-disabled: #f2f8f9;
@@ -396,6 +398,7 @@ every token in the contract that has no default, and nothing else.
   --color-feedback-info-subtle: #04161b;
   --color-feedback-info-strong: #9fcdf3;
   --color-button-primary: #7fe7dc;
+  --color-button-primary-foreground: #04161b;
   --color-button-primary-hover: #b5f2eb;
   --color-button-primary-focus: #7fe7dc;
   --color-button-primary-disabled: #0e2a32;
@@ -599,10 +602,10 @@ Page, surface, subtle and inverse fills.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-background` | `#FFF` | `#000` |
-| `--color-background-alt` | `#F3F4F6` | `#374151` |
-| `--color-background-subtle` | `#F9FAFB` | `#1F2A37` |
-| `--color-background-surface` | `#FFF` | `#111928` |
+| `--color-background` | `#FFF` | `#070a14` |
+| `--color-background-alt` | `#F3F4F6` | `#222941` |
+| `--color-background-subtle` | `#F9FAFB` | `#1c2337` |
+| `--color-background-surface` | `#FFF` | `#151b2c` |
 | `--color-background-inverse` | `#111928` | `#FFF` |
 
 #### `accent`
@@ -621,7 +624,7 @@ The brand colour for selected and current states, and the text drawn on it. The 
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-highlight` | `#03e5a4` | `#03e5a4` |
+| `--color-highlight` | `#00e5a4` | `#00e5a4` |
 | `--color-highlight-foreground` | `#111928` | `#111928` |
 
 #### `border`
@@ -632,9 +635,9 @@ Control edges, dividers and overlay outlines.
 | --- | --- | --- |
 | `--color-border` | `#6B7280` | `#6B7280` |
 | `--color-border-hover` | `#1F2A37` | `#97a1b8` |
-| `--color-border-focus` | `#0c3d60` | `#9CA3AF` |
+| `--color-border-focus` | `#166bff` | `#4589ff` |
 | `--color-border-subtle` | `#D1D5DB` | `#4B5563` |
-| `--color-border-overlay` | `#E5E7EB` | `#374151` |
+| `--color-border-overlay` | `#E5E7EB` | `#354061` |
 
 #### `feedback`
 
@@ -642,22 +645,22 @@ Success, warning, error and info: text, tints, field fills, rings and edges.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-feedback-success` | `#0E9F6E` | `#84E1BC` |
-| `--color-feedback-success-subtle` | `#F3FAF7` | `#000` |
-| `--color-feedback-success-strong` | `#046C4E` | `#84E1BC` |
-| `--color-feedback-success-field` | `#F3FAF7` | `#374151` |
+| `--color-feedback-success` | `#2b7d63` | `#33eaae` |
+| `--color-feedback-success-subtle` | `#e5fcf5` | `#070a14` |
+| `--color-feedback-success-strong` | `#046C4E` | `#33eaae` |
+| `--color-feedback-success-field` | `#e5fcf5` | `#222941` |
 | `--color-feedback-success-ring` | `#0E9F6E` | `#31C48D` |
-| `--color-feedback-warning` | `#FACA15` | `#FACA15` |
-| `--color-feedback-warning-subtle` | `#FDFDEA` | `#000` |
-| `--color-feedback-warning-strong` | `#9F580A` | `#FACA15` |
-| `--color-feedback-error` | `#C81E1E` | `#F8B4B4` |
-| `--color-feedback-error-subtle` | `#FDF2F2` | `#000` |
-| `--color-feedback-error-strong` | `#C81E1E` | `#F8B4B4` |
-| `--color-feedback-error-field` | `#FDF2F2` | `#374151` |
+| `--color-feedback-warning` | `#FACA15` | `#f0b429` |
+| `--color-feedback-warning-subtle` | `#fdf6ec` | `#070a14` |
+| `--color-feedback-warning-strong` | `#b45309` | `#f0b429` |
+| `--color-feedback-error` | `#C81E1E` | `#ff8177` |
+| `--color-feedback-error-subtle` | `#fef1f0` | `#070a14` |
+| `--color-feedback-error-strong` | `#C81E1E` | `#ff8177` |
+| `--color-feedback-error-field` | `#fef1f0` | `#222941` |
 | `--color-feedback-error-ring` | `#F05252` | `#F98080` |
 | `--color-feedback-error-border` | `#C81E1E` | `#F98080` |
 | `--color-feedback-info` | `#3F83F8` | `#A4CAFE` |
-| `--color-feedback-info-subtle` | `#F5FAFF` | `#000` |
+| `--color-feedback-info-subtle` | `#F5FAFF` | `#070a14` |
 | `--color-feedback-info-strong` | `#2165E3` | `#A4CAFE` |
 
 #### `button`
@@ -666,27 +669,28 @@ Fill, text and edge of each Button variant at rest and in each state.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-button-primary` | `#000e38` | `#f4f8fa` |
-| `--color-button-primary-hover` | `#0c3d60` | `#97a1b8` |
-| `--color-button-primary-focus` | `#000e38` | `#f4f8fa` |
-| `--color-button-primary-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-primary` | `#00e5a4` | `#00e5a4` |
+| `--color-button-primary-foreground` | `#000e38` | `#000e38` |
+| `--color-button-primary-hover` | `#f3edff` | `#f3edff` |
+| `--color-button-primary-focus` | `#00e5a4` | `#00e5a4` |
+| `--color-button-primary-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-secondary` | `#FFF` | `#111928` |
-| `--color-button-secondary-hover` | `#F9FAFB` | `#1F2A37` |
-| `--color-button-secondary-focus` | `#F3F4F6` | `#374151` |
-| `--color-button-secondary-disabled` | `#F9FAFB` | `#1F2A37` |
-| `--color-button-secondary-border` | `#6B7280` | `#6B7280` |
-| `--color-button-secondary-border-hover` | `#1F2A37` | `#97a1b8` |
+| `--color-button-secondary-hover` | `#f4f8fa` | `#1c2337` |
+| `--color-button-secondary-focus` | `#F3F4F6` | `#222941` |
+| `--color-button-secondary-disabled` | `#F9FAFB` | `#1c2337` |
+| `--color-button-secondary-border` | `#000e38` | `#FFF` |
+| `--color-button-secondary-border-hover` | `#000e38` | `#FFF` |
 | `--color-button-secondary-border-disabled` | `#D1D5DB` | `#374151` |
 | `--color-button-separator` | `#D1D5DB` | `#6B7280` |
 | `--color-button-link` | `currentColor` | `#FFF` |
-| `--color-button-tertiary-hover` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-tertiary-hover` | `#F9FAFB` | `#1c2337` |
 | `--color-button-tertiary-focus` | `#FFF` | `#000E38` |
 | `--color-button-success-foreground` | `#fff` | `#fff` |
-| `--color-button-success-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-success-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-warning-foreground` | `#111928` | `#111928` |
-| `--color-button-warning-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-warning-disabled` | `#F9FAFB` | `#1c2337` |
 | `--color-button-danger-foreground` | `#fff` | `#fff` |
-| `--color-button-danger-disabled` | `#F9FAFB` | `#1F2A37` |
+| `--color-button-danger-disabled` | `#F9FAFB` | `#1c2337` |
 
 #### `disabled`
 
@@ -694,7 +698,7 @@ Every disabled component: the fill, edge and text of a disabled control, and the
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-disabled-fill` | `#F9FAFB` | `#1F2A37` |
+| `--color-disabled-fill` | `#F9FAFB` | `#1c2337` |
 | `--color-disabled-border` | `#D1D5DB` | `#374151` |
 | `--color-disabled-foreground` | `#6B7280` | `#6B7280` |
 
@@ -706,7 +710,7 @@ Card edges, the selected Card edge and the filled Card.
 | --- | --- | --- |
 | `--color-card-border` | `#6B7280` | `#4B5563` |
 | `--color-card-border-hover` | `#1F2A37` | `#9CA3AF` |
-| `--color-card-filled` | `#F5FAFF` | `#000e38` |
+| `--color-card-filled` | `#F5FAFF` | `#0c3d60` |
 | `--color-card-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
 
 #### `calendar`
@@ -716,7 +720,7 @@ Selected days, date ranges and days outside the month.
 | Token | Light | Dark |
 | --- | --- | --- |
 | `--color-calendar-selected` | `var(--color-highlight)` | `var(--color-highlight)` |
-| `--color-calendar-range` | `#9CA3AF` | `#374151` |
+| `--color-calendar-range` | `#9CA3AF` | `#354061` |
 | `--color-calendar-range-edge` | `var(--color-highlight)` | `var(--color-highlight)` |
 | `--color-calendar-range-foreground` | `#111928` | `#FFF` |
 | `--color-calendar-outside` | `#6B7280` | `#9CA3AF` |
@@ -727,7 +731,7 @@ The fill of a received ChatBubble.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-chat-received` | `#E5E7EB` | `#374151` |
+| `--color-chat-received` | `#E5E7EB` | `#222941` |
 
 #### `checkbox`
 
@@ -759,7 +763,7 @@ The PageHeader fill.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-page-header` | `#F3F4F6` | `#111928` |
+| `--color-page-header` | `#F3F4F6` | `#151b2c` |
 
 #### `progress`
 
@@ -799,7 +803,7 @@ The SortAndShow trigger fill when hovered or open, a step darker than the PageHe
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-sort-and-show-hover` | `#E5E7EB` | `#374151` |
+| `--color-sort-and-show-hover` | `#E5E7EB` | `#222941` |
 
 #### `steps`
 
@@ -815,7 +819,7 @@ The current step in Stepper.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-stepper-current` | `#111928` | `#000` |
+| `--color-stepper-current` | `#111928` | `#070a14` |
 | `--color-stepper-current-foreground` | `#FFF` | `#FFF` |
 
 #### `tabs`
@@ -842,8 +846,8 @@ The focus ring: a halo, and an outer edge that keeps it visible on any fill. Bot
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--color-focus-ring-halo` | `#03e5a4` | `#03e5a4` |
-| `--color-focus-ring-edge` | `#000e38` | `#fff` |
+| `--color-focus-ring-halo` | `#e8f0ff` | `#00e5a4` |
+| `--color-focus-ring-edge` | `#166bff` | `#fff` |
 
 ### Ring shadows
 
@@ -851,7 +855,7 @@ The focus ring, and the ring on an invalid or valid field that has focus. Their 
 
 | Token | Default |
 | --- | --- |
-| `--shadow-focus` | `0px 0px 0px 4px var(--color-focus-ring-halo, #03e5a4), 0px 0px 0px 6px var(--color-focus-ring-edge, #000e38)` |
+| `--shadow-focus` | `0px 0px 0px 4px var(--color-focus-ring-halo, #e8f0ff), 0px 0px 0px 6px var(--color-focus-ring-edge, #166bff)` |
 | `--shadow-focus-error` | `0px 0px 0px 4px var(--color-feedback-error-ring, #F05252)` |
 | `--shadow-focus-success` | `0px 0px 0px 4px var(--color-feedback-success-ring, #0E9F6E)` |
 

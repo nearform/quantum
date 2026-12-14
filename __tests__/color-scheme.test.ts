@@ -121,7 +121,7 @@ describe('semantic colour tokens switch with data-theme', () => {
   })
 
   it('flips the focus ring edge with the rest of the scheme', () => {
-    expect(light['--color-focus-ring-edge']).toBe('#000e38')
+    expect(light['--color-focus-ring-edge']).toBe('#166bff')
     expect(dark['--color-focus-ring-edge']).toBe('#fff')
   })
 

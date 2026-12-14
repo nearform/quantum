@@ -61,7 +61,7 @@ const splitButtonSegmentVariants = cva(
       variant: {
         primary: [
           'bg-button-primary',
-          'text-foreground-inverse',
+          'text-button-primary-foreground',
           'hover:bg-button-primary-hover',
           'focus-visible:bg-button-primary-focus',
           'active:bg-button-primary-focus',

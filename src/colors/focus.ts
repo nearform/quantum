@@ -2,11 +2,11 @@ import { colors } from './base.ts'
 
 export const focusRing = {
   halo: {
-    DEFAULT: colors.brandAlt['100'],
+    DEFAULT: colors.brandBlue['10'],
     dark: colors.brandAlt['100']
   },
   edge: {
-    DEFAULT: colors.brand['100'],
+    DEFAULT: colors.brandBlue['100'],
     dark: '#fff'
   }
 }
