@@ -7,13 +7,15 @@ import { withColorScheme } from './colorScheme'
 import { DIR_GLOBAL, withDirection } from './direction'
 import { DarkModeDocsContainer } from './DarkModeDocsContainer'
 import { initialScheme, SCHEME_GLOBAL, THEMES } from './scheme'
+import { snapshotVisual, unlessVisualRun } from './visual'
 
 const preview: Preview = {
   decorators: [withColorScheme, withDirection],
   afterEach: [
-    checkA11yInEveryTheme,
-    checkResetIndependence,
-    checkPointerCursors
+    unlessVisualRun(checkA11yInEveryTheme),
+    unlessVisualRun(checkResetIndependence),
+    unlessVisualRun(checkPointerCursors),
+    snapshotVisual
   ],
   globalTypes: {
     [SCHEME_GLOBAL]: {

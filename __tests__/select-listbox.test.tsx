@@ -35,7 +35,8 @@ beforeAll(() => {
 let root: Root | undefined
 let container: HTMLDivElement | undefined
 
-afterEach(() => {
+afterEach(async () => {
+  await act(() => new Promise(resolve => setTimeout(resolve, 0)))
   act(() => {
     root?.unmount()
   })
